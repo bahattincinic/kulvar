@@ -125,6 +125,8 @@ struct VolumeTable: View {
                 }
                 .font(.caption)
                 .foregroundStyle(Theme.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
                 ForEach(volume.periods.reversed()) { period in
                     Divider().overlay(Theme.line)
                     let totals = sum(period)
