@@ -4,7 +4,8 @@ import XCTest
 @MainActor
 final class Screenshots: XCTestCase {
     func testTakeScreenshots() {
-        let kulvar = ProcessInfo.processInfo.environment["KULVAR_LANGUAGE"] == "tr"
+        let isTurkish = ProcessInfo.processInfo.environment["KULVAR_LANGUAGE"] == "tr"
+        let kulvar = isTurkish
             ? KulvarApp(.demo, language: "tr", locale: "tr_TR") : KulvarApp(.demo)
         kulvar.waitFor("week-card")
         _ = kulvar.element("sync").waitForExistence(timeout: 20)
@@ -16,6 +17,10 @@ final class Screenshots: XCTestCase {
         kulvar.waitFor("compare-chart")
         kulvar.attachScreenshot("compare", to: self)
         kulvar.open(.activities)
+        kulvar.choose(isTurkish ? "Takvim" : "Calendar")
+        kulvar.waitFor("calendar-week")
+        kulvar.attachScreenshot("calendar", to: self)
+        kulvar.choose(isTurkish ? "Liste" : "List")
         kulvar.tap("sport-ride")
         kulvar.attachScreenshot("activities", to: self)
         let ride = NSPredicate(format: "identifier == 'activity-row' AND label CONTAINS 'Sella Ronda'")

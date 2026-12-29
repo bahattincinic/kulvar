@@ -40,5 +40,24 @@ final class ConnectionTests: XCTestCase {
             kulvar.press(kulvar.app.buttons["Disconnect and delete"].firstMatch)
             kulvar.waitFor("key-field")
         }
+
+        func testTheLanguageCanBeChangedInSettings() {
+            pickLanguage("Türkçe")
+            var kulvar = KulvarApp(.demo, language: nil)
+            XCTAssertTrue(kulvar.app.tabBars.buttons["Özet"].waitForExistence(timeout: 15))
+            pickLanguage("English")
+            kulvar = KulvarApp(.demo, language: nil)
+            XCTAssertTrue(kulvar.app.tabBars.buttons["Overview"].waitForExistence(timeout: 15))
+            pickLanguage("Same as the system")
+        }
+
+        private func pickLanguage(_ name: String) {
+            let kulvar = KulvarApp(.demo)
+            kulvar.open(.settings)
+            kulvar.tap("language")
+            kulvar.press(kulvar.app.buttons[name].firstMatch)
+            kulvar.waitFor("language-note")
+            kulvar.app.terminate()
+        }
     #endif
 }

@@ -18,8 +18,11 @@ struct KulvarApp {
     let app = XCUIApplication()
 
     /// Tests read English. Only the screenshots come in other languages.
-    init(_ start: Start, language: String = "en", locale: String = "en_GB") {
-        app.launchArguments = [start.rawValue, "-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+    /// Without a language the app decides, as it does for people.
+    init(_ start: Start, language: String? = "en", locale: String = "en_GB") {
+        // Every flag needs a value: a Mac takes a stray argument for a document and opens no window.
+        app.launchArguments = [start.rawValue, "YES", "-AppleLocale", locale]
+        if let language { app.launchArguments += ["-AppleLanguages", "(\(language))"] }
         app.launch()
         #if os(macOS)
             app.activate()

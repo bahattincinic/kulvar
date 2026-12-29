@@ -22,10 +22,32 @@ final class ActivityTests: XCTestCase {
         XCTAssertFalse(kulvar.element("route-map").exists)
     }
 
+    func testTheOverviewOpensASessionFromTheCalendar() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("recent-weeks")
+        kulvar.scrollTo("calendar-session")
+        kulvar.tap("calendar-session")
+        kulvar.waitFor("summary")
+    }
+
+    func testActivitiesSwitchToACalendar() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("week-card")
+        kulvar.open(.activities)
+        kulvar.choose("List")
+        kulvar.waitFor("activity-row")
+        kulvar.choose("Calendar")
+        kulvar.waitFor("calendar-week")
+        kulvar.tap("sport-swim")
+        kulvar.tap("calendar-session")
+        kulvar.waitFor("summary")
+    }
+
     private func openFirst(sport: String, named name: String) -> KulvarApp {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")
         kulvar.open(.activities)
+        kulvar.choose("List")  // the last choice is remembered between launches
         kulvar.tap("sport-\(sport)")
         let row = kulvar.app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier == 'activity-row' AND label CONTAINS %@", name)).firstMatch
