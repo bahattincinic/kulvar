@@ -4,7 +4,7 @@ import SwiftUI
 /// Colours and shapes. Sport colours were checked for contrast and colour-blind separation on `card`,
 /// in the order of `Sport.allCases`; keep that order when stacking them.
 enum Theme {
-    static let background = Color(hex: 0x0D0F12)
+    static let background = Color(hex: 0x0A0C0F)
     static let card = Color(hex: 0x16191E)
     static let raised = Color(hex: 0x22262D)
     static let line = Color(hex: 0x2B3038)
@@ -16,7 +16,7 @@ enum Theme {
     static let power = Color(hex: 0x9887EF)
     static let speed = Color(hex: 0x338CED)
 
-    static let corner: CGFloat = 16
+    static let corner: CGFloat = 20
     static let spacing: CGFloat = 16
 
     static func color(_ sport: Sport) -> Color {

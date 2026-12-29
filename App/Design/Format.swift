@@ -49,6 +49,11 @@ enum Format {
         value.formatted(.percent.precision(.fractionLength(0)).sign(strategy: .always(includingZero: false)))
     }
 
+    /// For sentences such as "12% more", where the word carries the sign.
+    static func share(_ value: Double) -> String {
+        abs(value).formatted(.percent.precision(.fractionLength(0)))
+    }
+
     static func whole(_ value: Double) -> String { value.formatted(.number.precision(.fractionLength(0))) }
 
     /// Formats a `localStart`, which carries wall-clock time as UTC.

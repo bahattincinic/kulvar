@@ -54,6 +54,7 @@ enum Destination: String, CaseIterable, Identifiable {
                 .id(destination)
                 .toolbar { ToolbarItem(placement: .primaryAction) { SyncButton() } }
             }
+            .frame(minWidth: 1020, minHeight: 640)
         }
     }
 #else

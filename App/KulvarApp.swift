@@ -13,7 +13,7 @@ struct KulvarApp: App {
                 .task { await model.start() }
         }
         #if os(macOS)
-            .defaultSize(width: 1180, height: 800)
+            .defaultSize(width: 1320, height: 880)
             .windowToolbarStyle(.unified(showsTitle: false))
             .commands {
                 CommandGroup(replacing: .newItem) {

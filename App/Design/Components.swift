@@ -30,6 +30,48 @@ struct Card<Content: View>: View {
     }
 }
 
+/// The finding a screen opens with: one large figure and a sentence that says what it means.
+struct Headline: View {
+    var figure: String
+    var sentence: String
+    var size: CGFloat = 52
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(figure)
+                .font(.figure(size))
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .contentTransition(.numericText())
+            Text(sentence)
+                .font(.title3.weight(.medium))
+                .foregroundStyle(Theme.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Side by side where there is room, one under the other on a phone.
+struct Columns<Main: View, Side: View>: View {
+    var sideWidth: CGFloat = 340
+    @ViewBuilder var main: Main
+    @ViewBuilder var side: Side
+    @Environment(\.isWideLayout) private var isWide
+
+    var body: some View {
+        if isWide {
+            HStack(alignment: .top, spacing: Theme.spacing) {
+                VStack(spacing: Theme.spacing) { main }.frame(maxWidth: .infinity)
+                VStack(spacing: Theme.spacing) { side }.frame(width: sideWidth)
+            }
+        } else {
+            main
+            side
+        }
+    }
+}
+
 /// A number with its name, and how it moved.
 struct StatTile: View {
     var title: LocalizedStringResource
@@ -153,7 +195,7 @@ struct Page<Content: View>: View {
                 content
             }
             .padding(Theme.spacing)
-            .frame(maxWidth: 1100)
+            .frame(maxWidth: 1240)
             .frame(maxWidth: .infinity)
         }
         .background(Theme.background)
@@ -165,5 +207,16 @@ extension View {
     /// Names a block without passing the name on to the controls inside it.
     func accessibilityRegion(_ identifier: String) -> some View {
         accessibilityElement(children: .contain).accessibilityIdentifier(identifier)
+    }
+}
+
+extension EnvironmentValues {
+    /// Room for two columns, or for seven session cards side by side.
+    var isWideLayout: Bool {
+        #if os(macOS)
+            true
+        #else
+            horizontalSizeClass == .regular
+        #endif
     }
 }

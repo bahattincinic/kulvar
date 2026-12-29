@@ -8,7 +8,7 @@ struct CalendarWeekRow: View {
     var week: CalendarWeek
     var today: Date
     var title: LocalizedStringResource?
-    @Environment(\.isWideCalendar) private var isWide
+    @Environment(\.isWideLayout) private var isWide
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -30,21 +30,10 @@ struct CalendarWeekRow: View {
     }
 }
 
-extension EnvironmentValues {
-    /// Whether seven session cards fit side by side.
-    var isWideCalendar: Bool {
-        #if os(macOS)
-            true
-        #else
-            horizontalSizeClass == .regular
-        #endif
-    }
-}
-
 private struct DayColumn: View {
     var day: CalendarWeek.Day
     var today: Date
-    @Environment(\.isWideCalendar) private var isWide
+    @Environment(\.isWideLayout) private var isWide
 
     var body: some View {
         let isToday = day.date == today
@@ -131,7 +120,7 @@ private struct SessionIcon: View {
 
 private struct WeekSums: View {
     var week: CalendarWeek
-    @Environment(\.isWideCalendar) private var isWide
+    @Environment(\.isWideLayout) private var isWide
 
     var body: some View {
         if isWide {
