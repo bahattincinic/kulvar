@@ -27,6 +27,12 @@ struct KulvarApp: App {
                 .tint(Theme.accent)
                 .task { await model.start() }
         }
+        #if os(iOS)
+            .backgroundTask(.appRefresh(BackgroundSync.identifier)) {
+                await BackgroundSync.schedule()
+                await model.syncInBackground()
+            }
+        #endif
         #if os(macOS)
             .defaultSize(width: 1320, height: 880)
             .windowToolbarStyle(.unified(showsTitle: false))
@@ -68,7 +74,17 @@ private struct RootView: View {
         }
         .background(Theme.background)
         .foregroundStyle(Theme.text)
-        .onChange(of: scenePhase) { if scenePhase == .active { model.syncIfDue() } }
+        .onChange(of: scenePhase) {
+            if scenePhase == .active { model.syncIfDue() }
+            #if os(iOS)
+                if scenePhase == .background { BackgroundSync.schedule() }
+            #endif
+        }
+        .onOpenURL { url in
+            if url.scheme == WidgetFile.scheme { model.requestedScreen = url.host().flatMap(Destination.init) }
+        }
+        // A widget opens its screen in the window that is there, not in a new one.
+        .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
         .task {
             // For a window that stays open all day.
             while !Task.isCancelled {

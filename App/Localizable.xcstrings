@@ -94,6 +94,22 @@
         }
       }
     },
+    "%@ of %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ of %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ / %2$@"
+          }
+        }
+      }
+    },
     "%@ of best": {
       "localizations": {
         "tr": {
@@ -403,6 +419,16 @@
         }
       }
     },
+    "As of %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ itibarıyla"
+          }
+        }
+      }
+    },
     "Average": {
       "localizations": {
         "tr": {
@@ -449,6 +475,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Önceki 90 günün en iyisi"
+          }
+        }
+      }
+    },
+    "Building fitness": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kondisyon artıyor"
           }
         }
       }
@@ -899,6 +935,16 @@
         }
       }
     },
+    "Every sport in its lane, against the same days of last week.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her spor kendi kulvarında, geçen haftanın aynı günlerine karşı."
+          }
+        }
+      }
+    },
     "Export": {
       "localizations": {
         "tr": {
@@ -969,6 +1015,16 @@
         }
       }
     },
+    "Fitness is fading": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kondisyon düşüyor"
+          }
+        }
+      }
+    },
     "Fitness is your training load averaged over six weeks, fatigue over one week. Form is the gap between them at the start of the day.": {
       "localizations": {
         "tr": {
@@ -1005,6 +1061,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Form"
+          }
+        }
+      }
+    },
+    "Form %@, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Form %1$@, %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Form %1$@, %2$@"
           }
         }
       }
@@ -1145,6 +1217,16 @@
         }
       }
     },
+    "How far you are, and whether you are on pace.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne kadar yol aldın, tempoda mısın."
+          }
+        }
+      }
+    },
     "How to read this": {
       "localizations": {
         "tr": {
@@ -1181,6 +1263,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "VS Code'da Komut Paleti'nden “MCP: Open User Configuration” komutunu çalıştır ve bunu dosyaya ekle."
+          }
+        }
+      }
+    },
+    "In balance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dengede"
           }
         }
       }
@@ -1555,6 +1647,16 @@
         }
       }
     },
+    "Open Kulvar to connect it to Garmin.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garmin'e bağlanmak için Kulvar'ı aç."
+          }
+        }
+      }
+    },
     "Open large map": {
       "localizations": {
         "tr": {
@@ -1721,6 +1823,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aktivitelerin okunuyor"
+          }
+        }
+      }
+    },
+    "Ready to go hard": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüklenmeye hazır"
           }
         }
       }
@@ -1915,6 +2027,16 @@
         }
       }
     },
+    "Set a goal in Kulvar and it shows up here.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar'da bir hedef koy, burada görünsün."
+          }
+        }
+      }
+    },
     "Set an amount for the week, month or year, and see whether you are on pace.": {
       "localizations": {
         "tr": {
@@ -2105,6 +2227,16 @@
         }
       }
     },
+    "The distance so far, ahead of last year or behind it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yılki mesafe, geçen yılın önünde mi gerisinde mi."
+          }
+        }
+      }
+    },
     "The file could not be saved": {
       "localizations": {
         "tr": {
@@ -2205,12 +2337,32 @@
         }
       }
     },
+    "This year": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yıl"
+          }
+        }
+      }
+    },
     "Time": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Süre"
+          }
+        }
+      }
+    },
+    "Time to rest": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinlenme zamanı"
           }
         }
       }
@@ -2411,6 +2563,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aktivite açılınca"
+          }
+        }
+      }
+    },
+    "Whether to go hard or rest today.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün yüklenmeli mi, dinlenmeli mi."
           }
         }
       }

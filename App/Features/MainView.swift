@@ -42,6 +42,7 @@ enum Destination: String, CaseIterable, Identifiable {
 
 #if os(macOS)
     struct MainView: View {
+        @Environment(AppModel.self) private var model
         @State private var destination: Destination? = .overview
 
         var body: some View {
@@ -61,31 +62,51 @@ enum Destination: String, CaseIterable, Identifiable {
                 .toolbar { ToolbarItem(placement: .primaryAction) { SyncButton() } }
             }
             .frame(minWidth: 1020, minHeight: 640)
+            .onChange(of: model.requestedScreen, initial: true) {
+                guard let screen = model.requestedScreen else { return }
+                destination = screen
+                model.requestedScreen = nil
+            }
         }
     }
 #else
     struct MainView: View {
+        private enum Section { case overview, progress, activities, settings }
+
+        @Environment(AppModel.self) private var model
+        @State private var section = Section.overview
+        @State private var report = Destination.volume
+
         var body: some View {
-            TabView {
-                tab(.overview)
-                Tab {
-                    ProgressTab()
+            TabView(selection: $section) {
+                tab(.overview, .overview)
+                Tab(value: .progress) {
+                    ProgressTab(report: $report)
                 } label: {
                     Label("Progress", systemImage: "chart.bar.fill")
                 }
                 .accessibilityIdentifier("nav-progress")
-                tab(.activities)
-                Tab {
+                tab(.activities, .activities)
+                Tab(value: .settings) {
                     NavigationStack { SettingsView().navigationTitle("Settings") }
                 } label: {
                     Label("Settings", systemImage: "gearshape")
                 }
                 .accessibilityIdentifier("nav-settings")
             }
+            .onChange(of: model.requestedScreen, initial: true) {
+                guard let screen = model.requestedScreen else { return }
+                switch screen {
+                case .overview: section = .overview
+                case .activities: section = .activities
+                case .volume, .compare, .form, .records: (section, report) = (.progress, screen)
+                }
+                model.requestedScreen = nil
+            }
         }
 
-        private func tab(_ item: Destination) -> some TabContent<Never> {
-            Tab {
+        private func tab(_ item: Destination, _ section: Section) -> some TabContent<Section> {
+            Tab(value: section) {
                 NavigationStack { item.screen.asTabRoot { EmptyView() } }
             } label: {
                 Label { Text(item.title) } icon: { Image(systemName: item.symbol) }
@@ -96,7 +117,7 @@ enum Destination: String, CaseIterable, Identifiable {
 
     /// The four reports share a tab, because a phone has room for five at most.
     private struct ProgressTab: View {
-        @State private var report = Destination.volume
+        @Binding var report: Destination
 
         var body: some View {
             NavigationStack {

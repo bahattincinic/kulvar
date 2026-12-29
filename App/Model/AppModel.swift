@@ -5,6 +5,7 @@ import KulvarStats
 import KulvarStorage
 import KulvarSync
 import Observation
+import WidgetKit
 
 /// The state every screen shares: who is connected, what has been synced, and the sync itself.
 @MainActor @Observable
@@ -24,6 +25,9 @@ final class AppModel {
     private(set) var lastSync: Date?
     private(set) var session: Session?
 
+    /// The screen a widget asked for, until it is shown.
+    var requestedScreen: Destination?
+
     let goals = Goals()
     #if os(macOS)
         let backup = Backup()
@@ -42,6 +46,7 @@ final class AppModel {
     init(launch: LaunchOptions) {
         self.launch = launch
         keys = launch.usesDemoServer || launch.startsInDemo ? InMemoryKeyStore() : KeychainKeyStore()
+        goals.onChange = { [weak self] in Task { await self?.updateWidgets() } }
     }
 
     var isDemo: Bool { session?.isDemo ?? false }
@@ -93,6 +98,10 @@ final class AppModel {
             // The next account must not end up in the same folder.
             if !isDemo { backup.turnOff() }
         #endif
+        if showsInWidgets {
+            WidgetFile.delete()
+            WidgetCenter.shared.reloadAllTimelines()
+        }
         session = nil
         activities = []
         lastSync = nil
@@ -113,6 +122,8 @@ final class AppModel {
                 for try await activities in session.store.activityUpdates() {
                     self?.activities = activities
                     self?.phase = .ready
+                    // A sync changes the list many times, and updates the widgets once at its end.
+                    if self?.isSyncing == false { await self?.updateWidgets() }
                 }
             } catch {
                 self?.syncStatus = .failed(SyncFailure(error))
@@ -143,6 +154,17 @@ final class AppModel {
 
     func stopSync() { syncTask?.cancel() }
 
+    /// A sync while the app is not on screen, for the widgets. The system ends it when it takes too long.
+    func syncInBackground() async {
+        await start()
+        syncIfDue()
+        await withTaskCancellationHandler {
+            await syncTask?.value
+        } onCancel: {
+            Task { @MainActor in self.stopSync() }
+        }
+    }
+
     private func run(_ session: Session, full: Bool) async {
         do {
             syncStatus = .readingList(count: 0)
@@ -150,6 +172,7 @@ final class AppModel {
                 await self?.update(.readingList(count: count))
             }
             lastSync = try await session.store.date(for: .lastSync)
+            await updateWidgets()
             await backUp()
             if FilePolicy.current == .all, !session.isDemo {
                 try await session.engine.downloadFiles { [weak self] done, total in
@@ -159,6 +182,7 @@ final class AppModel {
             syncStatus = .idle
         } catch {
             syncStatus = SyncFailure.isCancellation(error) ? .idle : .failed(SyncFailure(error))
+            await updateWidgets()
         }
         // Also after a stop or an error: what did arrive is worth keeping.
         await backUp()
@@ -170,6 +194,27 @@ final class AppModel {
             guard let session, !session.isDemo, let activities = try? await session.store.activities() else { return }
             await backup.run(activities, from: session.files)
         #endif
+    }
+
+    /// Demo data stays off a Mac's desktop, where it would replace the person's own. In the simulator it is wanted.
+    private var showsInWidgets: Bool {
+        #if os(iOS)
+            !isDemo || launch.startsInDemo
+        #else
+            !isDemo
+        #endif
+    }
+
+    private func updateWidgets() async {
+        guard let session, showsInWidgets, let activities = try? await session.store.activities() else { return }
+        let (goals, updated) = (goals.all, lastSync)
+        let language = Bundle.main.preferredLocalizations.first ?? "en"
+        await Task.detached {
+            let digest = TrainingDigest(
+                activities: activities, goals: goals, updated: updated, language: language, now: Calendar.trainingNow())
+            try? WidgetFile.write(digest)
+        }.value
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     private func update(_ status: SyncStatus) { syncStatus = status }

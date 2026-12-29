@@ -7,6 +7,7 @@ import Observation
 final class Goals {
     private(set) var all: [Goal] = []
     private var isDemo = false
+    @ObservationIgnored var onChange: () -> Void = {}
 
     nonisolated private static let storageKey = "goals"
 
@@ -36,6 +37,7 @@ final class Goals {
     }
 
     private func store() {
+        defer { onChange() }
         guard !isDemo else { return }
         UserDefaults.standard.set(try? JSONEncoder().encode(all), forKey: Self.storageKey)
     }
