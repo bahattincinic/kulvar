@@ -27,6 +27,42 @@ final class ProgressTests: XCTestCase {
         kulvar.waitFor("summary")
     }
 
+    func testARaceIsAddedAndDeleted() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("week-card")
+        kulvar.scrollTo("add-race", above: 0.5)
+        kulvar.tap("add-race")
+        let title = kulvar.waitFor("race-title")
+        kulvar.press(title)
+        title.typeText("Harbour 10K")
+        kulvar.tap("add-race-goal")
+        let goal = kulvar.waitFor("race-goal")
+        kulvar.press(goal)
+        goal.typeText("Under 45")
+        kulvar.tap("save-race")
+        XCTAssertTrue(kulvar.element("save-race").waitForNonExistence(timeout: 5))
+        // In 30 days it comes before the demo's marathon, so it is the one that counts down.
+        let race = kulvar.app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier == 'race' AND label CONTAINS 'Harbour 10K'")).firstMatch
+        XCTAssertTrue(race.waitForExistence(timeout: 5))
+        XCTAssertTrue(race.label.contains("30"), race.label)
+        XCTAssertTrue(race.label.contains("Under 45"), race.label)
+        kulvar.press(race)
+        kulvar.scrollTo("delete-race", above: 0.9)
+        kulvar.tap("delete-race")
+        XCTAssertTrue(kulvar.element("delete-race").waitForNonExistence(timeout: 5))
+        XCTAssertFalse(race.exists)
+    }
+
+    func testAPastRaceOpensItsRecording() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("week-card")
+        kulvar.scrollTo("past-races", above: 0.6)
+        kulvar.press(kulvar.app.staticTexts["Past races"].firstMatch)
+        kulvar.tap("race-result")
+        kulvar.waitFor("summary")
+    }
+
     func testAGoalIsAddedAndDeleted() {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")

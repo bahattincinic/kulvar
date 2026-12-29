@@ -69,6 +69,47 @@ extension Fitness.State {
     }
 }
 
+extension Race.Kind {
+    var title: LocalizedStringResource {
+        switch self {
+        case .fiveK: "5K"
+        case .tenK: "10K"
+        case .halfMarathon: "Half marathon"
+        case .marathon: "Marathon"
+        case .ultra: "Ultramarathon"
+        case .trailRun: "Trail run"
+        case .otherRun: "Other run"
+        case .roadRace: "Road race"
+        case .granFondo: "Gran fondo"
+        case .timeTrial: "Time trial"
+        case .gravel: "Gravel"
+        case .mountainBike: "Mountain bike"
+        case .otherRide: "Other ride"
+        case .sprintTriathlon: "Sprint triathlon"
+        case .olympicTriathlon: "Olympic triathlon"
+        case .halfTriathlon: "Half-distance triathlon"
+        case .fullTriathlon: "Full-distance triathlon"
+        case .duathlon: "Duathlon"
+        case .aquathlon: "Aquathlon"
+        case .otherMultisport: "Other multisport"
+        case .openWater: "Open water swim"
+        case .poolSwim: "Pool swim"
+        case .other: "Other"
+        }
+    }
+}
+
+extension Race {
+    /// "47 days", "Tomorrow" or "Today".
+    func countdown(now: Date) -> String {
+        switch daysLeft(now: now) {
+        case ...0: String(localized: "Today")
+        case 1: String(localized: "Tomorrow")
+        case let days: String(localized: "\(days) days")
+        }
+    }
+}
+
 extension Goal {
     var color: Color { sport.map(Theme.color) ?? Theme.accent }
     var sportTitle: String { String(localized: sport?.title ?? "All sports") }

@@ -28,12 +28,13 @@ final class AppModel {
     /// The screen a widget asked for, until it is shown.
     var requestedScreen: Destination?
 
-    let goals = Goals()
+    let goals = SavedList<Goal>()
+    let races = SavedList<Race>()
     #if os(macOS)
         let backup = Backup()
         @ObservationIgnored private(set) lazy var aiAccess = AIAccess { [weak self] in
             guard let self else { return nil }
-            return session?.trainingSource(goals: goals.all)
+            return session?.trainingSource(goals: goals.all, races: races.all)
         }
     #endif
 
@@ -47,6 +48,7 @@ final class AppModel {
         self.launch = launch
         keys = launch.usesDemoServer || launch.startsInDemo ? InMemoryKeyStore() : KeychainKeyStore()
         goals.onChange = { [weak self] in Task { await self?.updateWidgets() } }
+        races.onChange = goals.onChange
     }
 
     var isDemo: Bool { session?.isDemo ?? false }
@@ -116,6 +118,7 @@ final class AppModel {
     private func open(_ session: Session) {
         self.session = session
         goals.load(demo: session.isDemo)
+        races.load(demo: session.isDemo)
         observation = Task { [weak self] in
             do {
                 self?.lastSync = try await session.store.date(for: .lastSync)
@@ -207,11 +210,12 @@ final class AppModel {
 
     private func updateWidgets() async {
         guard let session, showsInWidgets, let activities = try? await session.store.activities() else { return }
-        let (goals, updated) = (goals.all, lastSync)
+        let (goals, races, updated) = (goals.all, races.all, lastSync)
         let language = Bundle.main.preferredLocalizations.first ?? "en"
         await Task.detached {
             let digest = TrainingDigest(
-                activities: activities, goals: goals, updated: updated, language: language, now: Calendar.trainingNow())
+                activities: activities, goals: goals, races: races, updated: updated, language: language,
+                now: Calendar.trainingNow())
             try? WidgetFile.write(digest)
         }.value
         WidgetCenter.shared.reloadAllTimelines()

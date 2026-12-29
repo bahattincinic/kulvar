@@ -31,7 +31,7 @@
                 let demo = Task {
                     let session = try Session.demo()
                     _ = try await session.engine.syncActivities()
-                    return session.trainingSource(goals: Goals.demo)
+                    return session.trainingSource(goals: Goal.demo, races: Race.demo)
                 }
                 return { try await demo.value }
             }
@@ -39,24 +39,28 @@
             return {
                 guard AIAccess.isAllowed else { throw Refusal.turnedOff }
                 guard let key, key == AIAccess.storedKey else { throw Refusal.wrongKey }
-                return try Session.savedData(goals: Goals.saved)
+                return try Session.savedData(goals: SavedList<Goal>.saved, races: SavedList<Race>.saved)
             }
         }
     }
 
     extension Session {
         /// The open session. A recording that is not here yet is fetched from Garmin.
-        func trainingSource(goals: [Goal]) -> TrainingSource {
+        func trainingSource(goals: [Goal], races: [Race]) -> TrainingSource {
             let engine = engine
-            return TrainingSource(store: store, goals: goals, isDemo: isDemo) { try await engine.track(for: $0.id) }
+            return TrainingSource(store: store, goals: goals, races: races, isDemo: isDemo) {
+                try await engine.track(for: $0.id)
+            }
         }
 
         /// What is on disk, without the Garmin key.
-        static func savedData(goals: [Goal]) throws -> TrainingSource {
+        static func savedData(goals: [Goal], races: [Race]) throws -> TrainingSource {
             guard FileManager.default.fileExists(atPath: databaseFile.path) else { throw Refusal.notConnected }
             let files = try FileArchive(folder: filesFolder)
             do {
-                return TrainingSource(store: try ActivityStore(readingAt: databaseFile), goals: goals, isDemo: false) {
+                return TrainingSource(
+                    store: try ActivityStore(readingAt: databaseFile), goals: goals, races: races, isDemo: false
+                ) {
                     try files.read($0.id).map { try Track(fit: $0) }
                 }
             } catch is ActivityStore.OutdatedDatabase {

@@ -1,0 +1,133 @@
+import KulvarModel
+import KulvarStats
+import SwiftUI
+
+/// The next race as a countdown, the ones after it as rows, and what became of those that are over.
+struct RacesCard: View {
+    var activities: [Activity]
+    var now: Date
+    @Environment(AppModel.self) private var model
+    @State private var edited: Race?
+
+    var body: some View {
+        let upcoming = model.races.all.upcoming(now: now)
+        let past = model.races.all.past(now: now)
+        Card {
+            HStack {
+                Text("Races").font(.headline).accessibilityAddTraits(.isHeader)
+                Spacer()
+                Button("Add race", systemImage: "plus") {
+                    edited = Race(title: "", on: now.addingTimeInterval(30 * 86_400), kind: usualKind)
+                }
+                .accessibilityIdentifier("add-race")
+            }
+            if let next = upcoming.first {
+                button(next) { NextRace(race: next, now: now) }
+            } else {
+                Text("Add the race you are training for and see the days count down.").foregroundStyle(Theme.secondary)
+            }
+            ForEach(upcoming.dropFirst()) { race in
+                Divider().overlay(Theme.line)
+                button(race) { RaceRow(race: race, trailing: race.countdown(now: now)) }
+            }
+            if !past.isEmpty {
+                DisclosureGroup {
+                    VStack(spacing: 10) {
+                        ForEach(past) { race in
+                            HStack(spacing: 12) {
+                                button(race) { RaceRow(race: race) }
+                                if let result = race.result(in: activities) {
+                                    NavigationLink(value: result) {
+                                        Label(Format.clock(result.duration), systemImage: "chevron.right")
+                                            .labelStyle(TrailingIconLabelStyle())
+                                            .fontWeight(.semibold)
+                                            .monospacedDigit()
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityIdentifier("race-result")
+                                }
+                            }
+                        }
+                    }
+                    .padding(.top, 10)
+                } label: {
+                    Text("Past races").foregroundStyle(Theme.secondary).accessibilityIdentifier("past-races")
+                }
+            }
+        }
+        .sheet(item: $edited) { RaceEditor(race: $0) }
+        .accessibilityRegion("races-card")
+    }
+
+    private func button(_ race: Race, @ViewBuilder label: () -> some View) -> some View {
+        Button { edited = race } label: { label().contentShape(.rect) }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("race")
+    }
+
+    /// The first type in the sport done most, as a guess for a new race.
+    private var usualKind: Race.Kind {
+        let sport = Dictionary(grouping: activities.prefix(100), by: \.sport).max { $0.value.count < $1.value.count }?.key
+        return Race.Kind.allCases.first { $0.sport == sport } ?? .fiveK
+    }
+}
+
+private struct NextRace: View {
+    var race: Race
+    var now: Date
+    @Environment(\.isWideLayout) private var isWide
+
+    var body: some View {
+        let layout = isWide
+            ? AnyLayout(HStackLayout(alignment: .center, spacing: 28)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+        let days = race.daysLeft(now: now)
+        layout {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(days > 1 ? Format.whole(Double(days)) : race.countdown(now: now))
+                    .font(.figure(days > 1 ? 52 : 34)).lineLimit(1).minimumScaleFactor(0.6)
+                if days > 1 { Text("days to go").foregroundStyle(Theme.secondary) }
+            }
+            .padding(.leading, 14)
+            .overlay(alignment: .leading) { Capsule().fill(Theme.color(race.sport)).frame(width: 4) }
+            VStack(alignment: .leading, spacing: 4) {
+                Label(race.title, systemImage: race.sport.symbol).font(.title3.weight(.semibold))
+                Text("\(String(localized: race.kind.title)) · \(Format.day(race.day))").foregroundStyle(Theme.secondary)
+                if !race.note.isEmpty { Text(race.note).foregroundStyle(Theme.secondary) }
+            }
+            if isWide { Spacer(minLength: 0) }
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(race.goals, id: \.self) { Label($0, systemImage: "target") }
+            }
+            .font(.callout.weight(.medium))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+private struct RaceRow: View {
+    var race: Race
+    var trailing: String?
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: race.sport.symbol).foregroundStyle(Theme.color(race.sport)).frame(width: 24)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(race.title).fontWeight(.medium)
+                Text("\(String(localized: race.kind.title)) · \(Format.day(race.day))")
+                    .font(.subheadline).foregroundStyle(Theme.secondary).lineLimit(1).minimumScaleFactor(0.75)
+            }
+            Spacer(minLength: 8)
+            if let trailing { Text(trailing).fontWeight(.semibold).monospacedDigit() }
+        }
+    }
+}
+
+private struct TrailingIconLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 5) {
+            configuration.title
+            configuration.icon.font(.caption).foregroundStyle(Theme.secondary)
+        }
+    }
+}

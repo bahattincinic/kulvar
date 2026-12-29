@@ -15,6 +15,7 @@ struct KulvarWidgets: WidgetBundle {
     var body: some Widget {
         WeekWidget()
         FormWidget()
+        RaceWidget()
         GoalsWidget()
         YearWidget()
     }
@@ -70,6 +71,23 @@ struct FormWidget: Widget {
         }
         .configurationDisplayName("Form")
         .description("Whether to go hard or rest today.")
+        .supportedFamilies(families)
+    }
+}
+
+struct RaceWidget: Widget {
+    #if os(iOS)
+        private let families: [WidgetFamily] = [.systemSmall, .accessoryCircular, .accessoryRectangular, .accessoryInline]
+    #else
+        private let families: [WidgetFamily] = [.systemSmall]
+    #endif
+
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "race", provider: DigestProvider()) { entry in
+            WidgetFrame(entry: entry, screen: "overview") { RaceWidgetView(digest: $0, now: entry.now) }
+        }
+        .configurationDisplayName("Next race")
+        .description("The days left until your next race.")
         .supportedFamilies(families)
     }
 }

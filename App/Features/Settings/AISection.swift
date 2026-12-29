@@ -23,7 +23,7 @@
                         Spacer()
                     }
                 }
-                Text("The app you connect sends what it reads to its own AI service: activities with their names and places, heart rate, power and goals. Map positions are never shared, and nothing can be changed.")
+                Text("The app you connect sends what it reads to its own AI service: activities with their names and places, heart rate, power, goals and races. Map positions are never shared, and nothing can be changed.")
                     .font(.caption)
                     .foregroundStyle(Theme.secondary)
             }

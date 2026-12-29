@@ -33,6 +33,7 @@ struct CalendarWeekRow: View {
 private struct DayColumn: View {
     var day: CalendarWeek.Day
     var today: Date
+    @Environment(AppModel.self) private var model
     @Environment(\.isWideLayout) private var isWide
 
     var body: some View {
@@ -48,6 +49,23 @@ private struct DayColumn: View {
             }
             .font(.caption)
             .monospacedDigit()
+            ForEach(model.races.all.filter { $0.day == day.date }) { race in
+                HStack(spacing: 5) {
+                    Image(systemName: "flag.checkered")
+                    if isWide {
+                        Text(race.title).lineLimit(2)
+                        Spacer(minLength: 0)
+                    }
+                }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Theme.background)
+                .padding(6)
+                .frame(maxWidth: .infinity)
+                .background(Theme.text, in: .rect(cornerRadius: 6))
+                .accessibilityElement()
+                .accessibilityLabel(Text(race.title))
+                .accessibilityIdentifier("calendar-race")
+            }
             ForEach(day.activities) { activity in
                 NavigationLink(value: activity) {
                     if isWide { SessionCard(activity: activity) } else { SessionIcon(activity: activity) }

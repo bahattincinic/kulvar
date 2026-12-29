@@ -4,7 +4,8 @@ import KulvarStats
 /// The one file the app writes for its widgets to read.
 ///
 /// On the iPhone it is in the app group. An app group on the Mac needs a paid Apple account, so there it is a folder
-/// outside both sandboxes that each is allowed to use. Names and places are left out of it for that reason.
+/// outside both sandboxes that each is allowed to use. The names and places of activities are left
+/// out of it for that reason.
 enum WidgetFile {
     static let scheme = "kulvar"
 

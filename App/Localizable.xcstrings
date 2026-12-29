@@ -146,6 +146,22 @@
         }
       }
     },
+    "%@, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@, %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
+          }
+        }
+      }
+    },
     "%@, same days last week %@": {
       "localizations": {
         "en": {
@@ -205,6 +221,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Klasörde %lld aktivite"
+          }
+        }
+      }
+    },
+    "%lld days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gün"
           }
         }
       }
@@ -279,6 +305,16 @@
         }
       }
     },
+    "10K": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10K"
+          }
+        }
+      }
+    },
     "2h+": {
       "localizations": {
         "tr": {
@@ -295,6 +331,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "3 ay"
+          }
+        }
+      }
+    },
+    "5K": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5K"
           }
         }
       }
@@ -349,12 +395,42 @@
         }
       }
     },
+    "Add a race in Kulvar and it shows up here.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar'da bir yarış ekle, burada görünsün."
+          }
+        }
+      }
+    },
     "Add goal": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Hedef ekle"
+          }
+        }
+      }
+    },
+    "Add race": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarış ekle"
+          }
+        }
+      }
+    },
+    "Add the race you are training for and see the days count down.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazırlandığın yarışı ekle, kalan günleri burada gör."
           }
         }
       }
@@ -415,6 +491,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu adresi başka bir program kullanıyor. Onu kapatıp Kulvar'ı yeniden aç."
+          }
+        }
+      }
+    },
+    "Aquathlon": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquatlon"
           }
         }
       }
@@ -719,6 +805,16 @@
         }
       }
     },
+    "Date": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarih"
+          }
+        }
+      }
+    },
     "Day": {
       "localizations": {
         "tr": {
@@ -749,12 +845,32 @@
         }
       }
     },
+    "Delete race": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarışı sil"
+          }
+        }
+      }
+    },
     "Demo data": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Demo veri"
+          }
+        }
+      }
+    },
+    "Description": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açıklama"
           }
         }
       }
@@ -875,6 +991,16 @@
         }
       }
     },
+    "Duathlon": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duatlon"
+          }
+        }
+      }
+    },
     "Duration": {
       "localizations": {
         "tr": {
@@ -891,6 +1017,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hedefi düzenle"
+          }
+        }
+      }
+    },
+    "Edit race": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarışı düzenle"
           }
         }
       }
@@ -1081,6 +1217,16 @@
         }
       }
     },
+    "Full-distance triathlon": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam mesafe triatlon"
+          }
+        }
+      }
+    },
     "GPX for other apps": {
       "localizations": {
         "tr": {
@@ -1177,12 +1323,52 @@
         }
       }
     },
+    "Goals for this race": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yarıştaki hedefler"
+          }
+        }
+      }
+    },
+    "Gran fondo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gran fondo"
+          }
+        }
+      }
+    },
+    "Gravel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravel"
+          }
+        }
+      }
+    },
     "Half marathon": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yarı maraton"
+          }
+        }
+      }
+    },
+    "Half-distance triathlon": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarım mesafe triatlon"
           }
         }
       }
@@ -1537,6 +1723,16 @@
         }
       }
     },
+    "Mountain bike": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dağ bisikleti"
+          }
+        }
+      }
+    },
     "Move Kulvar to the Applications folder first, so AI apps can find it.": {
       "localizations": {
         "tr": {
@@ -1553,6 +1749,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çoklu spor"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad"
           }
         }
       }
@@ -1577,12 +1783,32 @@
         }
       }
     },
+    "New race": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni yarış"
+          }
+        }
+      }
+    },
     "Next lap": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Sonraki tur"
+          }
+        }
+      }
+    },
+    "Next race": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradaki yarış"
           }
         }
       }
@@ -1647,6 +1873,16 @@
         }
       }
     },
+    "Olympic triathlon": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olimpik triatlon"
+          }
+        }
+      }
+    },
     "Open Kulvar to connect it to Garmin.": {
       "localizations": {
         "tr": {
@@ -1663,6 +1899,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Haritayı büyüt"
+          }
+        }
+      }
+    },
+    "Open water swim": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık su yüzme"
           }
         }
       }
@@ -1687,6 +1933,36 @@
         }
       }
     },
+    "Other multisport": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer multispor"
+          }
+        }
+      }
+    },
+    "Other ride": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer bisiklet"
+          }
+        }
+      }
+    },
+    "Other run": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer koşu"
+          }
+        }
+      }
+    },
     "Overview": {
       "localizations": {
         "tr": {
@@ -1707,6 +1983,16 @@
         }
       }
     },
+    "Past races": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş yarışlar"
+          }
+        }
+      }
+    },
     "Period": {
       "localizations": {
         "tr": {
@@ -1723,6 +2009,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Havuz boyları"
+          }
+        }
+      }
+    },
+    "Pool swim": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Havuz yüzme"
           }
         }
       }
@@ -1783,6 +2079,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gelişim"
+          }
+        }
+      }
+    },
+    "Races": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarışlar"
           }
         }
       }
@@ -1923,6 +2229,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geçen hafta bugün neredeysen oradasın"
+          }
+        }
+      }
+    },
+    "Road race": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yol yarışı"
           }
         }
       }
@@ -2127,6 +2443,16 @@
         }
       }
     },
+    "Sprint triathlon": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprint triatlon"
+          }
+        }
+      }
+    },
     "Status": {
       "localizations": {
         "tr": {
@@ -2217,12 +2543,22 @@
         }
       }
     },
-    "The app you connect sends what it reads to its own AI service: activities with their names and places, heart rate, power and goals. Map positions are never shared, and nothing can be changed.": {
+    "The app you connect sends what it reads to its own AI service: activities with their names and places, heart rate, power, goals and races. Map positions are never shared, and nothing can be changed.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bağladığın uygulama okuduklarını kendi AI servisine gönderir: adları ve yerleriyle aktiviteler, nabız, güç ve hedefler. Haritadaki konumlar hiç paylaşılmaz ve hiçbir şey değiştirilemez."
+            "value": "Bağladığın uygulama okuduklarını kendi yapay zekâ servisine gönderir: adları ve yerleriyle aktiviteler, nabız, güç, hedefler ve yarışlar. Harita konumları asla paylaşılmaz ve hiçbir şey değiştirilemez."
+          }
+        }
+      }
+    },
+    "The days left until your next race.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradaki yarışına kalan gün."
           }
         }
       }
@@ -2367,6 +2703,16 @@
         }
       }
     },
+    "Time trial": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamana karşı"
+          }
+        }
+      }
+    },
     "Times and power come from what Garmin worked out for each activity. Older activities may have none.": {
       "localizations": {
         "tr": {
@@ -2397,6 +2743,26 @@
         }
       }
     },
+    "Today": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün"
+          }
+        }
+      }
+    },
+    "Tomorrow": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarın"
+          }
+        }
+      }
+    },
     "Total": {
       "localizations": {
         "tr": {
@@ -2413,6 +2779,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toplamlar"
+          }
+        }
+      }
+    },
+    "Trail run": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patika koşusu"
           }
         }
       }
@@ -2457,12 +2833,42 @@
         }
       }
     },
+    "Type": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tür"
+          }
+        }
+      }
+    },
     "Typical %@": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Tipik %@"
+          }
+        }
+      }
+    },
+    "Ultramarathon": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultra maraton"
+          }
+        }
+      }
+    },
+    "Under 3:30": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3:30 altı"
           }
         }
       }
@@ -2623,6 +3029,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bölge %lld"
+          }
+        }
+      }
+    },
+    "days to go": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gün kaldı"
           }
         }
       }

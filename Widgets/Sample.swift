@@ -28,6 +28,7 @@ extension TrainingDigest {
             goals: [
                 Goal(granularity: .week, metric: .duration, target: 6 * 3600),
                 Goal(granularity: .year, metric: .distance, sport: .run, target: 2_000_000),
-            ], updated: .now, language: Bundle.main.preferredLocalizations.first ?? "en", now: now)
+            ], races: [Race(title: "Riverside Marathon", on: today.addingTimeInterval(47 * 86_400), kind: .marathon)],
+            updated: .now, language: Bundle.main.preferredLocalizations.first ?? "en", now: now)
     }()
 }
