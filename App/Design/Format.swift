@@ -1,0 +1,63 @@
+import Foundation
+import KulvarModel
+
+/// Turns SI values into what athletes read.
+enum Format {
+    static func kilometres(_ metres: Double) -> String {
+        let value = metres / 1000
+        return "\(value.formatted(.number.precision(.fractionLength(value < 100 ? 1 : 0)))) km"
+    }
+
+    static func metres(_ value: Double) -> String {
+        "\(value.formatted(.number.precision(.fractionLength(0)))) m"
+    }
+
+    /// Pool distances are read in metres, everything else in kilometres.
+    static func distance(_ activity: Activity) -> String {
+        activity.sport == .swim ? metres(activity.distance) : kilometres(activity.distance)
+    }
+
+    /// "7h 05m", for totals.
+    static func hours(_ seconds: Double) -> String {
+        let minutes = Int((seconds / 60).rounded())
+        let (hours, rest) = minutes.quotientAndRemainder(dividingBy: 60)
+        let restText = hours > 0 && rest < 10 ? "0\(rest)" : "\(rest)"
+        return hours > 0
+            ? String(localized: "\(hours)h \(restText)m", comment: "Duration in hours and minutes")
+            : String(localized: "\(restText)m", comment: "Duration in minutes")
+    }
+
+    /// "1:24:05" or "4:32", for single efforts.
+    static func clock(_ seconds: Double) -> String {
+        let total = Int(seconds.rounded())
+        let duration = Duration.seconds(total)
+        return duration.formatted(
+            total >= 3600 ? .time(pattern: .hourMinuteSecond) : .time(pattern: .minuteSecond))
+    }
+
+    /// Pace on foot and in water, speed on wheels.
+    static func effort(_ speed: Double?, sport: Sport) -> String? {
+        guard let speed, speed > 0.1 else { return nil }
+        switch sport {
+        case .run, .walk: return "\(clock(1000 / speed)) /km"
+        case .swim: return "\(clock(100 / speed)) /100m"
+        default: return "\((speed * 3.6).formatted(.number.precision(.fractionLength(1)))) km/h"
+        }
+    }
+
+    static func percent(_ value: Double) -> String {
+        value.formatted(.percent.precision(.fractionLength(0)).sign(strategy: .always(includingZero: false)))
+    }
+
+    static func whole(_ value: Double) -> String { value.formatted(.number.precision(.fractionLength(0))) }
+
+    /// Formats a `localStart`, which carries wall-clock time as UTC.
+    static func day(_ date: Date) -> String {
+        date.formatted(Date.FormatStyle(timeZone: .gmt).weekday(.abbreviated).day().month(.abbreviated).year())
+    }
+
+    static func dayAndTime(_ date: Date) -> String {
+        date.formatted(
+            Date.FormatStyle(timeZone: .gmt).weekday(.wide).day().month(.wide).year().hour().minute())
+    }
+}
