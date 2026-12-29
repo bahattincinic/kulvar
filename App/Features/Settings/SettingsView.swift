@@ -22,6 +22,7 @@ struct SettingsView: View {
             }
             #if os(macOS)
                 BackupSection(backup: model.backup)
+                UpdateSection()
             #endif
             Section("Garmin") {
                 if model.phase == .ready {
@@ -96,6 +97,21 @@ struct SettingsView: View {
                 }
             }
             .alert("This folder cannot be used", isPresented: $hasFailed) {}
+        }
+    }
+
+    private struct UpdateSection: View {
+        @Environment(Updater.self) private var updater
+
+        var body: some View {
+            @Bindable var updater = updater
+            Section("Updates") {
+                Toggle("Check for new versions automatically", isOn: $updater.checksAutomatically)
+                LabeledContent("Version") {
+                    Text(verbatim: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "–")
+                }
+                Button("Check now") { updater.check() }
+            }
         }
     }
 #endif

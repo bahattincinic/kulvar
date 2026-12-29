@@ -3,6 +3,9 @@ import SwiftUI
 @main
 struct KulvarApp: App {
     @State private var model = AppModel(launch: .current)
+    #if os(macOS)
+        @State private var updater = Updater()
+    #endif
 
     var body: some Scene {
         WindowGroup {
@@ -16,6 +19,7 @@ struct KulvarApp: App {
             .defaultSize(width: 1320, height: 880)
             .windowToolbarStyle(.unified(showsTitle: false))
             .commands {
+                CommandGroup(after: .appInfo) { Button("Check for Updates…") { updater.check() } }
                 CommandGroup(replacing: .newItem) {
                     Button("Sync") { model.sync() }
                         .keyboardShortcut("r")
@@ -28,9 +32,10 @@ struct KulvarApp: App {
             Settings {
                 SettingsView()
                     .environment(model)
+                    .environment(updater)
                     .preferredColorScheme(.dark)
                     .tint(Theme.accent)
-                    .frame(width: 460, height: 420)
+                    .frame(width: 480, height: 640)
             }
         #endif
     }

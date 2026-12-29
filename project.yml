@@ -8,6 +8,7 @@ options:
 configFiles: { Debug: Config/Base.xcconfig, Release: Config/Base.xcconfig }
 packages:
   KulvarCore: { path: Packages/KulvarCore }
+  Sparkle: { url: https://github.com/sparkle-project/Sparkle, from: 2.11.1 }
 targets:
   Kulvar:
     type: application
@@ -15,6 +16,18 @@ targets:
     sources: [App]
     dependencies:
       - package: KulvarCore
+      # Updates the Mac app. An iPhone app can only be updated by whoever installed it.
+      - package: Sparkle
+        destinationFilters: [macOS]
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        SUFeedURL: https://github.com/bahattincinic/kulvar/releases/latest/download/appcast.xml
+        SUPublicEDKey: RGXBjrqwRdLS17JHLHjn8Pdup3VqGMt+q89LHaeUYNo=
+        SUEnableAutomaticChecks: true
+        SUEnableInstallerLauncherService: true
     entitlements:
       path: Config/Kulvar.entitlements
       properties:
@@ -23,6 +36,10 @@ targets:
         # The backup folder and exported files.
         com.apple.security.files.user-selected.read-write: true
         com.apple.security.files.bookmarks.app-scope: true
+        # How Sparkle installs an update from inside the sandbox.
+        com.apple.security.temporary-exception.mach-lookup.global-name:
+          - $(PRODUCT_BUNDLE_IDENTIFIER)-spks
+          - $(PRODUCT_BUNDLE_IDENTIFIER)-spki
     settings:
       PRODUCT_NAME: Kulvar
       LD_RUNPATH_SEARCH_PATHS: $(inherited) @executable_path/Frameworks @executable_path/../Frameworks
