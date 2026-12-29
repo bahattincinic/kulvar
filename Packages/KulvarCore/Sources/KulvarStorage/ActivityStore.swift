@@ -13,6 +13,18 @@ public final class ActivityStore: Sendable {
         try Schema.migrator.migrate(database)
     }
 
+    /// Opens a database that another process may be writing to, without changing it.
+    /// Fails when there is none, or when it was last opened by an older version.
+    public init(readingAt url: URL) throws {
+        var configuration = Configuration()
+        configuration.readonly = true
+        configuration.busyMode = .timeout(5)
+        database = try DatabasePool(path: url.path, configuration: configuration)
+        guard try database.read(Schema.migrator.hasCompletedMigrations) else { throw OutdatedDatabase() }
+    }
+
+    public struct OutdatedDatabase: Error {}
+
     /// An empty database that lives in memory only.
     public init() throws {
         database = try DatabaseQueue()
