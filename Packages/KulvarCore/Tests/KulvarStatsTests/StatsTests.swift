@@ -86,3 +86,21 @@ private func activity(_ date: String, km: Double, _ typeKey: String = "running")
 
     @Test func anEmptyTrackIsFine() { #expect(TrackProfile(Track()).points.isEmpty) }
 }
+
+@Suite struct CalendarWeekTests {
+    @Test func placesActivitiesOnTheirDaysAndKeepsRestWeeks() {
+        let activities = [
+            activity("2026-12-29", km: 5), activity("2026-12-29", km: 40, "cycling"), activity("2026-12-13", km: 8),
+        ]
+        let weeks = CalendarWeek.weeks(activities, now: day("2026-12-30"))
+        #expect(weeks.map(\.totals.count) == [2, 0, 0, 1])
+        #expect(weeks[0].days[1].activities.count == 2)
+        #expect(weeks[0].sports.map(\.sport) == [.run, .ride])
+        #expect(weeks[3].days[6].activities.map(\.distance) == [8000], "Sunday closes the week")
+    }
+
+    @Test func aFixedCountDoesNotDependOnTheData() {
+        #expect(CalendarWeek.weeks([], last: 2, now: day("2026-12-30")).count == 2)
+        #expect(CalendarWeek.weeks([], now: day("2026-12-30")).count == 1)
+    }
+}
