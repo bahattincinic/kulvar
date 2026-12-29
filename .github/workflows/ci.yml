@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  core:
+    name: Core tests
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test
+        working-directory: Packages/KulvarCore
+      - run: Scripts/check-translations.py
+  mac:
+    name: Mac build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install xcodegen && xcodegen generate
+      - run: xcodebuild build -project Kulvar.xcodeproj -scheme Kulvar -destination 'platform=macOS' -quiet
+  iphone:
+    name: iPhone end-to-end tests
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install xcodegen && xcodegen generate
+      - name: Test on the first iPhone simulator available
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          print(next(d["udid"] for r, group in sorted(devices.items(), reverse=True) if "iOS" in r
+                     for d in group if d["name"].startswith("iPhone")))')
+          xcodebuild test -project Kulvar.xcodeproj -scheme Kulvar -destination "id=$id" \
+            -resultBundlePath TestResults/iphone.xcresult -quiet
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: iphone-test-results
+          path: TestResults/iphone.xcresult
