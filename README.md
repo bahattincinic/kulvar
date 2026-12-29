@@ -73,10 +73,19 @@ Fitness is your training load averaged over six weeks, fatigue over one. Form is
 what it means today. Garmin sends a load only for newer activities; the rest is estimated from heart rate zones or time, on
 the scale of your own data, and the page says how many.
 
-### Records and goals
+### Records, goals and races
 
 The best time over each distance, the best power for each duration, the longest and the hilliest, next to this year and last
 year. Goals for the week, month or year sit on the overview, with a mark where an even pace would be.
+
+Add the races you are training for, from a 5K to a full-distance triathlon, with what you want from the day. The next one
+counts down on the overview, and once it is over it links to its recording.
+
+### Widgets
+
+This week, form, the next race, goals and the year on the Home Screen, the Lock Screen or the Mac desktop. A tap opens the
+matching screen. iOS also lets Kulvar sync in the background now and then, at moments it picks itself. The Mac app is signed
+without a paid Apple account, so macOS may not offer its widgets everywhere.
 
 ### Ask your AI assistant
 
@@ -169,6 +178,7 @@ docs/                  website (built by Scripts/build-site.py) and architecture
 - The key is kept in the Keychain and sent only to Garmin.
 - Activities are kept in a SQLite file and a folder of FIT files on the device. Nothing goes to iCloud,
   unless you put the backup folder there.
+- Widgets read a small file with your numbers, coming races and goals. It holds no names or places of activities.
 - The Mac app asks GitHub for new versions. Turn that off in Settings.
 - Maps come from Apple, so Apple sees which area a map shows.
 - Garmin allows a key to be used only by its owner, and only for non-commercial purposes. Do not share yours.

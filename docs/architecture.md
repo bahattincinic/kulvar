@@ -39,7 +39,9 @@ In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, an
 
 **Training load is partly estimated.** Garmin leaves it out of older activities. `TrainingLoad` fills the gaps from time in heart rate zones, or from duration, scaled by the median of the athlete's own known loads per sport. Without that, form would jump on the day the first load appears.
 
-**Goals live in the app's preferences**, not in the database, which holds only what can be fetched again.
+**Widgets read a digest, never the database.** After each sync the app writes `TrainingDigest`, one small JSON file. The week, form and countdowns are worked out from it when a widget is drawn, so they stay right on days without a sync. On the iPhone the file is in an app group. On the Mac an app group needs a paid Apple account, so it is in `~/Library/Application Support/Kulvar Widgets`, which both sandboxes are allowed to use.
+
+**Goals and races live in the app's preferences**, not in the database, which holds only what can be fetched again.
 
 **AI assistants get two doors and one key.** An assistant on the same Mac starts the app's own program with `--mcp` and talks over standard input and output: no window, and it works while the app is closed. It opens the database read only. Anything else can use `http://127.0.0.1:47831/mcp` while the app is open. Access is checked on every request, so turning it off or renewing the key works at once. The key is in the app's preferences rather than the Keychain: assistants store it in plain files anyway, and a background process must never bring up a Keychain question.
 

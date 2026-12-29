@@ -30,6 +30,8 @@ Kulvar'ın sunucusu da hesabı da yok. Uygulama Garmin'le senin anahtarınla kon
 - **Karşılaştırma:** İstediğin iki hafta, ay veya yıl yan yana. Biri henüz bitmediyse ikisi de aynı gün sayısında kesilir.
 - **Form:** Kondisyon altı haftalık, yorgunluk bir haftalık antrenman yükü ortalaması. Form ikisinin farkı, yanında bugün ne anlama geldiğini söyleyen bir cümleyle. Garmin'in yük göndermediği eski aktiviteler nabız bölgelerinden veya süreden tahmin edilir; kaç tane olduğu ekranda yazar.
 - **Rekorlar ve hedefler:** Her mesafede en iyi süre, her sürede en iyi güç, en uzun ve en çok tırmanışlı antrenmanlar; bu yıl ve geçen yılla yan yana. Hafta, ay veya yıl hedefleri özet ekranında, tempo işaretiyle.
+- **Yarışlar:** 5K'dan tam mesafe triatlona, hazırlandığın yarışlar ve o günden beklediklerin. Sıradaki yarış özet ekranında geri sayar, bitince kaydına bağlanır.
+- **Widget'lar:** Bu hafta, form, sıradaki yarış, hedefler ve yıl; ana ekranda, kilit ekranında veya Mac masaüstünde. Mac uygulaması ücretli Apple hesabıyla imzalanmadığı için macOS bunları her yerde göstermeyebilir. iOS, seçtiği anlarda Kulvar'ın arka planda senkronize olmasına da izin verir.
 - **AI asistanınla konuş:** Mac uygulaması aynı zamanda bir [MCP](https://modelcontextprotocol.io) sunucusu. Ayarlar'da AI uygulamaları'nı aç, Claude, Claude Code, Codex, GitHub Copilot veya Cursor'u seç, Kulvar'ın gösterdiğini yapıştır. MCP Apps destekleyen uygulamalarda grafikler sohbetin içinde çıkar. Yalnızca okur, haritadaki konumları hiç paylaşmaz.
 - **Aktivite:** Rota ve yükselti aynı eğim renklerini kullanır. Grafikte gezindikçe haritadaki nokta da ilerler. Bir tur seçince bütün grafiklerde ve haritada öne çıkar.
 - **Efor analizi:** Önceki 90 günle karşılaştırmalı güç eğrisi, nabız ve güç bölgeleri, 40 dakikadan uzun antrenmanlarda nabız kayması. Yüzmede her havuz boyu.
@@ -73,6 +75,7 @@ bundle ID yaz. Ücretsiz Apple hesabı yeter, ama uygulama 7 günde bir Xcode'da
 - Anahtar, Anahtar Zinciri'nde saklanır ve yalnızca Garmin'e gönderilir.
 - Aktiviteler cihazdaki bir SQLite dosyasında ve FIT klasöründe durur. Yedek klasörünü oraya koymadıkça iCloud'a
   hiçbir şey gitmez.
+- Widget'lar rakamlarını, gelecek yarışlarını ve hedeflerini içeren küçük bir dosyayı okur. İçinde aktivite adı veya yeri yoktur.
 - Mac uygulaması yeni sürüm için GitHub'a bakar. Ayarlar'dan kapatabilirsin.
 - Haritalar Apple'dan gelir, bu yüzden Apple hangi bölgeye baktığını görür.
 - Garmin, anahtarın yalnızca sahibi tarafından ve ticari olmayan amaçla kullanılmasına izin verir. Anahtarını paylaşma.

@@ -102,3 +102,4 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
   .stage .phone{position:relative;right:auto;bottom:auto;width:52%;margin:-14% 0 0 auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#widgets img{border:0;border-radius:0;box-shadow:none}
