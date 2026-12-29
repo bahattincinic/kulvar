@@ -1,0 +1,44 @@
+import XCTest
+
+/// Getting in and out: the key, the first sync, disconnecting.
+@MainActor
+final class ConnectionTests: XCTestCase {
+    override func setUp() async throws { continueAfterFailure = false }
+
+    func testAWrongKeyIsExplainedAndTheRightOneSyncs() {
+        let kulvar = KulvarApp(.keyScreen)
+        let field = kulvar.waitFor("key-field")
+        kulvar.press(field)
+        field.typeText("wrong-key")
+        kulvar.tap("connect")
+        kulvar.waitFor("key-error")
+
+        kulvar.press(field)
+        // A secure field is replaced as a whole when typing starts again on iPhone, not on a Mac.
+        #if os(macOS)
+            field.typeKey("a", modifierFlags: .command)
+        #endif
+        field.typeText("right-key")
+        kulvar.tap("connect")
+        kulvar.waitFor("week-card")
+        kulvar.waitFor("calendar-card")
+    }
+
+    func testDemoDataNeedsNoKey() {
+        let kulvar = KulvarApp(.keyScreen)
+        kulvar.tap("try-demo")
+        kulvar.waitFor("week-card")
+        kulvar.waitFor("sync")
+    }
+
+    #if os(iOS)
+        func testDisconnectingReturnsToTheKeyScreen() {
+            let kulvar = KulvarApp(.demo)
+            kulvar.waitFor("week-card")
+            kulvar.open(.settings)
+            kulvar.tap("disconnect")
+            kulvar.press(kulvar.app.buttons["Disconnect and delete"].firstMatch)
+            kulvar.waitFor("key-field")
+        }
+    #endif
+}
