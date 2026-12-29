@@ -84,6 +84,17 @@ public struct DemoGarmin: HTTPTransport {
                 json["maxAvgPower_\(duration)"] = (power * factor).rounded()
             }
         }
+        if let speed = activity.averageSpeed {
+            let splits: [Int: Double] =
+                switch activity.sport {
+                case .run: [1000: 0.88, 5000: 0.94, 10_000: 0.97, 21_098: 0.99]
+                case .swim: [100: 0.86, 400: 0.93, 1000: 0.97, 1500: 0.98]
+                default: [:]
+                }
+            for (metres, factor) in splits where Double(metres) <= activity.distance {
+                json["fastestSplit_\(metres)"] = Double(metres) / speed * factor
+            }
+        }
         return json
     }
 }

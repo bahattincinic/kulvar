@@ -21,6 +21,23 @@ import Testing
         #expect(try await store.powerBests(.ride, durations: [60, 300], in: range) == [60: 320])
     }
 
+    @Test func readsRecordsOfTheRightSport() async throws {
+        let store = try ActivityStore()
+        func entry(_ id: Int64, _ typeKey: String, _ json: String) -> (activity: Activity, json: Data) {
+            (Activity(id: id, name: "", typeKey: typeKey, start: .now, localStart: .now, duration: 1), Data(json.utf8))
+        }
+        try await store.save([
+            entry(1, "running", #"{"fastestSplit_1000": 251.5, "maxAvgPower_60": 400}"#),
+            entry(2, "lap_swimming", #"{"fastestSplit_1000": 1210}"#), entry(3, "strength_training", "{}"),
+            entry(4, "cycling", #"{"maxAvgPower_60": 900, "excludeFromPowerCurveReports": true}"#),
+        ])
+        let entries = try await store.recordEntries().sorted { $0.activityID < $1.activityID }
+        #expect(entries == [
+            RecordEntry(kind: RecordKind(.run, .time(over: 1000)), activityID: 1, value: 251.5),
+            RecordEntry(kind: RecordKind(.swim, .time(over: 1000)), activityID: 2, value: 1210),
+        ])
+    }
+
     @Test func powerZonesAreFilledInForActivitiesSyncedBefore() throws {
         let database = try DatabaseQueue()
         try Schema.migrator.migrate(database, upTo: "v1")

@@ -83,6 +83,33 @@ public final class ActivityStore: Sendable {
         }
     }
 
+    /// The records Garmin worked out for each activity, without the ones it was told to leave out.
+    public func recordEntries() async throws -> [RecordEntry] {
+        let kinds = RecordKind.all.filter { $0.garminField != nil }
+        let fields = Array(Set(kinds.compactMap(\.garminField))).sorted()
+        return try await database.read { db in
+            let columns = fields.map { "json_extract(CAST(json AS TEXT), '$.\($0)') AS \($0)" }
+            let rows = try Row.fetchCursor(
+                db,
+                sql: """
+                    SELECT id, sport, json_extract(CAST(json AS TEXT), '$.excludeFromPowerCurveReports') AS excluded,
+                      \(columns.joined(separator: ", "))
+                    FROM activity JOIN activitySource USING (id) WHERE sport IN ('run', 'ride', 'swim')
+                    """)
+            var entries: [RecordEntry] = []
+            while let row = try rows.next() {
+                let isExcluded = (row["excluded"] as Bool?) ?? false
+                for kind in kinds where kind.sport.rawValue == row["sport"] as String {
+                    if case .power = kind.measure, isExcluded { continue }
+                    if let value = row[kind.garminField!] as Double? {
+                        entries.append(RecordEntry(kind: kind, activityID: row["id"], value: value))
+                    }
+                }
+            }
+            return entries
+        }
+    }
+
     // MARK: - Files
 
     public enum FileState: String, Sendable { case pending, downloaded, unavailable }
