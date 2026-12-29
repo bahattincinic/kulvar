@@ -21,6 +21,13 @@ public struct Totals: Equatable, Sendable {
         elevation += activity.elevationGain
     }
 
+    public mutating func merge(_ other: Totals) {
+        count += other.count
+        duration += other.duration
+        distance += other.distance
+        elevation += other.elevation
+    }
+
     public subscript(metric: Metric) -> Double {
         switch metric {
         case .distance: distance
