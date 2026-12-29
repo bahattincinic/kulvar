@@ -1,7 +1,5 @@
 <p align="center">
-  <img alt="Kulvar özeti: bu hafta kulvar kulvar, altında bir yıllık antrenman" src="docs/images/overview-tr.webp" width="260">
-  <img alt="Haritada eğime göre renklenen dağ sürüşü" src="docs/images/activity-tr.webp" width="260">
-  <img alt="Bu yıl ve geçen yıl" src="docs/images/compare-tr.webp" width="260">
+  <img alt="Mac'te Kulvar: spora göre bu hafta, yılın gidişi ve iki haftalık takvim" src="docs/images/overview-mac-tr.webp" width="900">
 </p>
 
 <h1 align="center">Kulvar</h1>
@@ -11,7 +9,16 @@
   Garmin aktivitelerini kendi Mac'ine ve iPhone'una al, toplamda ne ettiğini gör.
 </p>
 
-<p align="center"><a href="README.md">English</a></p>
+<p align="center">
+  <b><a href="https://bahattincinic.github.io/kulvar/tr/">Web sitesi</a></b> · <a href="README.md">English</a>
+</p>
+
+<p align="center">
+  <img alt="iPhone'da özet" src="docs/images/overview-tr.webp" width="200">
+  <img alt="Haritada eğime göre renklenen dağ sürüşü" src="docs/images/activity-tr.webp" width="200">
+  <img alt="Yükselti, hız, nabız ve güç" src="docs/images/charts-tr.webp" width="200">
+  <img alt="Bu yıl ve geçen yıl" src="docs/images/compare-tr.webp" width="200">
+</p>
 
 Kulvar'ın sunucusu da hesabı da yok. Uygulama Garmin'le senin anahtarınla konuşur ve her şeyi cihazında tutar.
 

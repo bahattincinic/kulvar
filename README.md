@@ -1,7 +1,5 @@
 <p align="center">
-  <img alt="Kulvar's overview: this week lane by lane, and a year of training" src="docs/images/overview-en.webp" width="260">
-  <img alt="A mountain ride on the map, coloured by gradient" src="docs/images/activity-en.webp" width="260">
-  <img alt="This year against last year" src="docs/images/compare-en.webp" width="260">
+  <img alt="Kulvar on the Mac: this week by sport, the year so far and a two-week calendar" src="docs/images/overview-mac-en.webp" width="900">
 </p>
 
 <h1 align="center">Kulvar</h1>
@@ -19,7 +17,16 @@
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-e76624"></a>
 </p>
 
-<p align="center"><a href="README.tr.md">Türkçe</a></p>
+<p align="center">
+  <b><a href="https://bahattincinic.github.io/kulvar/">Website</a></b> · <a href="README.tr.md">Türkçe</a>
+</p>
+
+<p align="center">
+  <img alt="Overview on the iPhone" src="docs/images/overview-en.webp" width="200">
+  <img alt="A mountain ride on the map, coloured by gradient" src="docs/images/activity-en.webp" width="200">
+  <img alt="Elevation, speed, heart rate and power" src="docs/images/charts-en.webp" width="200">
+  <img alt="This year against last year" src="docs/images/compare-en.webp" width="200">
+</p>
 
 *Kulvar* is Turkish for a lane, in the pool and on the track. There is no Kulvar server and no Kulvar account:
 the app talks to Garmin with your own key and keeps everything on your device.
@@ -106,7 +113,8 @@ Packages/KulvarCore/   everything without an interface, one module per job
 App/                   SwiftUI for Mac and iPhone
 UITests/               end-to-end tests and README screenshots
 Config/                signing and build settings
-Scripts/               icon, screenshots, translation check
+Scripts/               icon, screenshots, website, translation check
+docs/                  website (built by Scripts/build-site.py) and architecture
 ```
 
 ## Your data
