@@ -1,0 +1,30 @@
+import XCTest
+
+/// Not a check: takes the README pictures from demo data. Run it with Scripts/screenshots.sh.
+@MainActor
+final class Screenshots: XCTestCase {
+    func testTakeScreenshots() {
+        let kulvar = ProcessInfo.processInfo.environment["KULVAR_LANGUAGE"] == "tr"
+            ? KulvarApp(.demo, language: "tr", locale: "tr_TR") : KulvarApp(.demo)
+        kulvar.waitFor("week-card")
+        _ = kulvar.element("sync").waitForExistence(timeout: 20)
+        kulvar.attachScreenshot("overview", to: self)
+        kulvar.open(.volume)
+        kulvar.waitFor("volume-chart")
+        kulvar.attachScreenshot("volume", to: self)
+        kulvar.open(.compare)
+        kulvar.waitFor("compare-chart")
+        kulvar.attachScreenshot("compare", to: self)
+        kulvar.open(.activities)
+        kulvar.tap("sport-ride")
+        kulvar.attachScreenshot("activities", to: self)
+        let ride = NSPredicate(format: "identifier == 'activity-row' AND label CONTAINS 'Sella Ronda'")
+        kulvar.press(kulvar.app.descendants(matching: .any).matching(ride).firstMatch)
+        kulvar.waitFor("route-map")
+        // The map gives no sign when its tiles are in.
+        Thread.sleep(forTimeInterval: 6)
+        kulvar.attachScreenshot("activity", to: self)
+        kulvar.scrollTo("chart-heart-rate")
+        kulvar.attachScreenshot("charts", to: self)
+    }
+}
