@@ -16,6 +16,7 @@ layout = (source / "layout.html").read_text()
 PAGES = {
     "index": None,
     "features": "[[Features|Özellikler]]",
+    "ai": "[[AI|AI]]",
     "download": "[[Download|İndir]]",
     "data": "[[Your data|Verilerin]]",
 }

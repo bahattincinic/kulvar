@@ -17,6 +17,7 @@ nav,.intro,main>section,footer{width:min(1240px,100% - 2*max(5vw,18px));margin-i
 /* Each page runs in a lane of its own. */
 body{--lane:var(--run);--on-lane:#160a03}
 .features{--lane:#4a9df2;--on-lane:#04101d}
+.ai{--lane:#a99bf5;--on-lane:#0c0820}
 .data{--lane:#10b795;--on-lane:#02130f}
 header{background:var(--lane);color:var(--on-lane);overflow:clip}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 32px;padding-block:16px;font-weight:600}

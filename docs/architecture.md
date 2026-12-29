@@ -10,6 +10,7 @@ A SwiftUI app over a package with no interface code. Inside the package, depende
 | `KulvarStorage` | SQLite through GRDB, folder of FIT files, backup folder      | Model                       |
 | `KulvarSync`    | decides what to fetch, save and delete                       | FIT, Garmin, Storage        |
 | `KulvarStats`   | totals, comparisons, track profiles, power; pure functions   | Model                       |
+| `KulvarMCP`     | tools and chat views for AI assistants, Mac only             | Stats, Storage, MCP SDK     |
 | `KulvarDemo`    | an invented athlete behind a stand-in Garmin server          | Model, FIT, Garmin          |
 
 In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, and `Features/` one folder per screen.
@@ -39,6 +40,10 @@ In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, an
 **Training load is partly estimated.** Garmin leaves it out of older activities. `TrainingLoad` fills the gaps from time in heart rate zones, or from duration, scaled by the median of the athlete's own known loads per sport. Without that, form would jump on the day the first load appears.
 
 **Goals live in the app's preferences**, not in the database, which holds only what can be fetched again.
+
+**AI assistants get two doors and one key.** An assistant on the same Mac starts the app's own program with `--mcp` and talks over standard input and output: no window, and it works while the app is closed. It opens the database read only. Anything else can use `http://127.0.0.1:47831/mcp` while the app is open. Access is checked on every request, so turning it off or renewing the key works at once. The key is in the app's preferences rather than the Keychain: assistants store it in plain files anyway, and a background process must never bring up a Keychain question.
+
+**A tool gives two things.** Facts are for the model: English names, fixed units, and nothing where nothing is known. The view is for the person, in their language, and travels in `_meta` so that it does not fill the model's memory. `view.html` draws whatever a view describes and loads nothing from the internet. Positions leave neither way; a route is scaled into a square first.
 
 **Updates come through Sparkle, from GitHub releases.** The Mac app is signed ad hoc, so trust rests on Sparkle's EdDSA signature: the public key is in `project.yml`, the private one in the repository's secrets. Losing it means installed copies can no longer be updated. The build number is the number of commits, and debug builds never update themselves.
 

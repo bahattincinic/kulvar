@@ -78,6 +78,12 @@ the scale of your own data, and the page says how many.
 The best time over each distance, the best power for each duration, the longest and the hilliest, next to this year and last
 year. Goals for the week, month or year sit on the overview, with a mark where an even pace would be.
 
+### Ask your AI assistant
+
+The Mac app is also an [MCP](https://modelcontextprotocol.io) server. Turn it on in Settings, under AI apps, pick Claude,
+Claude Code, Codex, GitHub Copilot or Cursor, and paste what Kulvar shows. Then ask: "Should I go hard today?" In apps that
+support MCP Apps the charts appear inside the conversation. It only reads, and map positions are never shared.
+
 ### Inside an activity
 
 The route and its elevation share one set of gradient colours. Slide along any chart and the spot moves on the
