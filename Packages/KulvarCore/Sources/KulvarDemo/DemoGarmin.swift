@@ -72,6 +72,18 @@ public struct DemoGarmin: HTTPTransport {
         for (index, seconds) in activity.heartRateZoneSeconds.enumerated() {
             json["hrTimeInZone_\(index + 1)"] = seconds
         }
+        for (index, seconds) in activity.powerZoneSeconds.enumerated() {
+            json["powerTimeInZone_\(index + 1)"] = seconds
+        }
+        if let power = activity.averagePower {
+            let bests = [
+                1: 4.1, 5: 3.9, 10: 3.5, 30: 2.4, 60: 2.05, 120: 1.75, 300: 1.52, 600: 1.36, 1200: 1.28, 1800: 1.22,
+                3600: 1.12,
+            ]
+            for (duration, factor) in bests where Double(duration) <= activity.duration {
+                json["maxAvgPower_\(duration)"] = (power * factor).rounded()
+            }
+        }
         return json
     }
 }

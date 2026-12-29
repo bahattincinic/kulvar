@@ -61,7 +61,9 @@ struct DemoAthlete: Sendable {
                 maxHeartRate: heartRate + 24, averagePower: sport == .ride ? (190 * scale).rounded() : nil,
                 normalizedPower: sport == .ride ? (208 * scale).rounded() : nil,
                 calories: (duration / 60 * 11).rounded(), trainingLoad: (duration / 40).rounded(),
-                heartRateZoneSeconds: zones, locationName: route == nil ? nil : "Demo")
+                heartRateZoneSeconds: zones,
+                powerZoneSeconds: sport == .ride ? [0.2, 0.31, 0.19, 0.16, 0.09, 0.04, 0.01].map { $0 * duration } : [],
+                locationName: route == nil ? nil : "Demo")
         }
     }
 
@@ -85,9 +87,10 @@ struct DemoAthlete: Sendable {
                     .init(start: start + Double($0) * each, duration: each, strokes: 14 + $0 % 4)
                 })
         }
+        let samples = samples(for: activity)
         return Track(
-            samples: samples(for: activity),
-            laps: activity.distance > 0 ? laps(for: activity, every: activity.sport == .ride ? 5000 : 1000) : [])
+            samples: samples,
+            laps: activity.distance > 0 ? laps(in: samples, every: activity.sport == .ride ? 5000 : 1000) : [])
     }
 
     private func samples(for activity: Activity) -> [Track.Sample] {
@@ -116,10 +119,40 @@ struct DemoAthlete: Sendable {
                 distance: activity.distance > 0 ? distance : nil,
                 speed: activity.distance > 0 ? speed : nil,
                 heartRate: activity.averageHeartRate.map { ($0 * effort * warmUp + wave).rounded() },
-                power: activity.averagePower.map { max(0, $0 * effort + wave * 6).rounded() })
+                power: activity.averagePower.map { max(0, $0 * effort * Self.surge(at: index) + wave * 6).rounded() })
         }
     }
 
+    /// Sprints, short attacks and one longer push, so the power curve has a shape.
+    private static func surge(at index: Int) -> Double {
+        if (100..<103).contains(index % 450) { return 3.4 }
+        if (300..<315).contains(index % 700) { return 1.8 }
+        return (500..<575).contains(index % 1100) ? 1.35 : 1
+    }
+
+    /// Cut from the samples, so a lap's figures match its stretch of the charts.
+    private func laps(in samples: [Track.Sample], every length: Double) -> [Track.Lap] {
+        var laps: [Track.Lap] = []
+        var first = 0
+        for index in samples.indices.dropFirst() {
+            let (from, to) = (samples[first], samples[index])
+            let distance = (to.distance ?? 0) - (from.distance ?? 0)
+            guard distance >= length || index == samples.count - 1 else { continue }
+            let lap = samples[first..<index]
+            func mean(_ value: KeyPath<Track.Sample, Double?>) -> Double? {
+                let known = lap.compactMap { $0[keyPath: value] }
+                return known.isEmpty ? nil : (known.reduce(0, +) / Double(known.count)).rounded()
+            }
+            laps.append(
+                Track.Lap(
+                    start: from.time, duration: to.time.timeIntervalSince(from.time), distance: distance,
+                    averageHeartRate: mean(\.heartRate), averagePower: mean(\.power)))
+            first = index
+        }
+        return laps
+    }
+
+    /// Even laps for the pool.
     private func laps(for activity: Activity, every length: Double) -> [Track.Lap] {
         let pace = activity.duration / activity.distance
         return stride(from: 0, to: activity.distance, by: length).enumerated().map { index, from in
