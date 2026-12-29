@@ -22,7 +22,7 @@ struct ActivitiesView: View {
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
-                .frame(maxWidth: 260)
+                .frame(maxWidth: 260, alignment: .leading)
                 .accessibilityIdentifier("activities-layout")
                 SportFilter(selection: $sport, sports: Sport.present(in: model.activities))
                 if found.isEmpty {
