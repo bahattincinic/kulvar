@@ -12,6 +12,22 @@
         }
       }
     },
+    "%@ · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        }
+      }
+    },
     "%@, same days last week %@": {
       "localizations": {
         "en": {
@@ -188,6 +204,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dönem dönem"
+          }
+        }
+      }
+    },
+    "Calendar": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvim"
           }
         }
       }
@@ -518,6 +544,16 @@
         }
       }
     },
+    "Language": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dil"
+          }
+        }
+      }
+    },
     "Lap": {
       "localizations": {
         "tr": {
@@ -548,6 +584,16 @@
         }
       }
     },
+    "Last week": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçen hafta"
+          }
+        }
+      }
+    },
     "Latest": {
       "localizations": {
         "tr": {
@@ -574,6 +620,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld. boy"
+          }
+        }
+      }
+    },
+    "List": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste"
           }
         }
       }
@@ -778,6 +834,16 @@
         }
       }
     },
+    "Reopen now": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden aç"
+          }
+        }
+      }
+    },
     "Rest": {
       "localizations": {
         "tr": {
@@ -814,6 +880,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Birikimli toplam"
+          }
+        }
+      }
+    },
+    "Same as the system": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistemle aynı"
           }
         }
       }
@@ -1008,6 +1084,16 @@
         }
       }
     },
+    "The new language shows when Kulvar is opened again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni dil, Kulvar yeniden açılınca geçerli olur."
+          }
+        }
+      }
+    },
     "They appear here page by page.": {
       "localizations": {
         "tr": {
@@ -1124,6 +1210,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Değer"
+          }
+        }
+      }
+    },
+    "View": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünüm"
           }
         }
       }
