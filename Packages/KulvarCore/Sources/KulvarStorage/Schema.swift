@@ -1,4 +1,6 @@
+import Foundation
 import GRDB
+import KulvarModel
 
 enum Schema {
     /// Released migrations are never edited. Change the schema by adding one.
@@ -37,6 +39,21 @@ enum Schema {
             try db.create(table: "syncState") { table in
                 table.primaryKey("key", .text)
                 table.column("value", .datetime).notNull()
+            }
+        }
+        migrator.registerMigration("v2: power zones") { db in
+            try db.alter(table: "activity") { table in
+                table.add(column: "powerZoneSeconds", .jsonText).notNull().defaults(to: "[]")
+            }
+            let rows = try Row.fetchAll(db, sql: "SELECT id, json FROM activitySource")
+            for row in rows {
+                guard let item = try? JSONSerialization.jsonObject(with: row["json"] as Data) as? [String: Any]
+                else { continue }
+                let zones = GarminZones.power(in: item)
+                guard !zones.isEmpty else { continue }
+                let text = String(decoding: try JSONEncoder().encode(zones), as: UTF8.self)
+                try db.execute(
+                    sql: "UPDATE activity SET powerZoneSeconds = ? WHERE id = ?", arguments: [text, row["id"] as Int64])
             }
         }
         return migrator

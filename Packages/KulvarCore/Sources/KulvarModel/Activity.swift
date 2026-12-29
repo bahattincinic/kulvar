@@ -23,6 +23,7 @@ public struct Activity: Identifiable, Hashable, Codable, Sendable {
     public var trainingLoad: Double?
     public var vo2Max: Double?
     public var heartRateZoneSeconds: [Double]
+    public var powerZoneSeconds: [Double]
     public var locationName: String?
     public var isManual: Bool
 
@@ -32,6 +33,7 @@ public struct Activity: Identifiable, Hashable, Codable, Sendable {
         averageSpeed: Double? = nil, averageHeartRate: Double? = nil, maxHeartRate: Double? = nil,
         averagePower: Double? = nil, normalizedPower: Double? = nil, calories: Double? = nil,
         trainingLoad: Double? = nil, vo2Max: Double? = nil, heartRateZoneSeconds: [Double] = [],
+        powerZoneSeconds: [Double] = [],
         locationName: String? = nil, isManual: Bool = false
     ) {
         self.id = id
@@ -53,6 +55,7 @@ public struct Activity: Identifiable, Hashable, Codable, Sendable {
         self.trainingLoad = trainingLoad
         self.vo2Max = vo2Max
         self.heartRateZoneSeconds = heartRateZoneSeconds
+        self.powerZoneSeconds = powerZoneSeconds
         self.locationName = locationName
         self.isManual = isManual
     }
