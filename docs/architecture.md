@@ -1,0 +1,40 @@
+# Architecture
+
+A SwiftUI app over a package with no interface code. Inside the package, dependencies point one way.
+
+| Module          | Job                                                          | Depends on                  |
+| --------------- | ------------------------------------------------------------ | --------------------------- |
+| `KulvarModel`   | `Activity`, `Sport`, `Track`                                 | nothing                     |
+| `KulvarFIT`     | reads and writes FIT files, opens Garmin's ZIPs              | Model                       |
+| `KulvarGarmin`  | API client, token, pacing, Keychain                          | Model, FIT                  |
+| `KulvarStorage` | SQLite through GRDB, folder of FIT files                     | Model                       |
+| `KulvarSync`    | decides what to fetch, save and delete                       | FIT, Garmin, Storage        |
+| `KulvarStats`   | totals, periods, comparisons, track profiles; pure functions | Model                       |
+| `KulvarDemo`    | an invented athlete behind a stand-in Garmin server          | Model, FIT, Garmin          |
+
+In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, and `Features/` one folder per screen.
+
+## Decisions worth knowing
+
+**Each device syncs from Garmin.** The SQLite file is never put in iCloud: two devices writing to one synced file can corrupt it.
+
+**Wall-clock time is stored as UTC.** `Activity.localStart` keeps a run on the day it was run, wherever it is viewed. Read it only with `Calendar.training`, whose weeks start on Monday.
+
+**Garmin's original JSON is kept**, without the owner's profile fields, so a new feature can use old activities without another download. FIT files are kept for the same reason and parsed when an activity is opened.
+
+**Nothing is deleted on a hunch.** The list can shift while its pages are read. An activity missing from it is looked up by ID and removed only when Garmin answers 404.
+
+**One request at a time, one second apart.** Garmin does not publish its limit. On 429 or a server error the client waits, longer each time, and follows `Retry-After`. Pages hold 100 activities; a request for 1,000 was answered with an error in December 2026.
+
+**The FIT reader is our own.** Garmin's Swift SDK has a license that does not allow passing it on in an open source repository. We read four message types, so a small reader is enough. It keeps what it can from files cut short.
+
+**Multisport activities count once.** Garmin lists the whole race as one entry, and Kulvar counts it under Multisport rather than splitting it into swim, bike and run.
+
+**Unfinished periods are cut.** This year to date is compared with the same number of days of last year.
+
+**Colours.** Sport colours were checked for contrast and colour-blind separation on the card colour, in stacking order. Gradient colours run from cool downhill through neutral to warm uphill. More training is not marked as good or bad.
+
+## Tests
+
+- `Packages/KulvarCore/Tests`: every module, and the whole pipeline once from key to drawn profile.
+- `UITests`: connecting, reports and activities on the real app. `-demo-server` and `-demo` replace only the network, so the client, ZIP, FIT, database and sync code are the real ones. No test touches a real account or the Keychain.
