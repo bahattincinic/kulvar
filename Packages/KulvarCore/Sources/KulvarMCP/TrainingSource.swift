@@ -7,16 +7,18 @@ import KulvarStorage
 public struct TrainingSource: Sendable {
     var store: ActivityStore
     var goals: [Goal]
+    var races: [Race]
     var isDemo: Bool
     var track: @Sendable (Activity) async throws -> Track?
 
     /// `track` returns nil when an activity has no recording, or none on this Mac yet.
     public init(
-        store: ActivityStore, goals: [Goal], isDemo: Bool,
+        store: ActivityStore, goals: [Goal], races: [Race] = [], isDemo: Bool,
         track: @escaping @Sendable (Activity) async throws -> Track?
     ) {
         self.store = store
         self.goals = goals
+        self.races = races
         self.isDemo = isDemo
         self.track = track
     }

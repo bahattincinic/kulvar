@@ -21,7 +21,11 @@ private let demo = Task {
         files: try FileArchive(folder: folder))
     _ = try await engine.syncActivities(now: now)
     return TrainingSource(
-        store: store, goals: [Goal(granularity: .week, metric: .duration, target: 6 * 3600)], isDemo: true,
+        store: store, goals: [Goal(granularity: .week, metric: .duration, target: 6 * 3600)],
+        races: [
+            Race(title: "Old race", on: now.addingTimeInterval(-86_400), kind: .tenK),
+            Race(title: "Marathon", on: now.addingTimeInterval(12 * 86_400), kind: .marathon, goals: ["Under 3:30"]),
+        ], isDemo: true,
         track: { try await engine.track(for: $0.id) })
 }
 
@@ -58,6 +62,14 @@ private func connect(_ server: Server) async throws -> Client {
             #expect((tool.ui?.resourceURI == TrainingServer.viewURI) == (result.meta?[Answer.viewKey] != nil), "\(tool.name)")
         }
         #expect(try await client.readAppResource(uri: TrainingServer.viewURI, listing: nil).html.contains("ui/initialize"))
+    }
+
+    @Test func namesTheRacesToCome() async throws {
+        let client = try await connect(try await makeServer())
+        let result = try await client.callTool(name: "get_training_overview", arguments: [:])
+        let races = try #require(result.structuredContent?.objectValue?["coming_races"]?.arrayValue)
+        #expect(races.map { $0.objectValue?["title"]?.stringValue } == ["Marathon"])
+        #expect(races.first?.objectValue?["days_left"]?.intValue == 12)
     }
 
     @Test func neverSaysWhereAnActivityWas() async throws {

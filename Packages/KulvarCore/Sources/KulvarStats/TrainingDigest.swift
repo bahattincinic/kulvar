@@ -7,6 +7,8 @@ public struct TrainingDigest: Codable, Equatable, Sendable {
     /// Since the start of last year, without names and places.
     public var activities: [Activity]
     public var goals: [Goal]
+    /// Those still to come, without notes and goals.
+    public var races: [Race]
     /// Where form stood at the end of `day`. Nil without any activity.
     public var load: Load?
     /// When Garmin was last asked.
@@ -22,7 +24,7 @@ public struct TrainingDigest: Codable, Equatable, Sendable {
         public var form: Double
     }
 
-    public init(activities: [Activity], goals: [Goal], updated: Date?, language: String, now: Date) {
+    public init(activities: [Activity], goals: [Goal], races: [Race] = [], updated: Date?, language: String, now: Date) {
         let start = Period(.year, containing: now).shifted(by: -1).start
         self.activities = activities.filter { $0.localStart >= start }.map { activity in
             var activity = activity
@@ -33,6 +35,7 @@ public struct TrainingDigest: Codable, Equatable, Sendable {
             return activity
         }
         self.goals = goals
+        self.races = races.upcoming(now: now).map { Race(id: $0.id, title: $0.title, on: $0.day, kind: $0.kind) }
         self.updated = updated
         self.language = language
         load = Fitness.days(activities, load: TrainingLoad(activities), now: now).last.map {

@@ -9,8 +9,8 @@ extension Toolbox {
     static let overview = ToolSpec(
         name: "get_training_overview", title: "Training overview",
         description: """
-            Where training stands today: this week and this year against the same days of the last one, form, goals and \
-            the latest activities. Start here for general questions.
+            Where training stands today: this week and this year against the same days of the last one, form, goals, \
+            coming races and the latest activities. Start here for general questions.
             """
     ) { toolbox, _ in
         let activities = toolbox.activities
@@ -23,6 +23,8 @@ extension Toolbox {
         let form = toolbox.days.last
         let goals = toolbox.source.goals.map { ($0, GoalProgress($0, activities: activities, now: toolbox.now)) }
 
+        let races = toolbox.source.races.upcoming(now: toolbox.now)
+
         let facts = Facts.object([
             "today": Facts.day(toolbox.now), "is_demo_data": toolbox.source.isDemo ? true : nil,
             "last_sync": try await toolbox.source.store.date(for: .lastSync).map { Facts.time(Calendar.trainingNow($0)) },
@@ -33,6 +35,7 @@ extension Toolbox {
             "this_year": Facts.totals(years.current), "last_year_same_days": Facts.totals(years.previous),
             "form": form.map(Facts.form), "form_meaning": form.map { .string(Words(language: .en).form(Fitness.state($0))) },
             "goals": .array(goals.map(Facts.goal)),
+            "coming_races": .array(races.map { Facts.race($0, now: toolbox.now) }),
             "latest_activities": .array(activities.prefix(5).map { Facts.activity($0, load: toolbox.load) }),
         ])
         var view = ViewModel(
@@ -47,6 +50,10 @@ extension Toolbox {
             view.tiles.append(
                 .init(
                     label: "\(words("Goal", "Hedef")) · \(words.name(goal.granularity))", value: words.percent(progress.share)))
+        }
+        if let race = races.first {
+            let days = race.daysLeft(now: toolbox.now)
+            view.tiles.append(.init(label: race.title, value: words("\(days) days", "\(days) gün")))
         }
         view.rows = activities.prefix(5).map(toolbox.row)
         return Answer(facts, view)
@@ -278,6 +285,14 @@ extension String {
 }
 
 extension Facts {
+    static func race(_ race: Race, now: Date) -> Value {
+        object([
+            "title": .string(race.title), "date": day(race.day), "days_left": .int(race.daysLeft(now: now)),
+            "type": .string(race.kind.rawValue), "sport": .string(race.sport.rawValue),
+            "note": race.note.isEmpty ? nil : .string(race.note), "goals": .array(race.goals.map(Value.string)),
+        ])
+    }
+
     static func goal(_ goal: Goal, _ progress: GoalProgress) -> Value {
         func amount(_ value: Double) -> Value? {
             goal.metric == .distance ? number(value / 1000, digits: 1) : number(value)

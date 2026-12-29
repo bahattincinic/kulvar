@@ -14,11 +14,13 @@ struct DemoAthlete: Sendable {
             let day = calendar.date(byAdding: .day, value: -daysAgo, to: today)!
             let number = Int(day.timeIntervalSince1970 / 86_400)
             var random = SplitMix64(seed: UInt64(number))
-            if daysAgo > 0, Double.random(in: 0..<1, using: &random) < 0.16 { continue }
+            let weekday = (calendar.component(.weekday, from: day) + 5) % 7
+            // The long run on Sunday is never skipped: the demo's past race was on one.
+            if Double.random(in: 0..<1, using: &random) < 0.16, daysAgo > 0, weekday != 6 { continue }
             let season = 1 + 0.22 * sin(Double(calendar.component(.dayOfYear, from: day)) / 365 * 2 * .pi - 1.2)
             let growth = 1.12 - Double(daysAgo) / 900 * 0.3
             let scale = season * growth * Double.random(in: 0.88...1.12, using: &random)
-            let plan = Self.week[(calendar.component(.weekday, from: day) + 5) % 7]
+            let plan = Self.week[weekday]
             // Today's session is early enough to be over whenever the app is opened.
             let start = day.addingTimeInterval(daysAgo == 0 ? 60 : plan.hour * 3600)
             activities.append(plan.activity(id: Int64(number) * 10, start: start, scale: scale, using: &random))
