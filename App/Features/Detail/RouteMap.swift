@@ -72,6 +72,10 @@ struct RouteMap: View {
                         Theme.gradientSteps[segment.step].color,
                         style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
             }
+            if cursor.lapPoints.count > 1 {
+                MapPolyline(coordinates: cursor.lapPoints.compactMap(\.coordinate))
+                    .stroke(.white, style: StrokeStyle(lineWidth: 9, lineCap: .round, lineJoin: .round))
+            }
             if let start { Annotation("Start", coordinate: start) { marker(Theme.good) }.annotationTitles(.hidden) }
             if let coordinate = cursor.point?.coordinate {
                 Annotation("Position", coordinate: coordinate) { marker(Theme.accent) }

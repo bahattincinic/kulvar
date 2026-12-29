@@ -11,20 +11,30 @@ struct ActivityDetailView: View {
 
     private enum Content {
         case loading
-        case loaded(Track, TrackProfile)
+        case loaded(Loaded)
         case noFile
         case failed(SyncFailure)
     }
 
+    private struct Loaded {
+        var track: Track
+        var profile: TrackProfile
+        var powerBests: [Int: Double]
+        var powerBestsBefore: [Int: Double] = [:]
+        var drift: Double?
+    }
+
     var body: some View {
-        ScrollView {
-            VStack(spacing: Theme.spacing) {
-                ActivityHero(activity: activity, profile: profile, cursor: cursor)
-                details
-                    .padding(.horizontal, Theme.spacing)
-                    .frame(maxWidth: 1240)
+        ScrollViewReader { scroller in
+            ScrollView {
+                VStack(spacing: Theme.spacing) {
+                    ActivityHero(activity: activity, profile: loaded?.profile, cursor: cursor)
+                    details(scroller)
+                        .padding(.horizontal, Theme.spacing)
+                        .frame(maxWidth: 1240)
+                }
+                .padding(.bottom, Theme.spacing)
             }
-            .padding(.bottom, Theme.spacing)
         }
         .ignoresSafeArea(edges: .top)
         .background(Theme.background)
@@ -33,15 +43,22 @@ struct ActivityDetailView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .principal) { Text(verbatim: "") } }
         #endif
+        .toolbar {
+            if let loaded {
+                ToolbarItem(placement: .primaryAction) {
+                    ExportMenu(activity: activity, track: loaded.track, hasRoute: loaded.profile.hasRoute)
+                }
+            }
+        }
         .task(id: activity.id) { await load() }
         .accessibilityIdentifier("screen-detail")
     }
 
-    private var profile: TrackProfile? {
-        if case .loaded(_, let profile) = content { profile } else { nil }
+    private var loaded: Loaded? {
+        if case .loaded(let loaded) = content { loaded } else { nil }
     }
 
-    @ViewBuilder private var details: some View {
+    @ViewBuilder private func details(_ scroller: ScrollViewProxy) -> some View {
         switch content {
         case .loading:
             Columns {
@@ -49,16 +66,33 @@ struct ActivityDetailView: View {
             } side: {
                 SummaryTiles(activity: activity)
             }
-        case .loaded(let track, let profile):
+        case .loaded(let loaded):
+            let (track, profile) = (loaded.track, loaded.profile)
+            let choose = { (index: Int?) in
+                cursor.lap = index
+                cursor.lapPoints = index.map { profile.points(in: track.laps[$0]) } ?? []
+            }
             VStack(spacing: Theme.spacing) {
                 Columns {
-                    TrackCharts(profile: profile, sport: activity.sport, cursor: cursor)
+                    VStack(spacing: Theme.spacing) {
+                        LapBar(laps: track.laps, sport: activity.sport, cursor: cursor, choose: choose)
+                        TrackCharts(profile: profile, sport: activity.sport, cursor: cursor)
+                    }
+                    .background(alignment: .top) { Color.clear.frame(height: 1).id("charts") }
+                    PowerCurveCard(bests: loaded.powerBests, before: loaded.powerBestsBefore)
                     if !track.lengths.isEmpty { PoolLengthsCard(lengths: track.lengths) }
                 } side: {
-                    SummaryTiles(activity: activity)
-                    HeartRateZonesCard(seconds: activity.heartRateZoneSeconds)
+                    SummaryTiles(activity: activity, drift: loaded.drift)
+                    ZonesCard(kind: .heartRate, seconds: activity.heartRateZoneSeconds)
+                    ZonesCard(kind: .power, seconds: activity.powerZoneSeconds)
                 }
-                if track.laps.count > 1 { LapsCard(laps: track.laps, sport: activity.sport) }
+                if track.laps.count > 1 { 
+                    LapsCard(laps: track.laps, sport: activity.sport, cursor: cursor) { index in
+                        choose(cursor.lap == index ? nil : index)
+                        // The page runs under the toolbar, so stop short of its top edge.
+                        if cursor.lap != nil { withAnimation { scroller.scrollTo("charts", anchor: UnitPoint(x: 0.5, y: 0.15)) } }
+                    }
+                }
             }
         case .noFile:
             SummaryTiles(activity: activity)
@@ -79,8 +113,14 @@ struct ActivityDetailView: View {
         content = .loading
         do {
             guard let track = try await model.track(for: activity) else { return content = .noFile }
-            let profile = await Task.detached { TrackProfile(track) }.value
-            content = .loaded(track, profile)
+            let sport = activity.sport
+            var loaded = await Task.detached {
+                Loaded(
+                    track: track, profile: TrackProfile(track), powerBests: PowerCurve.bests(of: track),
+                    drift: AerobicDrift.value(of: track, sport: sport))
+            }.value
+            if !loaded.powerBests.isEmpty { loaded.powerBestsBefore = await model.powerBests(before: activity) }
+            content = .loaded(loaded)
         } catch where SyncFailure.isCancellation(error) {
         } catch {
             content = .failed(SyncFailure(error))
@@ -92,11 +132,15 @@ struct ActivityDetailView: View {
 @MainActor @Observable
 final class TrackCursor {
     var point: TrackProfile.Point?
+    /// The chosen lap and its stretch of the track.
+    var lap: Int?
+    var lapPoints: [TrackProfile.Point] = []
 }
 
 /// What did not make it into the hero.
 private struct SummaryTiles: View {
     var activity: Activity
+    var drift: Double?
 
     var body: some View {
         Card("Details") {
@@ -118,6 +162,14 @@ private struct SummaryTiles: View {
                     StatTile(title: "Calories", value: "\(Format.whole(value)) kcal")
                 }
                 if let value = activity.trainingLoad { StatTile(title: "Training load", value: Format.whole(value)) }
+                if let drift { StatTile(title: "Heart rate drift", value: Format.percent(drift)) }
+            }
+            if drift != nil {
+                Text(activity.sport == .ride
+                    ? "Drift is how much less power each heartbeat gave in the second half. Under 5% is a steady effort."
+                    : "Drift is how much less speed each heartbeat gave in the second half. Under 5% is a steady effort.")
+                    .font(.caption)
+                    .foregroundStyle(Theme.secondary)
             }
         }
         .accessibilityRegion("summary")

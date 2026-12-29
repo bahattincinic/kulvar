@@ -76,6 +76,7 @@ struct TrackChart: View {
             }
             TrackPlot(points: profile.points, usesDistance: usesDistance, style: style, value: value, format: format)
                 .equatable()
+                .chartOverlay { proxy in LapBand(cursor: cursor, proxy: proxy, usesDistance: usesDistance) }
                 .chartOverlay { proxy in CursorLine(cursor: cursor, proxy: proxy, usesDistance: usesDistance) }
                 .chartCursor($position)
                 .frame(height: 150)
@@ -201,6 +202,31 @@ private struct CursorReadout: View {
             .font(.callout)
             .monospacedDigit()
         }
+    }
+}
+
+/// Dims everything outside the chosen lap.
+private struct LapBand: View {
+    var cursor: TrackCursor
+    var proxy: ChartProxy
+    var usesDistance: Bool
+
+    var body: some View {
+        GeometryReader { geometry in
+            if let first = cursor.lapPoints.first, let last = cursor.lapPoints.last, let frame = proxy.plotFrame,
+                let from = proxy.position(forX: position(first)), let to = proxy.position(forX: position(last))
+            {
+                let plot = geometry[frame]
+                let shade = Theme.card.opacity(0.72)
+                shade.frame(width: max(from, 0), height: plot.height).offset(x: plot.minX, y: plot.minY)
+                shade.frame(width: max(plot.width - to, 0), height: plot.height).offset(x: plot.minX + to, y: plot.minY)
+            }
+        }
+        .allowsHitTesting(false)
+    }
+
+    private func position(_ point: TrackProfile.Point) -> Double {
+        usesDistance ? point.kilometres : point.elapsed / 60
     }
 }
 

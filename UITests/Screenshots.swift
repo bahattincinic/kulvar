@@ -29,7 +29,14 @@ final class Screenshots: XCTestCase {
         // The map gives no sign when its tiles are in.
         Thread.sleep(forTimeInterval: 6)
         kulvar.attachScreenshot("activity", to: self)
-        kulvar.scrollTo("chart-heart-rate")
+        kulvar.scrollTo("chart-heart-rate", above: 0.65)
         kulvar.attachScreenshot("charts", to: self)
+        kulvar.scrollTo("power-curve", above: 0.4)
+        kulvar.attachScreenshot("power", to: self)
+        kulvar.scrollTo("laps", above: 0.6)
+        kulvar.attachScreenshot("laps", to: self)
+        kulvar.tap("lap-3")
+        kulvar.waitFor("chosen-lap")
+        kulvar.attachScreenshot("lap", to: self)
     }
 }

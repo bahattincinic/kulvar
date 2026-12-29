@@ -37,11 +37,24 @@ enum Format {
 
     /// Pace on foot and in water, speed on wheels.
     static func effort(_ speed: Double?, sport: Sport) -> String? {
+        effortValue(speed, sport: sport).map { "\($0) \(effortUnit(sport))" }
+    }
+
+    static func effortUnit(_ sport: Sport) -> String {
+        switch sport {
+        case .run, .walk: "/km"
+        case .swim: "/100m"
+        default: "km/h"
+        }
+    }
+
+    /// Without the unit, for columns that name it once.
+    static func effortValue(_ speed: Double?, sport: Sport) -> String? {
         guard let speed, speed > 0.1 else { return nil }
         switch sport {
-        case .run, .walk: return "\(clock(1000 / speed)) /km"
-        case .swim: return "\(clock(100 / speed)) /100m"
-        default: return "\((speed * 3.6).formatted(.number.precision(.fractionLength(1)))) km/h"
+        case .run, .walk: return clock(1000 / speed)
+        case .swim: return clock(100 / speed)
+        default: return (speed * 3.6).formatted(.number.precision(.fractionLength(1)))
         }
     }
 

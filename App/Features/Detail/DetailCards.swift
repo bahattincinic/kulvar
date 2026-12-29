@@ -2,16 +2,33 @@ import Charts
 import KulvarModel
 import SwiftUI
 
-/// Time in each heart rate zone. Zones are ordered, so they share one hue from dark to light.
-struct HeartRateZonesCard: View {
+/// Time in each zone. Zones are ordered, so they share one hue from dark to light.
+struct ZonesCard: View {
+    enum Kind {
+        case heartRate, power
+
+        var title: LocalizedStringResource {
+            switch self {
+            case .heartRate: "Heart rate zones"
+            case .power: "Power zones"
+            }
+        }
+    }
+
+    var kind: Kind
     var seconds: [Double]
 
-    private let colors = [0x7A3335, 0x9C4042, 0xC04E50, 0xEB6263, 0xF7A3A3].map { Color(hex: $0) }
+    private var colors: [Color] {
+        switch kind {
+        case .heartRate: [0x7A3335, 0x9C4042, 0xC04E50, 0xEB6263, 0xF7A3A3].map { Color(hex: $0) }
+        case .power: [0x453C73, 0x584D91, 0x6C5FB0, 0x8172CF, 0x9887EF, 0xB3A6F4, 0xD0C8F9].map { Color(hex: $0) }
+        }
+    }
 
     var body: some View {
         let total = seconds.reduce(0, +)
         if total > 0 {
-            Card("Heart rate zones") {
+            Card(kind.title) {
                 VStack(spacing: 10) {
                     ForEach(seconds.indices.reversed(), id: \.self) { index in
                         HStack(spacing: 12) {
@@ -33,53 +50,137 @@ struct HeartRateZonesCard: View {
                     }
                 }
             }
-            .accessibilityRegion("zones")
+            .accessibilityRegion(kind == .heartRate ? "zones" : "power-zones")
         }
     }
 }
 
+/// Laps as a table. Choosing one marks it on the charts and the map.
 struct LapsCard: View {
     var laps: [Track.Lap]
     var sport: Sport
+    var cursor: TrackCursor
+    var choose: (Int) -> Void
+    @Environment(\.isWideLayout) private var isWide
+
+    private var hasPower: Bool { laps.contains { $0.averagePower != nil } }
 
     var body: some View {
         let fastest = laps.compactMap(\.speed).max() ?? 1
         Card("Laps") {
-            Grid(alignment: .trailing, horizontalSpacing: 14, verticalSpacing: 9) {
-                GridRow {
-                    Text("Lap").gridColumnAlignment(.leading)
-                    Text("Distance")
-                    Text("Time")
-                    Text(sport == .ride ? "Speed" : "Pace")
-                    Text("Heart rate")
-                    Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
+            VStack(spacing: 0) {
+                row {
+                    Text("Lap")
+                } cells: {
+                    cell(Text("Distance"))
+                    cell(Text("Time"))
+                    cell(Text(verbatim: Format.effortUnit(sport)))
+                    cell(Text("Heart rate"))
+                    if hasPower { cell(Text("Power")) }
+                } bar: {
+                    Color.clear.frame(height: 1)
                 }
                 .font(.caption)
                 .foregroundStyle(Theme.secondary)
                 ForEach(laps.indices, id: \.self) { index in
-                    let lap = laps[index]
-                    GridRow {
-                        Text("\(index + 1)").foregroundStyle(Theme.secondary)
-                        Text(sport == .swim ? Format.metres(lap.distance) : Format.kilometres(lap.distance))
-                        Text(Format.clock(lap.duration))
-                        Text(Format.effort(lap.speed, sport: sport) ?? "–").fontWeight(.semibold)
-                        Text(lap.averageHeartRate.map(Format.whole) ?? "–")
-                        GeometryReader { geometry in
-                            Capsule()
-                                .fill(Theme.speed)
-                                .frame(width: max((lap.speed ?? 0) / fastest * geometry.size.width, 0))
-                        }
-                        .frame(height: 6)
-                        .accessibilityHidden(true)
-                    }
-                    .font(.callout)
-                    .monospacedDigit()
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.75)
+                    Button { choose(index) } label: { lapRow(index, fastest: fastest) }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(cursor.lap == index ? .isSelected : [])
+                        .accessibilityIdentifier("lap-\(index + 1)")
                 }
             }
         }
         .accessibilityRegion("laps")
+    }
+
+    private func lapRow(_ index: Int, fastest: Double) -> some View {
+        let lap = laps[index]
+        return row {
+            Text("\(index + 1)").foregroundStyle(Theme.secondary)
+        } cells: {
+            cell(Text(sport == .swim ? Format.metres(lap.distance) : Format.kilometres(lap.distance)))
+            cell(Text(Format.clock(lap.duration)))
+            cell(Text(Format.effortValue(lap.speed, sport: sport) ?? "–").fontWeight(.semibold))
+            cell(Text(lap.averageHeartRate.map(Format.whole) ?? "–"))
+            if hasPower { cell(Text(lap.averagePower.map { "\(Format.whole($0)) W" } ?? "–")) }
+        } bar: {
+            GeometryReader { geometry in
+                Capsule()
+                    .fill(Theme.speed)
+                    .frame(width: max((lap.speed ?? 0) / fastest * geometry.size.width, 0))
+            }
+            .frame(height: 6)
+            .accessibilityHidden(true)
+        }
+        .font(.callout)
+        .monospacedDigit()
+        .background(cursor.lap == index ? Theme.raised : .clear, in: .rect(cornerRadius: 8))
+        .contentShape(.rect)
+    }
+
+    private func row(
+        @ViewBuilder number: () -> some View, @ViewBuilder cells: () -> some View, @ViewBuilder bar: () -> some View
+    ) -> some View {
+        HStack(spacing: isWide ? 16 : 8) {
+            number().frame(width: 30, alignment: .leading)
+            cells()
+            // A phone has room for either the watts or the bars.
+            if isWide || !hasPower { bar().frame(minWidth: 40, maxWidth: .infinity) }
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .padding(.horizontal, 8)
+        .frame(minHeight: 34)
+    }
+
+    private func cell(_ text: Text) -> some View {
+        text.frame(maxWidth: isWide ? 96 : .infinity, alignment: .trailing)
+    }
+}
+
+/// Stands above the charts while a lap is chosen, and steps through the laps without leaving them.
+struct LapBar: View {
+    var laps: [Track.Lap]
+    var sport: Sport
+    var cursor: TrackCursor
+    var choose: (Int?) -> Void
+
+    var body: some View {
+        if let index = cursor.lap, let lap = laps[safe: index] {
+            HStack(spacing: 4) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Lap \(index + 1)").font(.headline)
+                    Text(summary(lap)).font(.subheadline).monospacedDigit().foregroundStyle(Theme.secondary)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("chosen-lap")
+                Spacer()
+                button("Previous lap", "chevron.left") { choose(index - 1) }.disabled(index == 0)
+                button("Next lap", "chevron.right") { choose(index + 1) }.disabled(index == laps.count - 1)
+                button("Show everything", "xmark") { choose(nil) }.accessibilityIdentifier("clear-lap")
+            }
+            .padding(.leading, 14)
+            .padding(.vertical, 6)
+            .background(Theme.raised, in: .rect(cornerRadius: 12))
+        }
+    }
+
+    private func summary(_ lap: Track.Lap) -> String {
+        [
+            sport == .swim ? Format.metres(lap.distance) : Format.kilometres(lap.distance), Format.clock(lap.duration),
+            Format.effort(lap.speed, sport: sport), lap.averageHeartRate.map { "\(Format.whole($0)) bpm" },
+            lap.averagePower.map { "\(Format.whole($0)) W" },
+        ].compactMap { $0 }.joined(separator: " · ")
+    }
+
+    private func button(_ title: LocalizedStringResource, _ symbol: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label { Text(title) } icon: { Image(systemName: symbol) }
+                .labelStyle(.iconOnly)
+                .frame(width: 40, height: 40)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
     }
 }
 
