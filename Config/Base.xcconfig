@@ -1,0 +1,15 @@
+// Shared build settings. Signing details stay out of the repository: put them in Config/Local.xcconfig.
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+SWIFT_VERSION = 6.0
+SWIFT_STRICT_CONCURRENCY = complete
+CODE_SIGN_STYLE = Automatic
+KULVAR_BUNDLE_ID = app.kulvar.Kulvar
+
+// Without a team the Mac app is signed to run on this Mac only.
+CODE_SIGN_IDENTITY = Apple Development
+CODE_SIGN_IDENTITY[sdk=macosx*] = -
+SDKROOT = auto
+SUPPORTED_PLATFORMS = macosx iphoneos iphonesimulator
+
+#include? "Local.xcconfig"

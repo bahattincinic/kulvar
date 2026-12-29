@@ -1,0 +1,63 @@
+name: Kulvar
+options:
+  # Signing comes from Config/*.xcconfig alone.
+  settingPresets: project
+  bundleIdPrefix: app.kulvar
+  deploymentTarget: { macOS: "15.0", iOS: "18.0" }
+  developmentLanguage: en
+configFiles: { Debug: Config/Base.xcconfig, Release: Config/Base.xcconfig }
+packages:
+  KulvarCore: { path: Packages/KulvarCore }
+targets:
+  Kulvar:
+    type: application
+    supportedDestinations: [macOS, iOS]
+    sources: [App]
+    dependencies:
+      - package: KulvarCore
+    entitlements:
+      path: Config/Kulvar.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+    settings:
+      PRODUCT_NAME: Kulvar
+      LD_RUNPATH_SEARCH_PATHS: $(inherited) @executable_path/Frameworks @executable_path/../Frameworks
+      PRODUCT_BUNDLE_IDENTIFIER: $(KULVAR_BUNDLE_ID)
+      GENERATE_INFOPLIST_FILE: true
+      INFOPLIST_KEY_CFBundleDisplayName: Kulvar
+      INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.sports
+      INFOPLIST_KEY_UILaunchScreen_Generation: true
+      INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+      INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+      INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: false
+      ENABLE_HARDENED_RUNTIME: true
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      SWIFT_EMIT_LOC_STRINGS: true
+      TARGETED_DEVICE_FAMILY: "1"
+  KulvarUITests:
+    type: bundle.ui-testing
+    supportedDestinations: [macOS, iOS]
+    sources: [UITests]
+    dependencies:
+      - target: Kulvar
+    settings:
+      GENERATE_INFOPLIST_FILE: true
+      PRODUCT_NAME: KulvarUITests
+      LD_RUNPATH_SEARCH_PATHS: $(inherited) @executable_path/Frameworks @loader_path/Frameworks @executable_path/../Frameworks @loader_path/../Frameworks
+      PRODUCT_BUNDLE_IDENTIFIER: $(KULVAR_BUNDLE_ID).UITests
+schemes:
+  Kulvar:
+    build: { targets: { Kulvar: all, KulvarUITests: [test] } }
+    test:
+      targets:
+        - name: KulvarUITests
+          parallelizable: true
+          skippedTests: [Screenshots]
+  Screenshots:
+    build: { targets: { Kulvar: all, KulvarUITests: [test] } }
+    test:
+      targets:
+        - name: KulvarUITests
+          skippedTests: [ActivityTests, ConnectionTests, ReportTests]
