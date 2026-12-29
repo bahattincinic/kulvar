@@ -63,6 +63,26 @@ public final class ActivityStore: Sendable {
         try Activity.order(Column("localStart").desc, Column("id").desc).fetchAll(db)
     }
 
+    /// The best average power held for each duration, in seconds, over a sport's activities in a time range.
+    /// Garmin works these out for every activity, so no file has to be read.
+    public func powerBests(_ sport: Sport, durations: [Int], in range: ClosedRange<Date>) async throws -> [Int: Double] {
+        try await database.read { db in
+            // One pass over the activities for all durations.
+            let columns = durations.map { "MAX(json_extract(CAST(json AS TEXT), '$.maxAvgPower_\($0)'))" }
+            let row = try Row.fetchOne(
+                db,
+                sql: """
+                    SELECT \(columns.joined(separator: ", ")) FROM activity JOIN activitySource USING (id)
+                    WHERE sport = ? AND localStart BETWEEN ? AND ?
+                      AND COALESCE(json_extract(CAST(json AS TEXT), '$.excludeFromPowerCurveReports'), 0) = 0
+                    """,
+                arguments: [sport.rawValue, range.lowerBound, range.upperBound])
+            var bests: [Int: Double] = [:]
+            for (index, duration) in durations.enumerated() { bests[duration] = row?[index] as Double? }
+            return bests
+        }
+    }
+
     // MARK: - Files
 
     public enum FileState: String, Sendable { case pending, downloaded, unavailable }

@@ -19,6 +19,7 @@ public struct TrackProfile: Sendable {
     }
 
     public var points: [Point]
+    public var start: Date?
     public var hasRoute: Bool
     public var hasAltitude: Bool
 
@@ -27,6 +28,7 @@ public struct TrackProfile: Sendable {
 
     public init(_ track: Track, maximumPoints: Int = 1500) {
         let samples = track.samples
+        start = samples.first?.time
         guard let start = samples.first?.time else {
             self.points = []
             hasRoute = false
@@ -72,6 +74,13 @@ public struct TrackProfile: Sendable {
         }
         if low > 0, distance - points[low - 1].distance < points[low].distance - distance { low -= 1 }
         return points[low]
+    }
+
+    /// The points recorded during a lap.
+    public func points(in lap: Track.Lap) -> [Point] {
+        guard let start else { return [] }
+        let from = lap.start.timeIntervalSince(start)
+        return points.filter { $0.elapsed >= from && $0.elapsed <= from + lap.duration }
     }
 
     private static func mean(_ values: [Double?]) -> Double? {
