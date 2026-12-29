@@ -1,21 +1,36 @@
 import KulvarModel
+import KulvarStats
 import SwiftUI
 
 struct ActivitiesView: View {
     @Environment(AppModel.self) private var model
     @State private var sport: Sport?
     @State private var search = ""
+    @AppStorage("activitiesLayout") private var layout = Layout.list
+
+    enum Layout: String { case list, calendar }
 
     var body: some View {
-        let months = grouped
+        let found = model.activities.filter(matches)
         Page(title: "Activities") {
             if model.activities.isEmpty {
                 NoActivitiesView()
             } else {
+                Picker("View", selection: $layout) {
+                    Text("List").tag(Layout.list)
+                    Text("Calendar").tag(Layout.calendar)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .frame(maxWidth: 260)
+                .accessibilityIdentifier("activities-layout")
                 SportFilter(selection: $sport, sports: Sport.present(in: model.activities))
-                if months.isEmpty { ContentUnavailableView.search(text: search) }
-                LazyVStack(alignment: .leading, spacing: Theme.spacing) {
-                    ForEach(months, id: \.start) { MonthSection(start: $0.start, activities: $0.activities) }
+                if found.isEmpty {
+                    ContentUnavailableView.search(text: search)
+                } else if layout == .list {
+                    list(found)
+                } else {
+                    calendar(found)
                 }
             }
         }
@@ -23,10 +38,27 @@ struct ActivitiesView: View {
         .accessibilityIdentifier("screen-activities")
     }
 
+    private func list(_ activities: [Activity]) -> some View {
+        LazyVStack(alignment: .leading, spacing: Theme.spacing) {
+            ForEach(months(activities), id: \.start) { MonthSection(start: $0.start, activities: $0.activities) }
+        }
+    }
+
+    private func calendar(_ activities: [Activity]) -> some View {
+        let now = Calendar.trainingNow()
+        // A rest week is worth seeing, but only as long as nothing is searched for.
+        let weeks = CalendarWeek.weeks(activities, now: now).filter { search.isEmpty || !$0.isEmpty }
+        return LazyVStack(spacing: 12) {
+            ForEach(weeks) { week in
+                Card { CalendarWeekRow(week: week, today: Calendar.training.startOfDay(for: now)) }
+            }
+        }
+    }
+
     /// Activities come newest first, so months can be cut in one pass.
-    private var grouped: [(start: Date, activities: [Activity])] {
+    private func months(_ activities: [Activity]) -> [(start: Date, activities: [Activity])] {
         var months: [(start: Date, activities: [Activity])] = []
-        for activity in model.activities where matches(activity) {
+        for activity in activities {
             if let last = months.last, activity.localStart >= last.start {
                 months[months.count - 1].activities.append(activity)
             } else {

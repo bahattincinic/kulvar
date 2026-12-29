@@ -12,6 +12,7 @@ struct OverviewView: View {
                 NoActivitiesView()
             } else {
                 WeekCard(activities: model.activities, now: now)
+                RecentWeeksCard(activities: model.activities, now: now)
                 CalendarCard(activities: model.activities, now: now)
                 Card("Latest") {
                     VStack(spacing: 0) {
@@ -38,5 +39,25 @@ struct NoActivitiesView: View {
             Text(model.isSyncing ? "They appear here page by page." : "Sync to fetch your history from Garmin.")
         }
         .frame(maxWidth: .infinity, minHeight: 320)
+    }
+}
+
+/// The training calendar's two newest rows: what was done this week, over what was done last week.
+private struct RecentWeeksCard: View {
+    var activities: [Activity]
+    var now: Date
+
+    var body: some View {
+        let weeks = CalendarWeek.weeks(activities, last: 2, now: now)
+        let titles: [LocalizedStringResource] = ["This week", "Last week"]
+        Card {
+            VStack(spacing: 20) {
+                ForEach(weeks.indices, id: \.self) { index in
+                    CalendarWeekRow(
+                        week: weeks[index], today: Calendar.training.startOfDay(for: now), title: titles[index])
+                }
+            }
+        }
+        .accessibilityRegion("recent-weeks")
     }
 }
