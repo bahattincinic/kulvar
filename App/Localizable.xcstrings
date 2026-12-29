@@ -1,6 +1,48 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ ahead of %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ ahead of %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ dönemine göre %1$@ önde"
+          }
+        }
+      }
+    },
+    "%@ behind %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ behind %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ dönemine göre %1$@ geride"
+          }
+        }
+      }
+    },
+    "%@ less than by this day last week": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçen hafta bugünkünden %@ az"
+          }
+        }
+      }
+    },
     "%@ min": {
       "comment": "Minutes on an axis",
       "localizations": {
@@ -8,6 +50,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ dk"
+          }
+        }
+      }
+    },
+    "%@ more than by this day last week": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçen hafta bugünkünden %@ fazla"
           }
         }
       }
@@ -178,16 +230,6 @@
         }
       }
     },
-    "Average %@": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ortalama %@"
-          }
-        }
-      }
-    },
     "Base": {
       "localizations": {
         "tr": {
@@ -344,6 +386,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Demo veri"
+          }
+        }
+      }
+    },
+    "Details": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntılar"
           }
         }
       }
@@ -624,6 +676,16 @@
         }
       }
     },
+    "Level with %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ile başa baş"
+          }
+        }
+      }
+    },
     "List": {
       "localizations": {
         "tr": {
@@ -730,6 +792,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz senkronize edilmedi"
+          }
+        }
+      }
+    },
+    "Nothing by this day last week, so everything counts.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçen hafta bugüne kadar antrenman yoktu, her dakika kâr."
+          }
+        }
+      }
+    },
+    "Nothing to compare with in %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ döneminde karşılaştıracak kayıt yok"
           }
         }
       }
@@ -864,22 +946,22 @@
         }
       }
     },
+    "Right where you were by this day last week": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçen hafta bugün neredeysen oradasın"
+          }
+        }
+      }
+    },
     "Run": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Koşu"
-          }
-        }
-      }
-    },
-    "Running total": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Birikimli toplam"
           }
         }
       }
@@ -894,12 +976,12 @@
         }
       }
     },
-    "Same days last week": {
+    "Same day last week": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geçen hafta aynı günler"
+            "value": "Geçen hafta aynı gün"
           }
         }
       }
@@ -1314,6 +1396,36 @@
         }
       }
     },
+    "in an average month": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ortalama bir ayda"
+          }
+        }
+      }
+    },
+    "in an average week": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ortalama bir haftada"
+          }
+        }
+      }
+    },
+    "in an average year": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ortalama bir yılda"
+          }
+        }
+      }
+    },
     "km": {
       "localizations": {
         "tr": {
@@ -1360,16 +1472,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "vs"
-          }
-        }
-      }
-    },
-    "vs the same days last week": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "geçen haftanın aynı günlerine göre"
           }
         }
       }
