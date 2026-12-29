@@ -22,7 +22,7 @@
   <div class="intro">
     <h1>Your training, lane by lane</h1>
     <p>Kulvar brings every run, ride and swim from Garmin to your Mac and iPhone, and shows what they add up to. Free and open source.</p>
-    <p class="actions"><a class="button" href="#start">Get started</a><a class="quiet" href="https://github.com/bahattincinic/kulvar">Read the source</a></p>
+    <p class="actions"><a class="button" href="https://github.com/bahattincinic/kulvar/releases/latest">Download for Mac</a><a class="quiet" href="https://github.com/bahattincinic/kulvar">Read the source</a></p>
   </div>
   <div class="stage">
     <div class="lanes" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -44,17 +44,22 @@
     <div><h2>How much, really</h2><p>Distance, time, climb and sessions per week, month or year, for one sport or all of them.</p><img src="images/volume-mac-en.webp" alt="Weekly training time by sport" width="2000" height="1478" loading="lazy"></div>
     <div><h2>You against last year</h2><p>Any two weeks, months or years. If one is still running, both are cut to the same number of days.</p><img src="images/compare-mac-en.webp" alt="Distance this year against last year" width="2000" height="1478" loading="lazy"></div>
   </section>
+  <section class="split">
+    <div><h2>Look inside the effort</h2><p>Your best power for every duration, next to the 90 days before.</p>
+      <ul><li>Pick a lap and it lights up on the charts and the map</li><li>Time in heart rate and power zones</li><li>Heart rate drift on long, steady days</li></ul></div>
+    <div class="pair"><img src="images/power-en.webp" alt="The power curve of a ride against the best of the 90 days before" width="780" height="1696" loading="lazy"><img src="images/lap-en.webp" alt="One lap marked on every chart" width="780" height="1696" loading="lazy"></div>
+  </section>
   <section class="own">
     <h2>Your data stays with you</h2>
     <dl>
       <div><dt>No Kulvar account</dt><dd>The app talks to Garmin with your own key. There is no server in between.</dd></div>
-      <div><dt>On your device</dt><dd>Activities live in a SQLite file you can open yourself. Nothing goes to iCloud.</dd></div>
+      <div><dt>On your device</dt><dd>Activities live in a SQLite file you can open yourself. On the Mac, every original file can also be copied to a backup folder you choose.</dd></div>
       <div><dt>Key in the Keychain</dt><dd>It is sent only to Garmin. Maps come from Apple, which sees the area shown.</dd></div>
     </dl>
   </section>
   <section class="start" id="start">
-    <div><h2>Run it today</h2><p>Kulvar is built from source for now. You need a Mac with macOS 15 and a recent Xcode. The iPhone app needs iOS 18; with a free Apple account it has to be installed again every 7 days.</p></div>
-    <div><pre><code>git clone https://github.com/bahattincinic/kulvar.git
+    <div><h2>Run it today</h2><p>Open the DMG and drag Kulvar to Applications. It needs macOS 15. The app is not notarized by Apple, so macOS blocks it the first time: open System Settings, then Privacy &amp; Security, and choose Open Anyway.</p><p><a href="https://github.com/bahattincinic/kulvar/releases/latest">Download for Mac</a></p><p>After that, Kulvar finds new versions by itself and asks before installing them.</p></div>
+    <div><h3>iPhone, or from source</h3><p>The iPhone app needs iOS 18 and is installed with Xcode. With a free Apple account it has to be installed again every 7 days.</p><pre><code>git clone https://github.com/bahattincinic/kulvar.git
 cd kulvar
 brew install xcodegen
 xcodegen generate

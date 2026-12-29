@@ -22,7 +22,7 @@
   <div class="intro">
     <h1>Antrenmanların, kulvar kulvar</h1>
     <p>Kulvar her koşunu, sürüşünü ve yüzmeni Garmin&#x27;den Mac&#x27;ine ve iPhone&#x27;una getirir, toplamda ne ettiğini gösterir. Ücretsiz ve açık kaynak.</p>
-    <p class="actions"><a class="button" href="#start">Başla</a><a class="quiet" href="https://github.com/bahattincinic/kulvar">Kaynak kodu</a></p>
+    <p class="actions"><a class="button" href="https://github.com/bahattincinic/kulvar/releases/latest">Mac için indir</a><a class="quiet" href="https://github.com/bahattincinic/kulvar">Kaynak kodu</a></p>
   </div>
   <div class="stage">
     <div class="lanes" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -44,17 +44,22 @@
     <div><h2>Gerçekte ne kadar</h2><p>Haftalık, aylık, yıllık mesafe, süre, tırmanış ve antrenman sayısı; tek spor ya da hepsi.</p><img src="../images/volume-mac-tr.webp" alt="Spora göre haftalık antrenman süresi" width="2000" height="1478" loading="lazy"></div>
     <div><h2>Sen ve geçen yılki sen</h2><p>İstediğin iki hafta, ay veya yıl. Biri henüz bitmediyse ikisi de aynı gün sayısında kesilir.</p><img src="../images/compare-mac-tr.webp" alt="Bu yılın ve geçen yılın mesafesi" width="2000" height="1478" loading="lazy"></div>
   </section>
+  <section class="split">
+    <div><h2>Eforun içine bak</h2><p>Her süre için en iyi gücün, önceki 90 günün yanında.</p>
+      <ul><li>Bir tur seç, grafiklerde ve haritada öne çıksın</li><li>Nabız ve güç bölgelerinde geçen süre</li><li>Uzun ve dengeli günlerde nabız kayması</li></ul></div>
+    <div class="pair"><img src="../images/power-tr.webp" alt="Bir sürüşün güç eğrisi ve önceki 90 günün en iyisi" width="780" height="1696" loading="lazy"><img src="../images/lap-tr.webp" alt="Bütün grafiklerde işaretlenmiş bir tur" width="780" height="1696" loading="lazy"></div>
+  </section>
   <section class="own">
     <h2>Verin sende kalır</h2>
     <dl>
       <div><dt>Kulvar hesabı yok</dt><dd>Uygulama Garmin&#x27;le senin anahtarınla konuşur. Arada sunucu yok.</dd></div>
-      <div><dt>Cihazında</dt><dd>Aktiviteler kendin de açabileceğin bir SQLite dosyasında durur. iCloud&#x27;a hiçbir şey gitmez.</dd></div>
+      <div><dt>Cihazında</dt><dd>Aktiviteler kendin de açabileceğin bir SQLite dosyasında durur. Mac&#x27;te her orijinal dosya, seçtiğin bir yedek klasörüne de kopyalanabilir.</dd></div>
       <div><dt>Anahtar Zinciri&#x27;nde</dt><dd>Anahtarın yalnızca Garmin&#x27;e gönderilir. Haritalar Apple&#x27;dan gelir; Apple bakılan bölgeyi görür.</dd></div>
     </dl>
   </section>
   <section class="start" id="start">
-    <div><h2>Bugün çalıştır</h2><p>Kulvar şimdilik kaynak koddan derleniyor. macOS 15 yüklü bir Mac ve güncel bir Xcode gerekir. iPhone uygulaması iOS 18 ister; ücretsiz Apple hesabıyla 7 günde bir yeniden kurulur.</p></div>
-    <div><pre><code>git clone https://github.com/bahattincinic/kulvar.git
+    <div><h2>Bugün çalıştır</h2><p>DMG&#x27;yi aç, Kulvar&#x27;ı Uygulamalar&#x27;a sürükle. macOS 15 gerekir. Uygulama Apple onayından geçmediği için macOS ilk açılışta engeller: Sistem Ayarları&#x27;nda Gizlilik ve Güvenlik&#x27;e gir, Yine de Aç&#x27;ı seç.</p><p><a href="https://github.com/bahattincinic/kulvar/releases/latest">Mac için indir</a></p><p>Sonrasında Kulvar yeni sürümleri kendi bulur ve kurmadan önce sorar.</p></div>
+    <div><h3>iPhone veya kaynak kod</h3><p>iPhone uygulaması iOS 18 ister ve Xcode ile kurulur. Ücretsiz Apple hesabıyla 7 günde bir yeniden kurulması gerekir.</p><pre><code>git clone https://github.com/bahattincinic/kulvar.git
 cd kulvar
 brew install xcodegen
 xcodegen generate

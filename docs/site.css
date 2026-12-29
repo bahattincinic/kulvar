@@ -59,6 +59,7 @@ main section>div{display:grid;gap:20px;align-content:center}
 .own dl{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin:clamp(28px,4vw,52px) 0 0}
 .own dt{font-weight:700;font-size:21px;margin-bottom:6px}
 .own dd{margin:0;color:#e3f5f0}
+.start h3{margin:0;font-size:21px}
 .start{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px)}
 pre{margin:0;overflow-x:auto;background:var(--card);border-radius:16px;padding:24px;font:15px/1.8 ui-monospace,Menlo,monospace}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-block:28px 40px;border-top:1px solid #2b3038;color:var(--soft);font-size:15px}

@@ -5,11 +5,11 @@ A SwiftUI app over a package with no interface code. Inside the package, depende
 | Module          | Job                                                          | Depends on                  |
 | --------------- | ------------------------------------------------------------ | --------------------------- |
 | `KulvarModel`   | `Activity`, `Sport`, `Track`                                 | nothing                     |
-| `KulvarFIT`     | reads and writes FIT files, opens Garmin's ZIPs              | Model                       |
+| `KulvarFIT`     | reads and writes FIT files, opens Garmin's ZIPs, writes GPX  | Model                       |
 | `KulvarGarmin`  | API client, token, pacing, Keychain                          | Model, FIT                  |
-| `KulvarStorage` | SQLite through GRDB, folder of FIT files                     | Model                       |
+| `KulvarStorage` | SQLite through GRDB, folder of FIT files, backup folder      | Model                       |
 | `KulvarSync`    | decides what to fetch, save and delete                       | FIT, Garmin, Storage        |
-| `KulvarStats`   | totals, periods, comparisons, track profiles; pure functions | Model                       |
+| `KulvarStats`   | totals, comparisons, track profiles, power; pure functions   | Model                       |
 | `KulvarDemo`    | an invented athlete behind a stand-in Garmin server          | Model, FIT, Garmin          |
 
 In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, and `Features/` one folder per screen.
@@ -31,6 +31,12 @@ In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, an
 **Multisport activities count once.** Garmin lists the whole race as one entry, and Kulvar counts it under Multisport rather than splitting it into swim, bike and run.
 
 **Unfinished periods are cut.** This year to date is compared with the same number of days of last year.
+
+**The backup folder is only ever added to.** Files are recognised by the activity number at the end of their name, so renaming the rest is safe. A stopped or failed sync still copies what arrived.
+
+**The power curve has two sources.** An activity's own curve comes from its file. The 90 days before it come from the bests Garmin sends with the list, so no other file has to be read.
+
+**Updates come through Sparkle, from GitHub releases.** The Mac app is signed ad hoc, so trust rests on Sparkle's EdDSA signature: the public key is in `project.yml`, the private one in the repository's secrets. Losing it means installed copies can no longer be updated. The build number is the number of commits, and debug builds never update themselves.
 
 **Colours.** Sport colours were checked for contrast and colour-blind separation on the card colour, in stacking order. Gradient colours run from cool downhill through neutral to warm uphill. More training is not marked as good or bad.
 

@@ -22,7 +22,7 @@
   <div class="intro">
     <h1>{{headline}}</h1>
     <p>{{intro}}</p>
-    <p class="actions"><a class="button" href="#start">{{start}}</a><a class="quiet" href="https://github.com/bahattincinic/kulvar">{{source}}</a></p>
+    <p class="actions"><a class="button" href="https://github.com/bahattincinic/kulvar/releases/latest">{{download}}</a><a class="quiet" href="https://github.com/bahattincinic/kulvar">{{source}}</a></p>
   </div>
   <div class="stage">
     <div class="lanes" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -44,6 +44,11 @@
     <div><h2>{{volume_title}}</h2><p>{{volume_text}}</p><img src="{{root}}images/volume-mac-{{lang}}.webp" alt="{{alt_volume}}" width="2000" height="{{mac_height}}" loading="lazy"></div>
     <div><h2>{{compare_title}}</h2><p>{{compare_text}}</p><img src="{{root}}images/compare-mac-{{lang}}.webp" alt="{{alt_compare}}" width="2000" height="{{mac_height}}" loading="lazy"></div>
   </section>
+  <section class="split">
+    <div><h2>{{power_title}}</h2><p>{{power_text}}</p>
+      <ul><li>{{power_1}}</li><li>{{power_2}}</li><li>{{power_3}}</li></ul></div>
+    <div class="pair"><img src="{{root}}images/power-{{lang}}.webp" alt="{{alt_power}}" width="780" height="1696" loading="lazy"><img src="{{root}}images/lap-{{lang}}.webp" alt="{{alt_lap}}" width="780" height="1696" loading="lazy"></div>
+  </section>
   <section class="own">
     <h2>{{own_title}}</h2>
     <dl>
@@ -53,8 +58,8 @@
     </dl>
   </section>
   <section class="start" id="start">
-    <div><h2>{{start_title}}</h2><p>{{start_text}}</p></div>
-    <div><pre><code>git clone https://github.com/bahattincinic/kulvar.git
+    <div><h2>{{start_title}}</h2><p>{{start_text}}</p><p><a href="https://github.com/bahattincinic/kulvar/releases/latest">{{download}}</a></p><p>{{update_text}}</p></div>
+    <div><h3>{{source_title}}</h3><p>{{source_text}}</p><pre><code>git clone https://github.com/bahattincinic/kulvar.git
 cd kulvar
 brew install xcodegen
 xcodegen generate

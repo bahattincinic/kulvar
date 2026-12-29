@@ -68,7 +68,16 @@ of days.
 ### Inside an activity
 
 The route and its elevation share one set of gradient colours. Slide along any chart and the spot moves on the
-map. Pace, heart rate, power, laps, heart rate zones and pool lengths are there when the watch recorded them.
+map. Choose a lap and it stands out on every chart and on the map, with its pace, heart rate and watts.
+
+For a closer look at the effort: a power curve against the 90 days before, time in heart rate and power zones, and heart
+rate drift on sessions over 40 minutes. Pool swims show every length. Any activity can be exported as GPX or as the
+original FIT file.
+
+### A backup that only grows
+
+On the Mac, choose a folder in **Settings → Backup**, in iCloud Drive if you like. Every original file is copied there as
+`2026-12-26 Sella Ronda 123.fit`. Kulvar never deletes from it, even when an activity disappears from Garmin.
 
 ### Sync that picks up where it stopped
 
@@ -77,7 +86,17 @@ noticed too.
 
 ---
 
-## Quick start
+## Install on a Mac
+
+Download the DMG from the [latest release](https://github.com/bahattincinic/kulvar/releases/latest) and drag Kulvar to
+Applications. macOS 15 or later.
+
+Kulvar is not notarized, because that takes a paid Apple account. macOS therefore blocks it the first time: open **System
+Settings → Privacy & Security** and choose **Open Anyway**. New versions are found by the app itself, checked against
+Kulvar's own signing key, and installed after you agree. After an update macOS may ask once more for access to the key in
+your Keychain.
+
+## Build it yourself
 
 You need a recent Xcode (Kulvar is developed with 27.3) and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
@@ -106,6 +125,15 @@ xcodebuild test -project Kulvar.xcodeproj -scheme Kulvar \
 End-to-end tests also run on a Mac with `-destination 'platform=macOS'`. They move the pointer, and macOS asks for
 permission first.
 
+## Releasing
+
+```bash
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+GitHub Actions builds the DMG, signs it for [Sparkle](https://sparkle-project.org) with the `SPARKLE_PRIVATE_KEY` secret and
+publishes it with the update feed. `Scripts/release.sh 0.2.0` does the same build locally, into `dist/`.
+
 ## Repository layout
 
 ```
@@ -120,7 +148,9 @@ docs/                  website (built by Scripts/build-site.py) and architecture
 ## Your data
 
 - The key is kept in the Keychain and sent only to Garmin.
-- Activities are kept in a SQLite file and a folder of FIT files on the device. Nothing goes to iCloud.
+- Activities are kept in a SQLite file and a folder of FIT files on the device. Nothing goes to iCloud,
+  unless you put the backup folder there.
+- The Mac app asks GitHub for new versions. Turn that off in Settings.
 - Maps come from Apple, so Apple sees which area a map shows.
 - Garmin allows a key to be used only by its owner, and only for non-commercial purposes. Do not share yours.
 

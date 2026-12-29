@@ -28,7 +28,9 @@ Kulvar'ın sunucusu da hesabı da yok. Uygulama Garmin'le senin anahtarınla kon
 - **Takvim:** Haftalar satır, günler sütun, haftanın toplamı yanında. Özet'te bu hafta ve geçen hafta, **Aktiviteler → Takvim**'de tüm geçmiş.
 - **Hacim:** Haftalık, aylık, yıllık mesafe, süre, tırmanış ve antrenman sayısı.
 - **Karşılaştırma:** İstediğin iki hafta, ay veya yıl yan yana. Biri henüz bitmediyse ikisi de aynı gün sayısında kesilir.
-- **Aktivite:** Rota ve yükselti aynı eğim renklerini kullanır. Grafikte gezindikçe haritadaki nokta da ilerler. Saat kaydettiyse tempo, nabız, güç, turlar, nabız bölgeleri ve havuz boyları da var.
+- **Aktivite:** Rota ve yükselti aynı eğim renklerini kullanır. Grafikte gezindikçe haritadaki nokta da ilerler. Bir tur seçince bütün grafiklerde ve haritada öne çıkar.
+- **Efor analizi:** Önceki 90 günle karşılaştırmalı güç eğrisi, nabız ve güç bölgeleri, 40 dakikadan uzun antrenmanlarda nabız kayması. Yüzmede her havuz boyu.
+- **Dışa aktarma ve yedek:** Her aktivite GPX veya orijinal FIT olarak kaydedilir. Mac'te **Ayarlar → Yedek**'ten bir klasör seçersen (iCloud Drive da olur) her orijinal dosya oraya kopyalanır; Kulvar oradan hiçbir şey silmez.
 - **Senkronizasyon:** İlki tüm geçmişi alır, sonrakiler saniyeler sürer. Yarıda kalırsa kaldığı yerden devam eder.
 
 <p align="center">
@@ -36,7 +38,16 @@ Kulvar'ın sunucusu da hesabı da yok. Uygulama Garmin'le senin anahtarınla kon
   <img alt="Takvim görünümünde aktiviteler" src="docs/images/calendar-tr.webp" width="260">
 </p>
 
-## Başlangıç
+## Mac'e kur
+
+[Son sürümden](https://github.com/bahattincinic/kulvar/releases/latest) DMG'yi indir, Kulvar'ı Uygulamalar'a sürükle. macOS 15 veya
+üstü gerekir.
+
+Apple onayı ücretli hesap istediği için Kulvar onaylı değil, bu yüzden macOS ilk açılışta engeller: **Sistem Ayarları → Gizlilik ve
+Güvenlik**'te **Yine de Aç**'ı seç. Uygulama yeni sürümleri kendi bulur, imzasını doğrular ve sen onaylayınca kurar. Güncellemeden
+sonra macOS, Anahtar Zinciri'ndeki anahtar için bir kez daha izin isteyebilir.
+
+## Kendin derle
 
 Güncel bir Xcode (geliştirme 27.3 ile yapılıyor) ve [XcodeGen](https://github.com/yonaskolb/XcodeGen) gerekir.
 
@@ -55,7 +66,9 @@ bundle ID yaz. Ücretsiz Apple hesabı yeter, ama uygulama 7 günde bir Xcode'da
 ## Verilerin
 
 - Anahtar, Anahtar Zinciri'nde saklanır ve yalnızca Garmin'e gönderilir.
-- Aktiviteler cihazdaki bir SQLite dosyasında ve FIT klasöründe durur. iCloud'a hiçbir şey gitmez.
+- Aktiviteler cihazdaki bir SQLite dosyasında ve FIT klasöründe durur. Yedek klasörünü oraya koymadıkça iCloud'a
+  hiçbir şey gitmez.
+- Mac uygulaması yeni sürüm için GitHub'a bakar. Ayarlar'dan kapatabilirsin.
 - Haritalar Apple'dan gelir, bu yüzden Apple hangi bölgeye baktığını görür.
 - Garmin, anahtarın yalnızca sahibi tarafından ve ticari olmayan amaçla kullanılmasına izin verir. Anahtarını paylaşma.
 
