@@ -160,3 +160,10 @@ struct Page<Content: View>: View {
         .navigationTitle(Text(title))
     }
 }
+
+extension View {
+    /// Names a block without passing the name on to the controls inside it.
+    func accessibilityRegion(_ identifier: String) -> some View {
+        accessibilityElement(children: .contain).accessibilityIdentifier(identifier)
+    }
+}

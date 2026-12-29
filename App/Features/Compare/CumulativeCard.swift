@@ -31,7 +31,7 @@ struct CumulativeCard: View {
                 legend(previous.title, previousColor)
             }
         }
-        .accessibilityIdentifier("compare-chart")
+        .accessibilityRegion("compare-chart")
     }
 
     private var chart: some View {

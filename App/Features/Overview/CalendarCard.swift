@@ -41,7 +41,7 @@ struct CalendarCard: View {
             .defaultScrollAnchor(.trailing)
             footer
         }
-        .accessibilityIdentifier("calendar-card")
+        .accessibilityRegion("calendar-card")
     }
 
     /// Month names over the week each month starts in.

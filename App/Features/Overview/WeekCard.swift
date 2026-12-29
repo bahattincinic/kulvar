@@ -44,7 +44,7 @@ struct WeekCard: View {
                 if !lanes.isEmpty { lanesView }
             }
         }
-        .accessibilityIdentifier("week-card")
+        .accessibilityRegion("week-card")
     }
 
     private var headline: some View {

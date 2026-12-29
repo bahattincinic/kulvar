@@ -23,7 +23,7 @@ struct VolumeChartCard: View {
                 .frame(height: 280)
             if sports.count > 1 { SportLegend(sports: sports) }
         }
-        .accessibilityIdentifier("volume-chart")
+        .accessibilityRegion("volume-chart")
     }
 
     private func chart(average: Double) -> some View {
@@ -138,7 +138,7 @@ struct VolumeTable: View {
                 }
             }
         }
-        .accessibilityIdentifier("volume-table")
+        .accessibilityRegion("volume-table")
     }
 
     private func sum(_ period: Period) -> Totals {

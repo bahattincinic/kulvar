@@ -33,6 +33,6 @@ struct ComparisonTable: View {
                 }
             }
         }
-        .accessibilityIdentifier("compare-table")
+        .accessibilityRegion("compare-table")
     }
 }
