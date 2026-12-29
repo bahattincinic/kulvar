@@ -1,6 +1,18 @@
 import SwiftUI
 
 @main
+enum Main {
+    static func main() {
+        #if os(macOS)
+            if CommandLine.arguments.contains(AssistantProcess.argument) {
+                Task { await AssistantProcess.run() }
+                dispatchMain()
+            }
+        #endif
+        KulvarApp.main()
+    }
+}
+
 struct KulvarApp: App {
     @State private var model = AppModel(launch: .current)
     #if os(macOS)

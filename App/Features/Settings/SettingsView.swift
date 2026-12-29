@@ -23,6 +23,7 @@ struct SettingsView: View {
                     .foregroundStyle(Theme.secondary)
             }
             #if os(macOS)
+                AISection(access: model.aiAccess)
                 BackupSection(backup: model.backup)
                 UpdateSection()
             #endif

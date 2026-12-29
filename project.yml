@@ -16,6 +16,10 @@ targets:
     sources: [App]
     dependencies:
       - package: KulvarCore
+        product: KulvarCore
+      - package: KulvarCore
+        product: KulvarMCP
+        destinationFilters: [macOS]
       # Updates the Mac app. An iPhone app can only be updated by whoever installed it.
       - package: Sparkle
         destinationFilters: [macOS]
@@ -33,6 +37,8 @@ targets:
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.network.client: true
+        # Answers AI apps on this Mac, once that is turned on.
+        com.apple.security.network.server: true
         # The backup folder and exported files.
         com.apple.security.files.user-selected.read-write: true
         com.apple.security.files.bookmarks.app-scope: true

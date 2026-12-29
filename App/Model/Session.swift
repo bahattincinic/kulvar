@@ -12,12 +12,15 @@ struct Session: Sendable {
     let engine: SyncEngine
     private let client: GarminClient
 
+    private static let folder = URL.applicationSupportDirectory.appending(path: "Kulvar")
+    static let databaseFile = folder.appending(path: "kulvar.sqlite")
+    static let filesFolder = folder.appending(path: "FIT")
+
     static func live(key: String) throws -> Session {
-        let folder = URL.applicationSupportDirectory.appending(path: "Kulvar")
         return try Session(
             isDemo: false, client: GarminClient(apiKey: key, transport: URLSessionTransport()),
-            store: ActivityStore(at: folder.appending(path: "kulvar.sqlite")),
-            files: FileArchive(folder: folder.appending(path: "FIT")))
+            store: ActivityStore(at: databaseFile),
+            files: FileArchive(folder: filesFolder))
     }
 
     static func demo(key: String = "demo") throws -> Session {

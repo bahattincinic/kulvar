@@ -27,6 +27,10 @@ final class AppModel {
     let goals = Goals()
     #if os(macOS)
         let backup = Backup()
+        @ObservationIgnored private(set) lazy var aiAccess = AIAccess { [weak self] in
+            guard let self else { return nil }
+            return session?.trainingSource(goals: goals.all)
+        }
     #endif
 
     private let keys: any KeyStore
@@ -48,6 +52,10 @@ final class AppModel {
 
     func start() async {
         guard phase == .loading else { return }
+        #if os(macOS)
+            // Tests and the demo must not take the address from the real app.
+            if !launch.usesDemoServer, !launch.startsInDemo { Task { await aiAccess.start() } }
+        #endif
         if launch.startsInDemo { return startDemo() }
         do {
             guard let key = try keys.load() else {

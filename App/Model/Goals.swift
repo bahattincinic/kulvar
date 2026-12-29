@@ -8,18 +8,20 @@ final class Goals {
     private(set) var all: [Goal] = []
     private var isDemo = false
 
-    private static let storageKey = "goals"
+    nonisolated private static let storageKey = "goals"
+
+    nonisolated static let demo = [
+        Goal(granularity: .week, metric: .duration, target: 6 * 3600),
+        Goal(granularity: .year, metric: .distance, sport: .run, target: 1_500_000),
+    ]
+
+    nonisolated static var saved: [Goal] {
+        UserDefaults.standard.data(forKey: storageKey).flatMap { try? JSONDecoder().decode([Goal].self, from: $0) } ?? []
+    }
 
     func load(demo: Bool) {
         isDemo = demo
-        all =
-            demo
-            ? [
-                Goal(granularity: .week, metric: .duration, target: 6 * 3600),
-                Goal(granularity: .year, metric: .distance, sport: .run, target: 1_500_000),
-            ]
-            : UserDefaults.standard.data(forKey: Self.storageKey)
-                .flatMap { try? JSONDecoder().decode([Goal].self, from: $0) } ?? []
+        all = demo ? Self.demo : Self.saved
     }
 
     /// Adds a goal, or replaces the one with the same ID.
