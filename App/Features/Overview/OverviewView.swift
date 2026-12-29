@@ -11,21 +11,32 @@ struct OverviewView: View {
             if model.activities.isEmpty {
                 NoActivitiesView()
             } else {
-                WeekCard(activities: model.activities, now: now)
+                Columns {
+                    WeekCard(activities: model.activities, now: now)
+                } side: {
+                    YearCard(activities: model.activities, now: now)
+                }
                 RecentWeeksCard(activities: model.activities, now: now)
                 CalendarCard(activities: model.activities, now: now)
-                Card("Latest") {
-                    VStack(spacing: 0) {
-                        ForEach(model.activities.prefix(5)) { activity in
-                            NavigationLink(value: activity) { ActivityRow(activity: activity) }
-                                .buttonStyle(.plain)
-                            if activity.id != model.activities.prefix(5).last?.id { Divider().overlay(Theme.line) }
-                        }
-                    }
-                }
+                LatestCard(activities: Array(model.activities.prefix(5)))
             }
         }
         .accessibilityIdentifier("screen-overview")
+    }
+}
+
+private struct LatestCard: View {
+    var activities: [Activity]
+
+    var body: some View {
+        Card("Latest") {
+            VStack(spacing: 0) {
+                ForEach(activities) { activity in
+                    NavigationLink(value: activity) { ActivityRow(activity: activity) }.buttonStyle(.plain)
+                    if activity.id != activities.last?.id { Divider().overlay(Theme.line) }
+                }
+            }
+        }
     }
 }
 

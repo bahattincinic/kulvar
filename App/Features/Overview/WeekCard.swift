@@ -29,54 +29,84 @@ struct WeekCard: View {
     }
 
     var body: some View {
-        Card("This week", subtitle: week.title) {
-            VStack(alignment: .leading, spacing: 22) {
-                ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .bottom, spacing: 32) {
-                        headline
-                        tiles.frame(minWidth: 380)
-                    }
-                    VStack(alignment: .leading, spacing: 18) {
-                        headline
-                        tiles
-                    }
+        VStack(alignment: .leading, spacing: 24) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("This week").font(.headline).accessibilityAddTraits(.isHeader)
+                Spacer()
+                Text(week.title).font(.subheadline).foregroundStyle(Theme.secondary)
+            }
+            Headline(figure: Format.hours(comparison.current.duration), sentence: sentence, size: 60)
+            LaneTrack(lanes: lanes)
+            HStack(alignment: .top, spacing: 16) {
+                ForEach([Metric.distance, .elevation, .count]) { metric in
+                    StatTile(
+                        title: metric.title, value: metric.format(comparison.current[metric]),
+                        change: comparison.change(metric))
                 }
-                if !lanes.isEmpty { lanesView }
             }
         }
+        .padding(22)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            // Lit by the sport that led the week.
+            let light = leader.map(Theme.color) ?? Theme.accent
+            Theme.card.overlay(
+                RadialGradient(
+                    colors: [light.opacity(0.34), light.opacity(0.08), .clear], center: .topTrailing,
+                    startRadius: 0, endRadius: 620))
+        }
+        .clipShape(.rect(cornerRadius: Theme.corner))
         .accessibilityRegion("week-card")
     }
 
-    private var headline: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(Format.hours(comparison.current.duration)).font(.figure(46)).fixedSize()
-            if let change = comparison.change(.duration) {
-                HStack(spacing: 6) {
-                    ChangeLabel(change: change)
-                    Text("vs the same days last week").font(.subheadline).foregroundStyle(Theme.secondary)
-                }
-            }
-        }
+    private var leader: Sport? {
+        lanes.max { $0.comparison.current.duration < $1.comparison.current.duration }?.sport
     }
 
-    private var tiles: some View {
-        HStack(alignment: .top, spacing: 16) {
-            ForEach([Metric.distance, .elevation, .count]) { metric in
-                StatTile(
-                    title: metric.title, value: metric.format(comparison.current[metric]),
-                    change: comparison.change(metric))
-            }
+    private var sentence: String {
+        guard let change = comparison.change(.duration) else {
+            return String(localized: "Nothing by this day last week, so everything counts.")
+        }
+        switch change {
+        case 0.05...: return String(localized: "\(Format.share(change)) more than by this day last week")
+        case ...(-0.05): return String(localized: "\(Format.share(change)) less than by this day last week")
+        default: return String(localized: "Right where you were by this day last week")
         }
     }
+}
 
-    private var lanesView: some View {
+/// The sports as lanes of one track, each running as far as its time this week.
+private struct LaneTrack: View {
+    var lanes: [WeekCard.Lane]
+
+    var body: some View {
         let longest = lanes.map { max($0.comparison.current.duration, $0.comparison.previous.duration) }.max() ?? 1
-        return VStack(spacing: 10) {
-            ForEach(lanes) { LaneRow(lane: $0, scale: max(longest, 1)) }
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 14) {
+                VStack(spacing: 0) {
+                    ForEach(lanes) { lane in
+                        // Room at the end, so the leader still has track ahead.
+                        LaneRow(lane: lane, scale: max(longest * 1.08, 1))
+                        if lane.id != lanes.last?.id { Rectangle().fill(Theme.text.opacity(0.14)).frame(height: 1) }
+                    }
+                }
+                .background(Theme.background.opacity(0.55), in: .rect(cornerRadius: 14))
+                .clipShape(.rect(cornerRadius: 14))
+                // Beside the track, where no lane or mark can run into them.
+                VStack(alignment: .trailing, spacing: 1) {
+                    ForEach(lanes) { lane in
+                        Text(Format.hours(lane.comparison.current.duration))
+                            .fontWeight(.bold)
+                            .monospacedDigit()
+                            .frame(height: 46)
+                    }
+                }
+                .fixedSize()
+                .accessibilityHidden(true)
+            }
             HStack(spacing: 6) {
                 Capsule().fill(Theme.text).frame(width: 3, height: 12)
-                Text("Same days last week").font(.caption).foregroundStyle(Theme.secondary)
-                Spacer()
+                Text("Same day last week").font(.caption).foregroundStyle(Theme.secondary)
             }
         }
     }
@@ -87,33 +117,30 @@ private struct LaneRow: View {
     var scale: Double
 
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: lane.sport.symbol)
-                .foregroundStyle(Theme.color(lane.sport))
-                .frame(width: 22)
-            Text(lane.sport.title).font(.subheadline.weight(.medium)).frame(width: 76, alignment: .leading)
-            GeometryReader { geometry in
-                let width = geometry.size.width - 4
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Theme.raised)
+        let color = Theme.color(lane.sport)
+        GeometryReader { geometry in
+            let width = geometry.size.width
+            let reach = max(lane.comparison.current.duration / scale * width, 0)
+            ZStack(alignment: .leading) {
+                LinearGradient(colors: [color.opacity(0.35), color], startPoint: .leading, endPoint: .trailing)
+                    .frame(width: reach)
+                    .clipShape(.rect(topLeadingRadius: 0, bottomLeadingRadius: 0, bottomTrailingRadius: 10, topTrailingRadius: 10))
+                if lane.comparison.previous.duration > 0 {
                     Capsule()
-                        .fill(Theme.color(lane.sport))
-                        .frame(width: max(lane.comparison.current.duration / scale * width, 0))
-                    if lane.comparison.previous.duration > 0 {
-                        Capsule()
-                            .fill(Theme.text)
-                            .frame(width: 3, height: 20)
-                            .offset(x: lane.comparison.previous.duration / scale * width)
-                    }
+                        .fill(Theme.text)
+                        .frame(width: 3)
+                        .padding(.vertical, 5)
+                        .offset(x: lane.comparison.previous.duration / scale * width)
                 }
+                HStack(spacing: 10) {
+                    Image(systemName: lane.sport.symbol).frame(width: 24)
+                    Text(lane.sport.title).fontWeight(.semibold)
+                }
+                .shadow(color: .black.opacity(0.55), radius: 3)
+                .padding(.horizontal, 14)
             }
-            .frame(height: 14)
-            Text(Format.hours(lane.comparison.current.duration))
-                .font(.subheadline.weight(.semibold))
-                .monospacedDigit()
-                .frame(width: 68, alignment: .trailing)
         }
-        .frame(height: 24)
+        .frame(height: 46)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(lane.sport.title))
         .accessibilityValue(
