@@ -11,26 +11,36 @@ struct TrackCharts: View {
 
     var body: some View {
         // A barometer also runs during strength work, where a profile over distance means nothing.
-        if profile.hasAltitude, profile.distance > 0 {
-            TrackChartCard(
-                title: "Elevation", profile: profile, cursor: cursor, style: .elevation, value: \.altitude,
-                format: Format.metres)
-        }
-        if has(\.speed) {
-            TrackChartCard(
-                title: sport == .ride ? "Speed" : "Pace", profile: profile, cursor: cursor,
-                style: .line(Theme.speed), value: \.speed,
-                format: { Format.effort($0, sport: sport) ?? "–" })
-        }
-        if has(\.heartRate) {
-            TrackChartCard(
-                title: "Heart rate", profile: profile, cursor: cursor, style: .line(Theme.heart),
-                value: \.heartRate, format: { "\(Format.whole($0)) bpm" })
-        }
-        if has(\.power) {
-            TrackChartCard(
-                title: "Power", profile: profile, cursor: cursor, style: .line(Theme.power), value: \.power,
-                format: { "\(Format.whole($0)) W" })
+        let hasProfile = profile.hasAltitude && profile.distance > 0
+        if hasProfile || has(\.speed) || has(\.heartRate) || has(\.power) {
+            Card {
+                VStack(alignment: .leading, spacing: 26) {
+                    if hasProfile {
+                        VStack(alignment: .leading, spacing: 10) {
+                            TrackChart(
+                                title: "Elevation", profile: profile, cursor: cursor, style: .elevation,
+                                value: \.altitude, format: Format.metres)
+                            GradientLegend()
+                        }
+                    }
+                    if has(\.speed) {
+                        TrackChart(
+                            title: sport == .ride ? "Speed" : "Pace", profile: profile, cursor: cursor,
+                            style: .line(Theme.speed), value: \.speed,
+                            format: { Format.effort($0, sport: sport) ?? "–" })
+                    }
+                    if has(\.heartRate) {
+                        TrackChart(
+                            title: "Heart rate", profile: profile, cursor: cursor, style: .line(Theme.heart),
+                            value: \.heartRate, format: { "\(Format.whole($0)) bpm" })
+                    }
+                    if has(\.power) {
+                        TrackChart(
+                            title: "Power", profile: profile, cursor: cursor, style: .line(Theme.power),
+                            value: \.power, format: { "\(Format.whole($0)) W" })
+                    }
+                }
+            }
         }
     }
 
@@ -39,7 +49,7 @@ struct TrackCharts: View {
     }
 }
 
-struct TrackChartCard: View {
+struct TrackChart: View {
     enum Style {
         /// A filled profile coloured by gradient, like the route on the map.
         case elevation
@@ -58,7 +68,7 @@ struct TrackChartCard: View {
     private var usesDistance: Bool { profile.distance > 0 }
 
     var body: some View {
-        Card {
+        VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
                 Text(title).font(.headline).accessibilityAddTraits(.isHeader)
                 Spacer()
@@ -85,7 +95,7 @@ struct TrackChartCard: View {
 private struct TrackPlot: View, @preconcurrency Equatable {
     let points: [TrackProfile.Point]
     let usesDistance: Bool
-    let style: TrackChartCard.Style
+    let style: TrackChart.Style
     let value: KeyPath<TrackProfile.Point, Double?>
     let format: (Double) -> String
 
