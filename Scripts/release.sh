@@ -9,7 +9,8 @@ version=$1
 build=${KULVAR_BUILD:-$(git rev-list --count HEAD)}
 repository=https://github.com/bahattincinic/kulvar
 derived=build/release
-name=Kulvar-$version.dmg
+# The same name every time, so the website can link to the newest one.
+name=Kulvar.dmg
 
 # There is no paid Apple account behind this, so the app is signed ad hoc. The hardened runtime would then refuse to
 # load Sparkle, and only matters for notarization.

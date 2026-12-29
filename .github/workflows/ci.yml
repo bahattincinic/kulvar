@@ -3,22 +3,21 @@ on:
   push:
     branches: [main]
   pull_request:
+# Mac runners are scarce, so only the newest commit of a branch is tested.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
-  core:
-    name: Core tests
+  mac:
+    name: Core tests and Mac build
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - run: swift test
         working-directory: Packages/KulvarCore
       - run: Scripts/check-translations.py
-  mac:
-    name: Mac build
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
       - run: brew install xcodegen && xcodegen generate
       - run: xcodebuild build -project Kulvar.xcodeproj -scheme Kulvar -destination 'platform=macOS' -quiet
   iphone:

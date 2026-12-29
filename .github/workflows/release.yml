@@ -18,7 +18,9 @@ jobs:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
       # All files at once: the feed must never point at a version that is not there yet.
       - run: |
+          # It may have been published from a Mac already, when GitHub had no runner to spare.
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 && exit 0
           gh release create "$GITHUB_REF_NAME" --verify-tag --title "Kulvar ${GITHUB_REF_NAME#v}" \
-            --notes-file dist/notes.md dist/Kulvar-*.dmg dist/appcast.xml
+            --notes-file dist/notes.md dist/Kulvar.dmg dist/appcast.xml
         env:
           GH_TOKEN: ${{ github.token }}
