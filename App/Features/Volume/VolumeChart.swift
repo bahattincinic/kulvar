@@ -18,12 +18,21 @@ struct VolumeChartCard: View {
         let average = finished.isEmpty ? 0 : sum / Double(finished.count)
         let sports = Sport.allCases.filter { sport in volume.buckets.contains { $0.sport == sport } }
 
-        Card(metric.title, subtitle: String(localized: "Average \(metric.format(average))")) {
+        Card {
+            Headline(figure: metric.format(average), sentence: sentence)
             chart(average: average)
-                .frame(height: 280)
+                .frame(height: 320)
             if sports.count > 1 { SportLegend(sports: sports) }
         }
         .accessibilityRegion("volume-chart")
+    }
+
+    private var sentence: String {
+        switch volume.periods.first?.granularity {
+        case .year: String(localized: "in an average year")
+        case .month: String(localized: "in an average month")
+        default: String(localized: "in an average week")
+        }
     }
 
     private func chart(average: Double) -> some View {

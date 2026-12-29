@@ -14,7 +14,7 @@ final class ReportTests: XCTestCase {
         kulvar.choose("Distance")
         kulvar.tap("sport-run")
         XCTAssertTrue(kulvar.element("sport-run").isSelected)
-        XCTAssertTrue(kulvar.text(containing: "Average").waitForExistence(timeout: 5))
+        XCTAssertTrue(kulvar.text(containing: "in an average month").waitForExistence(timeout: 5))
         kulvar.scrollTo("volume-table")
     }
 

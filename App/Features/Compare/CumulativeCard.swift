@@ -9,6 +9,7 @@ struct CumulativeCard: View {
     private let current: Period
     private let previous: Period
     private let currentPoints: [TrainingStats.CumulativePoint]
+    private let comparison: TrainingStats.Comparison
     private let previousPoints: [TrainingStats.CumulativePoint]
     @State private var cursor: Int?
 
@@ -16,6 +17,7 @@ struct CumulativeCard: View {
         self.metric = metric
         self.current = current
         self.previous = previous
+        comparison = TrainingStats.compare(activities, current, with: previous, now: now)
         currentPoints = TrainingStats.cumulative(activities, metric: metric, in: current, now: now)
         previousPoints = TrainingStats.cumulative(activities, metric: metric, in: previous, now: now)
     }
@@ -24,8 +26,11 @@ struct CumulativeCard: View {
     private var previousColor: Color { Theme.secondary }
 
     var body: some View {
-        Card(metric.title, subtitle: String(localized: "Running total")) {
-            chart.frame(height: 280)
+        Card {
+            Headline(
+                figure: metric.format(comparison.current[metric]),
+                sentence: Compared.sentence(comparison, metric: metric, with: previous))
+            chart.frame(height: 320)
             HStack(spacing: 16) {
                 legend(current.title, currentColor)
                 legend(previous.title, previousColor)
@@ -78,7 +83,7 @@ struct CumulativeCard: View {
                 x: .value("Day", point.day), y: .value("Total", point.value / metric.axisDivisor),
                 series: .value("Period", name)
             )
-            .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+            .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
             .foregroundStyle(color)
         }
     }
