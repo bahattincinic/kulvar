@@ -44,6 +44,7 @@ struct KulvarApp: App {
 /// Picks between connecting and the app itself.
 private struct RootView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         Group {
@@ -55,5 +56,13 @@ private struct RootView: View {
         }
         .background(Theme.background)
         .foregroundStyle(Theme.text)
+        .onChange(of: scenePhase) { if scenePhase == .active { model.syncIfDue() } }
+        .task {
+            // For a window that stays open all day.
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(300))
+                model.syncIfDue()
+            }
+        }
     }
 }

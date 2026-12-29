@@ -10,9 +10,9 @@ struct KulvarApp {
         case demo = "-demo"
     }
 
-    /// The main sections, in tab order.
-    enum Section: Int {
-        case overview, volume, compare, activities, settings
+    /// The main sections. A phone keeps the four reports in one tab.
+    enum Section: String {
+        case overview, volume, compare, form, records, activities, settings
     }
 
     let app = XCUIApplication()
@@ -58,9 +58,17 @@ struct KulvarApp {
         #if os(macOS)
             tap("nav-\(section)", file: file, line: line)
         #else
-            let button = app.tabBars.buttons.element(boundBy: section.rawValue)
+            let reports: [Section] = [.volume, .compare, .form, .records]
+            let report = reports.firstIndex(of: section)
+            let tab = report != nil ? 1 : [.overview: 0, .activities: 2, .settings: 3][section]!
+            let button = app.tabBars.buttons.element(boundBy: tab)
             XCTAssertTrue(button.waitForExistence(timeout: 15), "no \(section) tab", file: file, line: line)
             button.tap()
+            if let report {
+                let segment = app.segmentedControls["report"].buttons.element(boundBy: report)
+                XCTAssertTrue(segment.waitForExistence(timeout: 10), "no \(section) report", file: file, line: line)
+                segment.tap()
+            }
         #endif
     }
 

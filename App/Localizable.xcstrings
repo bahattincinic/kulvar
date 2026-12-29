@@ -27,6 +27,16 @@
         }
       }
     },
+    "%@ ahead of an even pace": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşit tempodan %@ önde"
+          }
+        }
+      }
+    },
     "%@ behind %@": {
       "localizations": {
         "en": {
@@ -39,6 +49,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%2$@ dönemine göre %1$@ geride"
+          }
+        }
+      }
+    },
+    "%@ behind an even pace": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşit tempodan %@ geride"
           }
         }
       }
@@ -80,6 +100,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "en iyinin %@ kadarı"
+          }
+        }
+      }
+    },
+    "%@ this year": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bu yıl %@"
           }
         }
       }
@@ -223,12 +253,42 @@
         }
       }
     },
+    "1 year": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 yıl"
+          }
+        }
+      }
+    },
     "2h+": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "2 sa+"
+          }
+        }
+      }
+    },
+    "3 months": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 ay"
+          }
+        }
+      }
+    },
+    "6 months": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 ay"
           }
         }
       }
@@ -259,6 +319,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aktiviteler"
+          }
+        }
+      }
+    },
+    "Add goal": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef ekle"
+          }
+        }
+      }
+    },
+    "All": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümü"
           }
         }
       }
@@ -323,6 +403,16 @@
         }
       }
     },
+    "Best %@ power": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En iyi %@ güç"
+          }
+        }
+      }
+    },
     "Best of the 90 days before": {
       "localizations": {
         "tr": {
@@ -359,6 +449,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kalori"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
           }
         }
       }
@@ -523,6 +623,16 @@
         }
       }
     },
+    "Delete goal": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefi sil"
+          }
+        }
+      }
+    },
     "Demo data": {
       "localizations": {
         "tr": {
@@ -659,12 +769,32 @@
         }
       }
     },
+    "Edit goal": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefi düzenle"
+          }
+        }
+      }
+    },
     "Elevation": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yükselti"
+          }
+        }
+      }
+    },
+    "Every": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her"
           }
         }
       }
@@ -685,6 +815,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dışa aktar"
+          }
+        }
+      }
+    },
+    "Far more load than you are used to. Rest is what turns it into fitness.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alıştığından çok daha fazla yük. Bunu kondisyona çeviren şey dinlenmek."
+          }
+        }
+      }
+    },
+    "Fatigue": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgunluk"
           }
         }
       }
@@ -719,12 +869,42 @@
         }
       }
     },
+    "Fitness": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kondisyon"
+          }
+        }
+      }
+    },
+    "Fitness is your training load averaged over six weeks, fatigue over one week. Form is the gap between them at the start of the day.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kondisyon, antrenman yükünün altı haftalık ortalaması; yorgunluk ise bir haftalık. Form, gün başında ikisinin farkıdır."
+          }
+        }
+      }
+    },
     "Folder": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Klasör"
+          }
+        }
+      }
+    },
+    "Form": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Form"
           }
         }
       }
@@ -789,6 +969,52 @@
         }
       }
     },
+    "Garmin sent no training load for %lld of %lld activities. Theirs is estimated from heart rate zones, or from time when there is no heart rate.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Garmin sent no training load for %1$lld of %2$lld activities. Theirs is estimated from heart rate zones, or from time when there is no heart rate."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garmin %2$lld aktivitenin %1$lld tanesi için antrenman yükü göndermedi. Onlarınki nabız bölgelerinden, nabız yoksa süreden tahmin edildi."
+          }
+        }
+      }
+    },
+    "Goal": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef"
+          }
+        }
+      }
+    },
+    "Goals": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefler"
+          }
+        }
+      }
+    },
+    "Half marathon": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarı maraton"
+          }
+        }
+      }
+    },
     "Heart rate": {
       "localizations": {
         "tr": {
@@ -815,6 +1041,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nabız bölgeleri"
+          }
+        }
+      }
+    },
+    "How to read this": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl okunur"
+          }
+        }
+      }
+    },
+    "In balance. You are keeping what you have.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dengede. Elindekini koruyorsun."
+          }
+        }
+      }
+    },
+    "It counts training only, not sleep, stress or illness.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca antrenmanı sayar; uyku, stres ve hastalığı bilmez."
           }
         }
       }
@@ -879,6 +1135,16 @@
         }
       }
     },
+    "Last 7 days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 7 gün"
+          }
+        }
+      }
+    },
     "Last week": {
       "localizations": {
         "tr": {
@@ -939,6 +1205,26 @@
         }
       }
     },
+    "Load": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yük"
+          }
+        }
+      }
+    },
+    "Load that day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O günkü yük"
+          }
+        }
+      }
+    },
     "Loading map and charts": {
       "localizations": {
         "tr": {
@@ -949,12 +1235,42 @@
         }
       }
     },
+    "Longest distance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En uzun mesafe"
+          }
+        }
+      }
+    },
+    "Longest time": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En uzun süre"
+          }
+        }
+      }
+    },
     "Maps and charts": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Haritalar ve grafikler"
+          }
+        }
+      }
+    },
+    "Marathon": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maraton"
           }
         }
       }
@@ -979,6 +1295,16 @@
         }
       }
     },
+    "Most climb": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En çok tırmanış"
+          }
+        }
+      }
+    },
     "Multisport": {
       "localizations": {
         "tr": {
@@ -995,6 +1321,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "İsim veya yer"
+          }
+        }
+      }
+    },
+    "New goal": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni hedef"
           }
         }
       }
@@ -1189,6 +1525,36 @@
         }
       }
     },
+    "Progress": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelişim"
+          }
+        }
+      }
+    },
+    "Range": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aralık"
+          }
+        }
+      }
+    },
+    "Reached": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamamlandı"
+          }
+        }
+      }
+    },
     "Reading activities: %lld": {
       "localizations": {
         "tr": {
@@ -1209,12 +1575,32 @@
         }
       }
     },
+    "Records": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekorlar"
+          }
+        }
+      }
+    },
     "Reopen now": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yeniden aç"
+          }
+        }
+      }
+    },
+    "Report": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapor"
           }
         }
       }
@@ -1229,12 +1615,42 @@
         }
       }
     },
+    "Rested": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinlenmiş"
+          }
+        }
+      }
+    },
+    "Rested and ready for a hard day or a race.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinlenmiş; zor bir güne veya yarışa hazır."
+          }
+        }
+      }
+    },
     "Ride": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bisiklet"
+          }
+        }
+      }
+    },
+    "Right on pace": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam tempoda"
           }
         }
       }
@@ -1289,6 +1705,16 @@
         }
       }
     },
+    "Save": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydet"
+          }
+        }
+      }
+    },
     "Second period": {
       "localizations": {
         "tr": {
@@ -1325,6 +1751,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antrenman"
+          }
+        }
+      }
+    },
+    "Set an amount for the week, month or year, and see whether you are on pace.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hafta, ay veya yıl için bir miktar belirle, tempoda olup olmadığını gör."
+          }
+        }
+      }
+    },
+    "Set this year": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yıl kırıldı"
           }
         }
       }
@@ -1389,6 +1835,16 @@
         }
       }
     },
+    "Sport": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spor"
+          }
+        }
+      }
+    },
     "Status": {
       "localizations": {
         "tr": {
@@ -1445,6 +1901,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tüm geçmişi yeniden al"
+          }
+        }
+      }
+    },
+    "Sync every hour while Kulvar is open": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar açıkken saatte bir senkronize et"
           }
         }
       }
@@ -1579,6 +2045,36 @@
         }
       }
     },
+    "Times and power come from what Garmin worked out for each activity. Older activities may have none.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süreler ve güç, Garmin'in her aktivite için hesapladığı değerlerdir. Eski aktivitelerde olmayabilir."
+          }
+        }
+      }
+    },
+    "Tired": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yorgun"
+          }
+        }
+      }
+    },
+    "Tired in a useful way. This is where fitness is built.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşe yarayan bir yorgunluk. Kondisyon burada gelişir."
+          }
+        }
+      }
+    },
     "Total": {
       "localizations": {
         "tr": {
@@ -1689,6 +2185,16 @@
         }
       }
     },
+    "Very rested. Fitness fades if this goes on.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çok dinlenmiş. Böyle sürerse kondisyon düşer."
+          }
+        }
+      }
+    },
     "View": {
       "localizations": {
         "tr": {
@@ -1769,6 +2275,16 @@
         }
       }
     },
+    "Zero": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıfır"
+          }
+        }
+      }
+    },
     "Zone %lld": {
       "localizations": {
         "tr": {
@@ -1835,6 +2351,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "m"
+          }
+        }
+      }
+    },
+    "of %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ %@"
           }
         }
       }

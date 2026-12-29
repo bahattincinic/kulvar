@@ -46,7 +46,7 @@ struct PowerCurveCard: View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), alignment: .topLeading)], alignment: .leading, spacing: 14) {
             ForEach(entries.filter { [5, 60, 300, 1200].contains($0.duration) }) { entry in
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(Self.label(entry.duration)).font(.subheadline).foregroundStyle(Theme.secondary)
+                    Text(Format.shortDuration(entry.duration)).font(.subheadline).foregroundStyle(Theme.secondary)
                     Text("\(Format.whole(entry.power)) W").font(.figure(20)).lineLimit(1).minimumScaleFactor(0.6)
                     if let before = entry.before {
                         Text(entry.power > before ? "90-day best" : "\(Format.share(entry.power / before)) of best")
@@ -81,7 +81,7 @@ struct PowerCurveCard: View {
                         position: .top, spacing: 0,
                         overflowResolution: .init(x: .fit(to: .chart), y: .fit(to: .chart))
                     ) {
-                        ChartReadout(title: Self.label(selected.duration), rows: rows(selected))
+                        ChartReadout(title: Format.shortDuration(selected.duration), rows: rows(selected))
                     }
                 PointMark(x: .value("Duration", Double(selected.id)), y: .value("Power", selected.power))
                     .foregroundStyle(Theme.power)
@@ -94,7 +94,7 @@ struct PowerCurveCard: View {
             AxisMarks(values: entries.map { Double($0.id) }) { mark in
                 AxisValueLabel(collisionResolution: .greedy) {
                     if let index = mark.as(Double.self), let entry = entries[safe: Int(index)] {
-                        Text(Self.label(entry.duration))
+                        Text(Format.shortDuration(entry.duration))
                     }
                 }
             }
@@ -127,14 +127,6 @@ struct PowerCurveCard: View {
         HStack(spacing: 6) {
             Capsule().fill(color).frame(width: 14, height: 3)
             Text(title)
-        }
-    }
-
-    private static func label(_ seconds: Int) -> String {
-        switch seconds {
-        case ..<60: String(localized: "\(seconds) s", comment: "Seconds")
-        case ..<3600: String(localized: "\(seconds / 60) min", comment: "Minutes")
-        default: String(localized: "\(seconds / 3600) h", comment: "Hours")
         }
     }
 }

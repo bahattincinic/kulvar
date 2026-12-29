@@ -58,6 +58,21 @@ enum Format {
         }
     }
 
+    /// "5 s", "20 min" or "1 h", for the length of an effort.
+    static func shortDuration(_ seconds: Int) -> String {
+        switch seconds {
+        case ..<60: String(localized: "\(seconds) s", comment: "Seconds")
+        case ..<3600: String(localized: "\(seconds / 60) min", comment: "Minutes")
+        default: String(localized: "\(seconds / 3600) h", comment: "Hours")
+        }
+    }
+
+    static func portion(_ value: Double) -> String { value.formatted(.percent.precision(.fractionLength(0))) }
+
+    static func signed(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(0)).sign(strategy: .always(includingZero: false)))
+    }
+
     static func percent(_ value: Double) -> String {
         value.formatted(.percent.precision(.fractionLength(0)).sign(strategy: .always(includingZero: false)))
     }

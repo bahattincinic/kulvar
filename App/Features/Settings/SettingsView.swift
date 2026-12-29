@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @AppStorage(FilePolicy.storageKey) private var filePolicy = FilePolicy.platformDefault
+    @AppStorage(AutoSync.storageKey) private var syncsAutomatically = true
     @State private var asksToDisconnect = false
     @State private var disconnectFailed = false
 
@@ -10,6 +11,7 @@ struct SettingsView: View {
         Form {
             LanguageSection()
             Section("Sync") {
+                Toggle("Sync every hour while Kulvar is open", isOn: $syncsAutomatically)
                 Picker("Maps and charts", selection: $filePolicy) {
                     Text("Download all").tag(FilePolicy.all)
                     Text("When an activity is opened").tag(FilePolicy.whenOpened)

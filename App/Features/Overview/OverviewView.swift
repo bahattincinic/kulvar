@@ -16,6 +16,7 @@ struct OverviewView: View {
                 } side: {
                     YearCard(activities: model.activities, now: now)
                 }
+                GoalsCard(activities: model.activities, now: now)
                 RecentWeeksCard(activities: model.activities, now: now)
                 CalendarCard(activities: model.activities, now: now)
                 LatestCard(activities: Array(model.activities.prefix(5)))

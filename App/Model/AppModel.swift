@@ -24,6 +24,7 @@ final class AppModel {
     private(set) var lastSync: Date?
     private(set) var session: Session?
 
+    let goals = Goals()
     #if os(macOS)
         let backup = Backup()
     #endif
@@ -31,6 +32,7 @@ final class AppModel {
     private let keys: any KeyStore
     private let launch: LaunchOptions
     private var syncTask: Task<Void, Never>?
+    private var lastAttempt: Date?
     private var observation: Task<Void, Never>?
 
     init(launch: LaunchOptions) {
@@ -96,6 +98,7 @@ final class AppModel {
 
     private func open(_ session: Session) {
         self.session = session
+        goals.load(demo: session.isDemo)
         observation = Task { [weak self] in
             do {
                 self?.lastSync = try await session.store.date(for: .lastSync)
@@ -115,10 +118,19 @@ final class AppModel {
 
     func sync(full: Bool = false) {
         guard let session, syncTask == nil else { return }
+        lastAttempt = .now
         syncTask = Task {
             await run(session, full: full)
             syncTask = nil
         }
+    }
+
+    /// Syncs when the last try is long enough ago. Called when the app comes forward and while it stays open.
+    /// A refused key is left alone, because only the person can fix that.
+    func syncIfDue(now: Date = .now) {
+        guard AutoSync.isOn, canSync, !isDemo, syncStatus != .failed(.invalidKey) else { return }
+        guard now.timeIntervalSince(lastAttempt ?? .distantPast) >= AutoSync.interval else { return }
+        sync()
     }
 
     func stopSync() { syncTask?.cancel() }
@@ -162,6 +174,12 @@ final class AppModel {
 
     /// The original FIT file, once it has been downloaded.
     func file(for activity: Activity) -> Data? { session?.files.read(activity.id) }
+
+    func records() async -> [Records.Record] {
+        guard let store = session?.store, let entries = try? await store.recordEntries() else { return [] }
+        let activities = activities
+        return await Task.detached { Records(activities, entries: entries).records }.value
+    }
 
     /// The best power for each duration in the 90 days before an activity, in the same sport.
     func powerBests(before activity: Activity) async -> [Int: Double] {
