@@ -63,13 +63,13 @@ enum Destination: String, CaseIterable, Identifiable {
                 ForEach(Destination.allCases) { item in
                     Tab {
                         NavigationStack {
-                            VStack(spacing: 0) {
-                                SyncStatusView(hidesWhenIdle: true)
-                                item.screen
-                            }
-                            .background(Theme.background)
-                            .withActivityDetails()
-                            .toolbar { ToolbarItem(placement: .primaryAction) { SyncButton() } }
+                            // An inset, not a stack: the large title only collapses over a bare scroll view.
+                            item.screen
+                                .safeAreaInset(edge: .top, spacing: 0) {
+                                    SyncStatusView(hidesWhenIdle: true).background(.bar)
+                                }
+                                .withActivityDetails()
+                                .toolbar { ToolbarItem(placement: .primaryAction) { SyncButton() } }
                         }
                     } label: {
                         Label { Text(item.title) } icon: { Image(systemName: item.symbol) }
