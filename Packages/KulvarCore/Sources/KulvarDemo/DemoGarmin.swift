@@ -1,0 +1,77 @@
+import Foundation
+import KulvarFIT
+import KulvarGarmin
+import KulvarModel
+
+/// A stand-in for Garmin's servers. It answers the same requests in the same formats, so demo mode and the
+/// end-to-end tests run through the real client, ZIP and FIT code. Only the key "wrong-key" is refused.
+public struct DemoGarmin: HTTPTransport {
+    public static let refusedKey = "wrong-key"
+
+    private let athlete: DemoAthlete
+    private let delay: Duration
+
+    public init(now: Date = Calendar.trainingNow(), delay: Duration = .zero) {
+        athlete = DemoAthlete(now: now)
+        self.delay = delay
+    }
+
+    public func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        try await Task.sleep(for: delay)
+        let url = request.url!
+        let authorization = request.value(forHTTPHeaderField: "Authorization") ?? ""
+        let path = url.path()
+        if path.hasSuffix("/personal-api-key/token") {
+            let refused = authorization == "ApiKey \(Self.refusedKey)"
+            return refused ? respond(url, 401) : respond(url, 200, Data(Self.token.utf8))
+        }
+        guard authorization == "Bearer \(Self.token)" else { return respond(url, 401) }
+        if path.hasSuffix("/search/activities") {
+            let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            func number(_ name: String) -> Int { query.first { $0.name == name }?.value.flatMap(Int.init) ?? 0 }
+            let page = athlete.activities.dropFirst(number("start")).prefix(number("limit"))
+            return respond(url, 200, try JSONSerialization.data(withJSONObject: page.map(Self.json)))
+        }
+        guard let id = Int64(url.lastPathComponent),
+            let activity = athlete.activities.first(where: { $0.id == id })
+        else { return respond(url, 404) }
+        if path.contains("/download-service/") {
+            let fit = FITWriter.data(for: athlete.track(for: activity))
+            return respond(url, 200, ZipArchive.storing(fit, as: "\(id)_ACTIVITY.fit"))
+        }
+        return respond(url, 200, try JSONSerialization.data(withJSONObject: Self.json(activity)))
+    }
+
+    /// An unsigned JWT that expires in 2100.
+    private static let token = "e30.\(Data(#"{"exp":4102444800}"#.utf8).base64EncodedString()).demo"
+
+    private func respond(_ url: URL, _ status: Int, _ body: Data = Data()) -> (Data, HTTPURLResponse) {
+        (body, HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil)!)
+    }
+
+    private static func json(_ activity: Activity) -> [String: Any] {
+        let style = Date.ISO8601FormatStyle(timeZone: .gmt).year().month().day()
+            .dateTimeSeparator(.space).time(includingFractionalSeconds: false)
+        var json: [String: Any] = [
+            "activityId": activity.id, "activityName": activity.name,
+            "activityType": ["typeKey": activity.typeKey],
+            "startTimeGMT": activity.start.formatted(style),
+            "startTimeLocal": activity.localStart.formatted(style),
+            "duration": activity.duration, "distance": activity.distance,
+            "elevationGain": activity.elevationGain, "manualActivity": false,
+        ]
+        json["movingDuration"] = activity.movingDuration
+        json["averageSpeed"] = activity.averageSpeed
+        json["averageHR"] = activity.averageHeartRate
+        json["maxHR"] = activity.maxHeartRate
+        json["avgPower"] = activity.averagePower
+        json["normPower"] = activity.normalizedPower
+        json["calories"] = activity.calories
+        json["activityTrainingLoad"] = activity.trainingLoad
+        json["locationName"] = activity.locationName
+        for (index, seconds) in activity.heartRateZoneSeconds.enumerated() {
+            json["hrTimeInZone_\(index + 1)"] = seconds
+        }
+        return json
+    }
+}

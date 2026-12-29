@@ -1,0 +1,145 @@
+import Foundation
+import KulvarModel
+
+/// An invented triathlete with about two and a half years of training. The same day always gives the same
+/// activities, so tests and screenshots are stable.
+struct DemoAthlete: Sendable {
+    let activities: [Activity]
+
+    init(now: Date) {
+        let calendar = Calendar.training
+        let today = calendar.startOfDay(for: now)
+        var activities: [Activity] = []
+        for daysAgo in 0..<900 {
+            let day = calendar.date(byAdding: .day, value: -daysAgo, to: today)!
+            let number = Int(day.timeIntervalSince1970 / 86_400)
+            var random = SplitMix64(seed: UInt64(number))
+            if daysAgo > 0, Double.random(in: 0..<1, using: &random) < 0.16 { continue }
+            let season = 1 + 0.22 * sin(Double(calendar.component(.dayOfYear, from: day)) / 365 * 2 * .pi - 1.2)
+            let growth = 1.12 - Double(daysAgo) / 900 * 0.3
+            let scale = season * growth * Double.random(in: 0.88...1.12, using: &random)
+            let plan = Self.week[(calendar.component(.weekday, from: day) + 5) % 7]
+            // Today's session is early enough to be over whenever the app is opened.
+            let start = day.addingTimeInterval(daysAgo == 0 ? 60 : plan.hour * 3600)
+            activities.append(plan.activity(id: Int64(number) * 10, start: start, scale: scale, using: &random))
+        }
+        self.activities = activities
+    }
+
+    /// Monday first.
+    private static let week = [
+        Plan(name: "Pool intervals", typeKey: "lap_swimming", hour: 7, distance: 2600, speed: 0.92),
+        Plan(name: "Central Park tempo", typeKey: "running", hour: 6.5, distance: 9500, speed: 3.45),
+        Plan(name: "Indoor threshold", typeKey: "virtual_ride", hour: 19, distance: 34_000, speed: 9.4),
+        Plan(name: "Central Park easy", typeKey: "running", hour: 6.75, distance: 11_300, speed: 3.05),
+        Plan(name: "Strength", typeKey: "strength_training", hour: 18, distance: 0, speed: 0),
+        Plan(name: "Sella Ronda", typeKey: "cycling", hour: 8, distance: 61_000, speed: 6.6),
+        Plan(name: "Long run", typeKey: "running", hour: 8.5, distance: 18_500, speed: 3.0),
+    ]
+
+    private struct Plan {
+        var name: String
+        var typeKey: String
+        var hour: Double
+        var distance: Double
+        var speed: Double
+
+        func activity(id: Int64, start: Date, scale: Double, using random: inout SplitMix64) -> Activity {
+            let sport = Sport(garminTypeKey: typeKey)
+            var distance = distance * scale
+            if sport == .swim { distance = (distance / 25).rounded() * 25 }
+            let speed = speed * Double.random(in: 0.96...1.05, using: &random)
+            let duration = distance > 0 ? distance / speed : 2700 * scale
+            let route = DemoAthlete.route(for: typeKey)
+            let heartRate = Double.random(in: 134...152, using: &random).rounded()
+            let zones = [0.12, 0.38, 0.29, 0.16, 0.05].map { $0 * duration }
+            return Activity(
+                id: id, name: name, typeKey: typeKey, start: start, localStart: start, duration: duration,
+                movingDuration: duration, distance: distance,
+                elevationGain: (route?.climbPerMetre ?? 0) * distance,
+                averageSpeed: distance > 0 ? speed : nil, averageHeartRate: heartRate,
+                maxHeartRate: heartRate + 24, averagePower: sport == .ride ? (190 * scale).rounded() : nil,
+                normalizedPower: sport == .ride ? (208 * scale).rounded() : nil,
+                calories: (duration / 60 * 11).rounded(), trainingLoad: (duration / 40).rounded(),
+                heartRateZoneSeconds: zones, locationName: route == nil ? nil : "Demo")
+        }
+    }
+
+    static func route(for typeKey: String) -> DemoRoute? {
+        switch typeKey {
+        case "running": .centralPark
+        case "cycling": .sellaRonda
+        default: nil
+        }
+    }
+
+    func track(for activity: Activity) -> Track {
+        let start = activity.start
+        if activity.sport == .swim {
+            let count = Int(activity.distance / 25)
+            let each = activity.duration / Double(max(count, 1))
+            return Track(
+                samples: samples(for: activity),
+                laps: laps(for: activity, every: 400),
+                lengths: (0..<count).map {
+                    .init(start: start + Double($0) * each, duration: each, strokes: 14 + $0 % 4)
+                })
+        }
+        return Track(
+            samples: samples(for: activity),
+            laps: activity.distance > 0 ? laps(for: activity, every: activity.sport == .ride ? 5000 : 1000) : [])
+    }
+
+    private func samples(for activity: Activity) -> [Track.Sample] {
+        let route = Self.route(for: activity.typeKey)
+        let step = 4.0
+        let count = Int(activity.duration / step)
+        // Slower uphill, faster downhill, then scaled so the distance comes out right.
+        let raw = (0...count).map { index -> Double in
+            guard let route else { return 1 }
+            let guess = activity.distance * Double(index) / Double(max(count, 1))
+            return 1 / (1 + max(-0.35, min(route.gradient(at: guess) * 7, 1.5)))
+        }
+        let factor = raw.reduce(0, +)
+        var distance = 0.0
+        return raw.enumerated().map { index, weight in
+            let speed = activity.distance * weight / factor / step
+            let effort = 1.15 - weight * 0.15
+            let wave = sin(Double(index) / 23) * 4
+            let warmUp = min(1, 0.72 + Double(index) * step / 1500)
+            let place = route?.point(at: distance)
+            defer { distance += speed * step }
+            return Track.Sample(
+                time: activity.start + Double(index) * step, latitude: place?.latitude,
+                longitude: place?.longitude, altitude: place?.altitude,
+                distance: activity.distance > 0 ? distance : nil,
+                speed: activity.distance > 0 ? speed : nil,
+                heartRate: activity.averageHeartRate.map { ($0 * effort * warmUp + wave).rounded() },
+                power: activity.averagePower.map { max(0, $0 * effort + wave * 6).rounded() })
+        }
+    }
+
+    private func laps(for activity: Activity, every length: Double) -> [Track.Lap] {
+        let pace = activity.duration / activity.distance
+        return stride(from: 0, to: activity.distance, by: length).enumerated().map { index, from in
+            let distance = min(length, activity.distance - from)
+            let variation = 1 + 0.03 * sin(Double(index) * 1.7)
+            return Track.Lap(
+                start: activity.start + from * pace, duration: distance * pace * variation, distance: distance,
+                averageHeartRate: activity.averageHeartRate.map { ($0 + Double(index % 5) - 2).rounded() })
+        }
+    }
+}
+
+struct SplitMix64: RandomNumberGenerator {
+    private var state: UInt64
+    init(seed: UInt64) { state = seed }
+
+    mutating func next() -> UInt64 {
+        state &+= 0x9E37_79B9_7F4A_7C15
+        var value = state
+        value = (value ^ (value >> 30)) &* 0xBF58_476D_1CE4_E5B9
+        value = (value ^ (value >> 27)) &* 0x94D0_49BB_1331_11EB
+        return value ^ (value >> 31)
+    }
+}
