@@ -38,7 +38,7 @@ public struct Totals: Equatable, Sendable {
     }
 }
 
-public enum Metric: String, CaseIterable, Identifiable, Sendable {
+public enum Metric: String, CaseIterable, Identifiable, Codable, Sendable {
     case distance, duration, elevation, count
     public var id: String { rawValue }
 }

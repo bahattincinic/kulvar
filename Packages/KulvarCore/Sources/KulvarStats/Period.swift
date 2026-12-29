@@ -1,7 +1,7 @@
 import Foundation
 import KulvarModel
 
-public enum Granularity: String, CaseIterable, Identifiable, Sendable {
+public enum Granularity: String, CaseIterable, Identifiable, Codable, Sendable {
     case week, month, year
     public var id: String { rawValue }
 
