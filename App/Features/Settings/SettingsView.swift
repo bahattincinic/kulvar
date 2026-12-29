@@ -20,6 +20,9 @@ struct SettingsView: View {
                     .font(.caption)
                     .foregroundStyle(Theme.secondary)
             }
+            #if os(macOS)
+                BackupSection(backup: model.backup)
+            #endif
             Section("Garmin") {
                 if model.phase == .ready {
                     LabeledContent("Status") {
@@ -43,11 +46,59 @@ struct SettingsView: View {
                 }
             }
         } message: {
-            Text("The key and all activities on this device are deleted. Your Garmin account is not touched.")
+            Text("The key and all activities on this device are deleted. Your Garmin account and backup folder are not touched.")
         }
         .alert("Some data could not be deleted", isPresented: $disconnectFailed) {}
     }
 }
+
+#if os(macOS)
+    private struct BackupSection: View {
+        @Environment(AppModel.self) private var model
+        var backup: Backup
+        @State private var isChoosing = false
+        @State private var hasFailed = false
+
+        var body: some View {
+            Section("Backup") {
+                if backup.isOn {
+                    LabeledContent("Folder") {
+                        Text(backup.folder?.lastPathComponent ?? "–").lineLimit(1).truncationMode(.middle)
+                    }
+                    switch backup.status {
+                    case .waiting: Text("Files are copied with every sync.").foregroundStyle(Theme.secondary)
+                    case .done(let files): Text("\(files) activities in the folder").foregroundStyle(Theme.secondary)
+                    case .unreachable:
+                        Label(
+                            "The folder cannot be reached, so nothing is being backed up. Connect its disk or choose another.",
+                            systemImage: "exclamationmark.triangle.fill")
+                    }
+                    HStack {
+                        if let folder = backup.folder {
+                            Button("Show in Finder") { NSWorkspace.shared.open(folder) }
+                        }
+                        Button("Change…") { isChoosing = true }
+                        Button("Turn off") { backup.turnOff() }
+                    }
+                } else {
+                    Button("Choose a backup folder…") { isChoosing = true }.disabled(model.isDemo)
+                }
+                Text("Every original file is copied there under its date and name. Kulvar never deletes from this folder.")
+                    .font(.caption)
+                    .foregroundStyle(Theme.secondary)
+            }
+            .fileImporter(isPresented: $isChoosing, allowedContentTypes: [.folder]) { result in
+                do {
+                    try backup.choose(try result.get())
+                    Task { await model.backUp() }
+                } catch {
+                    hasFailed = true
+                }
+            }
+            .alert("This folder cannot be used", isPresented: $hasFailed) {}
+        }
+    }
+#endif
 
 private struct LanguageSection: View {
     @State private var language = AppLanguage.chosen

@@ -1,6 +1,7 @@
 import Foundation
 import KulvarGarmin
 import KulvarModel
+import KulvarStats
 import KulvarStorage
 import KulvarSync
 import Observation
@@ -22,6 +23,10 @@ final class AppModel {
     private(set) var syncStatus = SyncStatus.idle
     private(set) var lastSync: Date?
     private(set) var session: Session?
+
+    #if os(macOS)
+        let backup = Backup()
+    #endif
 
     private let keys: any KeyStore
     private let launch: LaunchOptions
@@ -74,6 +79,10 @@ final class AppModel {
         observation?.cancel()
         if !isDemo || launch.usesDemoServer { try keys.delete() }
         try await session?.erase()
+        #if os(macOS)
+            // The next account must not end up in the same folder.
+            if !isDemo { backup.turnOff() }
+        #endif
         session = nil
         activities = []
         lastSync = nil
@@ -121,6 +130,7 @@ final class AppModel {
                 await self?.update(.readingList(count: count))
             }
             lastSync = try await session.store.date(for: .lastSync)
+            await backUp()
             if FilePolicy.current == .all, !session.isDemo {
                 try await session.engine.downloadFiles { [weak self] done, total in
                     if total > 0 { await self?.update(.downloading(done: done, total: total)) }
@@ -130,6 +140,16 @@ final class AppModel {
         } catch {
             syncStatus = SyncFailure.isCancellation(error) ? .idle : .failed(SyncFailure(error))
         }
+        // Also after a stop or an error: what did arrive is worth keeping.
+        await backUp()
+    }
+
+    /// Copies new files to the backup folder. The demo has nothing worth keeping.
+    func backUp() async {
+        #if os(macOS)
+            guard let session, !session.isDemo, let activities = try? await session.store.activities() else { return }
+            await backup.run(activities, from: session.files)
+        #endif
     }
 
     private func update(_ status: SyncStatus) { syncStatus = status }
@@ -138,5 +158,15 @@ final class AppModel {
         guard let engine = session?.engine else { return nil }
         // Reading and decoding a file takes a moment, so it stays off the main actor.
         return try await Task.detached { try await engine.track(for: activity.id) }.value
+    }
+
+    /// The original FIT file, once it has been downloaded.
+    func file(for activity: Activity) -> Data? { session?.files.read(activity.id) }
+
+    /// The best power for each duration in the 90 days before an activity, in the same sport.
+    func powerBests(before activity: Activity) async -> [Int: Double] {
+        let end = activity.localStart.addingTimeInterval(-1)
+        let range = end.addingTimeInterval(-90 * 24 * 3600)...end
+        return (try? await session?.store.powerBests(activity.sport, durations: PowerCurve.durations, in: range)) ?? [:]
     }
 }
