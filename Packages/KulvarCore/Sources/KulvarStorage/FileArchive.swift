@@ -11,6 +11,7 @@ public struct FileArchive: Sendable {
 
     private func url(_ id: Int64) -> URL { folder.appending(path: "\(id).fit") }
 
+    public func contains(_ id: Int64) -> Bool { FileManager.default.fileExists(atPath: url(id).path) }
     public func read(_ id: Int64) -> Data? { try? Data(contentsOf: url(id)) }
     public func write(_ data: Data, for id: Int64) throws { try data.write(to: url(id), options: .atomic) }
 
