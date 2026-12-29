@@ -8,6 +8,7 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            LanguageSection()
             Section("Sync") {
                 Picker("Maps and charts", selection: $filePolicy) {
                     Text("Download all").tag(FilePolicy.all)
@@ -46,4 +47,44 @@ struct SettingsView: View {
         }
         .alert("Some data could not be deleted", isPresented: $disconnectFailed) {}
     }
+}
+
+private struct LanguageSection: View {
+    @State private var language = AppLanguage.chosen
+    @State private var hasChanged = false
+
+    var body: some View {
+        Section("Language") {
+            Picker("Language", selection: $language) {
+                Text("Same as the system").tag(AppLanguage.system)
+                Text(verbatim: "Türkçe").tag(AppLanguage.turkish)
+                Text(verbatim: "English").tag(AppLanguage.english)
+            }
+            .accessibilityIdentifier("language")
+            if hasChanged {
+                Text("The new language shows when Kulvar is opened again.")
+                    .font(.caption)
+                    .foregroundStyle(Theme.secondary)
+                    .accessibilityIdentifier("language-note")
+                #if os(macOS)
+                    Button("Reopen now", action: reopen)
+                #endif
+            }
+        }
+        .onChange(of: language) {
+            language.choose()
+            hasChanged = true
+        }
+    }
+
+    #if os(macOS)
+        private func reopen() {
+            let configuration = NSWorkspace.OpenConfiguration()
+            configuration.createsNewApplicationInstance = true
+            NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration) { _, error in
+                guard error == nil else { return }
+                Task { @MainActor in NSApp.terminate(nil) }
+            }
+        }
+    #endif
 }
