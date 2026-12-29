@@ -98,7 +98,8 @@ struct DemoAthlete: Sendable {
         let raw = (0...count).map { index -> Double in
             guard let route else { return 1 }
             let guess = activity.distance * Double(index) / Double(max(count, 1))
-            return 1 / (1 + max(-0.35, min(route.gradient(at: guess) * 7, 1.5)))
+            let push = 1 + 0.05 * sin(Double(index) / 17) + 0.03 * sin(Double(index) / 5.3)
+            return push / (1 + max(-0.45, min(route.gradient(at: guess) * 6, 1.5)))
         }
         let factor = raw.reduce(0, +)
         var distance = 0.0

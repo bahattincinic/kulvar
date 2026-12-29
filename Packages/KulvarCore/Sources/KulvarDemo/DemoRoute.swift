@@ -48,6 +48,7 @@ struct DemoRoute: Sendable {
     }
 
     func gradient(at distance: Double) -> Double {
-        (point(at: distance + 40).altitude - point(at: distance).altitude) / 40
+        // Over 300 m, because legs answer a hill, not a kerb.
+        (point(at: distance + 150).altitude - point(at: max(distance - 150, 0)).altitude) / 300
     }
 }
