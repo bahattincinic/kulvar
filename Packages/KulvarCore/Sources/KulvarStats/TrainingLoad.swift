@@ -88,15 +88,18 @@ public enum Fitness {
             let day = Int(activity.localStart.timeIntervalSince(start) / 86_400)
             if loads.indices.contains(day) { loads[day] += load.values[activity.id] ?? 0 }
         }
-        var (fitness, fatigue) = (0.0, 0.0)
-        return loads.enumerated().map { index, load in
-            let form = fitness - fatigue
-            fitness += (load - fitness) * (1 - exp(-1 / 42.0))
-            fatigue += (load - fatigue) * (1 - exp(-1 / 7.0))
-            return Day(
-                date: start.addingTimeInterval(Double(index) * 86_400), load: load, fitness: fitness, fatigue: fatigue,
-                form: form)
+        var day = Day(date: start.addingTimeInterval(-86_400), load: 0, fitness: 0, fatigue: 0, form: 0)
+        return loads.map { load in
+            day = next(day, load: load)
+            return day
         }
+    }
+
+    static func next(_ day: Day, load: Double) -> Day {
+        Day(
+            date: day.date.addingTimeInterval(86_400), load: load,
+            fitness: day.fitness + (load - day.fitness) * (1 - exp(-1 / 42.0)),
+            fatigue: day.fatigue + (load - day.fatigue) * (1 - exp(-1 / 7.0)), form: day.fitness - day.fatigue)
     }
 
     /// What form means depends on how much someone trains, so it is judged against their fitness.
