@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ W": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ W"
+          }
+        }
+      }
+    },
     "%@ ahead of %@": {
       "localizations": {
         "en": {
@@ -60,6 +70,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geçen hafta bugünkünden %@ fazla"
+          }
+        }
+      }
+    },
+    "%@ of best": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en iyinin %@ kadarı"
           }
         }
       }
@@ -133,6 +153,49 @@
         }
       }
     },
+    "%lld activities in the folder": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasörde %lld aktivite"
+          }
+        }
+      }
+    },
+    "%lld h": {
+      "comment": "Hours",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sa"
+          }
+        }
+      }
+    },
+    "%lld min": {
+      "comment": "Minutes",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dk"
+          }
+        }
+      }
+    },
+    "%lld s": {
+      "comment": "Seconds",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sn"
+          }
+        }
+      }
+    },
     "%lld strokes": {
       "localizations": {
         "tr": {
@@ -166,6 +229,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "2 sa+"
+          }
+        }
+      }
+    },
+    "90-day best": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 günün en iyisi"
           }
         }
       }
@@ -230,12 +303,32 @@
         }
       }
     },
+    "Backup": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek"
+          }
+        }
+      }
+    },
     "Base": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Taban"
+          }
+        }
+      }
+    },
+    "Best of the 90 days before": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki 90 günün en iyisi"
           }
         }
       }
@@ -280,12 +373,62 @@
         }
       }
     },
+    "Change…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değiştir…"
+          }
+        }
+      }
+    },
+    "Check for Updates…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncellemeleri Denetle…"
+          }
+        }
+      }
+    },
+    "Check for new versions automatically": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni sürümleri otomatik denetle"
+          }
+        }
+      }
+    },
+    "Check now": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi denetle"
+          }
+        }
+      }
+    },
     "Checking the key": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Anahtar kontrol ediliyor"
+          }
+        }
+      }
+    },
+    "Choose a backup folder…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek klasörü seç…"
           }
         }
       }
@@ -486,12 +629,62 @@
         }
       }
     },
+    "Drift is how much less power each heartbeat gave in the second half. Under 5% is a steady effort.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayma, ikinci yarıda her kalp atışının ne kadar daha az güç ürettiğidir. %5'in altı dengeli bir efordur."
+          }
+        }
+      }
+    },
+    "Drift is how much less speed each heartbeat gave in the second half. Under 5% is a steady effort.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayma, ikinci yarıda her kalp atışının ne kadar daha az hız ürettiğidir. %5'in altı dengeli bir efordur."
+          }
+        }
+      }
+    },
+    "Duration": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süre"
+          }
+        }
+      }
+    },
     "Elevation": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yükselti"
+          }
+        }
+      }
+    },
+    "Every original file is copied there under its date and name. Kulvar never deletes from this folder.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her orijinal dosya tarihi ve adıyla oraya kopyalanır. Kulvar bu klasörden hiçbir şey silmez."
+          }
+        }
+      }
+    },
+    "Export": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışa aktar"
           }
         }
       }
@@ -506,12 +699,42 @@
         }
       }
     },
+    "Files are copied with every sync.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyalar her senkronizasyonda kopyalanır."
+          }
+        }
+      }
+    },
     "First period": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Birinci dönem"
+          }
+        }
+      }
+    },
+    "Folder": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasör"
+          }
+        }
+      }
+    },
+    "GPX for other apps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer uygulamalar için GPX"
           }
         }
       }
@@ -576,6 +799,16 @@
         }
       }
     },
+    "Heart rate drift": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nabız kayması"
+          }
+        }
+      }
+    },
     "Heart rate zones": {
       "localizations": {
         "tr": {
@@ -612,6 +845,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tur"
+          }
+        }
+      }
+    },
+    "Lap %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tur %lld"
           }
         }
       }
@@ -756,6 +999,16 @@
         }
       }
     },
+    "Next lap": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki tur"
+          }
+        }
+      }
+    },
     "No activities yet": {
       "localizations": {
         "tr": {
@@ -826,6 +1079,16 @@
         }
       }
     },
+    "Original FIT file": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orijinal FIT dosyası"
+          }
+        }
+      }
+    },
     "Other": {
       "localizations": {
         "tr": {
@@ -892,6 +1155,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Güç"
+          }
+        }
+      }
+    },
+    "Power curve": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güç eğrisi"
+          }
+        }
+      }
+    },
+    "Power zones": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güç bölgeleri"
+          }
+        }
+      }
+    },
+    "Previous lap": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki tur"
           }
         }
       }
@@ -1016,6 +1309,16 @@
         }
       }
     },
+    "Series": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seri"
+          }
+        }
+      }
+    },
     "Sessions": {
       "localizations": {
         "tr": {
@@ -1032,6 +1335,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ayarlar"
+          }
+        }
+      }
+    },
+    "Show everything": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümünü göster"
+          }
+        }
+      }
+    },
+    "Show in Finder": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder'da göster"
           }
         }
       }
@@ -1146,12 +1469,32 @@
         }
       }
     },
-    "The key and all activities on this device are deleted. Your Garmin account is not touched.": {
+    "The file could not be saved": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anahtar ve bu cihazdaki tüm aktiviteler silinir. Garmin hesabına dokunulmaz."
+            "value": "Dosya kaydedilemedi"
+          }
+        }
+      }
+    },
+    "The folder cannot be reached, so nothing is being backed up. Connect its disk or choose another.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasöre ulaşılamıyor, bu yüzden yedek alınmıyor. Diski bağla veya başka bir klasör seç."
+          }
+        }
+      }
+    },
+    "The key and all activities on this device are deleted. Your Garmin account and backup folder are not touched.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anahtar ve bu cihazdaki tüm aktiviteler silinir. Garmin hesabına ve yedek klasörüne dokunulmaz."
           }
         }
       }
@@ -1186,12 +1529,32 @@
         }
       }
     },
+    "This activity": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu aktivite"
+          }
+        }
+      }
+    },
     "This activity has no recorded file, so there is no map or chart.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bu aktivitenin kayıt dosyası yok, bu yüzden harita ve grafik gösterilemiyor."
+          }
+        }
+      }
+    },
+    "This folder cannot be used": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu klasör kullanılamıyor"
           }
         }
       }
@@ -1266,12 +1629,32 @@
         }
       }
     },
+    "Turn off": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
+        }
+      }
+    },
     "Typical %@": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Tipik %@"
+          }
+        }
+      }
+    },
+    "Updates": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncellemeler"
           }
         }
       }
@@ -1292,6 +1675,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Değer"
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm"
           }
         }
       }
