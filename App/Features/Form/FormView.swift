@@ -39,7 +39,7 @@ struct FormView: View {
                 }
                 let days = Array(result.days.suffix(range.rawValue))
                 Card {
-                    Headline(figure: Format.signed(today.form), sentence: sentence(today))
+                    Headline(figure: Format.signed(today.form), sentence: Fitness.state(today).sentence)
                     tiles(result.days, today)
                     LoadChart(days: thinned(days))
                 }
@@ -66,16 +66,6 @@ struct FormView: View {
             StatTile(title: "Fitness", value: Format.whole(today.fitness))
             StatTile(title: "Fatigue", value: Format.whole(today.fatigue))
             StatTile(title: "Last 7 days", value: Format.signed(today.fitness - weekAgo.fitness))
-        }
-    }
-
-    private func sentence(_ day: Fitness.Day) -> String {
-        switch Fitness.state(day) {
-        case .overreaching: String(localized: "Far more load than you are used to. Rest is what turns it into fitness.")
-        case .building: String(localized: "Tired in a useful way. This is where fitness is built.")
-        case .steady: String(localized: "In balance. You are keeping what you have.")
-        case .fresh: String(localized: "Rested and ready for a hard day or a race.")
-        case .detraining: String(localized: "Very rested. Fitness fades if this goes on.")
         }
     }
 

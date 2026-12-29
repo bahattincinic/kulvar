@@ -53,16 +53,3 @@ struct YearCard: View {
         .accessibilityRegion("year-card")
     }
 }
-
-/// Says in words how one period stands against another.
-enum Compared {
-    static func sentence(_ comparison: TrainingStats.Comparison, metric: Metric, with other: Period) -> String {
-        let difference = comparison.current[metric] - comparison.previous[metric]
-        let amount = metric.format(abs(difference))
-        guard comparison.previous[metric] > 0 else { return String(localized: "Nothing to compare with in \(other.shortTitle)") }
-        if amount == metric.format(0) { return String(localized: "Level with \(other.shortTitle)") }
-        return difference > 0
-            ? String(localized: "\(amount) ahead of \(other.shortTitle)")
-            : String(localized: "\(amount) behind \(other.shortTitle)")
-    }
-}

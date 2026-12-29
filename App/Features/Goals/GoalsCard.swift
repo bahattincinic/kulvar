@@ -46,7 +46,7 @@ private struct GoalLane: View {
         let color = goal.sport.map(Theme.color) ?? Theme.accent
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
-                Text(title).font(.subheadline).foregroundStyle(Theme.secondary)
+                Text(goal.title(in: progress.period)).font(.subheadline).foregroundStyle(Theme.secondary)
                 Spacer()
                 Text(Format.portion(progress.share)).font(.subheadline.weight(.semibold)).monospacedDigit()
             }
@@ -71,23 +71,10 @@ private struct GoalLane: View {
                 .frame(height: 20)
             }
             .frame(height: 20)
-            Text(sentence).font(.subheadline)
+            Text(goal.sentence(progress)).font(.subheadline)
         }
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
-    }
-
-    private var title: String {
-        [String(localized: goal.sport?.title ?? "All sports"), progress.period.title].joined(separator: " · ")
-    }
-
-    private var sentence: String {
-        if progress.isReached { return String(localized: "Reached") }
-        let amount = goal.metric.format(abs(progress.lead))
-        if amount == goal.metric.format(0) { return String(localized: "Right on pace") }
-        return progress.lead > 0
-            ? String(localized: "\(amount) ahead of an even pace")
-            : String(localized: "\(amount) behind an even pace")
     }
 }
 

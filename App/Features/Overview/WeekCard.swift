@@ -4,44 +4,24 @@ import SwiftUI
 
 /// This week against the same days of last week: a headline, then every sport in its own lane.
 struct WeekCard: View {
-    private let week: Period
-    private let comparison: TrainingStats.Comparison
-    private let lanes: [Lane]
+    private let summary: WeekSummary
 
-    struct Lane: Identifiable {
-        var sport: Sport
-        var comparison: TrainingStats.Comparison
-        var id: Sport { sport }
-    }
-
-    init(activities: [Activity], now: Date) {
-        let week = Period(.week, containing: now)
-        let last = week.shifted(by: -1)
-        let recent = activities.filter { $0.localStart >= last.start }
-        self.week = week
-        comparison = TrainingStats.compare(recent, week, with: last, now: now)
-        lanes = Sport.allCases.compactMap { sport in
-            let comparison = TrainingStats.compare(
-                recent.filter { $0.sport == sport }, week, with: last, now: now)
-            return comparison.current.count + comparison.previous.count > 0
-                ? Lane(sport: sport, comparison: comparison) : nil
-        }
-    }
+    init(activities: [Activity], now: Date) { summary = WeekSummary(activities: activities, now: now) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
             HStack(alignment: .firstTextBaseline) {
                 Text("This week").font(.headline).accessibilityAddTraits(.isHeader)
                 Spacer()
-                Text(week.title).font(.subheadline).foregroundStyle(Theme.secondary)
+                Text(summary.week.title).font(.subheadline).foregroundStyle(Theme.secondary)
             }
-            Headline(figure: Format.hours(comparison.current.duration), sentence: sentence, size: 60)
-            LaneTrack(lanes: lanes)
+            Headline(figure: Format.hours(summary.comparison.current.duration), sentence: summary.sentence, size: 60)
+            LaneTrack(lanes: summary.lanes)
             HStack(alignment: .top, spacing: 16) {
                 ForEach([Metric.distance, .elevation, .count]) { metric in
                     StatTile(
-                        title: metric.title, value: metric.format(comparison.current[metric]),
-                        change: comparison.change(metric))
+                        title: metric.title, value: metric.format(summary.comparison.current[metric]),
+                        change: summary.comparison.change(metric))
                 }
             }
         }
@@ -49,7 +29,7 @@ struct WeekCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
             // Lit by the sport that led the week.
-            let light = leader.map(Theme.color) ?? Theme.accent
+            let light = summary.leader.map(Theme.color) ?? Theme.accent
             Theme.card.overlay(
                 RadialGradient(
                     colors: [light.opacity(0.34), light.opacity(0.08), .clear], center: .topTrailing,
@@ -58,26 +38,11 @@ struct WeekCard: View {
         .clipShape(.rect(cornerRadius: Theme.corner))
         .accessibilityRegion("week-card")
     }
-
-    private var leader: Sport? {
-        lanes.max { $0.comparison.current.duration < $1.comparison.current.duration }?.sport
-    }
-
-    private var sentence: String {
-        guard let change = comparison.change(.duration) else {
-            return String(localized: "Nothing by this day last week, so everything counts.")
-        }
-        switch change {
-        case 0.05...: return String(localized: "\(Format.share(change)) more than by this day last week")
-        case ...(-0.05): return String(localized: "\(Format.share(change)) less than by this day last week")
-        default: return String(localized: "Right where you were by this day last week")
-        }
-    }
 }
 
 /// The sports as lanes of one track, each running as far as its time this week.
 private struct LaneTrack: View {
-    var lanes: [WeekCard.Lane]
+    var lanes: [WeekSummary.Lane]
 
     var body: some View {
         let longest = lanes.map { max($0.comparison.current.duration, $0.comparison.previous.duration) }.max() ?? 1
@@ -113,7 +78,7 @@ private struct LaneTrack: View {
 }
 
 private struct LaneRow: View {
-    var lane: WeekCard.Lane
+    var lane: WeekSummary.Lane
     var scale: Double
 
     var body: some View {
