@@ -1,0 +1,33 @@
+[[Download · Kulvar|İndir · Kulvar]]
+---
+[[Install Kulvar on your Mac or iPhone and connect it to Garmin.|Kulvar'ı Mac'ine veya iPhone'una kur ve Garmin'e bağla.]]
+---
+  <div class="intro">
+    <h1>[[Kulvar for Mac|Mac için Kulvar]]</h1>
+    <p>[[Free. For macOS 15 or later, on Apple silicon and Intel.|Ücretsiz. macOS 15 ve üstü; Apple silicon ve Intel.]]</p>
+    <p class="actions"><a class="button" href="https://github.com/bahattincinic/kulvar/releases/latest/download/Kulvar.dmg">[[Download the DMG|DMG'yi indir]]</a><a class="quiet" href="https://github.com/bahattincinic/kulvar/releases">[[All versions|Tüm sürümler]]</a></p>
+  </div>
+---
+<section class="steps">
+  <h2>[[Three steps|Üç adım]]</h2>
+  <ol>
+    <li><h3>[[Drag it to Applications|Uygulamalar'a sürükle]]</h3><p>[[Open the DMG and drop Kulvar on the folder next to it.|DMG'yi aç, Kulvar'ı yanındaki klasöre bırak.]]</p></li>
+    <li><h3>[[Allow it once|Bir kez izin ver]]</h3><p>[[Apple has not checked this app, because that takes a paid developer account. macOS will say so and refuse to open it. Go to System Settings, Privacy &amp; Security, and choose Open Anyway.|Apple bu uygulamayı denetlemedi, çünkü bunun için ücretli geliştirici hesabı gerekiyor. macOS bunu söyleyip açmayı reddeder. Sistem Ayarları'nda Gizlilik ve Güvenlik'e gir, Yine de Aç'ı seç.]]</p></li>
+    <li><h3>[[Paste your Garmin key|Garmin anahtarını yapıştır]]</h3><p>[[<a href="https://connect.garmin.com/app/settings/personalApiToken">Create a key</a> in Garmin Connect. It is yours alone and lasts up to a year. Without one, look around with demo data.|Garmin Connect'te <a href="https://connect.garmin.com/app/settings/personalApiToken">bir anahtar oluştur</a>. Yalnızca sana aittir ve en fazla bir yıl geçerlidir. Anahtarın yoksa demo veriyle gez.]]</p></li>
+  </ol>
+</section>
+<section class="split top">
+  <div><h2>[[Updates|Güncellemeler]]</h2>
+    <p>[[Kulvar finds new versions by itself and asks before installing them. Each one is checked against Kulvar's own signing key first. You can turn this off in Settings.|Kulvar yeni sürümleri kendi bulur ve kurmadan önce sorar. Her sürümün imzası önce Kulvar'ın kendi anahtarıyla doğrulanır. Ayarlar'dan kapatabilirsin.]]</p></div>
+  <div><h2>iPhone</h2>
+    <p>[[For iOS 18 or later. Kulvar is not in the App Store, so you install it with Xcode from the source below. With a free Apple account it has to be installed again every 7 days.|iOS 18 ve üstü için. Kulvar App Store'da değil; aşağıdaki kaynak koddan Xcode ile kurulur. Ücretsiz Apple hesabıyla 7 günde bir yeniden kurulması gerekir.]]</p></div>
+</section>
+<section class="split top" id="source">
+  <div><h2>[[From source|Kaynak koddan]]</h2>
+    <p>[[You need a recent Xcode and Homebrew. The <a href="https://github.com/bahattincinic/kulvar#readme">README</a> covers signing for your iPhone.|Güncel bir Xcode ve Homebrew gerekir. iPhone için imzalamayı <a href="https://github.com/bahattincinic/kulvar/blob/main/README.tr.md">README</a> anlatır.]]</p></div>
+  <pre><code>git clone https://github.com/bahattincinic/kulvar.git
+cd kulvar
+brew install xcodegen
+xcodegen generate
+open Kulvar.xcodeproj</code></pre>
+</section>

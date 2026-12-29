@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download · Kulvar</title>
+<meta name="description" content="Install Kulvar on your Mac or iPhone and connect it to Garmin.">
+<meta property="og:title" content="Download · Kulvar">
+<meta property="og:description" content="Install Kulvar on your Mac or iPhone and connect it to Garmin.">
+<meta property="og:image" content="https://bahattincinic.github.io/kulvar/images/overview-mac-en.webp">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="images/icon.png">
+<link rel="alternate" hreflang="tr" href="tr/download.html">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="download">
+<header>
+  <nav>
+    <a class="brand" href="./"><img src="images/icon.png" alt="" width="36" height="36">Kulvar</a>
+    <span class="pages"><a href="features.html">Features</a><a href="download.html" aria-current=page>Download</a><a href="data.html">Your data</a></span>
+    <span class="aside"><a href="tr/download.html" lang="tr">Türkçe</a><a href="https://github.com/bahattincinic/kulvar">GitHub</a></span>
+  </nav>
+  <div class="intro">
+    <h1>Kulvar for Mac</h1>
+    <p>Free. For macOS 15 or later, on Apple silicon and Intel.</p>
+    <p class="actions"><a class="button" href="https://github.com/bahattincinic/kulvar/releases/latest/download/Kulvar.dmg">Download the DMG</a><a class="quiet" href="https://github.com/bahattincinic/kulvar/releases">All versions</a></p>
+  </div>
+</header>
+<main>
+<section class="steps">
+  <h2>Three steps</h2>
+  <ol>
+    <li><h3>Drag it to Applications</h3><p>Open the DMG and drop Kulvar on the folder next to it.</p></li>
+    <li><h3>Allow it once</h3><p>Apple has not checked this app, because that takes a paid developer account. macOS will say so and refuse to open it. Go to System Settings, Privacy &amp; Security, and choose Open Anyway.</p></li>
+    <li><h3>Paste your Garmin key</h3><p><a href="https://connect.garmin.com/app/settings/personalApiToken">Create a key</a> in Garmin Connect. It is yours alone and lasts up to a year. Without one, look around with demo data.</p></li>
+  </ol>
+</section>
+<section class="split top">
+  <div><h2>Updates</h2>
+    <p>Kulvar finds new versions by itself and asks before installing them. Each one is checked against Kulvar's own signing key first. You can turn this off in Settings.</p></div>
+  <div><h2>iPhone</h2>
+    <p>For iOS 18 or later. Kulvar is not in the App Store, so you install it with Xcode from the source below. With a free Apple account it has to be installed again every 7 days.</p></div>
+</section>
+<section class="split top" id="source">
+  <div><h2>From source</h2>
+    <p>You need a recent Xcode and Homebrew. The <a href="https://github.com/bahattincinic/kulvar#readme">README</a> covers signing for your iPhone.</p></div>
+  <pre><code>git clone https://github.com/bahattincinic/kulvar.git
+cd kulvar
+brew install xcodegen
+xcodegen generate
+open Kulvar.xcodeproj</code></pre>
+</section>
+
+</main>
+<footer>
+  <p>Kulvar is not affiliated with Garmin. Screenshots show demo data.</p>
+  <p>© OpenStreetMap contributors (demo routes) · <a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a></p>
+</footer>
+</body>
+</html>

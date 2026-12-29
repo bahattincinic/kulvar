@@ -13,60 +13,44 @@
 <link rel="alternate" hreflang="tr" href="tr/">
 <link rel="stylesheet" href="site.css">
 </head>
-<body>
-<header class="hero">
+<body class="index">
+<header>
   <nav>
     <a class="brand" href="./"><img src="images/icon.png" alt="" width="36" height="36">Kulvar</a>
-    <span><a href="tr/" lang="tr">Türkçe</a><a href="https://github.com/bahattincinic/kulvar">GitHub</a></span>
+    <span class="pages"><a href="features.html">Features</a><a href="download.html">Download</a><a href="data.html">Your data</a></span>
+    <span class="aside"><a href="tr/" lang="tr">Türkçe</a><a href="https://github.com/bahattincinic/kulvar">GitHub</a></span>
   </nav>
   <div class="intro">
     <h1>Your training, lane by lane</h1>
     <p>Kulvar brings every run, ride and swim from Garmin to your Mac and iPhone, and shows what they add up to. Free and open source.</p>
-    <p class="actions"><a class="button" href="https://github.com/bahattincinic/kulvar/releases/latest">Download for Mac</a><a class="quiet" href="https://github.com/bahattincinic/kulvar">Read the source</a></p>
+    <p class="actions"><a class="button" href="download.html">Download</a><a class="quiet" href="features.html">See what it does</a></p>
   </div>
   <div class="stage">
     <div class="lanes" aria-hidden="true"><i></i><i></i><i></i></div>
-    <img class="mac" src="images/overview-mac-en.webp" alt="The Mac overview: this week by sport, the year so far and a two-week calendar" width="2000" height="1478">
+    <img class="mac" src="images/overview-mac-en.webp" alt="The Mac overview: this week by sport, the year so far, goals and a two-week calendar" width="2000" height="1284">
     <img class="phone" src="images/activity-en.webp" alt="A mountain ride on the iPhone, its route coloured by gradient" width="780" height="1696">
   </div>
 </header>
 <main>
-  <section class="split">
-    <div><h2>See the climb where it happened</h2><p>The route and its elevation share one set of colours: blue going down, red where it hurts.</p>
-      <ul><li>Slide along a chart and the spot moves on the map</li><li>Pace, heart rate, power, laps and zones</li><li>Every pool length, with its strokes</li></ul></div>
-    <div class="pair"><img src="images/activity-en.webp" alt="A mountain ride on the iPhone, its route coloured by gradient" width="780" height="1696" loading="lazy"><img src="images/charts-en.webp" alt="Elevation, speed, heart rate and power of the same ride" width="780" height="1696" loading="lazy"></div>
-  </section>
-  <section class="wide">
-    <div class="text"><h2>Weeks you can read at a glance</h2><p>Every session in its place, with the week&#x27;s totals beside it. Scroll back to the first activity you ever recorded.</p></div>
-    <img src="images/activities-mac-en.webp" alt="The training calendar on the Mac" width="2000" height="1478" loading="lazy">
-  </section>
-  <section class="two">
-    <div><h2>How much, really</h2><p>Distance, time, climb and sessions per week, month or year, for one sport or all of them.</p><img src="images/volume-mac-en.webp" alt="Weekly training time by sport" width="2000" height="1478" loading="lazy"></div>
-    <div><h2>You against last year</h2><p>Any two weeks, months or years. If one is still running, both are cut to the same number of days.</p><img src="images/compare-mac-en.webp" alt="Distance this year against last year" width="2000" height="1478" loading="lazy"></div>
-  </section>
-  <section class="split">
-    <div><h2>Look inside the effort</h2><p>Your best power for every duration, next to the 90 days before.</p>
-      <ul><li>Pick a lap and it lights up on the charts and the map</li><li>Time in heart rate and power zones</li><li>Heart rate drift on long, steady days</li></ul></div>
-    <div class="pair"><img src="images/power-en.webp" alt="The power curve of a ride against the best of the 90 days before" width="780" height="1696" loading="lazy"><img src="images/lap-en.webp" alt="One lap marked on every chart" width="780" height="1696" loading="lazy"></div>
-  </section>
-  <section class="own">
-    <h2>Your data stays with you</h2>
-    <dl>
-      <div><dt>No Kulvar account</dt><dd>The app talks to Garmin with your own key. There is no server in between.</dd></div>
-      <div><dt>On your device</dt><dd>Activities live in a SQLite file you can open yourself. On the Mac, every original file can also be copied to a backup folder you choose.</dd></div>
-      <div><dt>Key in the Keychain</dt><dd>It is sent only to Garmin. Maps come from Apple, which sees the area shown.</dd></div>
-    </dl>
-  </section>
-  <section class="start" id="start">
-    <div><h2>Run it today</h2><p>Open the DMG and drag Kulvar to Applications. It needs macOS 15. The app is not notarized by Apple, so macOS blocks it the first time: open System Settings, then Privacy &amp; Security, and choose Open Anyway.</p><p><a href="https://github.com/bahattincinic/kulvar/releases/latest">Download for Mac</a></p><p>After that, Kulvar finds new versions by itself and asks before installing them.</p></div>
-    <div><h3>iPhone, or from source</h3><p>The iPhone app needs iOS 18 and is installed with Xcode. With a free Apple account it has to be installed again every 7 days.</p><pre><code>git clone https://github.com/bahattincinic/kulvar.git
-cd kulvar
-brew install xcodegen
-xcodegen generate
-open Kulvar.xcodeproj</code></pre>
-    <p>No key yet? The app opens with demo data too. <a href="https://connect.garmin.com/app/settings/personalApiToken">Create a Garmin key</a></p></div>
-  </section>
+<section class="questions">
+  <a href="features.html#week"><h2>How is this week going?</h2><p>Against the same days of last week, sport by sport.</p></a>
+  <a href="features.html#form"><h2>Push today, or rest?</h2><p>Fitness, fatigue and form, with a plain sentence for today.</p></a>
+  <a href="features.html#compare"><h2>Am I ahead of last year?</h2><p>Any two weeks, months or years, cut to the same number of days.</p></a>
+  <a href="features.html#activity"><h2>Where did that climb hurt?</h2><p>The route and every chart move together.</p></a>
+</section>
+<section class="wide">
+  <img class="mac" src="images/form-mac-en.webp" alt="Fitness, fatigue and form over six months" width="2000" height="1284">
+</section>
+<section class="band">
+  <div><h2>Your data stays with you</h2>
+  <p>No Kulvar account and no Kulvar server. The app talks to Garmin with your own key and keeps everything on your device.</p>
+  <p><a href="data.html">What is kept where</a></p></div>
+</section>
+
 </main>
-<footer><p>Kulvar is not affiliated with Garmin. Screenshots show demo data.</p><p>© OpenStreetMap contributors (demo routes) · <a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a></p></footer>
+<footer>
+  <p>Kulvar is not affiliated with Garmin. Screenshots show demo data.</p>
+  <p>© OpenStreetMap contributors (demo routes) · <a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a></p>
+</footer>
 </body>
 </html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İndir · Kulvar</title>
+<meta name="description" content="Kulvar'ı Mac'ine veya iPhone'una kur ve Garmin'e bağla.">
+<meta property="og:title" content="İndir · Kulvar">
+<meta property="og:description" content="Kulvar'ı Mac'ine veya iPhone'una kur ve Garmin'e bağla.">
+<meta property="og:image" content="https://bahattincinic.github.io/kulvar/images/overview-mac-tr.webp">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../images/icon.png">
+<link rel="alternate" hreflang="en" href="../download.html">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="download">
+<header>
+  <nav>
+    <a class="brand" href="./"><img src="../images/icon.png" alt="" width="36" height="36">Kulvar</a>
+    <span class="pages"><a href="features.html">Özellikler</a><a href="download.html" aria-current=page>İndir</a><a href="data.html">Verilerin</a></span>
+    <span class="aside"><a href="../download.html" lang="en">English</a><a href="https://github.com/bahattincinic/kulvar">GitHub</a></span>
+  </nav>
+  <div class="intro">
+    <h1>Mac için Kulvar</h1>
+    <p>Ücretsiz. macOS 15 ve üstü; Apple silicon ve Intel.</p>
+    <p class="actions"><a class="button" href="https://github.com/bahattincinic/kulvar/releases/latest/download/Kulvar.dmg">DMG'yi indir</a><a class="quiet" href="https://github.com/bahattincinic/kulvar/releases">Tüm sürümler</a></p>
+  </div>
+</header>
+<main>
+<section class="steps">
+  <h2>Üç adım</h2>
+  <ol>
+    <li><h3>Uygulamalar'a sürükle</h3><p>DMG'yi aç, Kulvar'ı yanındaki klasöre bırak.</p></li>
+    <li><h3>Bir kez izin ver</h3><p>Apple bu uygulamayı denetlemedi, çünkü bunun için ücretli geliştirici hesabı gerekiyor. macOS bunu söyleyip açmayı reddeder. Sistem Ayarları'nda Gizlilik ve Güvenlik'e gir, Yine de Aç'ı seç.</p></li>
+    <li><h3>Garmin anahtarını yapıştır</h3><p>Garmin Connect'te <a href="https://connect.garmin.com/app/settings/personalApiToken">bir anahtar oluştur</a>. Yalnızca sana aittir ve en fazla bir yıl geçerlidir. Anahtarın yoksa demo veriyle gez.</p></li>
+  </ol>
+</section>
+<section class="split top">
+  <div><h2>Güncellemeler</h2>
+    <p>Kulvar yeni sürümleri kendi bulur ve kurmadan önce sorar. Her sürümün imzası önce Kulvar'ın kendi anahtarıyla doğrulanır. Ayarlar'dan kapatabilirsin.</p></div>
+  <div><h2>iPhone</h2>
+    <p>iOS 18 ve üstü için. Kulvar App Store'da değil; aşağıdaki kaynak koddan Xcode ile kurulur. Ücretsiz Apple hesabıyla 7 günde bir yeniden kurulması gerekir.</p></div>
+</section>
+<section class="split top" id="source">
+  <div><h2>Kaynak koddan</h2>
+    <p>Güncel bir Xcode ve Homebrew gerekir. iPhone için imzalamayı <a href="https://github.com/bahattincinic/kulvar/blob/main/README.tr.md">README</a> anlatır.</p></div>
+  <pre><code>git clone https://github.com/bahattincinic/kulvar.git
+cd kulvar
+brew install xcodegen
+xcodegen generate
+open Kulvar.xcodeproj</code></pre>
+</section>
+
+</main>
+<footer>
+  <p>Kulvar'ın Garmin ile bir bağı yoktur. Ekran görüntüleri demo veridir.</p>
+  <p>© OpenStreetMap contributors (demo routes) · <a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a></p>
+</footer>
+</body>
+</html>

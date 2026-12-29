@@ -56,14 +56,27 @@ week above last week; **Activities → Calendar** goes back to the beginning.
 Distance, time, climb and sessions per week, month or year, for all sports or one of them.
 
 <p align="center">
-  <img alt="Weekly training time by sport" src="docs/images/volume-en.webp" width="260">
-  <img alt="Activities as a training calendar" src="docs/images/calendar-en.webp" width="260">
+  <img alt="Weekly training time by sport" src="docs/images/volume-en.webp" width="200">
+  <img alt="Activities as a training calendar" src="docs/images/calendar-en.webp" width="200">
+  <img alt="Fitness, fatigue and form" src="docs/images/form-en.webp" width="200">
+  <img alt="Personal records" src="docs/images/records-en.webp" width="200">
 </p>
 
 ### This year against any other
 
 Put any two weeks, months or years next to each other. If one is still running, both are cut to the same number
 of days.
+
+### Form
+
+Fitness is your training load averaged over six weeks, fatigue over one. Form is the gap between them, with a sentence on
+what it means today. Garmin sends a load only for newer activities; the rest is estimated from heart rate zones or time, on
+the scale of your own data, and the page says how many.
+
+### Records and goals
+
+The best time over each distance, the best power for each duration, the longest and the hilliest, next to this year and last
+year. Goals for the week, month or year sit on the overview, with a mark where an even pace would be.
 
 ### Inside an activity
 
@@ -82,13 +95,13 @@ On the Mac, choose a folder in **Settings → Backup**, in iCloud Drive if you l
 ### Sync that picks up where it stopped
 
 The first sync reads your whole history; later ones take seconds. Edits and deletions from the last 30 days are
-noticed too.
+noticed too. While Kulvar is open it also syncs every hour.
 
 ---
 
 ## Install on a Mac
 
-Download the DMG from the [latest release](https://github.com/bahattincinic/kulvar/releases/latest) and drag Kulvar to
+[Download the DMG](https://github.com/bahattincinic/kulvar/releases/latest/download/Kulvar.dmg) and drag Kulvar to
 Applications. macOS 15 or later.
 
 Kulvar is not notarized, because that takes a paid Apple account. macOS therefore blocks it the first time: open **System
@@ -141,7 +154,7 @@ Packages/KulvarCore/   everything without an interface, one module per job
 App/                   SwiftUI for Mac and iPhone
 UITests/               end-to-end tests and README screenshots
 Config/                signing and build settings
-Scripts/               icon, screenshots, website, translation check
+Scripts/               icon, screenshots, website, release, translation check
 docs/                  website (built by Scripts/build-site.py) and architecture
 ```
 

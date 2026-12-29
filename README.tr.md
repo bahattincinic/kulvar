@@ -28,19 +28,23 @@ Kulvar'ın sunucusu da hesabı da yok. Uygulama Garmin'le senin anahtarınla kon
 - **Takvim:** Haftalar satır, günler sütun, haftanın toplamı yanında. Özet'te bu hafta ve geçen hafta, **Aktiviteler → Takvim**'de tüm geçmiş.
 - **Hacim:** Haftalık, aylık, yıllık mesafe, süre, tırmanış ve antrenman sayısı.
 - **Karşılaştırma:** İstediğin iki hafta, ay veya yıl yan yana. Biri henüz bitmediyse ikisi de aynı gün sayısında kesilir.
+- **Form:** Kondisyon altı haftalık, yorgunluk bir haftalık antrenman yükü ortalaması. Form ikisinin farkı, yanında bugün ne anlama geldiğini söyleyen bir cümleyle. Garmin'in yük göndermediği eski aktiviteler nabız bölgelerinden veya süreden tahmin edilir; kaç tane olduğu ekranda yazar.
+- **Rekorlar ve hedefler:** Her mesafede en iyi süre, her sürede en iyi güç, en uzun ve en çok tırmanışlı antrenmanlar; bu yıl ve geçen yılla yan yana. Hafta, ay veya yıl hedefleri özet ekranında, tempo işaretiyle.
 - **Aktivite:** Rota ve yükselti aynı eğim renklerini kullanır. Grafikte gezindikçe haritadaki nokta da ilerler. Bir tur seçince bütün grafiklerde ve haritada öne çıkar.
 - **Efor analizi:** Önceki 90 günle karşılaştırmalı güç eğrisi, nabız ve güç bölgeleri, 40 dakikadan uzun antrenmanlarda nabız kayması. Yüzmede her havuz boyu.
 - **Dışa aktarma ve yedek:** Her aktivite GPX veya orijinal FIT olarak kaydedilir. Mac'te **Ayarlar → Yedek**'ten bir klasör seçersen (iCloud Drive da olur) her orijinal dosya oraya kopyalanır; Kulvar oradan hiçbir şey silmez.
-- **Senkronizasyon:** İlki tüm geçmişi alır, sonrakiler saniyeler sürer. Yarıda kalırsa kaldığı yerden devam eder.
+- **Senkronizasyon:** İlki tüm geçmişi alır, sonrakiler saniyeler sürer. Yarıda kalırsa kaldığı yerden devam eder. Kulvar açıkken saatte bir kendiliğinden de çalışır.
 
 <p align="center">
-  <img alt="Spora göre haftalık antrenman süresi" src="docs/images/volume-tr.webp" width="260">
-  <img alt="Takvim görünümünde aktiviteler" src="docs/images/calendar-tr.webp" width="260">
+  <img alt="Spora göre haftalık antrenman süresi" src="docs/images/volume-tr.webp" width="200">
+  <img alt="Takvim görünümünde aktiviteler" src="docs/images/calendar-tr.webp" width="200">
+  <img alt="Kondisyon, yorgunluk ve form" src="docs/images/form-tr.webp" width="200">
+  <img alt="Kişisel rekorlar" src="docs/images/records-tr.webp" width="200">
 </p>
 
 ## Mac'e kur
 
-[Son sürümden](https://github.com/bahattincinic/kulvar/releases/latest) DMG'yi indir, Kulvar'ı Uygulamalar'a sürükle. macOS 15 veya
+[DMG'yi indir](https://github.com/bahattincinic/kulvar/releases/latest/download/Kulvar.dmg), Kulvar'ı Uygulamalar'a sürükle. macOS 15 veya
 üstü gerekir.
 
 Apple onayı ücretli hesap istediği için Kulvar onaylı değil, bu yüzden macOS ilk açılışta engeller: **Sistem Ayarları → Gizlilik ve

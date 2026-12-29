@@ -36,6 +36,10 @@ In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, an
 
 **The power curve has two sources.** An activity's own curve comes from its file. The 90 days before it come from the bests Garmin sends with the list, so no other file has to be read.
 
+**Training load is partly estimated.** Garmin leaves it out of older activities. `TrainingLoad` fills the gaps from time in heart rate zones, or from duration, scaled by the median of the athlete's own known loads per sport. Without that, form would jump on the day the first load appears.
+
+**Goals live in the app's preferences**, not in the database, which holds only what can be fetched again.
+
 **Updates come through Sparkle, from GitHub releases.** The Mac app is signed ad hoc, so trust rests on Sparkle's EdDSA signature: the public key is in `project.yml`, the private one in the repository's secrets. Losing it means installed copies can no longer be updated. The build number is the number of commits, and debug builds never update themselves.
 
 **Colours.** Sport colours were checked for contrast and colour-blind separation on the card colour, in stacking order. Gradient colours run from cool downhill through neutral to warm uphill. More training is not marked as good or bad.

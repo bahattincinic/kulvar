@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verilerin · Kulvar</title>
+<meta name="description" content="Kulvar'ın neyi, nerede sakladığı ve bunları başka kimin gördüğü.">
+<meta property="og:title" content="Verilerin · Kulvar">
+<meta property="og:description" content="Kulvar'ın neyi, nerede sakladığı ve bunları başka kimin gördüğü.">
+<meta property="og:image" content="https://bahattincinic.github.io/kulvar/images/overview-mac-tr.webp">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../images/icon.png">
+<link rel="alternate" hreflang="en" href="../data.html">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="data">
+<header>
+  <nav>
+    <a class="brand" href="./"><img src="../images/icon.png" alt="" width="36" height="36">Kulvar</a>
+    <span class="pages"><a href="features.html">Özellikler</a><a href="download.html">İndir</a><a href="data.html" aria-current=page>Verilerin</a></span>
+    <span class="aside"><a href="../data.html" lang="en">English</a><a href="https://github.com/bahattincinic/kulvar">GitHub</a></span>
+  </nav>
+  <div class="intro">
+    <h1>Verin sende kalır</h1>
+    <p>Kulvar hesabı da sunucusu da yok; gidecek başka bir yer de yok.</p>
+  </div>
+</header>
+<main>
+<section class="facts">
+  <h2>Ne nerede duruyor</h2>
+  <dl>
+    <div><dt>Garmin anahtarın</dt><dd>Mac'inin veya iPhone'unun Anahtar Zinciri'nde. Yalnızca Garmin'e gönderilir.</dd></div>
+    <div><dt>Aktivitelerin</dt><dd>Kendin de açabileceğin bir SQLite dosyasında, Garmin'in orijinal FIT dosyalarının yanında. Her cihaz kendi kopyasını alır.</dd></div>
+    <div><dt>Hedeflerin</dt><dd>Uygulamanın ayarlarında, koyduğun cihazda.</dd></div>
+  </dl>
+</section>
+<section class="facts">
+  <h2>Başka kim var</h2>
+  <dl>
+    <div><dt>Garmin</dt><dd>Senkronizasyonda aktivitelerini gönderir.</dd></div>
+    <div><dt>Apple</dt><dd>Haritaları çizer, bu yüzden haritanın hangi bölgeyi gösterdiğini görür.</dd></div>
+    <div><dt>GitHub</dt><dd>Mac uygulaması yeni sürüm olup olmadığını ona sorar. Kapatabilirsin.</dd></div>
+  </dl>
+</section>
+<section class="plain">
+  <h2>Hep büyüyen bir yedek</h2>
+  <p>Mac'te Ayarlar'dan bir klasör seç, istersen iCloud Drive'da. Her orijinal dosya tarihi ve adıyla oraya kopyalanır. Aktivite Garmin'den silinse de, bağlantıyı kessen de Kulvar oradan hiçbir şey silmez.</p>
+  <pre><code>2026-12-26 Sella Ronda 20813.fit
+2026-12-27 Long run 20814.fit</code></pre>
+</section>
+<section class="questions-list">
+  <h2>Bilmekte fayda var</h2>
+  <details><summary>Bağlantıyı kesersem ne olur?</summary><p>Anahtar ve o cihazdaki aktiviteler silinir. Garmin hesabına ve yedek klasörüne dokunulmaz.</p></details>
+  <details><summary>Garmin'de bir aktiviteyi silersem burada da silinir mi?</summary><p>Evet. Son 30 gündense bir sonraki senkronizasyonda, daha eskiyse tüm geçmişi yeniden aldığında. Yedek klasöründeki kopya kalır.</p></details>
+  <details><summary>Garmin anahtarımı paylaşabilir miyim?</summary><p>Hayır. Garmin, anahtarın yalnızca sahibi tarafından ve ticari olmayan amaçla kullanılmasına izin verir.</p></details>
+  <details><summary>Bunları kontrol edebilir miyim?</summary><p>Evet, <a href="https://github.com/bahattincinic/kulvar">kaynak kod</a> açık.</p></details>
+</section>
+
+</main>
+<footer>
+  <p>Kulvar'ın Garmin ile bir bağı yoktur. Ekran görüntüleri demo veridir.</p>
+  <p>© OpenStreetMap contributors (demo routes) · <a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[[Your data · Kulvar|Verilerin · Kulvar]]
+---
+[[What Kulvar stores, where it stores it, and who else sees any of it.|Kulvar'ın neyi, nerede sakladığı ve bunları başka kimin gördüğü.]]
+---
+  <div class="intro">
+    <h1>[[Your data stays with you|Verin sende kalır]]</h1>
+    <p>[[There is no Kulvar account and no Kulvar server, so there is nowhere else for it to go.|Kulvar hesabı da sunucusu da yok; gidecek başka bir yer de yok.]]</p>
+  </div>
+---
+<section class="facts">
+  <h2>[[What is kept where|Ne nerede duruyor]]</h2>
+  <dl>
+    <div><dt>[[Your Garmin key|Garmin anahtarın]]</dt><dd>[[In the Keychain of your Mac or iPhone. It is sent only to Garmin.|Mac'inin veya iPhone'unun Anahtar Zinciri'nde. Yalnızca Garmin'e gönderilir.]]</dd></div>
+    <div><dt>[[Your activities|Aktivitelerin]]</dt><dd>[[In a SQLite file you can open yourself, next to Garmin's original FIT files. Each device fetches its own copy.|Kendin de açabileceğin bir SQLite dosyasında, Garmin'in orijinal FIT dosyalarının yanında. Her cihaz kendi kopyasını alır.]]</dd></div>
+    <div><dt>[[Your goals|Hedeflerin]]</dt><dd>[[In the app's settings, on the device where you set them.|Uygulamanın ayarlarında, koyduğun cihazda.]]</dd></div>
+  </dl>
+</section>
+<section class="facts">
+  <h2>[[Who else is involved|Başka kim var]]</h2>
+  <dl>
+    <div><dt>Garmin</dt><dd>[[Sends your activities when you sync.|Senkronizasyonda aktivitelerini gönderir.]]</dd></div>
+    <div><dt>Apple</dt><dd>[[Draws the maps, and so sees which area a map shows.|Haritaları çizer, bu yüzden haritanın hangi bölgeyi gösterdiğini görür.]]</dd></div>
+    <div><dt>GitHub</dt><dd>[[Is asked for new versions by the Mac app. You can turn that off.|Mac uygulaması yeni sürüm olup olmadığını ona sorar. Kapatabilirsin.]]</dd></div>
+  </dl>
+</section>
+<section class="plain">
+  <h2>[[A backup that only grows|Hep büyüyen bir yedek]]</h2>
+  <p>[[On the Mac, choose a folder in Settings, in iCloud Drive if you like. Every original file is copied there under its date and name. Kulvar never deletes from it, even when an activity disappears from Garmin or you disconnect.|Mac'te Ayarlar'dan bir klasör seç, istersen iCloud Drive'da. Her orijinal dosya tarihi ve adıyla oraya kopyalanır. Aktivite Garmin'den silinse de, bağlantıyı kessen de Kulvar oradan hiçbir şey silmez.]]</p>
+  <pre><code>2026-12-26 Sella Ronda 20813.fit
+2026-12-27 Long run 20814.fit</code></pre>
+</section>
+<section class="questions-list">
+  <h2>[[Good to know|Bilmekte fayda var]]</h2>
+  <details><summary>[[What happens when I disconnect?|Bağlantıyı kesersem ne olur?]]</summary><p>[[The key and the activities on that device are deleted. Your Garmin account and your backup folder are not touched.|Anahtar ve o cihazdaki aktiviteler silinir. Garmin hesabına ve yedek klasörüne dokunulmaz.]]</p></details>
+  <details><summary>[[If I delete an activity in Garmin, is it deleted here too?|Garmin'de bir aktiviteyi silersem burada da silinir mi?]]</summary><p>[[Yes, at the next sync if it is from the last 30 days, or when you sync all history again. The copy in your backup folder stays.|Evet. Son 30 gündense bir sonraki senkronizasyonda, daha eskiyse tüm geçmişi yeniden aldığında. Yedek klasöründeki kopya kalır.]]</p></details>
+  <details><summary>[[May I share my Garmin key?|Garmin anahtarımı paylaşabilir miyim?]]</summary><p>[[No. Garmin allows a key to be used only by its owner, and only for non-commercial purposes.|Hayır. Garmin, anahtarın yalnızca sahibi tarafından ve ticari olmayan amaçla kullanılmasına izin verir.]]</p></details>
+  <details><summary>[[Can I check all this?|Bunları kontrol edebilir miyim?]]</summary><p>[[Yes, the <a href="https://github.com/bahattincinic/kulvar">source code</a> is open.|Evet, <a href="https://github.com/bahattincinic/kulvar">kaynak kod</a> açık.]]</p></details>
+</section>

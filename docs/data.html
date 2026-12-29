@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your data · Kulvar</title>
+<meta name="description" content="What Kulvar stores, where it stores it, and who else sees any of it.">
+<meta property="og:title" content="Your data · Kulvar">
+<meta property="og:description" content="What Kulvar stores, where it stores it, and who else sees any of it.">
+<meta property="og:image" content="https://bahattincinic.github.io/kulvar/images/overview-mac-en.webp">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="images/icon.png">
+<link rel="alternate" hreflang="tr" href="tr/data.html">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="data">
+<header>
+  <nav>
+    <a class="brand" href="./"><img src="images/icon.png" alt="" width="36" height="36">Kulvar</a>
+    <span class="pages"><a href="features.html">Features</a><a href="download.html">Download</a><a href="data.html" aria-current=page>Your data</a></span>
+    <span class="aside"><a href="tr/data.html" lang="tr">Türkçe</a><a href="https://github.com/bahattincinic/kulvar">GitHub</a></span>
+  </nav>
+  <div class="intro">
+    <h1>Your data stays with you</h1>
+    <p>There is no Kulvar account and no Kulvar server, so there is nowhere else for it to go.</p>
+  </div>
+</header>
+<main>
+<section class="facts">
+  <h2>What is kept where</h2>
+  <dl>
+    <div><dt>Your Garmin key</dt><dd>In the Keychain of your Mac or iPhone. It is sent only to Garmin.</dd></div>
+    <div><dt>Your activities</dt><dd>In a SQLite file you can open yourself, next to Garmin's original FIT files. Each device fetches its own copy.</dd></div>
+    <div><dt>Your goals</dt><dd>In the app's settings, on the device where you set them.</dd></div>
+  </dl>
+</section>
+<section class="facts">
+  <h2>Who else is involved</h2>
+  <dl>
+    <div><dt>Garmin</dt><dd>Sends your activities when you sync.</dd></div>
+    <div><dt>Apple</dt><dd>Draws the maps, and so sees which area a map shows.</dd></div>
+    <div><dt>GitHub</dt><dd>Is asked for new versions by the Mac app. You can turn that off.</dd></div>
+  </dl>
+</section>
+<section class="plain">
+  <h2>A backup that only grows</h2>
+  <p>On the Mac, choose a folder in Settings, in iCloud Drive if you like. Every original file is copied there under its date and name. Kulvar never deletes from it, even when an activity disappears from Garmin or you disconnect.</p>
+  <pre><code>2026-12-26 Sella Ronda 20813.fit
+2026-12-27 Long run 20814.fit</code></pre>
+</section>
+<section class="questions-list">
+  <h2>Good to know</h2>
+  <details><summary>What happens when I disconnect?</summary><p>The key and the activities on that device are deleted. Your Garmin account and your backup folder are not touched.</p></details>
+  <details><summary>If I delete an activity in Garmin, is it deleted here too?</summary><p>Yes, at the next sync if it is from the last 30 days, or when you sync all history again. The copy in your backup folder stays.</p></details>
+  <details><summary>May I share my Garmin key?</summary><p>No. Garmin allows a key to be used only by its owner, and only for non-commercial purposes.</p></details>
+  <details><summary>Can I check all this?</summary><p>Yes, the <a href="https://github.com/bahattincinic/kulvar">source code</a> is open.</p></details>
+</section>
+
+</main>
+<footer>
+  <p>Kulvar is not affiliated with Garmin. Screenshots show demo data.</p>
+  <p>© OpenStreetMap contributors (demo routes) · <a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a></p>
+</footer>
+</body>
+</html>

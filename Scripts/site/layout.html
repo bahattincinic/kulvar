@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="https://bahattincinic.github.io/kulvar/images/overview-mac-{{lang}}.webp">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="{{root}}images/icon.png">
+<link rel="alternate" hreflang="{{other_lang}}" href="{{other_href}}">
+<link rel="stylesheet" href="{{root}}site.css">
+</head>
+<body class="{{page}}">
+<header>
+  <nav>
+    <a class="brand" href="./"><img src="{{root}}images/icon.png" alt="" width="36" height="36">Kulvar</a>
+    <span class="pages">{{nav}}</span>
+    <span class="aside"><a href="{{other_href}}" lang="{{other_lang}}">{{other_name}}</a><a href="https://github.com/bahattincinic/kulvar">GitHub</a></span>
+  </nav>
+{{hero}}
+</header>
+<main>
+{{main}}
+</main>
+<footer>
+  <p>{{footer}}</p>
+  <p>© OpenStreetMap contributors (demo routes) · <a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a></p>
+</footer>
+</body>
+</html>
