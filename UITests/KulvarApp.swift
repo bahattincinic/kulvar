@@ -80,16 +80,28 @@ struct KulvarApp {
         return app.staticTexts.matching(match).firstMatch
     }
 
-    func scrollTo(_ identifier: String, file: StaticString = #filePath, line: UInt = #line) {
+    /// Scrolls until the top of an element is above `height`, a share of the window.
+    func scrollTo(
+        _ identifier: String, above height: Double = 0.85, file: StaticString = #filePath, line: UInt = #line
+    ) {
         let target = element(identifier)
-        for _ in 0..<12 where !(target.exists && target.isHittable) {
+        // Existing is not enough: an element far below the screen exists too.
+        let isInView = {
+            guard target.exists else { return false }
+            let (window, frame) = (app.windows.firstMatch.frame, target.frame)
+            return !frame.isEmpty && frame.maxY > window.minY + 110 && frame.minY < window.minY + window.height * height
+        }
+        for _ in 0..<25 where !isInView() {
             #if os(macOS)
                 app.scrollViews.firstMatch.scroll(byDeltaX: 0, deltaY: -350)
             #else
-                app.swipeUp(velocity: .slow)
+                // Short and without momentum. It starts in the middle, so it also proves that charts let the page scroll.
+                let start = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65))
+                let end = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+                start.press(forDuration: 0.02, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0.1)
             #endif
         }
-        XCTAssertTrue(target.exists, "\(identifier) not found by scrolling", file: file, line: line)
+        XCTAssertTrue(isInView(), "\(identifier) not found by scrolling", file: file, line: line)
     }
 
     func attachScreenshot(_ name: String, to test: XCTestCase) {

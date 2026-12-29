@@ -22,14 +22,31 @@ extension View {
                         }
                     }
                     #if os(iOS)
-                        // Press first, so a swipe over the chart still scrolls the page.
-                        .gesture(
-                            LongPressGesture(minimumDuration: 0.12)
-                                .sequenced(before: DragGesture(minimumDistance: 0))
-                                .onChanged { if case .second(_, let drag?) = $0 { update(drag.location) } }
-                                .onEnded { _ in value.wrappedValue = nil })
+                        .gesture(ScrubGesture(move: update) { value.wrappedValue = nil })
                     #endif
             }
         }
     }
 }
+
+#if os(iOS)
+    /// Press, then slide. SwiftUI's own long press and drag stop the page from scrolling when a swipe starts on a chart;
+    /// this one gives way until the finger has rested for a moment.
+    private struct ScrubGesture: UIGestureRecognizerRepresentable {
+        var move: (CGPoint) -> Void
+        var end: () -> Void
+
+        func makeUIGestureRecognizer(context: Context) -> UILongPressGestureRecognizer {
+            let recognizer = UILongPressGestureRecognizer()
+            recognizer.minimumPressDuration = 0.18
+            return recognizer
+        }
+
+        func handleUIGestureRecognizerAction(_ recognizer: UILongPressGestureRecognizer, context: Context) {
+            switch recognizer.state {
+            case .began, .changed: move(context.converter.localLocation)
+            default: end()
+            }
+        }
+    }
+#endif
