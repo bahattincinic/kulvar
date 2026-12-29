@@ -6,3 +6,4 @@ build/
 xcuserdata/
 Config/Local.xcconfig
 TestResults/
+dist/
