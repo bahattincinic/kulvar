@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kulvar: your Garmin training on Mac and iPhone</title>
+<meta name="description" content="An open source app that syncs your Garmin activities to your own Mac and iPhone and shows what they add up to.">
+<meta property="og:title" content="Kulvar: your Garmin training on Mac and iPhone">
+<meta property="og:description" content="An open source app that syncs your Garmin activities to your own Mac and iPhone and shows what they add up to.">
+<meta property="og:image" content="https://bahattincinic.github.io/kulvar/images/overview-mac-en.webp">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="images/icon.png">
+<link rel="alternate" hreflang="tr" href="tr/">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="hero">
+  <nav>
+    <a class="brand" href="./"><img src="images/icon.png" alt="" width="36" height="36">Kulvar</a>
+    <span><a href="tr/" lang="tr">Türkçe</a><a href="https://github.com/bahattincinic/kulvar">GitHub</a></span>
+  </nav>
+  <div class="intro">
+    <h1>Your training, lane by lane</h1>
+    <p>Kulvar brings every run, ride and swim from Garmin to your Mac and iPhone, and shows what they add up to. Free and open source.</p>
+    <p class="actions"><a class="button" href="#start">Get started</a><a class="quiet" href="https://github.com/bahattincinic/kulvar">Read the source</a></p>
+  </div>
+  <div class="stage">
+    <div class="lanes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <img class="mac" src="images/overview-mac-en.webp" alt="The Mac overview: this week by sport, the year so far and a two-week calendar" width="2000" height="1478">
+    <img class="phone" src="images/activity-en.webp" alt="A mountain ride on the iPhone, its route coloured by gradient" width="780" height="1696">
+  </div>
+</header>
+<main>
+  <section class="split">
+    <div><h2>See the climb where it happened</h2><p>The route and its elevation share one set of colours: blue going down, red where it hurts.</p>
+      <ul><li>Slide along a chart and the spot moves on the map</li><li>Pace, heart rate, power, laps and zones</li><li>Every pool length, with its strokes</li></ul></div>
+    <div class="pair"><img src="images/activity-en.webp" alt="A mountain ride on the iPhone, its route coloured by gradient" width="780" height="1696" loading="lazy"><img src="images/charts-en.webp" alt="Elevation, speed, heart rate and power of the same ride" width="780" height="1696" loading="lazy"></div>
+  </section>
+  <section class="wide">
+    <div class="text"><h2>Weeks you can read at a glance</h2><p>Every session in its place, with the week&#x27;s totals beside it. Scroll back to the first activity you ever recorded.</p></div>
+    <img src="images/activities-mac-en.webp" alt="The training calendar on the Mac" width="2000" height="1478" loading="lazy">
+  </section>
+  <section class="two">
+    <div><h2>How much, really</h2><p>Distance, time, climb and sessions per week, month or year, for one sport or all of them.</p><img src="images/volume-mac-en.webp" alt="Weekly training time by sport" width="2000" height="1478" loading="lazy"></div>
+    <div><h2>You against last year</h2><p>Any two weeks, months or years. If one is still running, both are cut to the same number of days.</p><img src="images/compare-mac-en.webp" alt="Distance this year against last year" width="2000" height="1478" loading="lazy"></div>
+  </section>
+  <section class="own">
+    <h2>Your data stays with you</h2>
+    <dl>
+      <div><dt>No Kulvar account</dt><dd>The app talks to Garmin with your own key. There is no server in between.</dd></div>
+      <div><dt>On your device</dt><dd>Activities live in a SQLite file you can open yourself. Nothing goes to iCloud.</dd></div>
+      <div><dt>Key in the Keychain</dt><dd>It is sent only to Garmin. Maps come from Apple, which sees the area shown.</dd></div>
+    </dl>
+  </section>
+  <section class="start" id="start">
+    <div><h2>Run it today</h2><p>Kulvar is built from source for now. You need a Mac with macOS 15 and a recent Xcode. The iPhone app needs iOS 18; with a free Apple account it has to be installed again every 7 days.</p></div>
+    <div><pre><code>git clone https://github.com/bahattincinic/kulvar.git
+cd kulvar
+brew install xcodegen
+xcodegen generate
+open Kulvar.xcodeproj</code></pre>
+    <p>No key yet? The app opens with demo data too. <a href="https://connect.garmin.com/app/settings/personalApiToken">Create a Garmin key</a></p></div>
+  </section>
+</main>
+<footer><p>Kulvar is not affiliated with Garmin. Screenshots show demo data.</p><p>© OpenStreetMap contributors (demo routes) · <a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a></p></footer>
+</body>
+</html>
