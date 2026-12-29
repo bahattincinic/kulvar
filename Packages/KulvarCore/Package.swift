@@ -11,10 +11,13 @@ let package = Package(
             targets: [
                 "KulvarModel", "KulvarFIT", "KulvarGarmin", "KulvarStorage",
                 "KulvarSync", "KulvarStats", "KulvarDemo",
-            ])
+            ]),
+        // Apart from the rest, because only the Mac app needs it.
+        .library(name: "KulvarMCP", targets: ["KulvarMCP"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/groue/GRDB.swift.git", from: "7.0.0")
+        .package(url: "https://github.com/groue/GRDB.swift.git", from: "7.0.0"),
+        .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", from: "1.0.0"),
     ],
     targets: [
         .target(name: "KulvarModel"),
@@ -31,6 +34,12 @@ let package = Package(
             name: "KulvarDemo",
             dependencies: ["KulvarModel", "KulvarFIT", "KulvarGarmin"],
             resources: [.process("Resources")]),
+        .target(
+            name: "KulvarMCP",
+            dependencies: [
+                "KulvarModel", "KulvarStats", "KulvarStorage", .product(name: "MCP", package: "swift-sdk"),
+            ],
+            resources: [.copy("Resources/view.html")]),
         .testTarget(name: "KulvarFITTests", dependencies: ["KulvarFIT"]),
         .testTarget(name: "KulvarGarminTests", dependencies: ["KulvarGarmin"]),
         .testTarget(
@@ -39,6 +48,8 @@ let package = Package(
         .testTarget(name: "KulvarSyncTests", dependencies: ["KulvarSync"]),
         .testTarget(
             name: "KulvarDemoTests", dependencies: ["KulvarDemo", "KulvarSync", "KulvarStats"]),
+        .testTarget(
+            name: "KulvarMCPTests", dependencies: ["KulvarMCP", "KulvarDemo", "KulvarSync"]),
         .testTarget(name: "KulvarStatsTests", dependencies: ["KulvarStats"]),
     ]
 )
