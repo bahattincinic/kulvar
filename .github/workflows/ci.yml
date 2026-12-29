@@ -36,7 +36,7 @@ jobs:
                      for d in group if d["name"].startswith("iPhone")))')
           xcodebuild test -project Kulvar.xcodeproj -scheme Kulvar -destination "id=$id" \
             -resultBundlePath TestResults/iphone.xcresult -quiet
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: iphone-test-results
