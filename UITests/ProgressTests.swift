@@ -38,10 +38,13 @@ final class ProgressTests: XCTestCase {
         kulvar.press(amount)
         amount.typeText("9000")
         kulvar.tap("save-goal")
-        XCTAssertTrue(kulvar.text(containing: "9,000 km").waitForExistence(timeout: 5) || goals.count == count + 1)
+        XCTAssertTrue(kulvar.element("save-goal").waitForNonExistence(timeout: 5))
+        // The new goal is the last one, which can be below the edge of the screen.
+        kulvar.scrollTo(goals.element(boundBy: count))
+        XCTAssertTrue(goals.element(boundBy: count).label.contains("9,000 km"))
         kulvar.press(goals.element(boundBy: count))
         kulvar.tap("delete-goal")
         XCTAssertTrue(kulvar.element("delete-goal").waitForNonExistence(timeout: 5))
-        XCTAssertEqual(goals.count, count)
+        XCTAssertFalse(goals.matching(NSPredicate(format: "label CONTAINS '9,000 km'")).firstMatch.exists)
     }
 }

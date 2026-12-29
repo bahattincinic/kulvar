@@ -92,7 +92,12 @@ struct KulvarApp {
     func scrollTo(
         _ identifier: String, above height: Double = 0.85, file: StaticString = #filePath, line: UInt = #line
     ) {
-        let target = element(identifier)
+        scrollTo(element(identifier), above: height, file: file, line: line)
+    }
+
+    func scrollTo(
+        _ target: XCUIElement, above height: Double = 0.85, file: StaticString = #filePath, line: UInt = #line
+    ) {
         // Existing is not enough: an element far below the screen exists too.
         let isInView = {
             guard target.exists else { return false }
@@ -109,7 +114,7 @@ struct KulvarApp {
                 start.press(forDuration: 0.02, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0.1)
             #endif
         }
-        XCTAssertTrue(isInView(), "\(identifier) not found by scrolling", file: file, line: line)
+        XCTAssertTrue(isInView(), "\(target) not found by scrolling", file: file, line: line)
     }
 
     func attachScreenshot(_ name: String, to test: XCTestCase) {
