@@ -16,14 +16,19 @@ struct ActivitiesView: View {
             if model.activities.isEmpty {
                 NoActivitiesView()
             } else {
-                let views = isWide ? AnyLayout(HStackLayout(spacing: 12)) : AnyLayout(VStackLayout(spacing: 12))
-                views {
-                    Segments(selection: $layout, options: [.list, .calendar], identifier: "activities-layout") {
+                HStack(spacing: 10) {
+                    SearchField(text: $filter.search).frame(maxWidth: isWide ? 320 : .infinity)
+                    Segments(
+                        selection: $layout, options: [.list, .calendar], identifier: "activities-layout",
+                        symbol: { $0 == .list ? "list.bullet" : "calendar" }
+                    ) {
                         $0 == .list ? "List" : "Calendar"
                     }
-                    .frame(maxWidth: isWide ? 260 : .infinity)
+                    .fixedSize()
+                    #if os(macOS)
+                        .help("List or calendar")
+                    #endif
                     if isWide { Spacer(minLength: 0) }
-                    SearchField(text: $filter.search).frame(maxWidth: isWide ? 280 : .infinity)
                 }
                 SportFilter(selection: $filter.sport, sports: Sport.present(in: model.activities))
                 if found.isEmpty {

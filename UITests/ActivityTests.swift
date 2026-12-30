@@ -102,6 +102,7 @@ final class ActivityTests: XCTestCase {
         kulvar.choose("List")
         kulvar.waitFor("activity-row")
         kulvar.choose("Calendar")
+        kulvar.attachScreenshot("activities-calendar", to: self)
         kulvar.waitFor("calendar-week")
         kulvar.tap("sport-swim")
         kulvar.tap("calendar-session")
