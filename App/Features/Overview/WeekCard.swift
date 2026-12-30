@@ -21,10 +21,9 @@ struct WeekCard: View {
                 .padding(.top, isWide ? 14 : 8)
             change.padding(.top, 4)
             Spacer(minLength: isWide ? 30 : 22)
-            HStack(alignment: .top, spacing: isWide ? 36 : 18) {
-                figure(.distance, "point.topleft.down.to.point.bottomright.curvepath")
-                figure(.elevation, "mountain.2")
-                figure(.count, "checkmark.circle")
+            ViewThatFits(in: .horizontal) {
+                figures(spacing: isWide ? 36 : 18)
+                figures(spacing: 14)
             }
         }
         .foregroundStyle(.white)
@@ -63,11 +62,20 @@ struct WeekCard: View {
         }
     }
 
+    private func figures(spacing: CGFloat) -> some View {
+        HStack(alignment: .top, spacing: spacing) {
+            figure(.distance, "point.topleft.down.to.point.bottomright.curvepath")
+            figure(.elevation, "mountain.2")
+            figure(.count, "checkmark.circle")
+        }
+    }
+
     private func figure(_ metric: Metric, _ symbol: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Label { Text(metric.title) } icon: { Image(systemName: symbol) }
                 .labelStyle(TightLabelStyle())
                 .font(isWide ? .subheadline : .caption)
+                .minimumScaleFactor(0.7)
                 .foregroundStyle(.white.opacity(0.8))
             FigureText(metric.format(summary.comparison.current[metric]), size: isWide ? 25 : 20).minimumScaleFactor(0.7)
         }

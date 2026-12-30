@@ -76,7 +76,7 @@ struct ActivityHero: View {
                         .labelStyle(.iconOnly)
                         .buttonStyle(.plain)
                         .frame(width: 44, height: 44)
-                        .background(.regularMaterial, in: .circle)
+                        .floatingCircle()
                         .contentShape(.circle)
                         .accessibilityIdentifier("open-map")
                 }

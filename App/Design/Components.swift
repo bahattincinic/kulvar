@@ -409,6 +409,15 @@ struct Pair: Layout {
 }
 
 extension View {
+    /// The round surface of a button that floats over content: glass where the system has it.
+    @ViewBuilder func floatingCircle() -> some View {
+        if #available(iOS 26, macOS 26, *) {
+            glassEffect(.regular.interactive(), in: .circle)
+        } else {
+            background(.regularMaterial, in: .circle)
+        }
+    }
+
     func cardSurface() -> some View {
         background(Theme.card, in: .rect(cornerRadius: Theme.corner))
             .overlay { RoundedRectangle(cornerRadius: Theme.corner).strokeBorder(Theme.line).allowsHitTesting(false) }

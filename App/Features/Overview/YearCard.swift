@@ -22,13 +22,13 @@ struct YearCard: View {
 
     var body: some View {
         Card {
-            CardHeader("Distance this year") {
-                HStack(spacing: 12) {
-                    legend(year.title, isDashed: false)
-                    legend(last.title, isDashed: true)
+            // An open iPhone Duo held upright has no room for both on one line.
+            ViewThatFits(in: .horizontal) {
+                CardHeader("Distance this year") { legends }
+                VStack(alignment: .leading, spacing: 8) {
+                    CardHeader("Distance this year")
+                    legends
                 }
-                .font(.caption)
-                .foregroundStyle(Theme.secondary)
             }
             Headline(
                 figure: Format.kilometres(comparison.current.distance),
@@ -90,6 +90,16 @@ struct YearCard: View {
                 start.formatted(Date.FormatStyle(timeZone: .gmt).month(.abbreviated))
             )
         }
+    }
+
+    private var legends: some View {
+        HStack(spacing: 12) {
+            legend(year.title, isDashed: false)
+            legend(last.title, isDashed: true)
+        }
+        .font(.caption)
+        .foregroundStyle(Theme.secondary)
+        .fixedSize()
     }
 
     private func legend(_ title: String, isDashed: Bool) -> some View {
