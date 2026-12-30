@@ -131,6 +131,7 @@ original FIT file.
 On iPhone and iPad, **Export → Share picture** turns an activity into a picture sized for an Instagram story or post: on Kulvar's
 track, on a map or satellite picture, or on your own photo. A map leaves out the first and last 300 metres, unless you want them.
 The share button in **Analysis** does the same for a week, a month or a year, with the figures, chart, sports and records you choose.
+The one in **Plan → Races** makes a countdown to one race or a list of all of them, and the one in **Goals** shows how far each goal is.
 
 <p align="center">
   <img alt="A year as a picture for a story" src="docs/images/recap-en.webp" width="200">
@@ -144,6 +145,7 @@ On iPhone or iPad, choose Apple Health on the first screen and Kulvar shows the 
 saves there. It only reads. Zones, records, climbs and kilometre laps are worked out on the device; heart rate zones come from your
 date of birth. Kulvar uses one source at a time, because Garmin Connect also writes to Apple Health and everything would be there
 twice. A Mac has no Apple Health data for apps, so there the source is Garmin or Polar.
+Settings switches from one source to another; goals and races stay.
 
 ### Polar
 
