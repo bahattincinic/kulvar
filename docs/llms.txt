@@ -5,12 +5,12 @@
 - Platforms: macOS 15 or later (Apple silicon and Intel), iOS 18, iPadOS 18, watchOS 11 or later. The watch app shows the week, form, goals and next race and records nothing
 - Languages: English and Turkish
 - Price: free, MIT license, no account, no subscription
-- Current version: 0.7.0
+- Current version: 0.8.0
 - Sources: Garmin Connect on Mac, iPhone and iPad; Apple Health (Apple Watch and other apps) on iPhone and iPad only; one at a time
 - Data: kept on the device in SQLite and FIT files; there is no Kulvar server
 - AI assistants: the Mac app is a read-only MCP server for Claude, Claude Code, Codex, GitHub Copilot and Cursor
 - Install: DMG for the Mac; the app for iPhone, iPad and Apple Watch is built from source with Xcode and is not on the App Store
-- Kulvar is not affiliated with Garmin or Apple. "Kulvar" is Turkish for a lane, in the pool and on the track.
+- Kulvar is not affiliated with Garmin, Polar or Apple. "Kulvar" is Turkish for a lane, in the pool and on the track.
 
 ## Pages
 
@@ -19,8 +19,8 @@
 - [Ask Claude, Codex or Copilot about your Garmin training · Kulvar](https://bahattincinic.github.io/kulvar/ai.html): Ask your own AI assistant about your training. Kulvar gives it the data, read only, through the Model Context Protocol.
 - [Where your training data is kept · Kulvar](https://bahattincinic.github.io/kulvar/data.html): No account and no server: what Kulvar stores on your devices, where it stores it, and who else sees any of it.
 - [Download Kulvar for Mac, iPhone, iPad and Apple Watch](https://bahattincinic.github.io/kulvar/download.html): Install Kulvar free on macOS 15 or iOS 18, allow it to open, and connect it to Garmin, or to Apple Health on iPhone and iPad.
-- [Help and contact · Kulvar](https://bahattincinic.github.io/kulvar/support.html): Help with Kulvar: connecting Garmin or Apple Health, missing workouts, the Apple Watch app, and how to reach the developer.
-- [Privacy policy · Kulvar](https://bahattincinic.github.io/kulvar/privacy.html): Kulvar collects nothing. What the app reads from Garmin or Apple Health, where it stays on your device, and how you delete it.
+- [Help and contact · Kulvar](https://bahattincinic.github.io/kulvar/support.html): Help with Kulvar: connecting Garmin, Polar or Apple Health, missing workouts, the Apple Watch app, and how to reach the developer.
+- [Privacy policy · Kulvar](https://bahattincinic.github.io/kulvar/privacy.html): Kulvar collects nothing. What the app reads from Garmin, Polar or Apple Health, where it stays on your device, and how you delete it.
 
 ## Source and documentation
 

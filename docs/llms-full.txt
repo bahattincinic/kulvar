@@ -5,12 +5,12 @@
 - Platforms: macOS 15 or later (Apple silicon and Intel), iOS 18, iPadOS 18, watchOS 11 or later. The watch app shows the week, form, goals and next race and records nothing
 - Languages: English and Turkish
 - Price: free, MIT license, no account, no subscription
-- Current version: 0.7.0
+- Current version: 0.8.0
 - Sources: Garmin Connect on Mac, iPhone and iPad; Apple Health (Apple Watch and other apps) on iPhone and iPad only; one at a time
 - Data: kept on the device in SQLite and FIT files; there is no Kulvar server
 - AI assistants: the Mac app is a read-only MCP server for Claude, Claude Code, Codex, GitHub Copilot and Cursor
 - Install: DMG for the Mac; the app for iPhone, iPad and Apple Watch is built from source with Xcode and is not on the App Store
-- Kulvar is not affiliated with Garmin or Apple. "Kulvar" is Turkish for a lane, in the pool and on the track.
+- Kulvar is not affiliated with Garmin, Polar or Apple. "Kulvar" is Turkish for a lane, in the pool and on the track.
 
 <!-- https://bahattincinic.github.io/kulvar/ -->
 ## Every sport, one lane.
@@ -381,7 +381,7 @@ No. The Mac app is a DMG on GitHub, and the app for iPhone, iPad and Apple Watch
 <!-- https://bahattincinic.github.io/kulvar/support.html -->
 ## Help and contact
 
-Something not working, or an idea? Write to bahattincinic@gmail.com, in English or Turkish, or open an issue on GitHub, where everyone can read it. Never send your Garmin key.
+Something not working, or an idea? Write to bahattincinic@gmail.com, in English or Turkish, or open an issue on GitHub, where everyone can read it. Never send your Garmin key or Polar secret.
 
 ### Common questions
 
@@ -389,13 +389,21 @@ Something not working, or an idea? Write to bahattincinic@gmail.com, in English 
 
 Keys expire after at most a year. [Create a new one](https://connect.garmin.com/app/settings/personalApiToken) in Garmin Connect, copy all of it, and paste it in Kulvar.
 
+### How do I connect Polar?
+
+On the first screen choose Set up Polar and follow its four steps. On [Polar's page](https://admin.polaraccesslink.com) you create a free client of your own, with https://bahattincinic.github.io/kulvar/polar.html as its redirect URL. Then paste the client ID and secret in Kulvar and allow access.
+
+### Polar shows an error or refuses my client
+
+Most often the redirect URL is not exactly the one Kulvar shows. Copy it with the button in step 2. In your Polar account, all required consents must be given too.
+
 ### Apple Health shows no workouts
 
 Open the Health app, tap your picture, then Apps, Kulvar, and turn everything on. iOS does not tell Kulvar when a permission is missing.
 
-### Can I use Garmin and Apple Health together?
+### Can I use two sources together?
 
-No. Garmin Connect also writes to Apple Health, so every session would be there twice. Change the source in Settings.
+No. Garmin Connect also writes to Apple Health, so sessions would be there twice. To change the source, disconnect in Settings and choose again.
 
 ### The Apple Watch app is empty
 
@@ -414,6 +422,8 @@ Kulvar has no server, no account, no ads and no analytics. Its developer never r
 
 - **From Garmin:** Your activities with their recordings, using a key you create and paste yourself. The key is kept in the device's Keychain and sent only to Garmin.
 
+- **From Polar:** If you choose it: your training sessions with their recordings, through a client you create in your own Polar account. Its ID and secret, and the access Polar grants, are kept in the device's Keychain and sent only to Polar.
+
 - **From Apple Health:** If you choose it: workouts, routes, heart rate, distance, power, energy, swimming strokes and your date of birth, which sets the heart rate zones. Kulvar only reads and never writes to Apple Health.
 
 - **From you:** Goals, races and their checklists, and a photo if you pick one for a picture to share. Reminders are planned on the device itself.
@@ -430,17 +440,19 @@ Kulvar has no server, no account, no ads and no analytics. Its developer never r
 
 - **Garmin:** Answers the app's requests for your activities, under [Garmin's own privacy policy](https://www.garmin.com/privacy/connect/).
 
+- **Polar:** Answers the app's requests for your sessions, if you connected it, under [Polar's own privacy notice](https://www.polar.com/en/legal/privacy-notice).
+
 - **Apple:** Draws the maps and so learns which area is shown. If you share analytics with developers in the system's settings, Apple may pass on crash reports, without your training data.
 
-- **GitHub:** The Mac app from this website asks it for new versions, which you can turn off. This website is hosted there too, under [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). It sets no cookies of its own.
+- **GitHub:** The Mac app from this website asks it for new versions, which you can turn off. This website is hosted there too, under [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). When you connect Polar, its answer returns to the app through a page here, with a code that works once and only together with your secret. This website sets no cookies of its own.
 
 ### Keeping, deleting, refusing
 
 - **Keeping:** Until you delete it. Nobody else holds a copy made by Kulvar.
 
-- **Deleting:** Settings, Disconnect deletes the key and all activities on that device. Deleting the app from an iPhone or iPad also removes your goals and races. Files you exported or backed up stay where you put them.
+- **Deleting:** Settings, Disconnect deletes the key or client and all activities on that device. Deleting the app from an iPhone or iPad also removes your goals and races. Files you exported or backed up stay where you put them.
 
-- **Taking back permission:** For Apple Health, in the Health app under your picture, Apps, Kulvar. For Garmin, delete the key in Garmin Connect.
+- **Taking back permission:** For Apple Health, in the Health app under your picture, Apps, Kulvar. For Garmin, delete the key in Garmin Connect. For Polar, delete the client on its page.
 
 ### Questions and changes
 

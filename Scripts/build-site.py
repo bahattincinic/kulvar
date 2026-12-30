@@ -37,8 +37,8 @@ LANGUAGES = {
     "tr": {"folder": "tr/", "root": "../", "other_lang": "en", "other_short": "EN", "other_name": "English", "other_root": "../"},
 }
 FOOTER = (
-    "[[Kulvar is not affiliated with Garmin or Apple. Screens show demo data; demo routes © OpenStreetMap contributors."
-    "|Kulvar’ın Garmin veya Apple ile bir bağı yoktur. Görseller demo veri gösterir; demo rotalar © OpenStreetMap katkıcıları.]]"
+    "[[Kulvar is not affiliated with Garmin, Polar or Apple. Screens show demo data; demo routes © OpenStreetMap contributors."
+    "|Kulvar’ın Garmin, Polar veya Apple ile bir bağı yoktur. Görseller demo veri gösterir; demo rotalar © OpenStreetMap katkıcıları.]]"
 )
 # In the words people search with, unlike the headings on the pages.
 FEATURES = (
@@ -219,7 +219,7 @@ intro = f"""# Kulvar
 - Data: kept on the device in SQLite and FIT files; there is no Kulvar server
 - AI assistants: the Mac app is a read-only MCP server for Claude, Claude Code, Codex, GitHub Copilot and Cursor
 - Install: DMG for the Mac; the app for iPhone, iPad and Apple Watch is built from source with Xcode and is not on the App Store
-- Kulvar is not affiliated with Garmin or Apple. "Kulvar" is Turkish for a lane, in the pool and on the track.
+- Kulvar is not affiliated with Garmin, Polar or Apple. "Kulvar" is Turkish for a lane, in the pool and on the track.
 """
 (root / "docs/llms.txt").write_text(
     intro + "\n## Pages\n\n" + "\n".join(summaries) + f"""
