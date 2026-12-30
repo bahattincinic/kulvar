@@ -1,29 +1,42 @@
 import KulvarFIT
 import KulvarModel
+import KulvarStats
 import KulvarStorage
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Saves the activity for another app: the original file, or GPX when there is a route.
+/// Takes the activity elsewhere: as a picture on an iPhone or iPad, as the original file, or as GPX when there is a route.
 struct ExportMenu: View {
     var activity: Activity
-    var track: Track
-    var hasRoute: Bool
+    /// Nil while the recording loads, and when there is none.
+    var track: Track?
+    var profile: TrackProfile?
     @Environment(AppModel.self) private var model
     @State private var document: ExportedFile?
     @State private var isExporting = false
     @State private var hasFailed = false
+    #if os(iOS)
+        @State private var isSharing = false
+    #endif
 
     var body: some View {
         Menu("Export", systemImage: "square.and.arrow.up") {
-            if hasRoute {
+            #if os(iOS)
+                Button("Share picture…", systemImage: "photo") { isSharing = true }.accessibilityIdentifier("share-picture")
+            #endif
+            if let track, profile?.hasRoute == true {
                 Button("GPX for other apps") {
                     export(GPXWriter.data(for: track, name: activity.name, sport: activity.sport), .gpx)
                 }
             }
-            Button("Original FIT file") { export(model.file(for: activity), .fit) }
+            if track != nil, model.source == .garmin {
+                Button("Original FIT file") { export(model.file(for: activity), .fit) }
+            }
         }
         .accessibilityIdentifier("export")
+        #if os(iOS)
+            .sheet(isPresented: $isSharing) { ShareSheet(activity: activity, profile: profile) }
+        #endif
         .fileExporter(
             isPresented: $isExporting, document: document, contentType: document?.type ?? .data,
             defaultFilename: BackupFolder.fileName(for: activity).replacing(".fit", with: "")

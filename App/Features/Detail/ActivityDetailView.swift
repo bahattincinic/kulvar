@@ -44,15 +44,24 @@ struct ActivityDetailView: View {
             .toolbar { ToolbarItem(placement: .principal) { Text(verbatim: "") } }
         #endif
         .toolbar {
-            if let loaded {
-                ToolbarItem(placement: .primaryAction) {
-                    ExportMenu(activity: activity, track: loaded.track, hasRoute: loaded.profile.hasRoute)
-                }
-            }
+            #if os(iOS)
+                // A picture needs no recording, only a moment for the route if there is one.
+                if !isLoading { exportItem }
+            #else
+                if loaded != nil { exportItem }
+            #endif
         }
         .task(id: activity.id) { await load() }
         .accessibilityIdentifier("screen-detail")
     }
+
+    private var exportItem: some ToolbarContent {
+        ToolbarItem(placement: .primaryAction) {
+            ExportMenu(activity: activity, track: loaded?.track, profile: loaded?.profile)
+        }
+    }
+
+    private var isLoading: Bool { if case .loading = content { true } else { false } }
 
     private var loaded: Loaded? {
         if case .loaded(let loaded) = content { loaded } else { nil }
@@ -97,7 +106,7 @@ struct ActivityDetailView: View {
         case .noFile:
             SummaryTiles(activity: activity)
             Card {
-                Text("This activity has no recorded file, so there is no map or chart.")
+                Text("This activity has no recording, so there is no map or chart.")
                     .foregroundStyle(Theme.secondary)
             }
         case .failed(let failure):

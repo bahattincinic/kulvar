@@ -44,6 +44,25 @@ final class ActivityTests: XCTestCase {
         XCTAssertTrue(kulvar.app.descendants(matching: .any).matching(name).firstMatch.exists)
     }
 
+    #if os(iOS)
+        func testARideIsSharedAsAPicture() {
+            let kulvar = openFirst(sport: "ride", named: "Sella Ronda")
+            kulvar.waitFor("route-map")
+            kulvar.tap("export")
+            kulvar.tap("share-picture")
+            let story = kulvar.waitFor("share-card")
+            XCTAssertTrue(story.label.contains("Sella Ronda"))
+            kulvar.attachScreenshot("share-story", to: self)
+            kulvar.press(kulvar.app.buttons["Post"].firstMatch)
+            kulvar.attachScreenshot("share-post", to: self)
+            kulvar.press(kulvar.app.switches["share-route"].switches.firstMatch)
+            kulvar.tap("share-send")
+            // The system's own list of apps to send it to.
+            XCTAssertTrue(kulvar.app.otherElements["ActivityListView"].waitForExistence(timeout: 15), "no share sheet")
+            kulvar.attachScreenshot("share-system", to: self)
+        }
+    #endif
+
     func testASwimShowsPoolLengthsAndNoMap() {
         let kulvar = openFirst(sport: "swim", named: "Pool intervals")
         kulvar.scrollTo("pool-lengths")
