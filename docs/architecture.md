@@ -7,17 +7,28 @@ A SwiftUI app over a package with no interface code. Inside the package, depende
 | `KulvarModel`   | `Activity`, `Sport`, `Track`                                 | nothing                     |
 | `KulvarFIT`     | reads and writes FIT files, opens Garmin's ZIPs, writes GPX  | Model                       |
 | `KulvarGarmin`  | API client, token, pacing, Keychain                          | Model, FIT                  |
+| `KulvarHealth`  | reads Apple Health on iPhone and iPad, builds tracks, zones, bests | Model, Stats                |
 | `KulvarStorage` | SQLite through GRDB, folder of FIT files, backup folder      | Model                       |
-| `KulvarSync`    | decides what to fetch, save and delete                       | FIT, Garmin, Storage        |
+| `KulvarSync`    | decides what to fetch, save and delete                       | FIT, Garmin, Health, Storage |
 | `KulvarStats`   | totals, comparisons, track profiles, power; pure functions   | Model                       |
 | `KulvarMCP`     | tools and chat views for AI assistants, Mac only             | Stats, Storage, MCP SDK     |
-| `KulvarDemo`    | an invented athlete behind a stand-in Garmin server          | Model, FIT, Garmin          |
+| `KulvarDemo`    | an invented athlete behind a stand-in Garmin and Apple Health | Model, FIT, Garmin, Health |
 
-In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, and `Features/` one folder per screen.
+In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, and `Features/` one folder per screen. `isWideLayout` decides between one column and two: always two on a Mac, and on an iPad unless its window is narrow. `Watch/` is an app of its own that shares `App/Shared`, the look and the widget views.
 
 ## Decisions worth knowing
 
 **Each device syncs from Garmin.** The SQLite file is never put in iCloud: two devices writing to one synced file can corrupt it.
+
+**One source at a time.** `TrainingSync` has two implementations, `SyncEngine` for Garmin and `HealthSync` for Apple Health. Garmin Connect also writes its workouts to Apple Health, with less in them, so both at once would need every session matched. Disconnecting empties the database before the other source can fill it.
+
+**Apple Health says less than Garmin, so Kulvar works out the rest.** After the list, the readings of each workout are read once for zones, fastest splits and best power, and stored under Garmin's field names, where records and the power curve look. A workout from the last day is read again at each sync, since a watch can deliver readings late. Tracks are never copied: they are read from Health when shown.
+
+**An empty Apple Health deletes nothing.** iOS does not tell an app that permission was refused or taken back; the list is just empty. A locked iPhone cannot be read at all, which counts as "later" and not as an error.
+
+**Health data stays out of iCloud**, as Apple requires, so the iPhone's files are marked to be left out of its backup.
+
+**A shared picture has no map.** The route is scaled to fill its space, so it shows a shape and not an address.
 
 **Wall-clock time is stored as UTC.** `Activity.localStart` keeps a run on the day it was run, wherever it is viewed. Read it only with `Calendar.training`, whose weeks start on Monday.
 
@@ -41,6 +52,8 @@ In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, an
 
 **Widgets read a digest, never the database.** After each sync the app writes `TrainingDigest`, one small JSON file. The week, form and countdowns are worked out from it when a widget is drawn, so they stay right on days without a sync. On the iPhone the file is in an app group. On the Mac an app group needs a paid Apple account, so it is in `~/Library/Application Support/Kulvar Widgets`, which both sandboxes are allowed to use.
 
+**The watch shows the same digest.** The iPhone hands it over with `updateApplicationContext`, which keeps only the newest and delivers it when the watch is in reach. It is compressed, because the system takes about 260 kB. The watch keeps it in its own app group, where its complications read it, and never talks to Garmin or Apple Health.
+
 **Goals and races live in the app's preferences**, not in the database, which holds only what can be fetched again.
 
 **AI assistants get two doors and one key.** An assistant on the same Mac starts the app's own program with `--mcp` and talks over standard input and output: no window, and it works while the app is closed. It opens the database read only. Anything else can use `http://127.0.0.1:47831/mcp` while the app is open. Access is checked on every request, so turning it off or renewing the key works at once. The key is in the app's preferences rather than the Keychain: assistants store it in plain files anyway, and a background process must never bring up a Keychain question.
@@ -54,4 +67,4 @@ In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, an
 ## Tests
 
 - `Packages/KulvarCore/Tests`: every module, and the whole pipeline once from key to drawn profile.
-- `UITests`: connecting, reports and activities on the real app. `-demo-server` and `-demo` replace only the network, so the client, ZIP, FIT, database and sync code are the real ones. No test touches a real account or the Keychain.
+- `UITests`: connecting, reports and activities on the real app. `-demo-server` and `-demo` replace only the network and Apple Health, so the client, ZIP, FIT, database and sync code are the real ones. No test touches a real account or the Keychain.

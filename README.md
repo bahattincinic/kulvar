@@ -9,12 +9,12 @@
 
 <p align="center">
   <b>Every sport, one lane.</b><br>
-  A free, open source app for Mac and iPhone that syncs your Garmin runs, rides, swims and strength sessions, and shows what they add up to.
+  A free, open source app for Mac, iPhone, iPad and Apple Watch for your runs, rides, swims and strength sessions, from Garmin or Apple Health, that shows what they add up to.
 </p>
 
 <p align="center">
   <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-f05138">
-  <img alt="macOS 15 and iOS 18" src="https://img.shields.io/badge/macOS_15-iOS_18-10191b">
+  <img alt="macOS 15, iOS and iPadOS 18, watchOS 11" src="https://img.shields.io/badge/macOS_15-iOS_18_%C2%B7_watchOS_11-10191b">
   <img alt="SQLite" src="https://img.shields.io/badge/storage-SQLite-044a64">
   <img alt="English and Turkish" src="https://img.shields.io/badge/languages-EN%20%C2%B7%20TR-10191b">
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-e76624"></a>
@@ -32,12 +32,12 @@
 </p>
 
 *Kulvar* is Turkish for a lane, in the pool and on the track. There is no Kulvar server and no Kulvar account:
-the app talks to Garmin with your own key and keeps everything on your device.
+the app talks to Garmin with your own key, or reads Apple Health on your iPhone or iPad, and keeps everything on your device.
 
 |              |                                                                                      |
 | ------------ | ------------------------------------------------------------------------------------ |
 | Sports       | Run · Ride · Swim · Strength · Multisport · Walk · everything else as "Other"        |
-| Source       | [Garmin Connect Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api) |
+| Source       | [Garmin Connect Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api) on Mac, iPhone and iPad, or Apple Health on iPhone and iPad |
 | Architecture | [docs/architecture.md](docs/architecture.md)                                         |
 
 ---
@@ -79,7 +79,7 @@ of days.
 ### Form
 
 Fitness is your training load averaged over six weeks, fatigue over one. Form is the gap between them, with a sentence on
-what it means today. Garmin sends a load only for newer activities; the rest is estimated from heart rate zones or time, on
+what it means today. Garmin sends a load only for newer activities, and Apple Health none; the rest is estimated from heart rate zones or time, on
 the scale of your own data, and the page says how many.
 
 ### Records, goals and races
@@ -96,6 +96,19 @@ This week, form, the next race, goals and the year on the Home Screen, the Lock 
 matching screen. iOS also lets Kulvar sync in the background now and then, at moments it picks itself. The Mac app is signed
 without a paid Apple account, so macOS may not offer its widgets everywhere.
 
+### iPad and Apple Watch
+
+The iPad has room for two columns: the map with every chart on one side, details and zones on the other, upright or on its side.
+
+On the watch, turn the crown for this week, your form, your goals and the next race. The same four can go on the watch face and in the
+Smart Stack. The iPhone sends the numbers after every sync, so the watch needs no key. It only shows and does not record workouts.
+
+<p align="center">
+  <img alt="A ride on the iPad: map, charts and zones" src="docs/images/activity-ipad-en.webp" width="430">
+  <img alt="This week on the Apple Watch" src="docs/images/watch-week-en.webp" width="150">
+  <img alt="Days to the next race on the Apple Watch" src="docs/images/watch-race-en.webp" width="150">
+</p>
+
 ### Ask your AI assistant
 
 The Mac app is also an [MCP](https://modelcontextprotocol.io) server. Turn it on in Settings, under AI apps, pick Claude,
@@ -111,12 +124,29 @@ For a closer look at the effort: a power curve against the 90 days before, time 
 rate drift on sessions over 40 minutes. Pool swims show every length. Any activity can be exported as GPX or as the
 original FIT file.
 
+### A picture to share
+
+On iPhone and iPad, **Export → Share picture** turns an activity into a picture sized for an Instagram story or post, on Kulvar's
+track or on your own photo. The route is drawn as a line without a map, and can be left out.
+
+<p align="center">
+  <img alt="A ride as a picture for a story" src="docs/images/share-en.webp" width="200">
+  <img alt="Choosing Apple Health or Garmin on the first screen" src="docs/images/connect-en.webp" width="200">
+</p>
+
+### Apple Health instead of Garmin
+
+On iPhone or iPad, choose Apple Health on the first screen and Kulvar shows the workouts of your Apple Watch and of every app that
+saves there. It only reads. Zones, records, climbs and kilometre laps are worked out on the device; heart rate zones come from your
+date of birth. Kulvar uses one source at a time, because Garmin Connect also writes to Apple Health and everything would be there
+twice. A Mac has no Apple Health data for apps, so there the source is always Garmin.
+
 ### A backup that only grows
 
 On the Mac, choose a folder in **Settings → Backup**, in iCloud Drive if you like. Every original file is copied there as
 `2026-12-26 Sella Ronda 123.fit`. Kulvar never deletes from it, even when an activity disappears from Garmin.
 
-### Sync that picks up where it stopped
+### Garmin sync that picks up where it stopped
 
 The first sync reads your whole history; later ones take seconds. Edits and deletions from the last 30 days are
 noticed too. While Kulvar is open it also syncs every hour. If the connection drops, it goes on by itself a minute later, from the file
@@ -145,12 +175,12 @@ open Kulvar.xcodeproj      # choose My Mac or a simulator, then Run
 ```
 
 On first launch, create a key on [Garmin's key page](https://connect.garmin.com/app/settings/personalApiToken) and
-paste it, or look around with demo data. Garmin's keys expire after at most a year.
+paste it, choose Apple Health on an iPhone or iPad, or look around with demo data. Garmin's keys expire after at most a year.
 
-### On your iPhone
+### On your iPhone, iPad and Apple Watch
 
 Copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig` and fill in your team and a bundle ID of your own. A free
-Apple account works, but its apps stop opening after 7 days until you run them from Xcode again.
+Apple account works, but its apps stop opening after 7 days until you run them from Xcode again. The watch app is part of the iPhone app and installs with it.
 
 ## Tests
 
@@ -176,7 +206,9 @@ publishes it with the update feed. `Scripts/release.sh 0.2.0` does the same buil
 
 ```
 Packages/KulvarCore/   everything without an interface, one module per job
-App/                   SwiftUI for Mac and iPhone
+App/                   SwiftUI for Mac, iPhone and iPad
+Widgets/               for the Home Screen, Lock Screen and Mac desktop
+Watch/                 the watch app and its complications
 UITests/               end-to-end tests and README screenshots
 Config/                signing and build settings
 Scripts/               icon, screenshots, website, release, translation check
@@ -188,12 +220,14 @@ docs/                  website, sitemap and llms.txt (built by Scripts/build-sit
 - The key is kept in the Keychain and sent only to Garmin.
 - Activities are kept in a SQLite file and a folder of FIT files on the device. Nothing goes to iCloud,
   unless you put the backup folder there.
-- Widgets read a small file with your numbers, coming races and goals. It holds no names or places of activities.
+- From Apple Health, Kulvar keeps totals, zones and records. Routes and heart rate curves stay in Health and are read when a workout
+  is opened. On iPhone and iPad all of Kulvar's files are left out of iCloud backups.
+- Widgets read a small file with your numbers, coming races and goals. It holds no names or places of activities. The iPhone sends a copy to your watch.
 - The Mac app asks GitHub for new versions. Turn that off in Settings.
 - Maps come from Apple, so Apple sees which area a map shows.
 - Garmin allows a key to be used only by its owner, and only for non-commercial purposes. Do not share yours.
 
-Kulvar is not affiliated with Garmin. Demo routes © OpenStreetMap contributors.
+Kulvar is not affiliated with Garmin or Apple. Demo routes © OpenStreetMap contributors.
 
 ## License
 
