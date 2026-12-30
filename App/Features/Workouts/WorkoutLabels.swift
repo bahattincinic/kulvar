@@ -157,7 +157,7 @@ extension Workout.Target {
         switch self {
         case .none: return nil
         case .power(let low, let high):
-            let shares = pair(Format.whole(low * 100), Format.portion(high))
+            let shares = Format.portion(low) == Format.portion(high) ? Format.portion(high) : "\(Format.whole(low * 100))–\(Format.portion(high))"
             guard let ftp = athlete.ftp else { return shares }
             return "\(pair(Format.whole(low * ftp), Format.whole(high * ftp))) W · \(shares)"
         case .heartRate(let low, let high): return "\(pair(Format.whole(low), Format.whole(high))) bpm"
