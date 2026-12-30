@@ -67,6 +67,17 @@ public final class ActivityStore: Sendable {
         }
     }
 
+    /// One text value of what the source sent, for every activity that has it.
+    public func sourceValues(_ field: String) async throws -> [Int64: String] {
+        try await database.read { db in
+            let rows = try Row.fetchCursor(
+                db, sql: "SELECT id, json_extract(CAST(json AS TEXT), ?) AS value FROM activitySource", arguments: ["$.\(field)"])
+            var values: [Int64: String] = [:]
+            while let row = try rows.next() { values[row["id"]] = row["value"] as String? }
+            return values
+        }
+    }
+
     public func delete(ids: Set<Int64>) async throws {
         _ = try await database.write { try Activity.deleteAll($0, keys: ids) }
     }

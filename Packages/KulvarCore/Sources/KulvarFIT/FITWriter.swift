@@ -1,7 +1,7 @@
 import Foundation
 import KulvarModel
 
-/// Writes a minimal FIT activity file. Used for demo data and tests, so both go through the real reader.
+/// Writes a minimal FIT activity file, for sources that have none and for the demo.
 public enum FITWriter {
     public static func data(for track: Track) -> Data {
         var body = Data()
@@ -9,31 +9,31 @@ public enum FITWriter {
         for sample in track.samples {
             body.append(0)
             body.put(sample.time)
-            body.put(sample.latitude.map { Int32(($0 / FITProfile.degreesPerSemicircle).rounded()) }, .max)
-            body.put(sample.longitude.map { Int32(($0 / FITProfile.degreesPerSemicircle).rounded()) }, .max)
-            body.put(sample.altitude.map { UInt16((($0 + 500) * 5).rounded()) }, .max)
-            body.put(sample.distance.map { UInt32(($0 * 100).rounded()) }, .max)
-            body.put(sample.speed.map { UInt16(($0 * 1000).rounded()) }, .max)
-            body.put(sample.heartRate.map { UInt8($0.rounded()) }, .max)
-            body.put(sample.cadence.map { UInt8($0.rounded()) }, .max)
-            body.put(sample.power.map { UInt16($0.rounded()) }, .max)
+            body.put(sample.latitude.flatMap { Int32(fitting: $0 / FITProfile.degreesPerSemicircle) }, .max)
+            body.put(sample.longitude.flatMap { Int32(fitting: $0 / FITProfile.degreesPerSemicircle) }, .max)
+            body.put(sample.altitude.flatMap { UInt16(fitting: ($0 + 500) * 5) }, .max)
+            body.put(sample.distance.flatMap { UInt32(fitting: $0 * 100) }, .max)
+            body.put(sample.speed.flatMap { UInt16(fitting: $0 * 1000) }, .max)
+            body.put(sample.heartRate.flatMap { UInt8(fitting: $0) }, .max)
+            body.put(sample.cadence.flatMap { UInt8(fitting: $0) }, .max)
+            body.put(sample.power.flatMap { UInt16(fitting: $0) }, .max)
         }
         body.define(1, FITProfile.lap, lapFields)
         for lap in track.laps {
             body.append(1)
             body.put(lap.start)
-            body.put(UInt32((lap.duration * 1000).rounded()), .max)
-            body.put(UInt32((lap.distance * 100).rounded()), .max)
-            body.put(lap.averageHeartRate.map { UInt8($0.rounded()) }, .max)
-            body.put(lap.averagePower.map { UInt16($0.rounded()) }, .max)
-            body.put(lap.ascent.map { UInt16($0.rounded()) }, .max)
+            body.put(UInt32(fitting: lap.duration * 1000), .max)
+            body.put(UInt32(fitting: lap.distance * 100), .max)
+            body.put(lap.averageHeartRate.flatMap { UInt8(fitting: $0) }, .max)
+            body.put(lap.averagePower.flatMap { UInt16(fitting: $0) }, .max)
+            body.put(lap.ascent.flatMap { UInt16(fitting: $0) }, .max)
         }
         body.define(2, FITProfile.length, lengthFields)
         for length in track.lengths {
             body.append(2)
             body.put(length.start)
-            body.put(UInt32((length.duration * 1000).rounded()), .max)
-            body.put(length.strokes.map { UInt16($0) }, .max)
+            body.put(UInt32(fitting: length.duration * 1000), .max)
+            body.put(length.strokes.flatMap { UInt16(exactly: $0) }, .max)
             body.put(UInt8(1), .max)
         }
 
@@ -74,6 +74,11 @@ public enum FITWriter {
     }
 }
 
+extension FixedWidthInteger {
+    /// Nil for what a field cannot hold, such as a heart rate of 300. It is then written as "no reading".
+    fileprivate init?(fitting value: Double) { self.init(exactly: value.rounded()) }
+}
+
 extension Data {
     fileprivate mutating func define(_ local: UInt8, _ number: UInt16, _ fields: [(UInt8, UInt8, UInt8)]) {
         append(contentsOf: [0x40 | local, 0, 0])
@@ -83,7 +88,7 @@ extension Data {
     }
 
     fileprivate mutating func put(_ date: Date) {
-        put(UInt32(date.timeIntervalSince1970 - FITProfile.epoch), .max)
+        put(UInt32(exactly: (date.timeIntervalSince1970 - FITProfile.epoch).rounded(.down)), .max)
     }
 
     /// Appends a little-endian integer, or FIT's "no reading" value when it is nil.

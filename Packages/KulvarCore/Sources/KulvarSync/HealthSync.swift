@@ -87,20 +87,8 @@ public struct HealthSync: TrainingSync {
             maximumHeartRate: HealthRecording.maximumHeartRate(bornOn: birth, at: workout.start))
         if workout.climb == nil { activity.elevationGain = recording.climb ?? 0 }
 
-        // Under the names Garmin uses, so records and the power curve find them in the same place.
-        var bests: [String: Double] = [:]
-        let distances = RecordKind.all.compactMap { kind -> Int? in
-            if kind.sport == activity.sport, case .time(let metres) = kind.measure { metres } else { nil }
-        }
-        for (metres, seconds) in recording.fastestTimes(over: distances) {
-            bests[RecordKind(activity.sport, .time(over: metres)).garminField!] = seconds
-        }
-        if !recording.power.isEmpty, let track = recording.track(sport: activity.sport) {
-            for (seconds, power) in PowerCurve.bests(of: track) where power > 0 {
-                bests[RecordKind(activity.sport, .power(for: seconds)).garminField!] = power
-            }
-        }
-        return (activity, try Self.json(bests))
+        let track = recording.power.isEmpty ? nil : recording.track(sport: activity.sport)
+        return (activity, try Self.json(recording.garminBests(sport: activity.sport, track: track)))
     }
 
     private static func json(_ values: [String: Double]) throws -> Data {

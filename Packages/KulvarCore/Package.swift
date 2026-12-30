@@ -9,8 +9,8 @@ let package = Package(
         .library(
             name: "KulvarCore",
             targets: [
-                "KulvarModel", "KulvarConnect", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarStorage",
-                "KulvarSync", "KulvarStats", "KulvarDemo",
+                "KulvarModel", "KulvarConnect", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarPolar",
+                "KulvarStorage", "KulvarSync", "KulvarStats", "KulvarDemo",
             ]),
         // All a watch needs.
         .library(name: "KulvarStats", targets: ["KulvarModel", "KulvarStats"]),
@@ -27,18 +27,21 @@ let package = Package(
         .target(name: "KulvarConnect"),
         .target(name: "KulvarGarmin", dependencies: ["KulvarModel", "KulvarConnect", "KulvarFIT"]),
         .target(name: "KulvarHealth", dependencies: ["KulvarModel", "KulvarStats"]),
+        // A recording is put together from separate readings, just like one from Apple Health.
+        .target(name: "KulvarPolar", dependencies: ["KulvarModel", "KulvarConnect", "KulvarHealth"]),
         .target(
             name: "KulvarStorage",
             dependencies: ["KulvarModel", .product(name: "GRDB", package: "GRDB.swift")]),
         .target(
             name: "KulvarSync",
             dependencies: [
-                "KulvarModel", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarStats", "KulvarStorage",
+                "KulvarModel", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarPolar", "KulvarStats",
+                "KulvarStorage",
             ]),
         .target(name: "KulvarStats", dependencies: ["KulvarModel"]),
         .target(
             name: "KulvarDemo",
-            dependencies: ["KulvarModel", "KulvarConnect", "KulvarFIT", "KulvarGarmin", "KulvarHealth"],
+            dependencies: ["KulvarModel", "KulvarConnect", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarPolar"],
             resources: [.process("Resources")]),
         .target(
             name: "KulvarMCP",
@@ -48,13 +51,15 @@ let package = Package(
             resources: [.copy("Resources/view.html")]),
         .testTarget(name: "KulvarFITTests", dependencies: ["KulvarFIT"]),
         .testTarget(name: "KulvarGarminTests", dependencies: ["KulvarGarmin"]),
+        .testTarget(name: "KulvarPolarTests", dependencies: ["KulvarPolar"]),
         .testTarget(name: "KulvarHealthTests", dependencies: ["KulvarHealth"]),
         .testTarget(
             name: "KulvarStorageTests",
             dependencies: ["KulvarStorage", .product(name: "GRDB", package: "GRDB.swift")]),
         .testTarget(name: "KulvarSyncTests", dependencies: ["KulvarSync"]),
         .testTarget(
-            name: "KulvarDemoTests", dependencies: ["KulvarDemo", "KulvarSync", "KulvarStats"]),
+            name: "KulvarDemoTests",
+            dependencies: ["KulvarDemo", "KulvarSync", "KulvarStats", "KulvarPolar", "KulvarStorage"]),
         .testTarget(
             name: "KulvarMCPTests", dependencies: ["KulvarMCP", "KulvarDemo", "KulvarSync"]),
         .testTarget(name: "KulvarStatsTests", dependencies: ["KulvarStats"]),
