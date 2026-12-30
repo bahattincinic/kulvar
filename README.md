@@ -87,7 +87,8 @@ the scale of your own data, and the page says how many.
 The best time over each distance, the best power for each duration, the longest and the hilliest, next to this year and last
 year. Goals for the week, month or year sit under **Plan**, with a mark where an even pace would be.
 
-Add the races you are training for, from a 5K to a full-distance triathlon, with what you want from the day. The next one
+Add the races you are training for, from a 5K to a full-distance triathlon, with what you want from the day, a checklist for
+registration, hotel and travel, and reminders for each. The next one
 counts down there too, and once it is over it links to its recording.
 
 ### Widgets
@@ -126,11 +127,13 @@ original FIT file.
 
 ### A picture to share
 
-On iPhone and iPad, **Export → Share picture** turns an activity into a picture sized for an Instagram story or post, on Kulvar's
-track or on your own photo. The route is drawn as a line without a map, and can be left out.
+On iPhone and iPad, **Export → Share picture** turns an activity into a picture sized for an Instagram story or post: on Kulvar's
+track, on a map or satellite picture, or on your own photo. A map leaves out the first and last 300 metres, unless you want them.
+The share button in **Analysis** does the same for a week, a month or a year, with the figures, chart, sports and records you choose.
 
 <p align="center">
-  <img alt="A ride as a picture for a story" src="docs/images/share-en.webp" width="200">
+  <img alt="A year as a picture for a story" src="docs/images/recap-en.webp" width="200">
+  <img alt="A ride on a map as a picture" src="docs/images/share-map-en.webp" width="200">
   <img alt="Choosing Apple Health or Garmin on the first screen" src="docs/images/connect-en.webp" width="200">
 </p>
 

@@ -12,13 +12,18 @@ SEE WHERE YOU STAND
 - Fitness, fatigue and form, with a sentence on what they mean today
 - Records over each distance, and best power for each duration
 - Goals with an even-pace mark, and a countdown to your next race
+- A checklist for each race, with reminders for registration, hotel and travel
 
 INSIDE AN ACTIVITY
 - Route and elevation coloured by gradient
 - Slide along a chart and the spot moves on the map
 - Laps, heart rate and power zones, power curve, every pool length
 - Export as GPX or the original FIT file
-- A picture for a story or a post, on your own photo if you like
+
+SHARE IT
+- Your week, month or year as a picture, with the figures you choose
+- An activity on a map, a satellite picture or your own photo
+- Sized for a story or a post
 
 ON EVERY SCREEN
 Two columns on the iPad, widgets on the Home Screen and Lock Screen, and your week, form, goals and next race on the Apple Watch. The watch app shows your training and does not record workouts.

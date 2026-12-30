@@ -14,5 +14,8 @@ Kulvar is free, with no ads, no in-app purchases, no subscription and no analyti
 APPLE WATCH
 The watch app shows a summary that the iPhone sends after each sync. It does not record workouts. Open the iPhone app once for the watch to fill.
 
+NOTIFICATIONS
+Only local reminders for races, asked for when the first one is set. The demo sends none.
+
 BACKGROUND
 Background refresh is used only to fetch new activities from the source the person chose.

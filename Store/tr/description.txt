@@ -12,13 +12,18 @@ NEREDE OLDUĞUNU GÖR
 - Kondisyon, yorgunluk ve form; bugün ne anlama geldiklerini söyleyen bir cümleyle
 - Her mesafede rekorların, her sürede en iyi gücün
 - Tempo işaretli hedefler ve sıradaki yarışına geri sayım
+- Her yarış için hazırlık listesi; kayıt, konaklama ve ulaşım hatırlatmaları
 
 AKTİVİTENİN İÇİNDE
 - Eğime göre renklenen rota ve yükselti
 - Grafikte gezin, haritadaki nokta da ilerlesin
 - Turlar, nabız ve güç bölgeleri, güç eğrisi, her havuz boyu
 - GPX veya orijinal FIT dosyası olarak dışa aktarma
-- Hikâye veya gönderi için görsel, istersen kendi fotoğrafında
+
+PAYLAŞ
+- Haftan, ayın veya yılın tek görselde, seçtiğin sayılarla
+- Aktiviten haritada, uydu görüntüsünde ya da kendi fotoğrafında
+- Hikâye veya gönderi boyutunda
 
 HER EKRANDA
 iPad'de iki sütun, ana ekranda ve kilit ekranında widget'lar, Apple Watch'ta haftan, formun, hedeflerin ve sıradaki yarışın. Saat uygulaması antrenmanını gösterir, kayıt yapmaz.
