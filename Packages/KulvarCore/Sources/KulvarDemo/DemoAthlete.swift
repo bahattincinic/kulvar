@@ -22,7 +22,9 @@ struct DemoAthlete: Sendable {
             let scale = season * growth * Double.random(in: 0.88...1.12, using: &random)
             let plan = Self.week[weekday]
             // Today's session is early enough to be over whenever the app is opened.
-            let start = day.addingTimeInterval(daysAgo == 0 ? 60 : plan.hour * 3600)
+            // Today's session is over by now, whatever time it is. Before that hour it began a little after midnight.
+            let latest = max((now.timeIntervalSince(today) / 3600 - 2).rounded(.down), 1.0 / 60)
+            let start = day.addingTimeInterval((daysAgo == 0 ? min(plan.hour, latest) : plan.hour) * 3600)
             activities.append(plan.activity(id: Int64(number) * 10, start: start, scale: scale, using: &random))
         }
         self.activities = activities
