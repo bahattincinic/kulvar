@@ -13,6 +13,7 @@ struct OverviewEditor: View {
                         row(card) {
                             Button("Remove", systemImage: "minus.circle.fill") { withAnimation { layout.remove(card) } }
                                 .foregroundStyle(Theme.secondary)
+                                .accessibilityLabel("Remove \(String(localized: card.title))")
                                 .accessibilityIdentifier("remove-\(card.rawValue)")
                         }
                         .contextMenu {
@@ -30,18 +31,21 @@ struct OverviewEditor: View {
                             row(card) {
                                 Button("Add", systemImage: "plus.circle.fill") { withAnimation { layout.add(card) } }
                                     .foregroundStyle(Theme.accent)
+                                    .accessibilityLabel("Add \(String(localized: card.title))")
                                     .accessibilityIdentifier("add-\(card.rawValue)")
                             }
                         }
                     }
                 }
-                Text("Drag to change the order. The year or form card goes beside the week when they are next to each other and there is room.")
+                Text("Drag to change the order. Where there is room, small cards share a row with the one before or after them.")
                     .font(.caption)
                     .foregroundStyle(Theme.secondary)
             }
             .navigationTitle("Customize overview")
             #if os(iOS)
                 .environment(\.editMode, .constant(.active))
+                // A card added to a list that is already being edited gets no handle to drag it by.
+                .id(Set(layout.cards))
                 .navigationBarTitleDisplayMode(.inline)
             #endif
             .toolbar {
@@ -78,8 +82,10 @@ struct OverviewEditor: View {
 extension OverviewCard {
     var title: LocalizedStringResource {
         switch self {
-        case .week: "This week"
-        case .year: "This year"
+        case .week: "Total time"
+        case .sports: "Sports"
+        case .daily: "Daily"
+        case .year: "Distance this year"
         case .races: "Races"
         case .goals: "Goals"
         case .recentWeeks: "Two-week calendar"
@@ -93,7 +99,9 @@ extension OverviewCard {
 
     var symbol: String {
         switch self {
-        case .week: "calendar.day.timeline.left"
+        case .week: "stopwatch"
+        case .sports: "figure.run"
+        case .daily: "calendar.day.timeline.left"
         case .year: "chart.line.uptrend.xyaxis"
         case .races: "flag.checkered"
         case .goals: "target"

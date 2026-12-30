@@ -74,7 +74,7 @@ struct RouteMap: View {
             }
             if cursor.lapPoints.count > 1 {
                 MapPolyline(coordinates: cursor.lapPoints.compactMap(\.coordinate))
-                    .stroke(.white, style: StrokeStyle(lineWidth: 9, lineCap: .round, lineJoin: .round))
+                    .stroke(Theme.text, style: StrokeStyle(lineWidth: 9, lineCap: .round, lineJoin: .round))
             }
             if let start { Annotation("Start", coordinate: start) { marker(Theme.good) }.annotationTitles(.hidden) }
             if let coordinate = cursor.point?.coordinate {

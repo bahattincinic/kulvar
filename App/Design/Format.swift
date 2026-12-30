@@ -93,6 +93,10 @@ enum Format {
         date.formatted(Date.FormatStyle(timeZone: .gmt).weekday(.abbreviated).day().month(.abbreviated))
     }
 
+    static func time(_ date: Date) -> String {
+        date.formatted(Date.FormatStyle(timeZone: .gmt).hour().minute())
+    }
+
     static func dayAndTime(_ date: Date) -> String {
         date.formatted(
             Date.FormatStyle(timeZone: .gmt).weekday(.wide).day().month(.wide).year().hour().minute())

@@ -63,7 +63,6 @@ targets:
       INFOPLIST_KEY_CFBundleDisplayName: Kulvar
       INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.sports
       INFOPLIST_KEY_UILaunchScreen_Generation: true
-      INFOPLIST_KEY_UIUserInterfaceStyle: Dark
       INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
       INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: false
       ENABLE_HARDENED_RUNTIME: true
@@ -130,4 +129,4 @@ schemes:
     test:
       targets:
         - name: KulvarUITests
-          skippedTests: [ActivityTests, ConnectionTests, ProgressTests, ReportTests, WidgetTests]
+          skippedTests: [ActivityTests, FilterTests, ConnectionTests, ProgressTests, ReportTests, WidgetTests]

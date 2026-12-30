@@ -22,7 +22,7 @@ struct CumulativeCard: View {
         previousPoints = TrainingStats.cumulative(activities, metric: metric, in: previous, now: now)
     }
 
-    private var currentColor: Color { Theme.accent }
+    private var currentColor: Color { Theme.brand }
     private var previousColor: Color { Theme.secondary }
 
     var body: some View {

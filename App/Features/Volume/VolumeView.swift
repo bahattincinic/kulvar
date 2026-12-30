@@ -21,14 +21,8 @@ struct VolumeView: View {
                 NoActivitiesView()
             } else {
                 ControlRow {
-                    Picker("Period", selection: $granularity) {
-                        ForEach(Granularity.allCases) { Text($0.title).tag($0) }
-                    }
-                    .accessibilityIdentifier("granularity")
-                    Picker("Measure", selection: $metric) {
-                        ForEach(Metric.allCases) { Text($0.title).tag($0) }
-                    }
-                    .accessibilityIdentifier("metric")
+                    Segments(selection: $granularity, options: Granularity.allCases, identifier: "granularity") { $0.title }
+                    Segments(selection: $metric, options: Metric.allCases, identifier: "metric") { $0.title }
                 }
                 SportFilter(selection: $sport, sports: sports)
                 VolumeChartCard(volume: volume, metric: metric, now: now)
@@ -61,7 +55,7 @@ extension Sport {
     }
 }
 
-/// Segmented pickers side by side, stacked when there is no room.
+/// Choices side by side, stacked when there is no room.
 struct ControlRow<Content: View>: View {
     @ViewBuilder var content: Content
 
@@ -73,7 +67,5 @@ struct ControlRow<Content: View>: View {
             }
             VStack(alignment: .leading, spacing: 10) { content }
         }
-        .pickerStyle(.segmented)
-        .labelsHidden()
     }
 }

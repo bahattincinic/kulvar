@@ -7,6 +7,8 @@ import SwiftUI
 /// This week against the same days of last week, as a whole and by sport.
 struct WeekSummary {
     let week: Period
+    /// Still running, so last week is cut to the same days.
+    let isCurrent: Bool
     let comparison: TrainingStats.Comparison
     let lanes: [Lane]
 
@@ -16,11 +18,12 @@ struct WeekSummary {
         var id: Sport { sport }
     }
 
-    init(activities: [Activity], now: Date) {
-        let week = Period(.week, containing: now)
+    init(activities: [Activity], week: Period? = nil, now: Date) {
+        let week = week ?? Period(.week, containing: now)
         let last = week.shifted(by: -1)
-        let recent = activities.filter { $0.localStart >= last.start }
+        let recent = activities.filter { $0.localStart >= last.start && $0.localStart < week.interval.end }
         self.week = week
+        isCurrent = week.contains(now)
         comparison = TrainingStats.compare(recent, week, with: last, now: now)
         lanes = Sport.allCases.compactMap { sport in
             let comparison = TrainingStats.compare(recent.filter { $0.sport == sport }, week, with: last, now: now)
@@ -111,7 +114,7 @@ extension Race {
 }
 
 extension Goal {
-    var color: Color { sport.map(Theme.color) ?? Theme.accent }
+    var color: Color { sport.map(Theme.color) ?? Theme.brand }
     var sportTitle: String { String(localized: sport?.title ?? "All sports") }
 
     func title(in period: Period) -> String { "\(sportTitle) · \(period.title)" }

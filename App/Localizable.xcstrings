@@ -120,16 +120,6 @@
         }
       }
     },
-    "%@ this year": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "bu yıl %@"
-          }
-        }
-      }
-    },
     "%@ · %@": {
       "localizations": {
         "en": {
@@ -405,6 +395,16 @@
         }
       }
     },
+    "Add %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kartını ekle"
+          }
+        }
+      }
+    },
     "Add a race in Kulvar and it shows up here.": {
       "localizations": {
         "tr": {
@@ -455,6 +455,16 @@
         }
       }
     },
+    "All activities": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm aktiviteler"
+          }
+        }
+      }
+    },
     "All dates": {
       "localizations": {
         "tr": {
@@ -495,6 +505,16 @@
         }
       }
     },
+    "Analysis": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analiz"
+          }
+        }
+      }
+    },
     "Another app": {
       "localizations": {
         "tr": {
@@ -511,6 +531,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu adresi başka bir program kullanıyor. Onu kapatıp Kulvar'ı yeniden aç."
+          }
+        }
+      }
+    },
+    "Appearance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünüm"
           }
         }
       }
@@ -725,6 +755,16 @@
         }
       }
     },
+    "Clear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temizle"
+          }
+        }
+      }
+    },
     "Climb": {
       "localizations": {
         "tr": {
@@ -855,6 +895,26 @@
         }
       }
     },
+    "Daily": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koyu"
+          }
+        }
+      }
+    },
     "Date": {
       "localizations": {
         "tr": {
@@ -975,6 +1035,16 @@
         }
       }
     },
+    "Distance this year": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yıllık mesafe"
+          }
+        }
+      }
+    },
     "Done": {
       "localizations": {
         "tr": {
@@ -1021,12 +1091,12 @@
         }
       }
     },
-    "Drag to change the order. The year or form card goes beside the week when they are next to each other and there is room.": {
+    "Drag to change the order. Where there is room, small cards share a row with the one before or after them.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sırayı değiştirmek için sürükle. Yıl veya form kartı haftayla art ardaysa ve yer varsa yan yana durur."
+            "value": "Sırayı değiştirmek için sürükle. Yer varsa küçük kartlar, yanındaki kartla aynı satıra girer."
           }
         }
       }
@@ -1167,16 +1237,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yorgunluk"
-          }
-        }
-      }
-    },
-    "Fetch new activities from Garmin": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Garmin'den yeni aktiviteleri al"
           }
         }
       }
@@ -1703,6 +1763,16 @@
         }
       }
     },
+    "Light": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık"
+          }
+        }
+      }
+    },
     "List": {
       "localizations": {
         "tr": {
@@ -1929,6 +1999,16 @@
         }
       }
     },
+    "Next": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki"
+          }
+        }
+      }
+    },
     "Next lap": {
       "localizations": {
         "tr": {
@@ -1979,6 +2059,16 @@
         }
       }
     },
+    "No training in these two weeks.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu iki haftada antrenman yok."
+          }
+        }
+      }
+    },
     "Normalized power": {
       "localizations": {
         "tr": {
@@ -2025,16 +2115,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu spor ve tarihlerle eşleşen bir şey yok."
-          }
-        }
-      }
-    },
-    "Nothing on the overview": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Özet'te kart yok"
           }
         }
       }
@@ -2189,6 +2269,16 @@
         }
       }
     },
+    "Plan": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan"
+          }
+        }
+      }
+    },
     "Pool lengths": {
       "localizations": {
         "tr": {
@@ -2249,6 +2339,16 @@
         }
       }
     },
+    "Previous": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki"
+          }
+        }
+      }
+    },
     "Previous lap": {
       "localizations": {
         "tr": {
@@ -2259,32 +2359,12 @@
         }
       }
     },
-    "Progress": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gelişim"
-          }
-        }
-      }
-    },
     "Races": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yarışlar"
-          }
-        }
-      }
-    },
-    "Range": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aralık"
           }
         }
       }
@@ -2349,22 +2429,22 @@
         }
       }
     },
+    "Remove %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kartını çıkar"
+          }
+        }
+      }
+    },
     "Reopen now": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yeniden aç"
-          }
-        }
-      }
-    },
-    "Report": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rapor"
           }
         }
       }
@@ -2385,6 +2465,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dinlenme"
+          }
+        }
+      }
+    },
+    "Rest day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinlenme günü"
           }
         }
       }
@@ -2669,6 +2759,16 @@
         }
       }
     },
+    "Sports": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Branşlar"
+          }
+        }
+      }
+    },
     "Sprint triathlon": {
       "localizations": {
         "tr": {
@@ -2685,6 +2785,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Durum"
+          }
+        }
+      }
+    },
+    "Still to come": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz gelmedi"
           }
         }
       }
@@ -2745,6 +2855,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kulvar açıkken saatte bir senkronize et"
+          }
+        }
+      }
+    },
+    "Sync now": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi senkronize et"
           }
         }
       }
@@ -2845,6 +2965,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni dil, Kulvar yeniden açılınca geçerli olur."
+          }
+        }
+      }
+    },
+    "The week before": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki hafta"
+          }
+        }
+      }
+    },
+    "The week before was a rest week.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki hafta dinlenme haftasıydı."
+          }
+        }
+      }
+    },
+    "Theme": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema"
           }
         }
       }
@@ -3019,6 +3169,16 @@
         }
       }
     },
+    "Total time": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam süre"
+          }
+        }
+      }
+    },
     "Totals": {
       "localizations": {
         "tr": {
@@ -3179,16 +3339,6 @@
         }
       }
     },
-    "View": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Görünüm"
-          }
-        }
-      }
-    },
     "Volume": {
       "localizations": {
         "tr": {
@@ -3215,6 +3365,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hafta"
+          }
+        }
+      }
+    },
+    "Week %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld. hafta"
           }
         }
       }
@@ -3405,6 +3565,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "vs"
+          }
+        }
+      }
+    },
+    "vs last week": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "geçen haftaya göre"
+          }
+        }
+      }
+    },
+    "vs the same days last week": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "geçen haftanın aynı günlerine göre"
+          }
+        }
+      }
+    },
+    "vs the week before": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "önceki haftaya göre"
           }
         }
       }

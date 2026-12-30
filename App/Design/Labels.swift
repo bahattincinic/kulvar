@@ -89,6 +89,14 @@ extension Period {
         }
     }
 
+    /// A week without its year, unless that is an earlier one.
+    func compactTitle(now: Date) -> String {
+        guard granularity == .week, interval.end > Period(.year, containing: now).start else { return title }
+        // The system's own range style adds the years when a week runs into the next one.
+        let style = Date.FormatStyle(timeZone: .gmt).day().month(.abbreviated)
+        return "\(start.formatted(style)) – \(interval.end.addingTimeInterval(-86_400).formatted(style))"
+    }
+
     var shortTitle: String {
         let style = Date.FormatStyle(timeZone: .gmt)
         switch granularity {

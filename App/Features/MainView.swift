@@ -1,164 +1,219 @@
 import KulvarModel
 import SwiftUI
 
-enum Destination: String, CaseIterable, Identifiable {
-    case overview, volume, compare, form, records, activities
+/// Every screen that can be asked for by name, from a widget or a card.
+enum Destination: String, Sendable {
+    case overview, activities, volume, compare, form, records, plan
 
-    var id: String { rawValue }
+    static let reports: [Destination] = [.volume, .compare, .form]
 
     var title: LocalizedStringResource {
         switch self {
         case .overview: "Overview"
+        case .activities: "Activities"
         case .volume: "Volume"
         case .compare: "Compare"
         case .form: "Form"
         case .records: "Records"
+        case .plan: "Plan"
+        }
+    }
+}
+
+enum MainTab: String, CaseIterable, Identifiable {
+    case overview, activities, analysis, records, plan
+
+    var id: String { rawValue }
+
+    init(_ destination: Destination) {
+        self =
+            switch destination {
+            case .overview: .overview
+            case .activities: .activities
+            case .volume, .compare, .form: .analysis
+            case .records: .records
+            case .plan: .plan
+            }
+    }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .overview: "Overview"
         case .activities: "Activities"
+        case .analysis: "Analysis"
+        case .records: "Records"
+        case .plan: "Plan"
         }
     }
 
     var symbol: String {
         switch self {
-        case .overview: "rectangle.grid.1x2"
-        case .volume: "chart.bar.fill"
-        case .compare: "chart.line.uptrend.xyaxis"
-        case .form: "waveform.path.ecg"
-        case .records: "trophy.fill"
-        case .activities: "list.bullet"
-        }
-    }
-
-    @MainActor @ViewBuilder var screen: some View {
-        switch self {
-        case .overview: OverviewView()
-        case .volume: VolumeView()
-        case .compare: CompareView()
-        case .form: FormView()
-        case .records: RecordsView()
-        case .activities: ActivitiesView()
+        case .overview: "square.grid.2x2"
+        case .activities: "waveform.path.ecg"
+        case .analysis: "chart.bar"
+        case .records: "trophy"
+        case .plan: "target"
         }
     }
 }
 
-#if os(macOS)
-    struct MainView: View {
-        @Environment(AppModel.self) private var model
-        @State private var destination: Destination? = .overview
+/// The five sections: tabs in the top bar on a Mac, at the bottom on a phone.
+struct MainView: View {
+    @Environment(AppModel.self) private var model
+    @State private var tab = MainTab.overview
+    @State private var report = Destination.volume
+    @State private var paths: [MainTab: NavigationPath] = [:]
 
-        var body: some View {
-            NavigationSplitView {
-                List(Destination.allCases, selection: $destination) { item in
-                    Label { Text(item.title) } icon: { Image(systemName: item.symbol) }
-                        .accessibilityIdentifier("nav-\(item.rawValue)")
-                        .tag(item)
-                }
-                .navigationSplitViewColumnWidth(min: 180, ideal: 200, max: 260)
-                .safeAreaInset(edge: .bottom) { SyncStatusView().padding(14) }
-            } detail: {
-                NavigationStack {
-                    (destination ?? .overview).screen.withActivityDetails()
-                }
-                .id(destination)
-                .toolbar { ToolbarItem(placement: .primaryAction) { SyncButton() } }
-            }
-            .frame(minWidth: 1020, minHeight: 640)
+    var body: some View {
+        sections
             .onChange(of: model.requestedScreen, initial: true) {
                 guard let screen = model.requestedScreen else { return }
-                destination = screen
+                if Destination.reports.contains(screen) { report = screen }
+                open(MainTab(screen))
                 model.requestedScreen = nil
+            }
+    }
+
+    /// Goes to a section's first screen. An activity left open would cover what was asked for.
+    private func open(_ section: MainTab) {
+        paths[section] = nil
+        tab = section
+    }
+
+    private func path(_ section: MainTab) -> Binding<NavigationPath> {
+        Binding { paths[section] ?? NavigationPath() } set: { paths[section] = $0 }
+    }
+
+    @ViewBuilder private func screen(_ section: MainTab) -> some View {
+        switch section {
+        case .overview: OverviewView()
+        case .activities: ActivitiesView()
+        case .analysis:
+            Group {
+                switch report {
+                case .compare: CompareView()
+                case .form: FormView()
+                default: VolumeView()
+                }
+            }
+            .environment(\.report, $report)
+        case .records: RecordsView()
+        case .plan: PlanView()
+        }
+    }
+
+    private func stack(_ section: MainTab) -> some View {
+        NavigationStack(path: path(section)) {
+            screen(section)
+                .navigationDestination(for: Activity.self) { ActivityDetailView(activity: $0) }
+                #if os(iOS)
+                    .modifier(PhoneBar())
+                #endif
+        }
+    }
+
+    #if os(macOS)
+        private var sections: some View {
+            stack(tab)
+                .id(tab)
+                .overlay(alignment: .top) { Theme.line.frame(height: 1) }
+                .toolbar { MacBar(tab: tab, open: open) }
+                .toolbarBackground(Theme.card, for: .windowToolbar)
+                .toolbarBackgroundVisibility(.visible, for: .windowToolbar)
+                .frame(minWidth: 1020, minHeight: 640)
+        }
+    #else
+        private var sections: some View {
+            TabView(selection: $tab) {
+                ForEach(MainTab.allCases) { section in
+                    Tab(value: section) {
+                        stack(section)
+                    } label: {
+                        Label { Text(section.title) } icon: { Image(systemName: section.symbol) }
+                    }
+                    .accessibilityIdentifier("nav-\(section.rawValue)")
+                }
+            }
+        }
+    #endif
+}
+
+#if os(macOS)
+    private struct MacBar: ToolbarContent {
+        var tab: MainTab
+        var open: (MainTab) -> Void
+
+        var body: some ToolbarContent {
+            if #available(macOS 26, *) {
+                ToolbarItem(placement: .navigation) { Wordmark().padding(.horizontal, 6) }.sharedBackgroundVisibility(.hidden)
+                ToolbarItem(placement: .principal) { tabs }.sharedBackgroundVisibility(.hidden)
+                ToolbarItem(placement: .primaryAction) { SyncButton() }.sharedBackgroundVisibility(.hidden)
+                ToolbarItem(placement: .primaryAction) { settings }.sharedBackgroundVisibility(.hidden)
+            } else {
+                ToolbarItem(placement: .navigation) { Wordmark().padding(.horizontal, 6) }
+                ToolbarItem(placement: .principal) { tabs }
+                ToolbarItem(placement: .primaryAction) { SyncButton() }
+                ToolbarItem(placement: .primaryAction) { settings }
+            }
+        }
+
+        private var settings: some View {
+            SettingsLink { Label("Settings", systemImage: "gearshape").foregroundStyle(Theme.secondary) }
+        }
+
+        private var tabs: some View {
+            HStack(spacing: 6) {
+                ForEach(MainTab.allCases) { section in
+                    let isSelected = section == tab
+                    Button { open(section) } label: {
+                        Text(section.title)
+                            .font(.system(size: 14, weight: isSelected ? .semibold : .medium))
+                            .foregroundStyle(isSelected ? Theme.text : Theme.secondary)
+                            .padding(.horizontal, 12)
+                            .frame(height: 36)
+                            .overlay(alignment: .bottom) {
+                                if isSelected { Capsule().fill(Theme.brand).frame(height: 3).padding(.horizontal, 12) }
+                            }
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
+                    .accessibilityIdentifier("nav-\(section.rawValue)")
+                }
             }
         }
     }
 #else
-    struct MainView: View {
-        private enum Section { case overview, progress, activities, settings }
+    /// The mark, the sync and the settings above every section's first screen.
+    private struct PhoneBar: ViewModifier {
+        @State private var showsSettings = false
 
-        @Environment(AppModel.self) private var model
-        @State private var section = Section.overview
-        @State private var report = Destination.volume
-        @State private var overviewPath = NavigationPath()
-        @State private var activitiesPath = NavigationPath()
-
-        var body: some View {
-            TabView(selection: $section) {
-                tab(.overview, .overview, path: $overviewPath)
-                Tab(value: .progress) {
-                    ProgressTab(report: $report)
-                } label: {
-                    Label("Progress", systemImage: "chart.bar.fill")
-                }
-                .accessibilityIdentifier("nav-progress")
-                tab(.activities, .activities, path: $activitiesPath)
-                Tab(value: .settings) {
-                    NavigationStack { SettingsView().navigationTitle("Settings") }
-                } label: {
-                    Label("Settings", systemImage: "gearshape")
-                }
-                .accessibilityIdentifier("nav-settings")
-            }
-            .onChange(of: model.requestedScreen, initial: true) {
-                guard let screen = model.requestedScreen else { return }
-                switch screen {
-                case .overview: section = .overview
-                case .activities:
-                    // An activity left open would cover the list that was asked for.
-                    activitiesPath = NavigationPath()
-                    section = .activities
-                case .volume, .compare, .form, .records: (section, report) = (.progress, screen)
-                }
-                model.requestedScreen = nil
-            }
-        }
-
-        private func tab(_ item: Destination, _ section: Section, path: Binding<NavigationPath>) -> some TabContent<Section> {
-            Tab(value: section) {
-                NavigationStack(path: path) { item.screen.asTabRoot { EmptyView() } }
-            } label: {
-                Label { Text(item.title) } icon: { Image(systemName: item.symbol) }
-            }
-            .accessibilityIdentifier("nav-\(item.rawValue)")
-        }
-    }
-
-    /// The four reports share a tab, because a phone has room for five at most.
-    private struct ProgressTab: View {
-        @Binding var report: Destination
-
-        var body: some View {
-            NavigationStack {
-                report.screen
-                    .asTabRoot {
-                        Picker("Report", selection: $report) {
-                            ForEach([Destination.volume, .compare, .form, .records]) { Text($0.title).tag($0) }
-                        }
-                        .pickerStyle(.segmented)
-                        .padding(.horizontal, Theme.spacing)
-                        .padding(.vertical, 8)
-                        .accessibilityIdentifier("report")
+        func body(content: Content) -> some View {
+            content
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) { Wordmark() }
+                    // The page names itself. The title is only there for the way back.
+                    ToolbarItem(placement: .principal) { Text(verbatim: "") }
+                    ToolbarItemGroup(placement: .topBarTrailing) {
+                        SyncButton()
+                        Button("Settings", systemImage: "gearshape") { showsSettings = true }
+                            .tint(Theme.secondary)
+                            .accessibilityIdentifier("settings")
                     }
-            }
-        }
-    }
-
-    extension View {
-        /// What every tab's first screen carries: the sync status, the sync button and the way into an activity.
-        fileprivate func asTabRoot(@ViewBuilder controls: () -> some View) -> some View {
-            // An inset, not a stack: the large title only collapses over a bare scroll view.
-            safeAreaInset(edge: .top, spacing: 0) {
-                VStack(spacing: 0) {
-                    controls()
-                    SyncStatusView(hidesWhenIdle: true)
                 }
-                .background(.bar)
-            }
-            .withActivityDetails()
-            .toolbar { ToolbarItem(placement: .primaryAction) { SyncButton() } }
+                .sheet(isPresented: $showsSettings) {
+                    NavigationStack {
+                        SettingsView()
+                            .navigationTitle("Settings")
+                            .navigationBarTitleDisplayMode(.inline)
+                            .toolbar {
+                                ToolbarItem(placement: .confirmationAction) {
+                                    Button("Done") { showsSettings = false }.accessibilityIdentifier("settings-done")
+                                }
+                            }
+                    }
+                }
         }
     }
 #endif
-
-extension View {
-    fileprivate func withActivityDetails() -> some View {
-        navigationDestination(for: Activity.self) { ActivityDetailView(activity: $0) }
-    }
-}

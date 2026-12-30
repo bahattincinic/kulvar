@@ -1,7 +1,7 @@
 import KulvarStats
 import SwiftUI
 
-/// The range of days a list is limited to, as a chip that opens the choices.
+/// The range of days a list is limited to, as a pill that opens the choices.
 struct DateFilter: View {
     @Binding var dates: DateInterval?
     /// The day of the oldest activity.
@@ -12,21 +12,6 @@ struct DateFilter: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            Button { isOpen = true } label: {
-                Label(title, systemImage: "calendar")
-                    .labelStyle(TightLabelStyle())
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-                    .font(.subheadline.weight(.medium))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 7)
-                    .foregroundStyle(dates == nil ? Theme.text : Theme.background)
-                    .background(dates == nil ? Theme.raised : Theme.text, in: .capsule)
-                    .contentShape(.capsule)
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("dates")
-            .popover(isPresented: $isOpen, arrowEdge: .bottom) { choices.presentationDetents([.medium]) }
             if dates != nil {
                 Button("All dates", systemImage: "xmark.circle.fill") { dates = nil }
                     .labelStyle(.iconOnly)
@@ -34,7 +19,21 @@ struct DateFilter: View {
                     .foregroundStyle(Theme.secondary)
                     .accessibilityIdentifier("clear-dates")
             }
+            DatePill(
+                title: title, step: dates.map { dates in { self.dates = shifted(dates, by: $0) } },
+                canGoForward: dates.map { $0.end <= now } ?? false, identifier: "dates"
+            ) { isOpen = true }
+            .popover(isPresented: $isOpen, arrowEdge: .bottom) { choices.presentationDetents([.medium]) }
         }
+    }
+
+    /// The week, month or year before or after. Any other range moves by its own length.
+    private func shifted(_ dates: DateInterval, by count: Int) -> DateInterval {
+        for granularity in Granularity.allCases {
+            let period = Period(granularity, containing: dates.start)
+            if period.interval == dates { return period.shifted(by: count).interval }
+        }
+        return DateInterval(start: dates.start.addingTimeInterval(Double(count) * dates.duration), duration: dates.duration)
     }
 
     private var choices: some View {

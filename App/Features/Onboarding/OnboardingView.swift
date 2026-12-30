@@ -12,11 +12,17 @@ struct OnboardingView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                LaneMark().frame(width: 72, height: 56)
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Kulvar").font(.figure(40))
-                    Text("Your training, lane by lane.").font(.title3).foregroundStyle(Theme.secondary)
+                VStack(alignment: .leading, spacing: 6) {
+                    KMark().fill(Theme.brand).frame(width: 54, height: 48)
+                    Spacer()
+                    Text("Kulvar").font(.figure(36)).tracking(-1)
+                    Text("Your training, lane by lane.").foregroundStyle(.white.opacity(0.85))
                 }
+                .foregroundStyle(.white)
+                .padding(24)
+                .frame(maxWidth: .infinity, minHeight: 210, alignment: .leading)
+                .background { TrackBackground() }
+                .clipShape(.rect(cornerRadius: Theme.corner))
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Connect with your own Garmin key").font(.headline)
                     Text("Create a Personal API key in Garmin Connect and paste it here. It is kept in this device's Keychain and sent only to Garmin.")
@@ -28,7 +34,8 @@ struct OnboardingView: View {
                     SecureField("Garmin API key", text: $key)
                         .textFieldStyle(.plain)
                         .padding(12)
-                        .background(Theme.raised, in: .rect(cornerRadius: 10))
+                        .background(Theme.card, in: .rect(cornerRadius: 10))
+                        .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(Theme.line) }
                         .onSubmit(connect)
                         .accessibilityIdentifier("key-field")
                     if let failure {
@@ -66,24 +73,5 @@ struct OnboardingView: View {
             do { try await model.connect(key: key) } catch { failure = SyncFailure(error) }
             isConnecting = false
         }
-    }
-}
-
-/// The app's mark: lanes that are also bars.
-struct LaneMark: View {
-    var body: some View {
-        GeometryReader { geometry in
-            let height = geometry.size.height / 5
-            VStack(alignment: .leading, spacing: height) {
-                lane(Theme.color(.run), 0.72, geometry.size.width, height)
-                lane(Theme.color(.ride), 1, geometry.size.width, height)
-                lane(Theme.color(.swim), 0.48, geometry.size.width, height)
-            }
-        }
-        .accessibilityHidden(true)
-    }
-
-    private func lane(_ color: Color, _ share: Double, _ width: CGFloat, _ height: CGFloat) -> some View {
-        Capsule().fill(color).frame(width: width * share, height: height)
     }
 }

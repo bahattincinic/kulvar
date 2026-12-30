@@ -4,7 +4,7 @@ import KulvarStats
 import SwiftUI
 import WidgetKit
 
-/// What all widgets share: the dark surface, the screen a tap opens, and what to show before there is any data.
+/// What all widgets share: the surface, the screen a tap opens, and what to show before there is any data.
 struct WidgetFrame<Content: View>: View {
     var entry: DigestEntry
     var screen: String
@@ -27,26 +27,8 @@ struct WidgetFrame<Content: View>: View {
         .foregroundStyle(Theme.text)
         .widgetURL(URL(string: "\(WidgetFile.scheme)://\(screen)"))
         .containerBackground(for: .widget) {
-            if !family.isOnLockScreen { WidgetBackground(light: entry.digest.flatMap(light) ?? Theme.accent) }
+            if !family.isOnLockScreen { Theme.card }
         }
-        // The colours are made for this background, whatever the system is set to.
-        .environment(\.colorScheme, .dark)
-    }
-
-    private func light(_ digest: TrainingDigest) -> Color? {
-        WeekSummary(activities: digest.activities, now: entry.now).leader.map(Theme.color)
-    }
-}
-
-/// Lit by the sport that leads the week, like the app's first card.
-struct WidgetBackground: View {
-    var light: Color
-
-    var body: some View {
-        Theme.card.overlay(
-            RadialGradient(
-                colors: [light.opacity(0.34), light.opacity(0.08), .clear], center: .topTrailing, startRadius: 0,
-                endRadius: 260))
     }
 }
 
@@ -369,7 +351,7 @@ private struct LaneBar: View {
         GeometryReader { geometry in
             let width = geometry.size.width
             ZStack(alignment: .leading) {
-                Capsule().fill(Theme.text.opacity(0.12)).frame(height: 8)
+                Capsule().fill(Theme.groove).frame(height: 8)
                 if share > 0 { Capsule().fill(color).frame(width: max(min(share, 1) * width, 8), height: 8).widgetAccentable() }
                 if let mark, mark > 0 {
                     Capsule().fill(Theme.text).frame(width: 2.5, height: 14).offset(x: min(mark, 1) * width - 1.25)

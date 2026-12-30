@@ -21,14 +21,8 @@ struct CompareView: View {
                 NoActivitiesView()
             } else {
                 ControlRow {
-                    Picker("Period", selection: $granularity) {
-                        ForEach(Granularity.allCases) { Text($0.title).tag($0) }
-                    }
-                    .accessibilityIdentifier("granularity")
-                    Picker("Measure", selection: $metric) {
-                        ForEach(Metric.allCases) { Text($0.title).tag($0) }
-                    }
-                    .accessibilityIdentifier("metric")
+                    Segments(selection: $granularity, options: Granularity.allCases, identifier: "granularity") { $0.title }
+                    Segments(selection: $metric, options: Metric.allCases, identifier: "metric") { $0.title }
                 }
                 SportFilter(selection: $sport, sports: Sport.present(in: model.activities))
                 HStack(spacing: 12) {

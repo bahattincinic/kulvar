@@ -4,50 +4,61 @@ import SwiftUI
 
 struct OverviewView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.isWideLayout) private var isWide
     @State private var isEditing = false
+    @State private var week = Period(.week, containing: Calendar.trainingNow())
 
     var body: some View {
         let now = Calendar.trainingNow()
-        Page(title: "Overview") {
+        let summary = WeekSummary(activities: model.activities, week: week, now: now)
+        Page(title: title(now: now)) {
             if model.activities.isEmpty {
                 NoActivitiesView()
-            } else if model.overview.cards.isEmpty {
-                ContentUnavailableView {
-                    Label("Nothing on the overview", systemImage: "rectangle.grid.1x2")
-                } actions: {
-                    Button("Customize overview") { isEditing = true }
-                }
-                .frame(maxWidth: .infinity, minHeight: 320)
             } else {
-                ForEach(model.overview.rows, id: \.self) { row in
+                ForEach(model.overview.rows(paired: isWide), id: \.self) { row in
                     if row.count == 2 {
-                        // On a phone they stack in the order they were given.
-                        Columns(isReversed: row[0].isNarrow) {
-                            card(.week, now: now)
-                        } side: {
-                            card(row[0].isNarrow ? row[0] : row[1], now: now)
+                        Pair(ratio: row[0].width == .narrow ? 1 / 1.44 : 1.44) {
+                            ForEach(row) { card($0, summary, now: now) }
                         }
+                        .environment(\.fillsRow, true)
                     } else {
-                        card(row[0], now: now)
+                        card(row[0], summary, now: now)
                     }
                 }
+                if !isWide || model.overview.cards.isEmpty {
+                    customize.frame(maxWidth: .infinity).padding(.vertical, 8)
+                }
             }
-        }
-        .toolbar {
-            ToolbarItem {
-                Button("Customize overview", systemImage: "slider.horizontal.3") { isEditing = true }
-                    .help("Choose what the overview shows")
-                    .accessibilityIdentifier("customize")
+        } controls: {
+            if !model.activities.isEmpty {
+                if isWide { customize.labelStyle(.iconOnly).foregroundStyle(Theme.secondary) }
+                WeekPicker(week: $week, first: model.activities.last?.localStart ?? now, now: now)
             }
         }
         .sheet(isPresented: $isEditing) { OverviewEditor(layout: model.overview) }
         .accessibilityIdentifier("screen-overview")
     }
 
-    @ViewBuilder private func card(_ card: OverviewCard, now: Date) -> some View {
+    private var customize: some View {
+        Button("Customize overview", systemImage: "slider.horizontal.3") { isEditing = true }
+            .buttonStyle(.borderless)
+            .help("Choose what the overview shows")
+            .accessibilityIdentifier("customize")
+    }
+
+    private func title(now: Date) -> LocalizedStringResource {
+        let current = Period(.week, containing: now)
+        if week == current { return "This week" }
+        if week == current.shifted(by: -1) { return "Last week" }
+        return "Week \(Calendar.training.component(.weekOfYear, from: week.start))"
+    }
+
+    @ViewBuilder private func card(_ card: OverviewCard, _ summary: WeekSummary, now: Date) -> some View {
         let activities = model.activities
         switch card {
-        case .week: WeekCard(activities: activities, now: now)
+        case .week: WeekCard(summary: summary)
+        case .sports: SportsCard(summary: summary)
+        case .daily: DailyCard(activities: activities, week: week, now: now)
         case .year: YearCard(activities: activities, now: now)
         case .races: RacesCard(activities: activities, now: now)
         case .goals: GoalsCard(activities: activities, now: now)

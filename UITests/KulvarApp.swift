@@ -10,9 +10,9 @@ struct KulvarApp {
         case demo = "-demo"
     }
 
-    /// The main sections. A phone keeps the four reports in one tab.
+    /// The main sections. The three reports share one of them, and the settings are apart.
     enum Section: String {
-        case overview, volume, compare, form, records, activities, settings
+        case overview, activities, volume, compare, form, records, plan, settings
     }
 
     let app = XCUIApplication()
@@ -55,32 +55,44 @@ struct KulvarApp {
     }
 
     func open(_ section: Section, file: StaticString = #filePath, line: UInt = #line) {
+        if section == .settings { return tap("settings", file: file, line: line) }
+        let reports: [Section] = [.volume, .compare, .form]
+        let report = reports.firstIndex(of: section)
         #if os(macOS)
-            tap("nav-\(section)", file: file, line: line)
+            tap(report == nil ? "nav-\(section)" : "nav-analysis", file: file, line: line)
         #else
-            let reports: [Section] = [.volume, .compare, .form, .records]
-            let report = reports.firstIndex(of: section)
-            let tab = report != nil ? 1 : [.overview: 0, .activities: 2, .settings: 3][section]!
+            let tab = report != nil ? 2 : [.overview: 0, .activities: 1, .records: 3, .plan: 4][section]!
             let button = app.tabBars.buttons.element(boundBy: tab)
             XCTAssertTrue(button.waitForExistence(timeout: 15), "no \(section) tab", file: file, line: line)
             button.tap()
-            if let report {
-                let segment = app.segmentedControls["report"].buttons.element(boundBy: report)
-                XCTAssertTrue(segment.waitForExistence(timeout: 10), "no \(section) report", file: file, line: line)
-                segment.tap()
-            }
         #endif
+        if let report {
+            let segment = waitFor("report", file: file, line: line).buttons.element(boundBy: report)
+            XCTAssertTrue(segment.waitForExistence(timeout: 10), "no \(section) report", file: file, line: line)
+            press(segment)
+        }
     }
 
-    /// Picks a segment of a segmented control. Macs expose these as radio buttons.
+    /// Picks one of a few choices that stand next to each other.
     func choose(_ title: String, file: StaticString = #filePath, line: UInt = #line) {
-        #if os(macOS)
-            let segment = app.radioButtons[title].firstMatch
-        #else
-            let segment = app.segmentedControls.buttons[title].firstMatch
-        #endif
-        XCTAssertTrue(segment.waitForExistence(timeout: 10), "no \(title) segment", file: file, line: line)
-        press(segment)
+        let choice = app.buttons[title].firstMatch
+        XCTAssertTrue(choice.waitForExistence(timeout: 10), "no choice \(title)", file: file, line: line)
+        press(choice)
+    }
+
+    /// Puts another card on the overview, and leaves the editor again.
+    func addCard(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
+        openCustomize(file: file, line: line)
+        scrollTo("add-\(name)", above: 0.9, file: file, line: line)
+        tap("add-\(name)", file: file, line: line)
+        waitFor("remove-\(name)", file: file, line: line)
+        tap("overview-done", file: file, line: line)
+    }
+
+    func openCustomize(file: StaticString = #filePath, line: UInt = #line) {
+        scrollTo("customize", above: 0.88, file: file, line: line)
+        tap("customize", file: file, line: line)
+        waitFor("overview-done", file: file, line: line)
     }
 
     func text(containing part: String) -> XCUIElement {

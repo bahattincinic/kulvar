@@ -15,8 +15,12 @@ struct RecordsView: View {
             } else if let records {
                 let sports = Sport.allCases.filter { sport in records.contains { $0.kind.sport == sport } }
                 SportFilter(selection: $sport, sports: sports)
-                ForEach(sports.filter { sport == nil || sport == $0 }) { sport in
-                    RecordsCard(sport: sport, records: records.filter { $0.kind.sport == sport })
+                LazyVGrid(
+                    columns: [GridItem(.adaptive(minimum: 320), spacing: Theme.spacing, alignment: .top)], spacing: Theme.spacing
+                ) {
+                    ForEach(sports.filter { sport == nil || sport == $0 }) { sport in
+                        RecordsCard(sport: sport, records: records.filter { $0.kind.sport == sport })
+                    }
                 }
                 Text("Times and power come from what Garmin worked out for each activity. Older activities may have none.")
                     .font(.subheadline)
@@ -33,12 +37,11 @@ struct RecordsView: View {
 private struct RecordsCard: View {
     var sport: Sport
     var records: [Records.Record]
-    @Environment(\.isWideLayout) private var isWide
-
     private let year = Calendar.training.component(.year, from: Calendar.trainingNow())
 
     var body: some View {
-        Card(sport.title) {
+        Card {
+            CardHeader(sport.title, symbol: sport.symbol, color: Theme.color(sport))
             VStack(spacing: 0) {
                 ForEach(records) { record in
                     NavigationLink(value: record.best.activity) { row(record) }
@@ -52,47 +55,36 @@ private struct RecordsCard: View {
     }
 
     private func row(_ record: Records.Record) -> some View {
-        HStack(alignment: .center, spacing: 16) {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(record.kind.title).fontWeight(.medium)
+                Text(record.kind.title)
                 Text(Format.day(record.best.activity.localStart)).font(.caption).foregroundStyle(Theme.secondary)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if isWide {
-                yearly(record, year - 1)
-                yearly(record, year)
-            }
+            Spacer(minLength: 4)
             VStack(alignment: .trailing, spacing: 3) {
-                Text(record.kind.format(record.best.value))
-                    .font(.figure(22))
-                    .foregroundStyle(isNew(record) ? Theme.color(sport) : Theme.text)
-                if isNew(record) {
-                    Text("Set this year").font(.caption.weight(.semibold))
-                } else if !isWide, let best = record.byYear[year] {
-                    Text("\(record.kind.format(best.value)) this year").font(.caption).foregroundStyle(Theme.secondary)
-                }
+                FigureText(record.kind.format(record.best.value), size: 18)
+                Text(isNew(record) ? String(localized: "Set this year") : years(record))
+                    .font(.caption)
+                    .foregroundStyle(isNew(record) ? Theme.accent : Theme.secondary)
             }
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
-            .frame(width: isWide ? 170 : 150, alignment: .trailing)
-            Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(Theme.secondary)
         }
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
         .monospacedDigit()
-        .padding(.vertical, 11)
+        .padding(.vertical, 10)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
     }
 
-    private func isNew(_ record: Records.Record) -> Bool {
-        record.byYear[year]?.activity.id == record.best.activity.id
+    /// The best of this year and last year: "2026 45:30 · 2025 46:10".
+    private func years(_ record: Records.Record) -> String {
+        [year, year - 1].compactMap { year in
+            record.byYear[year].map { "\(year) \(record.kind.format($0.value))" }
+        }.joined(separator: " · ")
     }
 
-    private func yearly(_ record: Records.Record, _ year: Int) -> some View {
-        VStack(alignment: .trailing, spacing: 3) {
-            Text(record.byYear[year].map { record.kind.format($0.value) } ?? "–")
-            Text(verbatim: "\(year)").font(.caption).foregroundStyle(Theme.secondary)
-        }
-        .frame(width: 110, alignment: .trailing)
+    private func isNew(_ record: Records.Record) -> Bool {
+        record.byYear[year]?.activity.id == record.best.activity.id
     }
 }
 

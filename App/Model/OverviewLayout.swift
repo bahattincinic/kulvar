@@ -3,15 +3,23 @@ import Observation
 
 /// Everything the overview can show.
 enum OverviewCard: String, CaseIterable, Identifiable, Sendable {
-    case week, year, races, goals, recentWeeks, calendar, latest, form, volume, records
+    case week, sports, daily, year, goals, races, form, recentWeeks, calendar, volume, latest, records
+
+    enum Width { case narrow, medium, full }
 
     var id: String { rawValue }
 
     /// Until the person changes it.
-    static let standard: [OverviewCard] = [.week, .year, .races, .goals, .recentWeeks, .calendar, .latest]
+    static let standard: [OverviewCard] = [.week, .sports, .daily, .year]
 
-    /// These fit in the narrow column next to the week.
-    var isNarrow: Bool { self == .year || self == .form }
+    /// A narrow and a medium card share a row when they come one after the other.
+    var width: Width {
+        switch self {
+        case .sports, .year, .form: .narrow
+        case .week, .daily, .latest, .records: .medium
+        case .goals, .races, .recentWeeks, .calendar, .volume: .full
+        }
+    }
 }
 
 /// Which cards the overview shows, and in what order. The demo forgets changes.
@@ -23,11 +31,12 @@ final class OverviewLayout {
 
     var available: [OverviewCard] { OverviewCard.allCases.filter { !cards.contains($0) } }
 
-    /// Cards from top to bottom. The week shares its row with a narrow card that stands next to it.
-    var rows: [[OverviewCard]] {
+    /// Cards from top to bottom, two to a row where they fit.
+    func rows(paired: Bool) -> [[OverviewCard]] {
+        guard paired else { return cards.map { [$0] } }
         var rows: [[OverviewCard]] = []
         for card in cards {
-            if let last = rows.last, last.count == 1, (last[0] == .week && card.isNarrow) || (last[0].isNarrow && card == .week) {
+            if let last = rows.last, last.count == 1, Set([last[0].width, card.width]) == [.narrow, .medium] {
                 rows[rows.count - 1].append(card)
             } else {
                 rows.append([card])

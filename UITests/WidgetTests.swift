@@ -45,7 +45,8 @@
             tap(home.searchFields)
             home.typeText("Kulvar")
             tap(home.cells.matching(identifier: "Kulvar"))
-            let first = home.buttons["Kulvar, This week"].firstMatch
+            // Named in the language Kulvar was last set to, which another test changes.
+            let first = home.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Kulvar, '")).firstMatch
             XCTAssertTrue(first.waitForExistence(timeout: 20), "Kulvar has no widgets in the gallery")
             // The gallery starts with both sizes of the week.
             let form = home.buttons["Kulvar, Form"].firstMatch

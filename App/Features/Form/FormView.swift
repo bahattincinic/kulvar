@@ -34,8 +34,7 @@ struct FormView: View {
                 NoActivitiesView()
             } else if let result, let today = result.days.last {
                 ControlRow {
-                    Picker("Range", selection: $range) { ForEach(Range.allCases) { Text($0.title).tag($0) } }
-                        .accessibilityIdentifier("form-range")
+                    Segments(selection: $range, options: Range.allCases, identifier: "form-range") { $0.title }
                 }
                 let days = Array(result.days.suffix(range.rawValue))
                 Card {

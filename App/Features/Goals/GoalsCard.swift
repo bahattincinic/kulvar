@@ -11,9 +11,7 @@ struct GoalsCard: View {
 
     var body: some View {
         Card {
-            HStack {
-                Text("Goals").font(.headline).accessibilityAddTraits(.isHeader)
-                Spacer()
+            CardHeader("Goals", symbol: "target") {
                 Button("Add goal", systemImage: "plus") {
                     edited = Goal(granularity: .year, metric: .distance, target: 0)
                 }
@@ -43,7 +41,7 @@ private struct GoalLane: View {
     var progress: GoalProgress
 
     var body: some View {
-        let color = goal.sport.map(Theme.color) ?? Theme.accent
+        let color = goal.sport.map(Theme.color) ?? Theme.brand
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 Text(goal.title(in: progress.period)).font(.subheadline).foregroundStyle(Theme.secondary)
@@ -51,7 +49,7 @@ private struct GoalLane: View {
                 Text(Format.portion(progress.share)).font(.subheadline.weight(.semibold)).monospacedDigit()
             }
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(goal.metric.format(progress.done)).font(.figure(24))
+                FigureText(goal.metric.format(progress.done), size: 26)
                 Text("of \(goal.metric.format(goal.target))").foregroundStyle(Theme.secondary)
             }
             .lineLimit(1)
@@ -59,12 +57,12 @@ private struct GoalLane: View {
             GeometryReader { geometry in
                 let width = geometry.size.width
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Theme.raised).frame(height: 12)
-                    Capsule().fill(color).frame(width: max(min(progress.share, 1) * width, 12), height: 12)
+                    Capsule().fill(Theme.groove).frame(height: 7)
+                    Capsule().fill(color).frame(width: max(min(progress.share, 1) * width, 7), height: 7)
                     if !progress.isReached {
                         Capsule()
                             .fill(Theme.text)
-                            .frame(width: 3, height: 20)
+                            .frame(width: 3, height: 15)
                             .offset(x: min(progress.expected / max(goal.target, 1), 1) * width - 1.5)
                     }
                 }

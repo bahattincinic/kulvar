@@ -13,9 +13,7 @@ struct RacesCard: View {
         let upcoming = model.races.all.upcoming(now: now)
         let past = model.races.all.past(now: now)
         Card {
-            HStack {
-                Text("Races").font(.headline).accessibilityAddTraits(.isHeader)
-                Spacer()
+            CardHeader("Races", symbol: "flag.checkered", color: Theme.speed) {
                 Button("Add race", systemImage: "plus") {
                     edited = Race(title: "", on: now.addingTimeInterval(30 * 86_400), kind: usualKind)
                 }
@@ -76,13 +74,18 @@ struct RacesCard: View {
 private struct NextRace: View {
     var race: Race
     var now: Date
-    @Environment(\.isWideLayout) private var isWide
 
     var body: some View {
-        let layout = isWide
-            ? AnyLayout(HStackLayout(alignment: .center, spacing: 28)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .center, spacing: 28) { parts(spread: true) }
+            VStack(alignment: .leading, spacing: 14) { parts(spread: false) }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder private func parts(spread: Bool) -> some View {
         let days = race.daysLeft(now: now)
-        layout {
+        Group {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(days > 1 ? Format.whole(Double(days)) : race.countdown(now: now))
                     .font(.figure(days > 1 ? 52 : 34)).lineLimit(1).minimumScaleFactor(0.6)
@@ -95,13 +98,12 @@ private struct NextRace: View {
                 Text("\(String(localized: race.kind.title)) · \(Format.day(race.day))").foregroundStyle(Theme.secondary)
                 if !race.note.isEmpty { Text(race.note).foregroundStyle(Theme.secondary) }
             }
-            if isWide { Spacer(minLength: 0) }
+            if spread { Spacer(minLength: 0) }
             VStack(alignment: .leading, spacing: 6) {
                 ForEach(race.goals, id: \.self) { Label($0, systemImage: "target") }
             }
             .font(.callout.weight(.medium))
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

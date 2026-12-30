@@ -4,6 +4,7 @@ import SwiftUI
 
 struct ActivitiesView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.isWideLayout) private var isWide
     @State private var filter = ActivityFilter()
     @AppStorage("activitiesLayout") private var layout = Layout.list
 
@@ -15,22 +16,14 @@ struct ActivitiesView: View {
             if model.activities.isEmpty {
                 NoActivitiesView()
             } else {
-                HStack(spacing: 12) {
-                    Picker("View", selection: $layout) {
-                        Text("List").tag(Layout.list)
-                        Text("Calendar").tag(Layout.calendar)
+                let views = isWide ? AnyLayout(HStackLayout(spacing: 12)) : AnyLayout(VStackLayout(spacing: 12))
+                views {
+                    Segments(selection: $layout, options: [.list, .calendar], identifier: "activities-layout") {
+                        $0 == .list ? "List" : "Calendar"
                     }
-                    .pickerStyle(.segmented)
-                    .labelsHidden()
-                    #if os(macOS)
-                        .fixedSize()
-                    #else
-                        .frame(maxWidth: 260)
-                    #endif
-                    .accessibilityIdentifier("activities-layout")
-                    DateFilter(dates: $filter.dates, first: model.activities.last?.localStart ?? .distantPast)
-                        .layoutPriority(1)
-                    Spacer(minLength: 0)
+                    .frame(maxWidth: isWide ? 260 : .infinity)
+                    if isWide { Spacer(minLength: 0) }
+                    SearchField(text: $filter.search).frame(maxWidth: isWide ? 280 : .infinity)
                 }
                 SportFilter(selection: $filter.sport, sports: Sport.present(in: model.activities))
                 if found.isEmpty {
@@ -41,8 +34,11 @@ struct ActivitiesView: View {
                     calendar(found)
                 }
             }
+        } controls: {
+            if !model.activities.isEmpty {
+                DateFilter(dates: $filter.dates, first: model.activities.last?.localStart ?? .distantPast)
+            }
         }
-        .searchable(text: $filter.search, prompt: "Name or place")
         .onChange(of: model.requestedFilter, initial: true) {
             guard let requested = model.requestedFilter else { return }
             filter = requested
@@ -100,65 +96,103 @@ struct ActivitiesView: View {
     }
 }
 
+/// Finds activities by name or place.
+private struct SearchField: View {
+    @Binding var text: String
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass").foregroundStyle(Theme.secondary)
+            TextField("Name or place", text: $text)
+                .textFieldStyle(.plain)
+                .autocorrectionDisabled()
+                .accessibilityIdentifier("search")
+            if !text.isEmpty {
+                Button("Clear", systemImage: "xmark.circle.fill") { text = "" }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Theme.secondary)
+            }
+        }
+        .font(.subheadline)
+        .padding(.horizontal, 12)
+        .frame(minHeight: 38)
+        .background(Theme.card, in: .rect(cornerRadius: 11))
+        .overlay { RoundedRectangle(cornerRadius: 11).strokeBorder(Theme.line) }
+    }
+}
+
 private struct MonthSection: View {
     var start: Date
     var activities: [Activity]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text(start.formatted(Date.FormatStyle(timeZone: .gmt).month(.wide).year())).font(.headline)
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(start.formatted(Date.FormatStyle(timeZone: .gmt).month(.wide).year()))
+                    .font(.system(.title3, weight: .semibold))
+                    .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Text(Format.hours(activities.reduce(0) { $0 + $1.duration }))
                     .font(.subheadline)
                     .foregroundStyle(Theme.secondary)
             }
+            .padding(.bottom, 12)
             LazyVStack(spacing: 0) {
                 ForEach(activities) { activity in
-                    NavigationLink(value: activity) { ActivityRow(activity: activity).padding(.horizontal, 16) }
-                        .buttonStyle(.plain)
-                    if activity.id != activities.last?.id { Divider().overlay(Theme.line).padding(.leading, 60) }
+                    Divider().overlay(Theme.line)
+                    NavigationLink(value: activity) { ActivityRow(activity: activity) }.buttonStyle(.plain)
                 }
             }
-            .background(Theme.card, in: .rect(cornerRadius: Theme.corner))
         }
+        .padding(.horizontal, 18)
+        .padding(.top, 18)
+        .padding(.bottom, 6)
+        .cardSurface()
     }
 }
 
 struct ActivityRow: View {
     var activity: Activity
+    /// Left out where the day is clear from what is around the row.
+    var showsDay = true
+    @Environment(\.isWideLayout) private var isWide
 
     var body: some View {
-        HStack(spacing: 14) {
-            Image(systemName: activity.sport.symbol)
-                .foregroundStyle(Theme.color(activity.sport))
-                .frame(width: 30, height: 30)
-                .background(Theme.color(activity.sport).opacity(0.14), in: .rect(cornerRadius: 8))
-            VStack(alignment: .leading, spacing: 2) {
-                Text(activity.name.isEmpty ? String(localized: activity.sport.title) : activity.name)
-                    .fontWeight(.medium)
-                    .lineLimit(1)
-                Text(Format.day(activity.localStart)).font(.caption).foregroundStyle(Theme.secondary)
+        HStack(spacing: 13) {
+            IconCircle(symbol: activity.sport.symbol, color: Theme.color(activity.sport))
+            VStack(alignment: .leading, spacing: 3) {
+                Text(activity.name.isEmpty ? String(localized: activity.sport.title) : activity.name).fontWeight(.medium)
+                Text(details).font(.caption).foregroundStyle(Theme.secondary)
             }
             Spacer(minLength: 8)
-            VStack(alignment: .trailing, spacing: 2) {
-                Text(activity.distance > 0 ? Format.distance(activity) : Format.hours(activity.duration))
-                    .fontWeight(.semibold)
-                if activity.distance > 0 {
-                    Text(secondary).font(.caption).foregroundStyle(Theme.secondary)
-                }
+            VStack(alignment: .trailing, spacing: 3) {
+                Text(Format.hours(activity.duration)).fontWeight(.semibold)
+                if isCrowded, let effort { Text(effort).font(.caption).foregroundStyle(Theme.secondary) }
             }
-            .monospacedDigit()
-            .lineLimit(1)
+            .layoutPriority(1)
+            Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(Theme.secondary)
         }
-        .padding(.vertical, 11)
+        .monospacedDigit()
+        .lineLimit(1)
+        .padding(.vertical, 12)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("activity-row")
     }
 
-    private var secondary: String {
-        [Format.hours(activity.duration), Format.effort(activity.averageSpeed, sport: activity.sport)]
-            .compactMap { $0 }.joined(separator: " · ")
+    /// A phone has no room for the day and everything else on one line.
+    private var isCrowded: Bool { showsDay && !isWide }
+
+    private var effort: String? {
+        activity.distance > 0 ? Format.effort(activity.averageSpeed, sport: activity.sport) : nil
+    }
+
+    private var details: String {
+        [
+            showsDay ? Format.dayWithoutYear(activity.localStart) : nil, isCrowded ? nil : Format.time(activity.localStart),
+            activity.distance > 0 ? Format.distance(activity) : String(localized: activity.sport.title),
+            isCrowded ? nil : effort,
+        ].compactMap { $0 }.joined(separator: " · ")
     }
 }

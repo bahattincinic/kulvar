@@ -10,12 +10,13 @@ struct FormCard: View {
     var activities: [Activity]
     @Environment(AppModel.self) private var model
     @State private var days: [Fitness.Day] = []
+    @Environment(\.fillsRow) private var fillsRow
 
     var body: some View {
         Button { model.requestedScreen = .form } label: {
             Card("Form") {
                 if let today = days.last {
-                    Headline(figure: Format.signed(today.form), sentence: Fitness.state(today).sentence, size: 34)
+                    Headline(figure: Format.signed(today.form), sentence: Fitness.state(today).sentence, size: 32)
                     Chart(days) { day in
                         LineMark(x: .value("Day", day.date), y: .value("Load", day.fatigue), series: .value("Series", "fatigue"))
                             .foregroundStyle(Theme.heart)
@@ -26,7 +27,7 @@ struct FormCard: View {
                     }
                     .chartXAxis(.hidden)
                     .chartYAxis(.hidden)
-                    .frame(minHeight: 120, maxHeight: .infinity)
+                    .frame(minHeight: 120, idealHeight: 140, maxHeight: fillsRow ? .infinity : 160)
                     .accessibilityHidden(true)
                     HStack(spacing: 16) {
                         tile("Fitness", today.fitness, Theme.speed)
@@ -84,16 +85,13 @@ struct NewestRecordsCard: View {
 
     private func row(_ record: Records.Record) -> some View {
         HStack(spacing: 14) {
-            Image(systemName: record.kind.sport.symbol)
-                .foregroundStyle(Theme.color(record.kind.sport))
-                .frame(width: 30, height: 30)
-                .background(Theme.color(record.kind.sport).opacity(0.14), in: .rect(cornerRadius: 8))
+            IconCircle(symbol: record.kind.sport.symbol, color: Theme.color(record.kind.sport))
             VStack(alignment: .leading, spacing: 2) {
                 Text(record.kind.title).fontWeight(.medium)
                 Text(Format.day(record.best.activity.localStart)).font(.caption).foregroundStyle(Theme.secondary)
             }
             Spacer(minLength: 8)
-            Text(record.kind.format(record.best.value)).font(.figure(18))
+            FigureText(record.kind.format(record.best.value), size: 18)
         }
         .lineLimit(1)
         .monospacedDigit()

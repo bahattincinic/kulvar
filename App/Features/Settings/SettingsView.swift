@@ -4,12 +4,21 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @AppStorage(FilePolicy.storageKey) private var filePolicy = FilePolicy.platformDefault
     @AppStorage(AutoSync.storageKey) private var syncsAutomatically = true
+    @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
     @State private var asksToDisconnect = false
     @State private var disconnectFailed = false
 
     var body: some View {
         Form {
             LanguageSection()
+            Section("Appearance") {
+                Picker("Theme", selection: $appearance) {
+                    Text("Same as the system").tag(Appearance.system)
+                    Text("Light").tag(Appearance.light)
+                    Text("Dark").tag(Appearance.dark)
+                }
+                .accessibilityIdentifier("appearance")
+            }
             Section("Sync") {
                 Toggle("Sync every hour while Kulvar is open", isOn: $syncsAutomatically)
                 Picker("Maps and charts", selection: $filePolicy) {

@@ -21,13 +21,15 @@ final class ConnectionTests: XCTestCase {
         field.typeText("right-key")
         kulvar.tap("connect")
         kulvar.waitFor("week-card")
-        kulvar.waitFor("calendar-card")
+        kulvar.waitFor("sports-card")
     }
 
     func testDemoDataNeedsNoKey() {
         let kulvar = KulvarApp(.keyScreen)
         kulvar.tap("try-demo")
         kulvar.waitFor("week-card")
+        kulvar.waitFor("synced", timeout: 30)
+        kulvar.tap("synced")
         kulvar.waitFor("sync")
     }
 
@@ -36,6 +38,7 @@ final class ConnectionTests: XCTestCase {
             let kulvar = KulvarApp(.demo)
             kulvar.waitFor("week-card")
             kulvar.open(.settings)
+            kulvar.scrollTo("disconnect", above: 0.9)
             kulvar.tap("disconnect")
             kulvar.press(kulvar.app.buttons["Disconnect and delete"].firstMatch)
             kulvar.waitFor("key-field")

@@ -30,7 +30,8 @@ final class ProgressTests: XCTestCase {
     func testARaceIsAddedAndDeleted() {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")
-        kulvar.scrollTo("add-race", above: 0.5)
+        kulvar.open(.plan)
+        kulvar.scrollTo("add-race")
         kulvar.tap("add-race")
         let title = kulvar.waitFor("race-title")
         kulvar.press(title)
@@ -57,7 +58,8 @@ final class ProgressTests: XCTestCase {
     func testAPastRaceOpensItsRecording() {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")
-        kulvar.scrollTo("past-races", above: 0.6)
+        kulvar.open(.plan)
+        kulvar.scrollTo("past-races", above: 0.88)
         kulvar.press(kulvar.app.staticTexts["Past races"].firstMatch)
         kulvar.tap("race-result")
         kulvar.waitFor("summary")
@@ -66,7 +68,8 @@ final class ProgressTests: XCTestCase {
     func testAGoalIsAddedAndDeleted() {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")
-        kulvar.scrollTo("add-goal", above: 0.7)
+        kulvar.open(.plan)
+        kulvar.scrollTo("add-goal")
         let goals = kulvar.app.descendants(matching: .any).matching(identifier: "goal")
         let count = goals.count
         kulvar.tap("add-goal")

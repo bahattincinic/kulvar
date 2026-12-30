@@ -84,7 +84,7 @@ struct RaceWidget: Widget {
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "race", provider: DigestProvider()) { entry in
-            WidgetFrame(entry: entry, screen: "overview") { RaceWidgetView(digest: $0, now: entry.now) }
+            WidgetFrame(entry: entry, screen: "plan") { RaceWidgetView(digest: $0, now: entry.now) }
         }
         .configurationDisplayName("Next race")
         .description("The days left until your next race.")
@@ -101,7 +101,7 @@ struct GoalsWidget: Widget {
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "goals", provider: DigestProvider()) { entry in
-            WidgetFrame(entry: entry, screen: "overview") { GoalsWidgetView(digest: $0, now: entry.now) }
+            WidgetFrame(entry: entry, screen: "plan") { GoalsWidgetView(digest: $0, now: entry.now) }
         }
         .configurationDisplayName("Goals")
         .description("How far you are, and whether you are on pace.")

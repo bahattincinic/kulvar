@@ -15,6 +15,7 @@ enum Main {
 
 struct KulvarApp: App {
     @State private var model = AppModel(launch: .current)
+    @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
     #if os(macOS)
         @State private var updater = Updater()
     #endif
@@ -23,7 +24,7 @@ struct KulvarApp: App {
         WindowGroup {
             RootView()
                 .environment(model)
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(appearance.colorScheme)
                 .tint(Theme.accent)
                 .task { await model.start() }
         }
@@ -51,7 +52,7 @@ struct KulvarApp: App {
                 SettingsView()
                     .environment(model)
                     .environment(updater)
-                    .preferredColorScheme(.dark)
+                    .preferredColorScheme(appearance.colorScheme)
                     .tint(Theme.accent)
                     .frame(width: 480, height: 640)
             }

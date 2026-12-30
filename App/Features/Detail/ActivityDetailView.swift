@@ -36,10 +36,10 @@ struct ActivityDetailView: View {
                 .padding(.bottom, Theme.spacing)
             }
         }
-        .ignoresSafeArea(edges: .top)
         .background(Theme.background)
         .navigationTitle(activity.name)
         #if os(iOS)
+            .ignoresSafeArea(edges: .top)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .principal) { Text(verbatim: "") } }
         #endif

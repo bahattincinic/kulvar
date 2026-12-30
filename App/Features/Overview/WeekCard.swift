@@ -2,127 +2,163 @@ import KulvarModel
 import KulvarStats
 import SwiftUI
 
-/// This week against the same days of last week: a headline, then every sport in its own lane.
+/// The week in one figure, on the track.
 struct WeekCard: View {
-    private let summary: WeekSummary
-
-    init(activities: [Activity], now: Date) { summary = WeekSummary(activities: activities, now: now) }
+    var summary: WeekSummary
+    @Environment(\.isWideLayout) private var isWide
+    @Environment(\.fillsRow) private var fillsRow
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 24) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("This week").font(.headline).accessibilityAddTraits(.isHeader)
-                Spacer()
-                Text(summary.week.title).font(.subheadline).foregroundStyle(Theme.secondary)
-            }
-            Headline(figure: Format.hours(summary.comparison.current.duration), sentence: summary.sentence, size: 60)
-            LaneTrack(lanes: summary.lanes, week: summary.week)
-            HStack(alignment: .top, spacing: 16) {
-                ForEach([Metric.distance, .elevation, .count]) { metric in
-                    StatTile(
-                        title: metric.title, value: metric.format(summary.comparison.current[metric]),
-                        change: summary.comparison.change(metric))
-                }
+        let totals = summary.comparison.current
+        VStack(alignment: .leading, spacing: 0) {
+            Text("Total time")
+                .font(.caption.weight(.semibold))
+                .textCase(.uppercase)
+                .tracking(1.6)
+                .foregroundStyle(.white.opacity(0.8))
+            FigureText(Format.hours(totals.duration), size: isWide ? 72 : 48)
+                .minimumScaleFactor(0.6)
+                .padding(.top, isWide ? 14 : 8)
+            change.padding(.top, 4)
+            Spacer(minLength: isWide ? 30 : 22)
+            HStack(alignment: .top, spacing: isWide ? 36 : 18) {
+                figure(.distance, "point.topleft.down.to.point.bottomright.curvepath")
+                figure(.elevation, "mountain.2")
+                figure(.count, "checkmark.circle")
             }
         }
-        .padding(22)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            // Lit by the sport that led the week.
-            let light = summary.leader.map(Theme.color) ?? Theme.accent
-            Theme.card.overlay(
-                RadialGradient(
-                    colors: [light.opacity(0.34), light.opacity(0.08), .clear], center: .topTrailing,
-                    startRadius: 0, endRadius: 620))
-        }
+        .foregroundStyle(.white)
+        .padding(isWide ? 30 : 20)
+        .frame(maxWidth: .infinity, minHeight: isWide ? 290 : 212, maxHeight: fillsRow ? .infinity : nil, alignment: .topLeading)
+        .background { TrackBackground() }
         .clipShape(.rect(cornerRadius: Theme.corner))
+        .environment(\.colorScheme, .dark)
         .accessibilityRegion("week-card")
+    }
+
+    @ViewBuilder private var change: some View {
+        if let change = summary.comparison.change(.duration) {
+            HStack(alignment: .firstTextBaseline, spacing: 7) {
+                Label(
+                    Format.share(change),
+                    systemImage: change > 0.005 ? "arrow.up.right" : change < -0.005 ? "arrow.down.right" : "equal"
+                )
+                .labelStyle(TightLabelStyle())
+                .fontWeight(.semibold)
+                // More is not better, but this is the one number people look for.
+                .foregroundStyle(change > 0.005 ? Theme.good : .white)
+                Text(!summary.isCurrent ? "vs the week before" : isWide ? "vs the same days last week" : "vs last week")
+                    .foregroundStyle(.white.opacity(0.8))
+            }
+            .font(.subheadline)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(summary.sentence))
+        } else {
+            Text(summary.isCurrent ? "Nothing by this day last week, so everything counts." : "The week before was a rest week.")
+                .font(.subheadline)
+                .foregroundStyle(.white.opacity(0.8))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func figure(_ metric: Metric, _ symbol: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Label { Text(metric.title) } icon: { Image(systemName: symbol) }
+                .labelStyle(TightLabelStyle())
+                .font(isWide ? .subheadline : .caption)
+                .foregroundStyle(.white.opacity(0.8))
+            FigureText(metric.format(summary.comparison.current[metric]), size: isWide ? 25 : 20).minimumScaleFactor(0.7)
+        }
+        .lineLimit(1)
+        .accessibilityElement(children: .combine)
     }
 }
 
-/// The sports as lanes of one track, each running as far as its time this week.
-private struct LaneTrack: View {
-    var lanes: [WeekSummary.Lane]
-    var week: Period
+/// Every sport in its own lane, with a mark where it was a week earlier. A lane opens its activities.
+struct SportsCard: View {
+    var summary: WeekSummary
     @Environment(AppModel.self) private var model
 
     var body: some View {
+        let lanes = summary.lanes.sorted { $0.comparison.current.duration > $1.comparison.current.duration }
         let longest = lanes.map { max($0.comparison.current.duration, $0.comparison.previous.duration) }.max() ?? 1
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 14) {
-                VStack(spacing: 0) {
-                    ForEach(lanes) { lane in
-                        // Room at the end, so the leader still has track ahead.
-                        Button { model.showActivities(ActivityFilter(sport: lane.sport, dates: week.interval)) } label: {
-                            LaneRow(lane: lane, scale: max(longest * 1.08, 1))
-                        }
-                        .buttonStyle(.plain)
-                        .help("Show these activities")
-                        .accessibilityIdentifier("lane-\(lane.sport.rawValue)")
-                        if lane.id != lanes.last?.id { Rectangle().fill(Theme.text.opacity(0.14)).frame(height: 1) }
-                    }
+        Card {
+            CardHeader("Sports") {
+                HStack(spacing: 6) {
+                    Capsule().fill(Theme.secondary).frame(width: 2, height: 11)
+                    Text(summary.isCurrent ? "Same day last week" : "The week before")
                 }
-                .background(Theme.background.opacity(0.55), in: .rect(cornerRadius: 14))
-                .clipShape(.rect(cornerRadius: 14))
-                // Beside the track, where no lane or mark can run into them.
-                VStack(alignment: .trailing, spacing: 1) {
-                    ForEach(lanes) { lane in
-                        Text(Format.hours(lane.comparison.current.duration))
-                            .fontWeight(.bold)
-                            .monospacedDigit()
-                            .frame(height: 46)
+                .font(.caption)
+                .foregroundStyle(Theme.secondary)
+            }
+            if lanes.isEmpty {
+                Text("No training in these two weeks.").foregroundStyle(Theme.secondary)
+            }
+            VStack(spacing: 0) {
+                ForEach(lanes) { lane in
+                    Button {
+                        model.showActivities(ActivityFilter(sport: lane.sport, dates: summary.week.interval))
+                    } label: {
+                        LaneRow(lane: lane, scale: max(longest * 1.12, 1))
                     }
+                    .buttonStyle(.plain)
+                    .help("Show these activities")
+                    .accessibilityIdentifier("lane-\(lane.sport.rawValue)")
                 }
-                .fixedSize()
-                .accessibilityHidden(true)
             }
-            HStack(spacing: 6) {
-                Capsule().fill(Theme.text).frame(width: 3, height: 12)
-                Text("Same day last week").font(.caption).foregroundStyle(Theme.secondary)
-            }
+            .frame(maxHeight: .infinity)
         }
+        .accessibilityRegion("sports-card")
     }
 }
 
 private struct LaneRow: View {
     var lane: WeekSummary.Lane
+    /// The time that would fill the lane. Longer than the longest, so the leader still has track ahead.
     var scale: Double
     @State private var isHovered = false
 
     var body: some View {
         let color = Theme.color(lane.sport)
-        GeometryReader { geometry in
-            let width = geometry.size.width
-            let reach = max(lane.comparison.current.duration / scale * width, 0)
-            ZStack(alignment: .leading) {
-                LinearGradient(colors: [color.opacity(0.35), color], startPoint: .leading, endPoint: .trailing)
-                    .frame(width: reach)
-                    .clipShape(.rect(topLeadingRadius: 0, bottomLeadingRadius: 0, bottomTrailingRadius: 10, topTrailingRadius: 10))
-                if lane.comparison.previous.duration > 0 {
-                    Capsule()
-                        .fill(Theme.text)
-                        .frame(width: 3)
-                        .padding(.vertical, 5)
-                        .offset(x: lane.comparison.previous.duration / scale * width)
+        let (current, previous) = (lane.comparison.current.duration, lane.comparison.previous.duration)
+        HStack(spacing: 14) {
+            Image(systemName: lane.sport.symbol).font(.system(size: 18)).foregroundStyle(color).frame(width: 24)
+            VStack(spacing: 7) {
+                HStack {
+                    Text(lane.sport.title)
+                    Spacer()
+                    Text(Format.hours(current)).fontWeight(.semibold).monospacedDigit()
                 }
-                HStack(spacing: 10) {
-                    Image(systemName: lane.sport.symbol).frame(width: 24)
-                    Text(lane.sport.title).fontWeight(.semibold)
+                .font(.callout)
+                GeometryReader { geometry in
+                    let width = geometry.size.width
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Theme.groove).frame(height: 6)
+                        if current > 0 { Capsule().fill(color).frame(width: max(current / scale * width, 6), height: 6) }
+                        if previous > 0 {
+                            Capsule()
+                                .fill(Theme.text)
+                                .stroke(Theme.card, lineWidth: 1)
+                                .frame(width: 3, height: 13)
+                                .offset(x: previous / scale * width - 1.5)
+                        }
+                    }
+                    .frame(maxHeight: .infinity)
                 }
-                .shadow(color: .black.opacity(0.55), radius: 3)
-                .padding(.horizontal, 14)
+                .frame(height: 13)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         }
-        .frame(height: 46)
-        .background(Theme.text.opacity(isHovered ? 0.08 : 0))
+        .padding(.horizontal, 8)
+        .padding(.vertical, 8)
+        .frame(maxHeight: .infinity)
+        .background(Theme.raised.opacity(isHovered ? 0.7 : 0), in: .rect(cornerRadius: 10))
+        .padding(.horizontal, -8)
         .contentShape(.rect)
         .onHover { isHovered = $0 }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(lane.sport.title))
-        .accessibilityValue(
-            Text(
-                "\(Format.hours(lane.comparison.current.duration)), same days last week \(Format.hours(lane.comparison.previous.duration))"
-            ))
+        .accessibilityValue(Text("\(Format.hours(current)), same days last week \(Format.hours(previous))"))
     }
 }

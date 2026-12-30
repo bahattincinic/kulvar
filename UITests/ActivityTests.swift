@@ -50,11 +50,21 @@ final class ActivityTests: XCTestCase {
         XCTAssertFalse(kulvar.element("route-map").exists)
     }
 
-    func testTheOverviewOpensASessionFromTheCalendar() {
+    func testTheOverviewShowsEachDayAndOpensItsSessions() {
         let kulvar = KulvarApp(.demo)
-        kulvar.waitFor("recent-weeks")
-        kulvar.scrollTo("calendar-session")
-        kulvar.tap("calendar-session")
+        kulvar.waitFor("week-card")
+        // A whole week, so that every weekday has something to choose from.
+        kulvar.tap("week-previous")
+        XCTAssertTrue(kulvar.text(containing: "Last week").waitForExistence(timeout: 5))
+        kulvar.scrollTo("daily-card", above: 0.5)
+        let sunday = kulvar.app.descendants(matching: .any).matching(identifier: "day").element(boundBy: 6)
+        kulvar.press(sunday)
+        XCTAssertTrue(sunday.isSelected)
+        let row = kulvar.app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier == 'activity-row' AND label CONTAINS 'Long run'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "Sunday's long run is missing")
+        kulvar.scrollTo(row)
+        kulvar.press(row)
         kulvar.waitFor("summary")
     }
 
@@ -94,20 +104,25 @@ final class FilterTests: XCTestCase {
     func testASportsLaneOpensItsActivitiesOfTheWeek() {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")
-        // Which sports the demo did this week depends on the weekday; the last lane is always one it did lately.
+        // Which sports the demo did this week depends on the weekday.
+        kulvar.scrollTo("sports-card", above: 0.7)
         let lane = kulvar.app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'lane-'")).firstMatch
         XCTAssertTrue(lane.waitForExistence(timeout: 10))
         let sport = lane.identifier.replacingOccurrences(of: "lane-", with: "")
         kulvar.press(lane)
-        XCTAssertTrue(kulvar.waitFor("dates").label.contains("This week"))
+        kulvar.waitFor("clear-dates")
+        XCTAssertTrue(kulvar.waitFor("dates").label.contains("This week"), kulvar.element("dates").label)
         XCTAssertTrue(kulvar.waitFor("sport-\(sport)").isSelected)
     }
 
     func testADayOfTheYearOpensItsActivities() {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")
-        kulvar.scrollTo("calendar-card", above: 0.5)
+        kulvar.addCard("calendar")
+        // The card is the last one, so what comes after it shows that all of it is in view.
+        kulvar.scrollTo("customize", above: 0.88)
+        kulvar.waitFor("calendar-card")
         let days = kulvar.app.descendants(matching: .any).matching(identifier: "training-day")
         let day = days.element(boundBy: days.count - 1)
         let name = day.label
@@ -115,7 +130,8 @@ final class FilterTests: XCTestCase {
         #if os(iOS)
             kulvar.tap("open-day")
         #endif
-        XCTAssertEqual(kulvar.waitFor("dates").label, name)
+        kulvar.waitFor("clear-dates")
+        XCTAssertTrue(kulvar.waitFor("dates").label.contains(name), kulvar.element("dates").label)
         kulvar.choose("List")
         kulvar.waitFor("activity-row")
         XCTAssertLessThan(kulvar.app.descendants(matching: .any).matching(identifier: "activity-row").count, 4)
@@ -142,28 +158,27 @@ final class FilterTests: XCTestCase {
 
     func testTheOverviewShowsTheCardsThatAreChosen() {
         let kulvar = KulvarApp(.demo)
-        kulvar.waitFor("year-card")
-        kulvar.tap("customize")
+        kulvar.waitFor("week-card")
+        kulvar.openCustomize()
         kulvar.tap("remove-year")
-        kulvar.tap("remove-races")
         kulvar.scrollTo("add-form", above: 0.9)
         kulvar.tap("add-form")
         kulvar.waitFor("remove-form")
         #if os(iOS)
-            XCTAssertTrue(kulvar.app.buttons["Reorder Form"].waitForExistence(timeout: 5), "a new card cannot be moved")
+            let handle = kulvar.app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Reorder' AND label CONTAINS 'Form'"))
+            XCTAssertTrue(handle.firstMatch.waitForExistence(timeout: 5), "a new card cannot be moved")
         #endif
         kulvar.attachScreenshot("customize", to: self)
         kulvar.tap("overview-done")
         XCTAssertTrue(kulvar.element("year-card").waitForNonExistence(timeout: 5))
-        XCTAssertFalse(kulvar.element("races-card").exists)
         kulvar.scrollTo("form-card")
-        kulvar.attachScreenshot("form-card", to: self)
         kulvar.tap("form-card")
         kulvar.waitFor("form-chart")
         kulvar.open(.overview)
-        kulvar.tap("customize")
+        kulvar.openCustomize()
         kulvar.tap("reset-overview")
         kulvar.tap("overview-done")
         kulvar.waitFor("year-card")
+        XCTAssertFalse(kulvar.element("form-card").exists)
     }
 }

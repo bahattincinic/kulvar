@@ -93,7 +93,7 @@ struct ActivityHero: View {
 
     private func figure(_ title: LocalizedStringResource, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(value).font(.figure(isWide ? 34 : 21)).lineLimit(1).minimumScaleFactor(0.6)
+            FigureText(value, size: isWide ? 34 : 22).minimumScaleFactor(0.6)
             Text(title).font(.subheadline).foregroundStyle(Theme.secondary)
         }
         .accessibilityElement(children: .combine)
