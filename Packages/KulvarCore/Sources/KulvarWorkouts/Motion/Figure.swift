@@ -1,7 +1,7 @@
 import Foundation
 
 /// A point or direction in metres: x to the right, y up, z towards whoever is looking.
-public struct Vector: Equatable, Sendable {
+public struct Vector: Hashable, Sendable {
     public var x, y, z: Double
 
     public init(_ x: Double, _ y: Double, _ z: Double = 0) { (self.x, self.y, self.z) = (x, y, z) }
@@ -23,6 +23,11 @@ public struct Vector: Equatable, Sendable {
     }
 
     func mixed(with b: Vector, _ share: Double) -> Vector { self + (b - self) * share }
+}
+
+/// The muscles the figure can light up.
+public enum Muscle: String, CaseIterable, Sendable {
+    case quads, hamstrings, glutes, calves, chest, back, shoulders, biceps, triceps, forearms, abs
 }
 
 /// Where the body is and where its hands and feet should go. Elbows and knees follow from that.
@@ -47,6 +52,10 @@ public struct Pose: Sendable {
         public var elbow = Vector(0, 0, -1)
         /// Where the fingers point. Nil to go on in line with the forearm.
         public var fingers: Vector?
+        /// 1 for an open hand, less for a fist.
+        public var openness = 1.0
+        /// False for a hand that rests while the other one has the weight.
+        public var isHolding = true
         public var foot = Vector(0, -0.86)
         public var knee = Vector(0, 0, 1)
         public var toes = Vector(0, 0, 1)
@@ -63,6 +72,7 @@ public struct Skeleton: Sendable {
         public var shoulder, elbow, wrist, fingers, hip, knee, ankle, toes: Vector
         /// Which way the elbow and the knee bend, for the muscles on either side of the bone.
         public var kneeFront, elbowBack: Vector
+        public var isHolding: Bool
     }
 
     public var pelvis, waist, chest, neck, head: Vector
@@ -104,7 +114,7 @@ public struct Skeleton: Sendable {
             let hip = pelvis - spine * 0.02 + hipSide * (Size.hip * sign)
             let (elbow, wrist) = Self.bend(shoulder, limbs.hand, limbs.elbow, Size.upperArm, Size.forearm)
             let (knee, ankle) = Self.bend(hip, limbs.foot, limbs.knee, Size.thigh, Size.shin)
-            let fingers = wrist + (limbs.fingers?.unit ?? (wrist - elbow).unit) * Size.hand
+            let fingers = wrist + (limbs.fingers?.unit ?? (wrist - elbow).unit) * (Size.hand * limbs.openness)
             func across(_ direction: Vector, _ from: Vector, _ to: Vector) -> Vector {
                 let along = (to - from).unit
                 return (direction - along * direction.dot(along)).unit
@@ -112,7 +122,7 @@ public struct Skeleton: Sendable {
             return Side(
                 shoulder: shoulder, elbow: elbow, wrist: wrist, fingers: fingers, hip: hip, knee: knee, ankle: ankle,
                 toes: ankle + limbs.toes.unit * Size.foot, kneeFront: across(limbs.knee, hip, ankle),
-                elbowBack: across(limbs.elbow, shoulder, wrist))
+                elbowBack: across(limbs.elbow, shoulder, wrist), isHolding: limbs.isHolding)
         }
         right = limbs(pose.right, 1)
         left = limbs(pose.left, -1)
@@ -132,14 +142,40 @@ public struct Skeleton: Sendable {
 
 /// A movement that repeats: asked for a moment between 0 and 1, it answers with a pose.
 public struct Motion: Sendable {
+    /// Things in the picture besides the body.
+    public enum Prop: Hashable, Sendable {
+        case board, buoy, cup, laneLine
+        /// A pool wall at this distance to the right.
+        case wall(Double)
+        case bar, dumbbells, kettlebell
+        /// A flat or raised bench: where its top runs from and to.
+        case bench(Vector, Vector)
+        case box(Vector, width: Double)
+        case floor
+        /// A bar to hang from, at this height.
+        case highBar(Double)
+        /// Bars along both sides, at this height.
+        case parallelBars(Double)
+        /// The plate the feet push against.
+        case footplate
+        /// A cable or band from here to the hands.
+        case cable(Vector)
+    }
+
     /// Seconds for one round.
     public var seconds: Double
-    public var isInWater: Bool
+    public var isInWater = false
+    /// False when the end does not lead back to the start, as in a turn at the wall.
+    public var isLoop = true
+    public var props: Set<Prop> = []
+    /// The middle of the picture, and how many metres it is wide.
+    public var center = Vector(0, 0.85)
+    public var width = 2.1
     public var pose: @Sendable (Double) -> Pose
 
-    init(seconds: Double, isInWater: Bool = false, pose: @escaping @Sendable (Double) -> Pose) {
+    init(seconds: Double, props: Set<Prop> = [], pose: @escaping @Sendable (Double) -> Pose) {
         self.seconds = seconds
-        self.isInWater = isInWater
+        self.props = props
         self.pose = pose
     }
 
@@ -170,6 +206,17 @@ struct Track3: Sendable {
         let (u2, u3) = (u * u, u * u * u)
         return b.to * (2 * u3 - 3 * u2 + 1) + m1 * (u3 - 2 * u2 + u) + c.to * (3 * u2 - 2 * u3) + m2 * (u3 - u2)
     }
+}
+
+/// How far a moment is between two others, from 0 to 1 with soft ends.
+func progress(_ moment: Double, _ from: Double, _ to: Double) -> Double {
+    let share = min(max((moment - from) / (to - from), 0), 1)
+    return share * share * (3 - 2 * share)
+}
+
+/// Rises to 1 at the middle of an interval and is 0 outside it.
+func bump(_ moment: Double, _ from: Double, _ to: Double) -> Double {
+    moment <= from || moment >= to ? 0 : pow(sin(.pi * (moment - from) / (to - from)), 2)
 }
 
 /// From 0 to 1 and back, slow at both ends.
