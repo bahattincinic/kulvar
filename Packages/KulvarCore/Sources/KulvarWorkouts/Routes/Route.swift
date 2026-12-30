@@ -4,11 +4,17 @@ import Foundation
 public struct Route: Codable, Equatable, Hashable, Sendable {
     public var points: [Point]
     public var notes: [Note]
+    /// Missing in files from elsewhere.
+    public var terrain: Terrain?
 
-    public init(points: [Point], notes: [Note] = []) {
+    public init(points: [Point], notes: [Note] = [], terrain: Terrain? = nil) {
         self.points = points
         self.notes = notes
+        self.terrain = terrain
     }
+
+    /// What the way is looked for, which decides between a road and a path.
+    public enum Terrain: String, CaseIterable, Codable, Sendable { case run, trail, road, gravel, mountain }
 
     public struct Point: Codable, Equatable, Hashable, Sendable {
         public var latitude: Double

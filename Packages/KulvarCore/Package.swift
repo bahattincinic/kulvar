@@ -41,7 +41,7 @@ let package = Package(
         .target(name: "KulvarStats", dependencies: ["KulvarModel"]),
         // Planned sessions: what they are made of, and the files that carry them elsewhere.
         .target(
-            name: "KulvarWorkouts", dependencies: ["KulvarModel", "KulvarFIT", "KulvarStats"],
+            name: "KulvarWorkouts", dependencies: ["KulvarModel", "KulvarConnect", "KulvarFIT", "KulvarStats"],
             resources: [.process("Resources")]),
         .target(
             name: "KulvarDemo",
