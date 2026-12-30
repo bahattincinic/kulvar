@@ -31,6 +31,10 @@ struct SyncStatusView: View {
                     } else {
                         Text("Not synced yet")
                     }
+                    if let files = model.unfinishedFiles {
+                        Text("Maps and charts: \(files.downloaded) of \(files.total). The next sync goes on from here.")
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 case .readingList(let count):
                     ProgressView().progressViewStyle(.linear)
                     Text("Reading activities: \(count)")

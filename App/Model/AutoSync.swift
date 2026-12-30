@@ -5,5 +5,15 @@ enum AutoSync {
     static let storageKey = "autoSync"
     static let interval: TimeInterval = 3600
 
+    /// How soon to go on after a sync that failed. Nil when only the person can help.
+    static func pause(after failure: SyncFailure) -> TimeInterval? {
+        switch failure {
+        case .invalidKey: nil
+        case .offline: 60
+        case .rateLimited: 900
+        case .other: interval
+        }
+    }
+
     static var isOn: Bool { UserDefaults.standard.object(forKey: storageKey) as? Bool ?? true }
 }

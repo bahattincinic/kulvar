@@ -79,20 +79,33 @@ public struct SyncEngine: Sendable {
         return deleted.count
     }
 
-    /// Downloads every file still missing, newest first. `progress` receives (done, total).
+    /// After this many files in a row that Garmin cannot serve, the trouble is not the files.
+    static let refusalsInARow = 3
+
+    /// Downloads every file still missing, newest first. `progress` receives (done, total) over all files, so an
+    /// interrupted download is seen to go on. It is not called when nothing is missing.
     public func downloadFiles(progress: @Sendable (Int, Int) async -> Void = { _, _ in }) async throws {
         let pending = try await store.pendingFiles()
+        guard !pending.isEmpty else { return }
+        let before = try await store.fileCounts().downloaded
+        var refusals = 0
         for (index, id) in pending.enumerated() {
             try Task.checkCancellation()
-            await progress(index, pending.count)
+            await progress(before + index, before + pending.count)
             do {
                 _ = try await downloadFile(id)
+                refusals = 0
             } catch is ZipError {
                 // One broken archive must not hold up the rest.
                 try await store.setFileState(.unavailable, for: id)
+            } catch let error as GarminError {
+                // Nor must one file Garmin fails to serve. It stays pending, and the next sync asks again.
+                guard case .http = error else { throw error }
+                refusals += 1
+                if refusals == Self.refusalsInARow { throw error }
             }
         }
-        await progress(pending.count, pending.count)
+        await progress(before + pending.count, before + pending.count)
     }
 
     /// The recorded track, from disk when it is there and from Garmin when it is not.

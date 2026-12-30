@@ -13,6 +13,8 @@ private actor FakeGarmin: HTTPTransport {
     var daysAgo: [Int]
     var hiddenFromList: Set<Int> = []
     var failListAt: Int?
+    var refusedFiles: Set<Int> = []
+    var offlineAfter: Int?
     private(set) var listRequests = 0
     private(set) var downloads: [String] = []
 
@@ -20,6 +22,8 @@ private actor FakeGarmin: HTTPTransport {
 
     func remove(_ day: Int) { daysAgo.removeAll { $0 == day } }
     func hide(_ day: Int) { hiddenFromList.insert(day) }
+    func refuse(_ files: Set<Int>) { refusedFiles = files }
+    func goOffline(afterDownloads count: Int?) { offlineAfter = count }
     func fail(at offset: Int?) { failListAt = offset }
 
     func send(_ request: URLRequest) throws -> (Data, HTTPURLResponse) {
@@ -48,11 +52,18 @@ private actor FakeGarmin: HTTPTransport {
         let id = Int(url.lastPathComponent)!
         guard daysAgo.contains(id - 1) else { return answer(404) }
         guard url.path().contains("download") else { return answer(200, Data("{}".utf8)) }
+        if let offlineAfter, downloads.count >= offlineAfter { throw URLError(.notConnectedToInternet) }
+        if refusedFiles.contains(id) { return answer(500) }
         downloads.append(url.lastPathComponent)
         if id == 2 { return answer(404) }  // typed in by hand: no file
         let track = Track(samples: [.init(time: now, heartRate: 100 + Double(id))])
         return answer(200, ZipArchive.storing(FITWriter.data(for: track), as: "a.fit"))
     }
+}
+
+private actor Steps {
+    private(set) var all: [String] = []
+    func add(_ done: Int, of total: Int) { all.append("\(done)/\(total)") }
 }
 
 private struct Fixture {
@@ -114,5 +125,42 @@ private struct Fixture {
         #expect(try await fixture.engine.track(for: 1)?.samples.first?.heartRate == 101)
         #expect(await fixture.garmin.downloads.count == 4, "a downloaded track is read from disk")
         #expect(try await fixture.engine.track(for: 2) == nil)
+    }
+
+    @Test func anInterruptedDownloadGoesOnAndCountsOn() async throws {
+        let fixture = try Fixture(days: 2..<12)
+        _ = try await fixture.engine.syncActivities(now: now)
+        await fixture.garmin.goOffline(afterDownloads: 4)
+        await #expect(throws: URLError.self) { try await fixture.engine.downloadFiles() }
+        #expect(try await fixture.store.fileCounts() == .init(downloaded: 4, pending: 6))
+
+        await fixture.garmin.goOffline(afterDownloads: nil)
+        let steps = Steps()
+        try await fixture.engine.downloadFiles { await steps.add($0, of: $1) }
+        #expect(await steps.all == (4...10).map { "\($0)/10" })
+        #expect(await fixture.garmin.downloads == (3...12).map(String.init), "nothing is fetched twice")
+
+        let none = Steps()
+        try await fixture.engine.downloadFiles { await none.add($0, of: $1) }
+        #expect(await none.all.isEmpty)
+    }
+
+    @Test func oneFileGarminCannotServeDoesNotStopTheRest() async throws {
+        let fixture = try Fixture(days: 2..<8)
+        _ = try await fixture.engine.syncActivities(now: now)
+        await fixture.garmin.refuse([3])
+        try await fixture.engine.downloadFiles()
+        #expect(try await fixture.store.pendingFiles() == [3])
+        await fixture.garmin.refuse([])
+        try await fixture.engine.downloadFiles()
+        #expect(try await fixture.store.pendingFiles().isEmpty)
+    }
+
+    @Test func aServerThatRefusesEveryFileEndsTheDownload() async throws {
+        let fixture = try Fixture(days: 2..<8)
+        _ = try await fixture.engine.syncActivities(now: now)
+        await fixture.garmin.refuse(Set(1...20))
+        await #expect(throws: GarminError.http(status: 500)) { try await fixture.engine.downloadFiles() }
+        #expect(try await fixture.store.pendingFiles().count == 6)
     }
 }

@@ -138,6 +138,28 @@ public final class ActivityStore: Sendable {
         }
     }
 
+    /// How many files are here and how many are still to come. Activities without a file are in neither.
+    public struct FileCounts: Equatable, Sendable {
+        public var downloaded: Int
+        public var pending: Int
+        public var total: Int { downloaded + pending }
+
+        public init(downloaded: Int, pending: Int) {
+            self.downloaded = downloaded
+            self.pending = pending
+        }
+    }
+
+    public func fileCounts() async throws -> FileCounts {
+        try await database.read { db in
+            func count(_ state: FileState) throws -> Int {
+                try Int.fetchOne(
+                    db, sql: "SELECT COUNT(*) FROM activitySource WHERE fileState = ?", arguments: [state.rawValue]) ?? 0
+            }
+            return try FileCounts(downloaded: count(.downloaded), pending: count(.pending))
+        }
+    }
+
     public func setFileState(_ state: FileState, for id: Int64) async throws {
         try await database.write { db in
             try db.execute(

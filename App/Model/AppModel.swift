@@ -23,6 +23,8 @@ final class AppModel {
     private(set) var activities: [Activity] = []
     private(set) var syncStatus = SyncStatus.idle
     private(set) var lastSync: Date?
+    /// How far the download of maps and charts is, when it is not done and will go on.
+    private(set) var unfinishedFiles: ActivityStore.FileCounts?
     private(set) var session: Session?
 
     /// The screen a widget asked for, until it is shown.
@@ -107,6 +109,7 @@ final class AppModel {
         session = nil
         activities = []
         lastSync = nil
+        unfinishedFiles = nil
         syncStatus = .idle
         phase = .needsKey
     }
@@ -147,11 +150,13 @@ final class AppModel {
         }
     }
 
-    /// Syncs when the last try is long enough ago. Called when the app comes forward and while it stays open.
-    /// A refused key is left alone, because only the person can fix that.
+    /// Syncs when the last try is long enough ago, sooner when it failed on the way. Called when the app comes
+    /// forward and while it stays open.
     func syncIfDue(now: Date = .now) {
-        guard AutoSync.isOn, canSync, !isDemo, syncStatus != .failed(.invalidKey) else { return }
-        guard now.timeIntervalSince(lastAttempt ?? .distantPast) >= AutoSync.interval else { return }
+        guard AutoSync.isOn, canSync, !isDemo else { return }
+        var pause: TimeInterval? = AutoSync.interval
+        if case .failed(let failure) = syncStatus { pause = AutoSync.pause(after: failure) }
+        guard let pause, now.timeIntervalSince(lastAttempt ?? .distantPast) >= pause else { return }
         sync()
     }
 
@@ -169,6 +174,10 @@ final class AppModel {
     }
 
     private func run(_ session: Session, full: Bool) async {
+        // The first download takes about an hour. Without this, macOS slows it down behind other windows.
+        let activity = ProcessInfo.processInfo.beginActivity(
+            options: .userInitiatedAllowingIdleSystemSleep, reason: "Syncing with Garmin")
+        defer { ProcessInfo.processInfo.endActivity(activity) }
         do {
             syncStatus = .readingList(count: 0)
             _ = try await session.engine.syncActivities(full: full) { [weak self] count in
@@ -179,16 +188,24 @@ final class AppModel {
             await backUp()
             if FilePolicy.current == .all, !session.isDemo {
                 try await session.engine.downloadFiles { [weak self] done, total in
-                    if total > 0 { await self?.update(.downloading(done: done, total: total)) }
+                    await self?.update(.downloading(done: done, total: total))
                 }
             }
             syncStatus = .idle
         } catch {
             syncStatus = SyncFailure.isCancellation(error) ? .idle : .failed(SyncFailure(error))
+            lastAttempt = .now
             await updateWidgets()
         }
+        await countFiles(session)
         // Also after a stop or an error: what did arrive is worth keeping.
         await backUp()
+    }
+
+    private func countFiles(_ session: Session) async {
+        let counts = try? await session.store.fileCounts()
+        let isWanted = FilePolicy.current == .all && !session.isDemo
+        unfinishedFiles = isWanted ? counts.flatMap { $0.pending > 0 ? $0 : nil } : nil
     }
 
     /// Copies new files to the backup folder. The demo has nothing worth keeping.

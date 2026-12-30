@@ -1683,6 +1683,22 @@
         }
       }
     },
+    "Maps and charts: %lld of %lld. The next sync goes on from here.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Maps and charts: %1$lld of %2$lld. The next sync goes on from here."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haritalar ve grafikler: %1$lld / %2$lld. Sonraki senkron buradan devam eder."
+          }
+        }
+      }
+    },
     "Marathon": {
       "localizations": {
         "tr": {

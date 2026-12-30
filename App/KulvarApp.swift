@@ -88,7 +88,7 @@ private struct RootView: View {
         .task {
             // For a window that stays open all day.
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(300))
+                try? await Task.sleep(for: .seconds(60))
                 model.syncIfDue()
             }
         }

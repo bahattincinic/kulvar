@@ -19,6 +19,21 @@ private actor StubTransport: HTTPTransport {
     }
 }
 
+/// Loses its first connections, as after a sleep.
+private actor DroppingTransport: HTTPTransport {
+    private var drops: Int
+    init(drops: Int) { self.drops = drops }
+
+    func send(_ request: URLRequest) throws -> (Data, HTTPURLResponse) {
+        if drops > 0 {
+            drops -= 1
+            throw URLError(.networkConnectionLost)
+        }
+        let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!
+        return (Data((isTokenRequest(request) ? jwt : "[]").utf8), response)
+    }
+}
+
 private let jwt = "e30.eyJleHAiOjQxMDI0NDQ4MDB9.x"  // expires in 2100
 private func isTokenRequest(_ request: URLRequest) -> Bool { request.httpMethod == "POST" }
 private func client(_ transport: StubTransport) -> GarminClient {
@@ -57,6 +72,13 @@ private func client(_ transport: StubTransport) -> GarminClient {
             isTokenRequest(request) ? (200, jwt) : (count == 2 ? 429 : 200, "[]")
         }
         #expect(try await client(transport).activities(start: 0).isEmpty)
+    }
+
+    @Test func survivesADroppedConnectionButNotALostOne() async throws {
+        let dropping = GarminClient(apiKey: "k", transport: DroppingTransport(drops: 2), pacing: .immediate)
+        #expect(try await dropping.activities(start: 0).isEmpty)
+        let lost = GarminClient(apiKey: "k", transport: DroppingTransport(drops: 9), pacing: .immediate)
+        await #expect(throws: URLError.self) { try await lost.activities(start: 0) }
     }
 
     @Test func givesUpWhenThrottlingDoesNotEnd() async {

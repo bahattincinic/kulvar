@@ -104,12 +104,20 @@ public actor GarminClient {
         }
     }
 
-    /// Sends with pacing, and retries throttling and server trouble with growing pauses.
+    /// Sends with pacing, and retries throttling, server trouble and dropped connections with growing pauses.
     private func send(_ request: URLRequest) async throws -> Data {
         var wait = pacing.firstRetry
         for attempt in 0...pacing.retries {
             try await takeTurn()
-            let (data, response) = try await transport.send(request)
+            let (data, response): (Data, HTTPURLResponse)
+            do {
+                (data, response) = try await transport.send(request)
+            } catch let error as URLError where error.code == .networkConnectionLost && attempt < pacing.retries {
+                // What a computer that slept in the middle of a request wakes up to.
+                try await Task.sleep(for: wait)
+                wait *= 2
+                continue
+            }
             switch response.statusCode {
             case 200..<300: return data
             case 404: throw GarminError.notFound
