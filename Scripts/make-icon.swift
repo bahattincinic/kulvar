@@ -1,4 +1,4 @@
-// Draws the app icon: three lanes that are also bars. Run from the repository root: swift Scripts/make-icon.swift
+// Draws the app icon: the mark on the night of the track. Run from the repository root: swift Scripts/make-icon.swift
 import AppKit
 
 let folder = URL(fileURLWithPath: "App/Assets.xcassets/AppIcon.appiconset")
@@ -19,18 +19,22 @@ func draw(pixels: Int, rounded: Bool, to name: String) {
         context.addPath(CGPath(roundedRect: box, cornerWidth: box.width * 0.225, cornerHeight: box.width * 0.225, transform: nil))
         context.clip()
     }
-    context.setFillColor(color(0x14171C))
-    context.fill(box)
-    let lane = box.width * 0.13
-    let left = box.minX + box.width * 0.2
-    for (index, (hex, share)) in [(0x00A888, 0.32), (0x338CED, 0.60), (0xE76624, 0.45)].enumerated() {
-        let y = box.midY + (CGFloat(index) - 1) * lane * 1.62 - lane / 2
-        for (fill, width) in [(0x262B33, 0.60), (hex, share)] {
-            let bar = CGRect(x: left, y: y, width: box.width * width, height: lane)
-            context.setFillColor(color(fill))
-            context.addPath(CGPath(roundedRect: bar, cornerWidth: lane / 2, cornerHeight: lane / 2, transform: nil))
-            context.fillPath()
-        }
+    let night = CGGradient(
+        colorsSpace: nil, colors: [color(0x2A2C32), color(0x141518)] as CFArray, locations: nil)!
+    context.drawLinearGradient(
+        night, start: CGPoint(x: box.minX, y: box.maxY), end: CGPoint(x: box.maxX, y: box.minY), options: [])
+    // The same shape as KMark in App/Design/Brand.swift, on a grid of 34 by 30 that grows downwards.
+    let polygons: [[(CGFloat, CGFloat)]] = [
+        [(9, 2), (16, 2), (7, 28), (0, 28)],
+        [(19, 2), (26, 2), (17, 14), (23, 28), (15, 28), (10, 15)],
+        [(29, 2), (34, 2), (24, 15), (29, 28), (25, 28), (19, 14)],
+    ]
+    let unit = box.width * 0.6 / 34
+    context.setFillColor(color(0xFF581F))
+    for polygon in polygons {
+        context.addLines(between: polygon.map { CGPoint(x: box.midX + ($0.0 - 17) * unit, y: box.midY - ($0.1 - 15) * unit) })
+        context.closePath()
+        context.fillPath()
     }
     let image = NSBitmapImageRep(cgImage: context.makeImage()!)
     try! image.representation(using: .png, properties: [:])!.write(to: folder.appending(path: name))
