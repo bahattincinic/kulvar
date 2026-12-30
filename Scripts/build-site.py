@@ -46,17 +46,17 @@ LANGUAGES = {
     "tr": {"folder": "tr/", "root": "../", "other_lang": "en", "other_short": "EN", "other_name": "English", "other_root": "../"},
 }
 FOOTER = (
-    "[[Kulvar is not affiliated with Garmin, Polar or Apple. Screens show demo data; demo routes © OpenStreetMap contributors."
-    "|Kulvar’ın Garmin, Polar veya Apple ile bir bağı yoktur. Görseller demo veri gösterir; demo rotalar © OpenStreetMap katkıcıları.]]"
+    "[[Kulvar is not affiliated with Garmin, Polar or Apple. Screens show demo data; demo routes © OpenStreetMap contributors. Route planning uses OpenStreetMap data and <a href=\"https://github.com/tilezen/joerd/blob/master/docs/attribution.md\">Terrain Tiles</a>."
+    "|Kulvar’ın Garmin, Polar veya Apple ile bir bağı yoktur. Görseller demo veri gösterir; demo rotalar © OpenStreetMap katkıcıları. Rota planlama OpenStreetMap verisini ve <a href=\"https://github.com/tilezen/joerd/blob/master/docs/attribution.md\">Terrain Tiles</a>'ı kullanır.]]"
 )
 # In the words people search with, unlike the headings on the pages.
 FEATURES = (
     "[[Garmin Connect sync, Polar Flow sync, Apple Health workouts on iPhone and iPad, Weekly training summary by sport, Training calendar, Year over year comparison, Fitness and fatigue, "
     "Personal records, Training goals, Race countdown, Route map coloured by gradient, Heart rate and power charts, Power curve, "
-    "Heart rate and power zones, Swim lengths, GPX and FIT export, FIT backup, Share pictures for stories and posts, Home Screen widgets, Apple Watch app and complications, MCP server for AI assistants"
+    "Heart rate and power zones, Swim lengths, Strength workout player with animated exercises, Animated swimming drills, Interval workouts for bike and run, Route planner with loop suggestions, Export to TrainingPeaks and Zwift, GPX and FIT export, FIT backup, Share pictures for stories and posts, Home Screen widgets, Apple Watch app and complications, MCP server for AI assistants"
     "|Garmin Connect senkronizasyonu, Polar Flow senkronizasyonu, iPhone ve iPad'de Apple Sağlık antrenmanları, Spora göre haftalık antrenman özeti, Antrenman takvimi, Yıl karşılaştırması, Kondisyon ve "
     "yorgunluk, Kişisel rekorlar, Antrenman hedefleri, Yarış geri sayımı, Eğime göre renkli rota haritası, Nabız ve güç grafikleri, "
-    "Güç eğrisi, Nabız ve güç bölgeleri, Havuz boyları, GPX ve FIT dışa aktarma, FIT yedeği, Hikâye ve gönderi görselleri, Ana ekran widget'ları, Apple Watch uygulaması ve komplikasyonları, AI asistanları "
+    "Güç eğrisi, Nabız ve güç bölgeleri, Havuz boyları, Hareketli egzersizlerle kuvvet antrenmanı oynatıcısı, Hareketli yüzme drill'leri, Bisiklet ve koşu interval antrenmanları, Tur öneren rota planlayıcı, TrainingPeaks ve Zwift'e aktarma, GPX ve FIT dışa aktarma, FIT yedeği, Hikâye ve gönderi görselleri, Ana ekran widget'ları, Apple Watch uygulaması ve komplikasyonları, AI asistanları "
     "için MCP sunucusu]]"
 )
 ARROW = (

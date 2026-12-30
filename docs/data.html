@@ -150,6 +150,7 @@
     <div><dt>Your activities</dt><dd>In a SQLite file you can open yourself, next to the recordings: Garmin's original FIT files, or FIT files Kulvar makes from Polar's data. Each device fetches its own copy.</dd></div>
     <div><dt>Apple Health workouts</dt><dd>Totals, zones and records go into the same SQLite file on the device. Routes and heart rate curves stay in Apple Health and are read when you open a workout. The file is left out of iCloud backups.</dd></div>
     <div><dt>Your goals and races</dt><dd>In the app's settings, on the device where you set them.</dd></div>
+    <div><dt>Your workouts and routes</dt><dd>In a file of their own on the device where you made them, with the last weight you used for each exercise.</dd></div>
     <div><dt>What widgets show</dt><dd>In a small file of its own on the same device, without the names and places of your activities. The iPhone sends a copy to your Apple Watch.</dd></div>
   </dl>
 </section>
@@ -158,6 +159,7 @@
   <dl>
     <div><dt>Garmin or Polar</dt><dd>Sends your activities when you sync, if you connected it.</dd></div>
     <div><dt>Apple</dt><dd>Draws the maps, and so sees which area a map shows.</dd></div>
+    <div><dt>Route servers</dt><dd>Only when you plan a route: the points you set go to <a href="https://valhalla.openstreetmap.de">Valhalla</a> or <a href="https://brouter.de">BRouter</a>, which find the way, and Amazon hosts the public map of heights. They get no name and no activity.</dd></div>
     <div><dt>Your AI assistant</dt><dd>Only if you connect one. It then sends what it reads to its own service. <a href="ai.html">What it can see</a></dd></div>
     <div><dt>GitHub</dt><dd>Is asked for new versions by the Mac app. You can turn that off.</dd></div>
   </dl>
@@ -179,7 +181,7 @@
 </section>
 
 </main>
-<footer class="wrap"><a href="./" class="brand"><img width="29" height="26" src="images/kulvar.svg" alt="">Kulvar</a><p>Kulvar is not affiliated with Garmin, Polar or Apple. Screens show demo data; demo routes © OpenStreetMap contributors.</p><a href="support.html">Help</a><a href="privacy.html">Privacy policy</a><a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a><a href="https://github.com/bahattincinic/kulvar">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<footer class="wrap"><a href="./" class="brand"><img width="29" height="26" src="images/kulvar.svg" alt="">Kulvar</a><p>Kulvar is not affiliated with Garmin, Polar or Apple. Screens show demo data; demo routes © OpenStreetMap contributors. Route planning uses OpenStreetMap data and <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>.</p><a href="support.html">Help</a><a href="privacy.html">Privacy policy</a><a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a><a href="https://github.com/bahattincinic/kulvar">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
 <dialog aria-label="Screen preview"><form method="dialog"><button aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151618" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form><img alt=""></dialog>
 </body>
 </html>

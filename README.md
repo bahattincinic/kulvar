@@ -172,7 +172,7 @@ On iPhone or iPad, choose Apple Health on the first screen and Kulvar shows the 
 saves there. It only reads. Zones, records, climbs and kilometre laps are worked out on the device; heart rate zones come from your
 date of birth. Kulvar uses one source at a time, because Garmin Connect also writes to Apple Health and everything would be there
 twice. A Mac has no Apple Health data for apps, so there the source is Garmin or Polar.
-Settings switches from one source to another; goals and races stay.
+Settings switches from one source to another; goals, races and workouts stay.
 
 ### Polar
 
