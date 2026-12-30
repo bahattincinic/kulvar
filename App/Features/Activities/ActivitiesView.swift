@@ -4,29 +4,37 @@ import SwiftUI
 
 struct ActivitiesView: View {
     @Environment(AppModel.self) private var model
-    @State private var sport: Sport?
-    @State private var search = ""
+    @State private var filter = ActivityFilter()
     @AppStorage("activitiesLayout") private var layout = Layout.list
 
     enum Layout: String { case list, calendar }
 
     var body: some View {
-        let found = model.activities.filter(matches)
+        let found = model.activities.filter(filter.matches)
         Page(title: "Activities") {
             if model.activities.isEmpty {
                 NoActivitiesView()
             } else {
-                Picker("View", selection: $layout) {
-                    Text("List").tag(Layout.list)
-                    Text("Calendar").tag(Layout.calendar)
+                HStack(spacing: 12) {
+                    Picker("View", selection: $layout) {
+                        Text("List").tag(Layout.list)
+                        Text("Calendar").tag(Layout.calendar)
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    #if os(macOS)
+                        .fixedSize()
+                    #else
+                        .frame(maxWidth: 260)
+                    #endif
+                    .accessibilityIdentifier("activities-layout")
+                    DateFilter(dates: $filter.dates, first: model.activities.last?.localStart ?? .distantPast)
+                        .layoutPriority(1)
+                    Spacer(minLength: 0)
                 }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .frame(maxWidth: 260, alignment: .leading)
-                .accessibilityIdentifier("activities-layout")
-                SportFilter(selection: $sport, sports: Sport.present(in: model.activities))
+                SportFilter(selection: $filter.sport, sports: Sport.present(in: model.activities))
                 if found.isEmpty {
-                    ContentUnavailableView.search(text: search)
+                    nothingFound
                 } else if layout == .list {
                     list(found)
                 } else {
@@ -34,8 +42,27 @@ struct ActivitiesView: View {
                 }
             }
         }
-        .searchable(text: $search, prompt: "Name or place")
+        .searchable(text: $filter.search, prompt: "Name or place")
+        .onChange(of: model.requestedFilter, initial: true) {
+            guard let requested = model.requestedFilter else { return }
+            filter = requested
+            model.requestedFilter = nil
+        }
         .accessibilityIdentifier("screen-activities")
+    }
+
+    @ViewBuilder private var nothingFound: some View {
+        if filter.search.isEmpty {
+            ContentUnavailableView {
+                Label("No activities here", systemImage: "calendar")
+            } description: {
+                Text("Nothing matches this sport and these dates.")
+            } actions: {
+                Button("Show all activities") { filter = ActivityFilter() }.accessibilityIdentifier("show-all")
+            }
+        } else {
+            ContentUnavailableView.search(text: filter.search)
+        }
     }
 
     private func list(_ activities: [Activity]) -> some View {
@@ -47,7 +74,10 @@ struct ActivitiesView: View {
     private func calendar(_ activities: [Activity]) -> some View {
         let now = Calendar.trainingNow()
         // A rest week is worth seeing, but only as long as nothing is searched for.
-        let weeks = CalendarWeek.weeks(activities, now: now).filter { search.isEmpty || !$0.isEmpty }
+        let weeks = CalendarWeek.weeks(activities, now: now).filter { week in
+            (filter.search.isEmpty || !week.isEmpty)
+                && filter.dates.map { week.period.interval.end > $0.start && week.period.start < $0.end } ?? true
+        }
         return LazyVStack(spacing: 12) {
             ForEach(weeks) { week in
                 Card { CalendarWeekRow(week: week, today: Calendar.training.startOfDay(for: now)) }
@@ -67,12 +97,6 @@ struct ActivitiesView: View {
             }
         }
         return months
-    }
-
-    private func matches(_ activity: Activity) -> Bool {
-        (sport == nil || activity.sport == sport)
-            && (search.isEmpty || activity.name.localizedStandardContains(search)
-                || activity.locationName?.localizedStandardContains(search) == true)
     }
 }
 

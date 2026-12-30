@@ -16,7 +16,7 @@ struct WeekCard: View {
                 Text(summary.week.title).font(.subheadline).foregroundStyle(Theme.secondary)
             }
             Headline(figure: Format.hours(summary.comparison.current.duration), sentence: summary.sentence, size: 60)
-            LaneTrack(lanes: summary.lanes)
+            LaneTrack(lanes: summary.lanes, week: summary.week)
             HStack(alignment: .top, spacing: 16) {
                 ForEach([Metric.distance, .elevation, .count]) { metric in
                     StatTile(
@@ -43,6 +43,8 @@ struct WeekCard: View {
 /// The sports as lanes of one track, each running as far as its time this week.
 private struct LaneTrack: View {
     var lanes: [WeekSummary.Lane]
+    var week: Period
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         let longest = lanes.map { max($0.comparison.current.duration, $0.comparison.previous.duration) }.max() ?? 1
@@ -51,7 +53,12 @@ private struct LaneTrack: View {
                 VStack(spacing: 0) {
                     ForEach(lanes) { lane in
                         // Room at the end, so the leader still has track ahead.
-                        LaneRow(lane: lane, scale: max(longest * 1.08, 1))
+                        Button { model.showActivities(ActivityFilter(sport: lane.sport, dates: week.interval)) } label: {
+                            LaneRow(lane: lane, scale: max(longest * 1.08, 1))
+                        }
+                        .buttonStyle(.plain)
+                        .help("Show these activities")
+                        .accessibilityIdentifier("lane-\(lane.sport.rawValue)")
                         if lane.id != lanes.last?.id { Rectangle().fill(Theme.text.opacity(0.14)).frame(height: 1) }
                     }
                 }
@@ -80,6 +87,7 @@ private struct LaneTrack: View {
 private struct LaneRow: View {
     var lane: WeekSummary.Lane
     var scale: Double
+    @State private var isHovered = false
 
     var body: some View {
         let color = Theme.color(lane.sport)
@@ -104,8 +112,12 @@ private struct LaneRow: View {
                 .shadow(color: .black.opacity(0.55), radius: 3)
                 .padding(.horizontal, 14)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         }
         .frame(height: 46)
+        .background(Theme.text.opacity(isHovered ? 0.08 : 0))
+        .contentShape(.rect)
+        .onHover { isHovered = $0 }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(lane.sport.title))
         .accessibilityValue(

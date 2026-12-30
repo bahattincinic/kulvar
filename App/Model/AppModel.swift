@@ -27,8 +27,10 @@ final class AppModel {
     private(set) var unfinishedFiles: ActivityStore.FileCounts?
     private(set) var session: Session?
 
-    /// The screen a widget asked for, until it is shown.
+    /// The screen a widget or a card asked for, until it is shown.
     var requestedScreen: Destination?
+    /// What the activities screen should show, until it does.
+    var requestedFilter: ActivityFilter?
 
     let goals = SavedList<Goal>()
     let races = SavedList<Race>()
@@ -206,6 +208,12 @@ final class AppModel {
         let counts = try? await session.store.fileCounts()
         let isWanted = FilePolicy.current == .all && !session.isDemo
         unfinishedFiles = isWanted ? counts.flatMap { $0.pending > 0 ? $0 : nil } : nil
+    }
+
+    /// Opens the activities screen on a part of the training.
+    func showActivities(_ filter: ActivityFilter) {
+        requestedFilter = filter
+        requestedScreen = .activities
     }
 
     /// Copies new files to the backup folder. The demo has nothing worth keeping.

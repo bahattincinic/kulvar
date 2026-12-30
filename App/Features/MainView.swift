@@ -76,17 +76,19 @@ enum Destination: String, CaseIterable, Identifiable {
         @Environment(AppModel.self) private var model
         @State private var section = Section.overview
         @State private var report = Destination.volume
+        @State private var overviewPath = NavigationPath()
+        @State private var activitiesPath = NavigationPath()
 
         var body: some View {
             TabView(selection: $section) {
-                tab(.overview, .overview)
+                tab(.overview, .overview, path: $overviewPath)
                 Tab(value: .progress) {
                     ProgressTab(report: $report)
                 } label: {
                     Label("Progress", systemImage: "chart.bar.fill")
                 }
                 .accessibilityIdentifier("nav-progress")
-                tab(.activities, .activities)
+                tab(.activities, .activities, path: $activitiesPath)
                 Tab(value: .settings) {
                     NavigationStack { SettingsView().navigationTitle("Settings") }
                 } label: {
@@ -98,16 +100,19 @@ enum Destination: String, CaseIterable, Identifiable {
                 guard let screen = model.requestedScreen else { return }
                 switch screen {
                 case .overview: section = .overview
-                case .activities: section = .activities
+                case .activities:
+                    // An activity left open would cover the list that was asked for.
+                    activitiesPath = NavigationPath()
+                    section = .activities
                 case .volume, .compare, .form, .records: (section, report) = (.progress, screen)
                 }
                 model.requestedScreen = nil
             }
         }
 
-        private func tab(_ item: Destination, _ section: Section) -> some TabContent<Section> {
+        private func tab(_ item: Destination, _ section: Section, path: Binding<NavigationPath>) -> some TabContent<Section> {
             Tab(value: section) {
-                NavigationStack { item.screen.asTabRoot { EmptyView() } }
+                NavigationStack(path: path) { item.screen.asTabRoot { EmptyView() } }
             } label: {
                 Label { Text(item.title) } icon: { Image(systemName: item.symbol) }
             }

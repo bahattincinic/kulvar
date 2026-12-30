@@ -445,6 +445,16 @@
         }
       }
     },
+    "All dates": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm tarihler"
+          }
+        }
+      }
+    },
     "All sports": {
       "localizations": {
         "tr": {
@@ -1217,6 +1227,16 @@
         }
       }
     },
+    "From": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç"
+          }
+        }
+      }
+    },
     "Full-distance triathlon": {
       "localizations": {
         "tr": {
@@ -1553,12 +1573,32 @@
         }
       }
     },
+    "Last month": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçen ay"
+          }
+        }
+      }
+    },
     "Last week": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Geçen hafta"
+          }
+        }
+      }
+    },
+    "Last year": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçen yıl"
           }
         }
       }
@@ -1829,6 +1869,16 @@
         }
       }
     },
+    "No activities here": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burada aktivite yok"
+          }
+        }
+      }
+    },
     "No activities yet": {
       "localizations": {
         "tr": {
@@ -1875,6 +1925,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geçen hafta bugüne kadar antrenman yoktu, her dakika kâr."
+          }
+        }
+      }
+    },
+    "Nothing matches this sport and these dates.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu spor ve tarihlerle eşleşen bir şey yok."
           }
         }
       }
@@ -2399,6 +2459,16 @@
         }
       }
     },
+    "Show all activities": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm aktiviteleri göster"
+          }
+        }
+      }
+    },
     "Show everything": {
       "localizations": {
         "tr": {
@@ -2415,6 +2485,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finder'da göster"
+          }
+        }
+      }
+    },
+    "Show these activities": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu aktiviteleri göster"
           }
         }
       }
@@ -2679,6 +2759,16 @@
         }
       }
     },
+    "This month": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ay"
+          }
+        }
+      }
+    },
     "This week": {
       "localizations": {
         "tr": {
@@ -2755,6 +2845,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "İşe yarayan bir yorgunluk. Kondisyon burada gelişir."
+          }
+        }
+      }
+    },
+    "To": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitiş"
           }
         }
       }

@@ -9,6 +9,7 @@ struct CalendarCard: View {
     private let totals: Totals
     private let today: Date
     @State private var selected: Date?
+    @Environment(AppModel.self) private var model
 
     private static let gap: CGFloat = 3
 
@@ -76,11 +77,26 @@ struct CalendarCard: View {
             .onHover { inside in
                 if inside, day <= today { selected = day } else if selected == day { selected = nil }
             }
-            .onTapGesture { selected = day <= today ? day : nil }
+            .onTapGesture { choose(day) }
             .accessibilityElement()
+            .accessibilityAddTraits(.isButton)
+            .accessibilityIdentifier("training-day")
             .accessibilityLabel(Text(Format.day(day)))
             .accessibilityValue(Text(Format.hours(duration)))
             .accessibilityHidden(day > today || duration == 0)
+    }
+
+    /// A click opens the day. A finger is wider than a day, so a tap only marks it and the line below opens it.
+    private func choose(_ day: Date) {
+        #if os(macOS)
+            if durations[day] != nil { open(day) }
+        #else
+            selected = day <= today ? day : nil
+        #endif
+    }
+
+    private func open(_ day: Date) {
+        model.showActivities(ActivityFilter(dates: ActivityFilter.days(from: day, through: day)))
     }
 
     private func level(_ seconds: Double) -> Int {
@@ -96,8 +112,26 @@ struct CalendarCard: View {
     private var footer: some View {
         HStack(spacing: 6) {
             if let selected {
-                Text("\(Format.day(selected)): \(Format.hours(durations[selected] ?? 0))")
-                    .foregroundStyle(Theme.text)
+                let sentence = Text("\(Format.day(selected)): \(Format.hours(durations[selected] ?? 0))")
+                #if os(macOS)
+                    sentence.foregroundStyle(Theme.text)
+                #else
+                    if durations[selected] == nil {
+                        sentence.foregroundStyle(Theme.text)
+                    } else {
+                        Button { open(selected) } label: {
+                            HStack(spacing: 4) {
+                                sentence.fontWeight(.semibold)
+                                Image(systemName: "chevron.right").imageScale(.small)
+                            }
+                            .padding(.vertical, 10)
+                            .contentShape(.rect)
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(Theme.accent)
+                        .accessibilityIdentifier("open-day")
+                    }
+                #endif
             }
             Spacer()
             Text("Rest")

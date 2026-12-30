@@ -85,3 +85,58 @@ final class ActivityTests: XCTestCase {
         return kulvar
     }
 }
+
+/// Getting from the overview to the activities behind a number, and narrowing the list down.
+@MainActor
+final class FilterTests: XCTestCase {
+    override func setUp() async throws { continueAfterFailure = false }
+
+    func testASportsLaneOpensItsActivitiesOfTheWeek() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("week-card")
+        // Which sports the demo did this week depends on the weekday; the last lane is always one it did lately.
+        let lane = kulvar.app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'lane-'")).firstMatch
+        XCTAssertTrue(lane.waitForExistence(timeout: 10))
+        let sport = lane.identifier.replacingOccurrences(of: "lane-", with: "")
+        kulvar.press(lane)
+        XCTAssertTrue(kulvar.waitFor("dates").label.contains("This week"))
+        XCTAssertTrue(kulvar.waitFor("sport-\(sport)").isSelected)
+    }
+
+    func testADayOfTheYearOpensItsActivities() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("week-card")
+        kulvar.scrollTo("calendar-card", above: 0.5)
+        let days = kulvar.app.descendants(matching: .any).matching(identifier: "training-day")
+        let day = days.element(boundBy: days.count - 1)
+        let name = day.label
+        kulvar.press(day)
+        #if os(iOS)
+            kulvar.tap("open-day")
+        #endif
+        XCTAssertEqual(kulvar.waitFor("dates").label, name)
+        kulvar.choose("List")
+        kulvar.waitFor("activity-row")
+        XCTAssertLessThan(kulvar.app.descendants(matching: .any).matching(identifier: "activity-row").count, 4)
+        kulvar.tap("clear-dates")
+        XCTAssertTrue(kulvar.element("clear-dates").waitForNonExistence(timeout: 5))
+    }
+
+    func testTheListIsLimitedToDates() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("week-card")
+        kulvar.open(.activities)
+        kulvar.choose("List")
+        kulvar.tap("dates")
+        kulvar.waitFor("dates-from")
+        kulvar.attachScreenshot("dates", to: self)
+        kulvar.tap("dates-last-year")
+        XCTAssertTrue(kulvar.element("dates-from").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(kulvar.element("dates").label.contains("Last year"))
+        let year = Calendar.current.component(.year, from: .now) - 1
+        XCTAssertTrue(kulvar.text(containing: "December \(year)").waitForExistence(timeout: 5))
+        XCTAssertFalse(kulvar.text(containing: "December \(year + 1)").exists)
+        kulvar.attachScreenshot("filtered", to: self)
+    }
+}
