@@ -139,4 +139,31 @@ final class FilterTests: XCTestCase {
         XCTAssertFalse(kulvar.text(containing: "December \(year + 1)").exists)
         kulvar.attachScreenshot("filtered", to: self)
     }
+
+    func testTheOverviewShowsTheCardsThatAreChosen() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("year-card")
+        kulvar.tap("customize")
+        kulvar.tap("remove-year")
+        kulvar.tap("remove-races")
+        kulvar.scrollTo("add-form", above: 0.9)
+        kulvar.tap("add-form")
+        kulvar.waitFor("remove-form")
+        #if os(iOS)
+            XCTAssertTrue(kulvar.app.buttons["Reorder Form"].waitForExistence(timeout: 5), "a new card cannot be moved")
+        #endif
+        kulvar.attachScreenshot("customize", to: self)
+        kulvar.tap("overview-done")
+        XCTAssertTrue(kulvar.element("year-card").waitForNonExistence(timeout: 5))
+        XCTAssertFalse(kulvar.element("races-card").exists)
+        kulvar.scrollTo("form-card")
+        kulvar.attachScreenshot("form-card", to: self)
+        kulvar.tap("form-card")
+        kulvar.waitFor("form-chart")
+        kulvar.open(.overview)
+        kulvar.tap("customize")
+        kulvar.tap("reset-overview")
+        kulvar.tap("overview-done")
+        kulvar.waitFor("year-card")
+    }
 }

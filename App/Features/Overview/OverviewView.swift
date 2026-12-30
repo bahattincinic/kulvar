@@ -4,26 +4,62 @@ import SwiftUI
 
 struct OverviewView: View {
     @Environment(AppModel.self) private var model
+    @State private var isEditing = false
 
     var body: some View {
         let now = Calendar.trainingNow()
         Page(title: "Overview") {
             if model.activities.isEmpty {
                 NoActivitiesView()
-            } else {
-                Columns {
-                    WeekCard(activities: model.activities, now: now)
-                } side: {
-                    YearCard(activities: model.activities, now: now)
+            } else if model.overview.cards.isEmpty {
+                ContentUnavailableView {
+                    Label("Nothing on the overview", systemImage: "rectangle.grid.1x2")
+                } actions: {
+                    Button("Customize overview") { isEditing = true }
                 }
-                RacesCard(activities: model.activities, now: now)
-                GoalsCard(activities: model.activities, now: now)
-                RecentWeeksCard(activities: model.activities, now: now)
-                CalendarCard(activities: model.activities, now: now)
-                LatestCard(activities: Array(model.activities.prefix(5)))
+                .frame(maxWidth: .infinity, minHeight: 320)
+            } else {
+                ForEach(model.overview.rows, id: \.self) { row in
+                    if row.count == 2 {
+                        // On a phone they stack in the order they were given.
+                        Columns(isReversed: row[0].isNarrow) {
+                            card(.week, now: now)
+                        } side: {
+                            card(row[0].isNarrow ? row[0] : row[1], now: now)
+                        }
+                    } else {
+                        card(row[0], now: now)
+                    }
+                }
             }
         }
+        .toolbar {
+            ToolbarItem {
+                Button("Customize overview", systemImage: "slider.horizontal.3") { isEditing = true }
+                    .help("Choose what the overview shows")
+                    .accessibilityIdentifier("customize")
+            }
+        }
+        .sheet(isPresented: $isEditing) { OverviewEditor(layout: model.overview) }
         .accessibilityIdentifier("screen-overview")
+    }
+
+    @ViewBuilder private func card(_ card: OverviewCard, now: Date) -> some View {
+        let activities = model.activities
+        switch card {
+        case .week: WeekCard(activities: activities, now: now)
+        case .year: YearCard(activities: activities, now: now)
+        case .races: RacesCard(activities: activities, now: now)
+        case .goals: GoalsCard(activities: activities, now: now)
+        case .recentWeeks: RecentWeeksCard(activities: activities, now: now)
+        case .calendar: CalendarCard(activities: activities, now: now)
+        case .latest: LatestCard(activities: Array(activities.prefix(5)))
+        case .form: FormCard(activities: activities)
+        case .volume:
+            VolumeChartCard(
+                volume: TrainingStats.volume(activities, by: .week, last: 26, now: now), metric: .duration, now: now)
+        case .records: NewestRecordsCard(activities: activities)
+        }
     }
 }
 

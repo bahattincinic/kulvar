@@ -55,6 +55,8 @@ struct Headline: View {
 /// Side by side where there is room, one under the other on a phone.
 struct Columns<Main: View, Side: View>: View {
     var sideWidth: CGFloat = 340
+    /// The side comes first.
+    var isReversed = false
     @ViewBuilder var main: Main
     @ViewBuilder var side: Side
     @Environment(\.isWideLayout) private var isWide
@@ -62,9 +64,13 @@ struct Columns<Main: View, Side: View>: View {
     var body: some View {
         if isWide {
             HStack(alignment: .top, spacing: Theme.spacing) {
+                if isReversed { VStack(spacing: Theme.spacing) { side }.frame(width: sideWidth) }
                 VStack(spacing: Theme.spacing) { main }.frame(maxWidth: .infinity)
-                VStack(spacing: Theme.spacing) { side }.frame(width: sideWidth)
+                if !isReversed { VStack(spacing: Theme.spacing) { side }.frame(width: sideWidth) }
             }
+        } else if isReversed {
+            side
+            main
         } else {
             main
             side

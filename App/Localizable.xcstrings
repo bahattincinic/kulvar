@@ -395,6 +395,16 @@
         }
       }
     },
+    "Add": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekle"
+          }
+        }
+      }
+    },
     "Add a race in Kulvar and it shows up here.": {
       "localizations": {
         "tr": {
@@ -615,6 +625,16 @@
         }
       }
     },
+    "Can be added": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eklenebilir"
+          }
+        }
+      }
+    },
     "Cancel": {
       "localizations": {
         "tr": {
@@ -691,6 +711,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yedek klasörü seç…"
+          }
+        }
+      }
+    },
+    "Choose what the overview shows": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özet'te neler görüneceğini seç"
           }
         }
       }
@@ -811,6 +841,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni anahtar oluştur…"
+          }
+        }
+      }
+    },
+    "Customize overview": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özet'i düzenle"
           }
         }
       }
@@ -977,6 +1017,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Haritalar ve grafikler iniyor: %1$lld / %2$lld"
+          }
+        }
+      }
+    },
+    "Drag to change the order. The year or form card goes beside the week when they are next to each other and there is room.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sırayı değiştirmek için sürükle. Yıl veya form kartı haftayla art ardaysa ve yer varsa yan yana durur."
           }
         }
       }
@@ -1799,6 +1849,26 @@
         }
       }
     },
+    "Move down": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aşağı taşı"
+          }
+        }
+      }
+    },
+    "Move up": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yukarı taşı"
+          }
+        }
+      }
+    },
     "Multisport": {
       "localizations": {
         "tr": {
@@ -1849,6 +1919,16 @@
         }
       }
     },
+    "Newest records": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En yeni rekorlar"
+          }
+        }
+      }
+    },
     "Next lap": {
       "localizations": {
         "tr": {
@@ -1885,6 +1965,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz aktivite yok"
+          }
+        }
+      }
+    },
+    "No records yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz rekor yok"
           }
         }
       }
@@ -1939,6 +2029,16 @@
         }
       }
     },
+    "Nothing on the overview": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özet'te kart yok"
+          }
+        }
+      }
+    },
     "Nothing to compare with in %@": {
       "localizations": {
         "tr": {
@@ -1955,6 +2055,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Olimpik triatlon"
+          }
+        }
+      }
+    },
+    "On the overview": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özet'te görünenler"
           }
         }
       }
@@ -2229,6 +2339,16 @@
         }
       }
     },
+    "Remove": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldır"
+          }
+        }
+      }
+    },
     "Reopen now": {
       "localizations": {
         "tr": {
@@ -2245,6 +2365,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rapor"
+          }
+        }
+      }
+    },
+    "Reset": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıfırla"
           }
         }
       }
@@ -2949,6 +3079,16 @@
         }
       }
     },
+    "Two-week calendar": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki haftalık takvim"
+          }
+        }
+      }
+    },
     "Type": {
       "localizations": {
         "tr": {
@@ -3075,6 +3215,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hafta"
+          }
+        }
+      }
+    },
+    "Weekly volume": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftalık hacim"
           }
         }
       }

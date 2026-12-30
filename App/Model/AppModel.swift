@@ -34,6 +34,7 @@ final class AppModel {
 
     let goals = SavedList<Goal>()
     let races = SavedList<Race>()
+    let overview = OverviewLayout()
     #if os(macOS)
         let backup = Backup()
         @ObservationIgnored private(set) lazy var aiAccess = AIAccess { [weak self] in
@@ -124,6 +125,7 @@ final class AppModel {
         self.session = session
         goals.load(demo: session.isDemo)
         races.load(demo: session.isDemo)
+        overview.load(demo: session.isDemo)
         observation = Task { [weak self] in
             do {
                 self?.lastSync = try await session.store.date(for: .lastSync)
