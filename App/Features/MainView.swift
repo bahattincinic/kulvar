@@ -209,7 +209,12 @@ struct MainView: View {
             content
                 .modifier(QuietTitle())
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) { Wordmark() }
+                    // The name is no button, so it does not get a button's glass.
+                    if #available(iOS 26, *) {
+                        ToolbarItem(placement: .topBarLeading) { Wordmark().fixedSize() }.sharedBackgroundVisibility(.hidden)
+                    } else {
+                        ToolbarItem(placement: .topBarLeading) { Wordmark() }
+                    }
                     ToolbarItemGroup(placement: .topBarTrailing) {
                         SyncButton()
                         Button("Settings", systemImage: "gearshape") { showsSettings = true }
