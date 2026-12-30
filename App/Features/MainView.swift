@@ -188,17 +188,28 @@ struct MainView: View {
         }
     }
 #else
+    /// The page names itself, so the bar's title is only there for the way back.
+    struct QuietTitle: ViewModifier {
+        @Environment(\.isWideLayout) private var isWide
+
+        func body(content: Content) -> some View {
+            content
+                .navigationBarTitleDisplayMode(.inline)
+                // On an iPad the tabs are in the title's place, and anything there would need a second row.
+                .toolbar(removing: isWide ? .title : nil)
+                .toolbar { if !isWide { ToolbarItem(placement: .principal) { Text(verbatim: "") } } }
+        }
+    }
+
     /// The mark, the sync and the settings above every section's first screen.
     private struct PhoneBar: ViewModifier {
         @State private var showsSettings = false
 
         func body(content: Content) -> some View {
             content
-                .navigationBarTitleDisplayMode(.inline)
+                .modifier(QuietTitle())
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) { Wordmark() }
-                    // The page names itself. The title is only there for the way back.
-                    ToolbarItem(placement: .principal) { Text(verbatim: "") }
                     ToolbarItemGroup(placement: .topBarTrailing) {
                         SyncButton()
                         Button("Settings", systemImage: "gearshape") { showsSettings = true }

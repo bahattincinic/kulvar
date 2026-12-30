@@ -37,11 +37,13 @@ struct ActivityDetailView: View {
             }
         }
         .background(Theme.background)
-        .navigationTitle(activity.name)
         #if os(iOS)
+            // The name stands below the map, which reaches to the top of the screen.
             .ignoresSafeArea(edges: .top)
+            .navigationTitle(Text(verbatim: ""))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .principal) { Text(verbatim: "") } }
+        #else
+            .navigationTitle(activity.name)
         #endif
         .toolbar {
             #if os(iOS)
