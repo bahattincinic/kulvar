@@ -56,6 +56,64 @@ final class ConnectionTests: XCTestCase {
         field.typeText(text)
     }
 
+    /// Nothing is given up before the new source has answered, and the way back is there too.
+    func testSettingsSwitchFromGarminToPolarAndBack() {
+        let kulvar = connectedToGarmin()
+        openSwitch("polar", in: kulvar)
+        type("my-client", into: kulvar.waitFor("polar-id"), kulvar)
+        type("wrong-key\n", into: kulvar.element("polar-secret"), kulvar)
+        kulvar.scrollTo("replacement-note", above: 0.9)
+        kulvar.attachScreenshot("switch-to-polar", to: self)
+        kulvar.tap("connect-polar")
+        kulvar.waitFor("polar-error")
+        kulvar.choose("Cancel")
+        assertSource("Garmin", offers: ["polar"], in: kulvar, not: "garmin")
+
+        openSwitch("polar", in: kulvar, isOpen: true)
+        type("my-client", into: kulvar.waitFor("polar-id"), kulvar)
+        type("right-key\n", into: kulvar.element("polar-secret"), kulvar)
+        kulvar.scrollTo("connect-polar", above: 0.95)
+        kulvar.tap("connect-polar")
+        kulvar.waitFor("week-card", timeout: 30)
+        assertSource("Polar", offers: ["garmin"], in: kulvar, not: "polar")
+
+        openSwitch("garmin", in: kulvar, isOpen: true)
+        type("right-key", into: kulvar.waitFor("key-field"), kulvar)
+        kulvar.attachScreenshot("switch-to-garmin", to: self)
+        kulvar.tap("connect")
+        kulvar.waitFor("week-card", timeout: 30)
+        assertSource("Garmin", offers: ["polar"], in: kulvar, not: "garmin")
+    }
+
+    private func connectedToGarmin() -> KulvarApp {
+        let kulvar = KulvarApp(.keyScreen)
+        type("right-key", into: kulvar.waitFor("key-field"), kulvar)
+        kulvar.tap("connect")
+        kulvar.waitFor("week-card", timeout: 30)
+        return kulvar
+    }
+
+    private func openSwitch(_ source: String, in kulvar: KulvarApp, isOpen: Bool = false) {
+        if !isOpen { openTrainingSettings(kulvar) }
+        kulvar.scrollTo("switch-to-\(source)", above: 0.9)
+        kulvar.tap("switch-to-\(source)")
+    }
+
+    private func openTrainingSettings(_ kulvar: KulvarApp) {
+        kulvar.open(.settings)
+        #if os(macOS)
+            kulvar.tap("settings-training")
+        #endif
+    }
+
+    private func assertSource(_ name: String, offers: [String], in kulvar: KulvarApp, not own: String) {
+        if !kulvar.element("disconnect").exists { openTrainingSettings(kulvar) }
+        kulvar.scrollTo("switch-to-\(offers[0])", above: 0.9)
+        XCTAssertTrue(kulvar.app.staticTexts[name].firstMatch.exists, "the source is not \(name)")
+        for other in offers { XCTAssertTrue(kulvar.element("switch-to-\(other)").exists, "no way to \(other)") }
+        XCTAssertFalse(kulvar.element("switch-to-\(own)").exists)
+    }
+
     func testDemoDataNeedsNoKey() {
         let kulvar = KulvarApp(.keyScreen)
         kulvar.tap("try-demo")
@@ -85,21 +143,11 @@ final class ConnectionTests: XCTestCase {
         }
 
         func testSettingsSwitchFromGarminToAppleHealth() {
-            let kulvar = KulvarApp(.keyScreen)
-            let field = kulvar.waitFor("key-field")
-            kulvar.press(field)
-            field.typeText("right-key")
-            kulvar.tap("connect")
+            let kulvar = connectedToGarmin()
+            openSwitch("health", in: kulvar)
+            kulvar.press(kulvar.app.buttons["Switch and delete activities"].firstMatch)
             kulvar.waitFor("week-card", timeout: 30)
-            kulvar.open(.settings)
-            kulvar.scrollTo("switch-to-health", above: 0.9)
-            kulvar.tap("switch-to-health")
-            kulvar.press(kulvar.app.buttons["Switch and delete Garmin data"].firstMatch)
-            kulvar.waitFor("week-card", timeout: 30)
-            kulvar.open(.settings)
-            kulvar.scrollTo("disconnect", above: 0.9)
-            XCTAssertTrue(kulvar.app.staticTexts["Apple Health"].firstMatch.exists)
-            XCTAssertFalse(kulvar.element("switch-to-health").exists)
+            assertSource("Apple Health", offers: ["garmin", "polar"], in: kulvar, not: "health")
         }
 
         func testDisconnectingReturnsToTheKeyScreen() {

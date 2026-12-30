@@ -9,8 +9,19 @@ import KulvarSync
 
 /// Where the training comes from. One at a time: Garmin Connect also writes to Apple Health, so with both every
 /// session would be there twice.
-enum Source: String {
+enum Source: String, CaseIterable, Identifiable {
     case garmin, health, polar
+
+    var id: String { rawValue }
+
+    /// A Mac has no Apple Health data for apps to read.
+    static var available: [Source] {
+        #if os(iOS)
+            allCases
+        #else
+            [.garmin, .polar]
+        #endif
+    }
 
     /// Brand names, the same in every language.
     var name: String {

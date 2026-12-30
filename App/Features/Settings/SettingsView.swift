@@ -66,6 +66,7 @@ import SwiftUI
                 AboutSection()
             case .training:
                 SourceSection()
+                SwitchSourceSection()
                 SyncSection()
             case .ai: AISection(access: model.aiAccess)
             case .backup: BackupSection(backup: model.backup)
@@ -81,6 +82,7 @@ import SwiftUI
                 AppearanceSection()
                 SyncSection()
                 SourceSection()
+                SwitchSourceSection()
                 AboutSection()
             }
             .formStyle(.grouped)

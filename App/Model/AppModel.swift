@@ -82,7 +82,7 @@ final class AppModel {
     // MARK: - Connecting
 
     func start() async {
-        guard phase == .loading else { return }
+        guard phase == .loading, session == nil else { return }
         #if os(iOS)
             WatchLink.shared.start()
         #endif
@@ -110,14 +110,36 @@ final class AppModel {
         }
     }
 
-    /// Checks the key with Garmin before keeping it.
+    /// Where else the training can come from on this device. The demo stands for no source, so there it is all of them.
+    var otherSources: [Source] {
+        Source.available.filter { $0 != source || isDemo && !launch.usesDemoServer }
+    }
+
+    /// Checks the key with Garmin before keeping it, and before giving up the source in use.
     func connect(key: String) async throws {
         let key = key.trimmingCharacters(in: .whitespacesAndNewlines)
         let client = makeClient(key: key)
         try await client.checkKey()
-        let session = try makeSession(client)
-        try keys.save(key)
-        open(session)
+        try await take(.garmin) {
+            let session = try makeSession(client)
+            try keys.save(key)
+            return session
+        }
+    }
+
+    /// Opens a source that has answered, in the place of the one before it if there is one.
+    private func take(_ source: Source, open make: () throws -> Session) async throws {
+        do {
+            if session != nil {
+                try await close(for: source)
+                phase = .loading
+            }
+            open(try make())
+        } catch {
+            phase = .needsKey
+            throw error
+        }
+        if !isDemo { Source.remember(source == .garmin ? nil : source) }
     }
 
     /// Connects with the person's own Polar client. `ask` shows Polar's permission page and gives back where it led.
@@ -128,12 +150,11 @@ final class AppModel {
         let client = makePolarClient(credentials)
         if launch.usesDemoServer {
             try await client.signIn(code: "demo-code")
-            return open(try .demoPolar(client))
+            return try await take(.polar) { try .demoPolar(client) }
         }
         let page = PolarSignIn(clientID: credentials.clientID)
         try await client.signIn(code: page.code(from: ask(page.url)))
-        open(try .polar(client))
-        Source.remember(.polar)
+        try await take(.polar) { try .polar(client) }
     }
 
     private func makePolarClient(_ credentials: PolarCredentials) -> PolarClient {
@@ -145,17 +166,8 @@ final class AppModel {
     #if os(iOS)
         /// Asks for permission first. iOS does not say what the answer was, so an empty list is explained later.
         func connectHealth() async throws {
-            if launch.usesDemoServer { return open(try .demoHealth()) }
-            try await HealthKitReader().requestAccess()
-            open(try .health())
-            Source.remember(.health)
-        }
-
-        /// Asks for access first, so that nothing is deleted when that fails.
-        func switchToHealth() async throws {
             if !launch.usesDemoServer { try await HealthKitReader().requestAccess() }
-            try await disconnect()
-            try await connectHealth()
+            try await take(.health) { try launch.usesDemoServer ? .demoHealth() : .health() }
         }
     #endif
 
@@ -166,12 +178,18 @@ final class AppModel {
 
     /// Forgets the key and deletes everything stored on this device.
     func disconnect() async throws {
+        try await close()
+        phase = .needsKey
+    }
+
+    /// Ends the session and deletes what it stored. The access of the source that comes next is kept.
+    private func close(for next: Source? = nil) async throws {
         syncTask?.cancel()
         await syncTask?.value
         observation?.cancel()
         if !isDemo || launch.usesDemoServer {
-            try keys.delete()
-            try polarKeys.delete()
+            if next != .garmin { try keys.delete() }
+            if next != .polar { try polarKeys.delete() }
         }
         if !isDemo { Source.remember(nil) }
         try await session?.erase()
@@ -189,7 +207,6 @@ final class AppModel {
         lastSync = nil
         unfinishedFiles = nil
         syncStatus = .idle
-        phase = .needsKey
     }
 
     private func makeClient(key: String) -> GarminClient {

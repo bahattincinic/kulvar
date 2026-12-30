@@ -22,7 +22,7 @@ struct PolarChoice: View {
 }
 
 /// Everything Polar asks for, step by step, and the permission page at the end.
-private struct PolarSetup: View {
+struct PolarSetup: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.webAuthenticationSession) private var webAuthentication
@@ -70,6 +70,7 @@ private struct PolarSetup: View {
                     }
                     step(4, "Allow access") {
                         Text("Polar asks whether Kulvar may read your training. Say yes, and you are done.")
+                        ReplacementNote(source: .polar)
                         if let problem {
                             Text(problem).foregroundStyle(Theme.heart).accessibilityIdentifier("polar-error")
                         }
@@ -150,6 +151,8 @@ private struct PolarSetup: View {
                 try await model.connectPolar(clientID: clientID, secret: secret) { page in
                     try await webAuthentication.authenticate(using: page, callbackURLScheme: PolarSignIn.callbackScheme)
                 }
+                // The settings of a Mac stay open, with this on top of them.
+                dismiss()
             } catch {
                 problem = explanation(of: error)
             }

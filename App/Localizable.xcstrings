@@ -605,6 +605,16 @@
         }
       }
     },
+    "All activities on this device are deleted, then your workouts are read from Apple Health. Goals and races stay. Nothing is deleted at %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihazdaki tüm aktiviteler silinir, sonra antrenmanların Apple Sağlık'tan okunur. Hedefler ve yarışlar kalır. %@ tarafında hiçbir şey silinmez."
+          }
+        }
+      }
+    },
     "All dates": {
       "localizations": {
         "tr": {
@@ -1011,6 +1021,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fotoğrafı değiştir"
+          }
+        }
+      }
+    },
+    "Change the source": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynağı değiştir"
           }
         }
       }
@@ -2333,12 +2353,12 @@
         }
       }
     },
-    "Kulvar uses one source at a time. To change it, disconnect and choose again.": {
+    "Kulvar uses one source at a time. The activities on this device are replaced by those of the new source. Goals and races stay.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kulvar aynı anda tek kaynak kullanır. Değiştirmek için bağlantıyı kesip yeniden seç."
+            "value": "Kulvar aynı anda tek kaynak kullanır. Bu cihazdaki aktivitelerin yerini yeni kaynağınkiler alır. Hedefler ve yarışlar kalır."
           }
         }
       }
@@ -3045,6 +3065,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Özet'te görünenler"
+          }
+        }
+      }
+    },
+    "Once %@ is connected, the activities on this device are deleted and read again from there. Goals and races stay.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bağlanınca bu cihazdaki aktiviteler silinir ve oradan yeniden okunur. Hedefler ve yarışlar kalır."
           }
         }
       }
@@ -3955,6 +3985,16 @@
         }
       }
     },
+    "Set up Garmin": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garmin'i kur"
+          }
+        }
+      }
+    },
     "Set up Polar": {
       "localizations": {
         "tr": {
@@ -4115,16 +4155,6 @@
         }
       }
     },
-    "Shows the workouts of your Apple Watch and of other apps instead. Kulvar uses one source at a time, because Garmin Connect also writes to Apple Health.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bunun yerine Apple Watch'undaki ve diğer uygulamalardaki antrenmanları gösterir. Garmin Connect de Apple Sağlık'a yazdığı için Kulvar aynı anda tek kaynak kullanır."
-          }
-        }
-      }
-    },
     "Sign in with the account you use in Polar Flow. A client is Polar's word for an app that may read your training.": {
       "localizations": {
         "tr": {
@@ -4275,22 +4305,22 @@
         }
       }
     },
-    "Switch and delete Garmin data": {
+    "Switch and delete activities": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geç ve Garmin verisini sil"
+            "value": "Geç ve aktiviteleri sil"
           }
         }
       }
     },
-    "Switch to Apple Health": {
+    "Switch to %@": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple Sağlık'a geç"
+            "value": "%@ kaynağına geç"
           }
         }
       }
@@ -4481,16 +4511,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öncesindeki dört hafta"
-          }
-        }
-      }
-    },
-    "The key and all activities on this device are deleted, then your workouts are read from Apple Health. Goals and races stay. Your Garmin account is not touched.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu cihazdaki anahtar ve tüm aktiviteler silinir, ardından antrenmanların Apple Sağlık'tan okunur. Hedeflerin ve yarışların kalır. Garmin hesabına dokunulmaz."
           }
         }
       }

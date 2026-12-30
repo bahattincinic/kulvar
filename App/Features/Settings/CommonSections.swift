@@ -62,9 +62,7 @@ struct SyncSection: View {
 struct SourceSection: View {
     @Environment(AppModel.self) private var model
     @State private var asksToDisconnect = false
-    @State private var asksToSwitch = false
     @State private var disconnectFailed = false
-    @State private var switchFailed = false
 
     var body: some View {
         Section("Training source") {
@@ -86,18 +84,6 @@ struct SourceSection: View {
             case .polar:
                 Text("Your Polar client is in this device's Keychain. Activities stay on this device. Training data comes from Polar Flow.").settingsNote()
             }
-            #if os(iOS)
-                if model.phase == .ready, model.source == .garmin {
-                    Button("Switch to Apple Health") { asksToSwitch = true }
-                        .accessibilityIdentifier("switch-to-health")
-                    Text("Shows the workouts of your Apple Watch and of other apps instead. Kulvar uses one source at a time, because Garmin Connect also writes to Apple Health.")
-                        .settingsNote()
-                } else {
-                    Text("Kulvar uses one source at a time. To change it, disconnect and choose again.").settingsNote()
-                }
-            #else
-                Text("Apple Health can be the source on an iPhone or iPad. A Mac has no Apple Health data for apps to read.").settingsNote()
-            #endif
         }
         .confirmationDialog(
             disconnectTitle, isPresented: $asksToDisconnect,
@@ -112,18 +98,6 @@ struct SourceSection: View {
             Text(disconnectMessage)
         }
         .alert("Some data could not be deleted", isPresented: $disconnectFailed) {}
-        #if os(iOS)
-            .confirmationDialog("Switch to Apple Health?", isPresented: $asksToSwitch, titleVisibility: .visible) {
-                Button("Switch and delete Garmin data", role: .destructive) {
-                    Task {
-                        do { try await model.switchToHealth() } catch { switchFailed = true }
-                    }
-                }
-            } message: {
-                Text("The key and all activities on this device are deleted, then your workouts are read from Apple Health. Goals and races stay. Your Garmin account is not touched.")
-            }
-            .alert("Apple Health could not be opened", isPresented: $switchFailed) {}
-        #endif
     }
 
     private var disconnectTitle: LocalizedStringResource {
@@ -139,6 +113,76 @@ struct SourceSection: View {
         case .garmin: "The key and all activities on this device are deleted. Your Garmin account and backup folder are not touched."
         case .health: "All activities in Kulvar are deleted. Nothing changes in Apple Health."
         case .polar: "The client and all activities on this device are deleted. Your Polar account and backup folder are not touched."
+        }
+    }
+}
+
+/// The way from one source to another. Goals and races stay, which disconnecting by hand does not say.
+struct SwitchSourceSection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if model.phase == .ready {
+            Section("Change the source") {
+                ForEach(model.otherSources) { SwitchSourceButton(source: $0) }
+                Text("Kulvar uses one source at a time. The activities on this device are replaced by those of the new source. Goals and races stay.")
+                    .settingsNote()
+                #if os(macOS)
+                    Text("Apple Health can be the source on an iPhone or iPad. A Mac has no Apple Health data for apps to read.").settingsNote()
+                #endif
+            }
+        }
+    }
+}
+
+/// Has its sheet and question on itself: a section hands them to each of its rows, and then none opens.
+private struct SwitchSourceButton: View {
+    var source: Source
+    @Environment(AppModel.self) private var model
+    @State private var isAsked = false
+    @State private var hasFailed = false
+
+    var body: some View {
+        let button = Button("Switch to \(source.name)") { isAsked = true }
+            .accessibilityIdentifier("switch-to-\(source.rawValue)")
+        switch source {
+        case .garmin: button.sheet(isPresented: $isAsked) { GarminSetup() }
+        case .polar: button.sheet(isPresented: $isAsked) { PolarSetup() }
+        case .health:
+            #if os(iOS)
+                button
+                    .confirmationDialog("Switch to Apple Health?", isPresented: $isAsked, titleVisibility: .visible) {
+                        Button("Switch and delete activities", role: .destructive) {
+                            Task {
+                                do { try await model.connectHealth() } catch { hasFailed = true }
+                            }
+                        }
+                    } message: {
+                        Text("All activities on this device are deleted, then your workouts are read from Apple Health. Goals and races stay. Nothing is deleted at \(model.source.name).")
+                    }
+                    .alert("Apple Health could not be opened", isPresented: $hasFailed) {}
+            #endif
+        }
+    }
+}
+
+/// Says what a new source costs, where it is about to be connected.
+struct ReplacementNote: View {
+    var source: Source
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        if model.phase == .ready {
+            Label {
+                Text("Once \(source.name) is connected, the activities on this device are deleted and read again from there. Goals and races stay.")
+            } icon: {
+                Image(systemName: "arrow.triangle.2.circlepath")
+            }
+            .font(.callout)
+            .foregroundStyle(Theme.text)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("replacement-note")
         }
     }
 }
