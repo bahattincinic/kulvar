@@ -1,0 +1,308 @@
+# Kulvar
+
+> Kulvar is a free, open source app for Mac and iPhone that syncs activities from Garmin with the owner's own Garmin Connect Personal API key and shows what they add up to: weekly summaries, comparisons, training calendar, form, records, goals, races, maps and charts.
+
+- Platforms: macOS 15 or later (Apple silicon and Intel), iOS 18 or later
+- Languages: English and Turkish
+- Price: free, MIT license, no account, no subscription
+- Current version: 0.5.0
+- Data: kept on the device in SQLite and FIT files; there is no Kulvar server
+- AI assistants: the Mac app is a read-only MCP server for Claude, Claude Code, Codex, GitHub Copilot and Cursor
+- Install: DMG for the Mac; the iPhone app is built from source with Xcode and is not on the App Store
+- Kulvar is not affiliated with Garmin. "Kulvar" is Turkish for a lane, in the pool and on the track.
+
+<!-- https://bahattincinic.github.io/kulvar/ -->
+## Every sport, one lane.
+
+Track every Garmin run, ride, swim and strength session on Mac and iPhone. See how this week compares with last week.
+
+[ Download for Mac](https://bahattincinic.github.io/kulvar/download.html)[See what it does ](https://bahattincinic.github.io/kulvar/features.html)
+
+### How’s your week going?
+
+See how much time you spent on each sport. On Wednesday, compare just the first three days of each week.
+
+Choose two weeks, months or years. Compare time, distance and elevation over the same number of days.
+
+Set a weekly, monthly or yearly target. Track your progress and count down to your next race.
+
+### Every number leads somewhere
+
+#### Push today, or rest?
+
+Fitness, fatigue and form, with a plain sentence for today.
+
+#### Where did that climb hurt?
+
+The route and every chart move together.
+
+#### Is this my best?
+
+Your records, next to this year and last year.
+
+### Ask about your training.
+
+Connect Kulvar to Claude, Codex, GitHub Copilot or Cursor on your Mac. Turn on read-only access in Settings.
+
+### Your data stays with you.
+
+Kulvar has no server of its own. Activities synced from Garmin live on your device.
+
+### What is Kulvar?
+
+A free, open source app for Mac and iPhone that syncs your activities from Garmin and shows weekly summaries, comparisons, form, records, goals and maps.
+
+### Where are my activities stored?
+
+Each device keeps a local copy of your activities. Your Garmin key stays in Apple Keychain. You don’t need a Kulvar account.
+
+### Which services receive data?
+
+Kulvar syncs with Garmin. Apple Maps can see the region you view and GitHub can receive update checks. Connecting an AI assistant is optional.
+
+### Can I back up my training?
+
+On Mac, choose a folder in Settings → Backup. Kulvar copies the original FIT files there. Those copies remain even if you delete an activity from Garmin.
+
+### Get Kulvar.
+
+Free for macOS 15 and iOS 18. Look around with demo data, or connect with your own Garmin key.
+
+<!-- https://bahattincinic.github.io/kulvar/features.html -->
+## Every session, put to use
+
+The same app on Mac and iPhone, in English and Turkish.
+
+### This week, fairly compared
+
+Every sport has its own lane. A mark shows where you were on the same day last week, so a Tuesday is never held against a whole week. Click a sport to see its activities, or step back to an earlier week.
+
+#### An overview of your own
+
+Add, remove and order its cards: form, goals, races, the last 12 months and more.
+
+### Weeks you can read at a glance
+
+Every session in its place, with the week's totals beside it. Scroll back to the first activity you ever recorded, or switch to a list. Filter by sport and date, and search by name or place.
+
+### How much, really
+
+Distance, time, climb and sessions per week, month or year, for one sport or all of them.
+
+### You against last year
+
+Any two weeks, months or years. If one is still running, both are cut to the same number of days.
+
+### Push today, or rest?
+
+Fitness is six weeks of training load, fatigue is one. Form is the gap between them. Where Garmin sent no load, Kulvar estimates it from your heart rate zones and says so.
+
+### Your best, by year
+
+From the fastest kilometre to the biggest climb, next to this year and last year. Each one opens the day you did it.
+
+#### And what comes next
+
+Set a goal for the week, month or year. A mark shows where an even pace would have you.
+
+### Know what you are training for
+
+Add your races, and the next one counts down under Plan.
+
+- From a 5K to a full-distance triathlon
+
+- Write down what you want from the day
+
+- Once it is over, open its recording from the same place
+
+### Without opening the app
+
+Widgets for this week, form, the next race, goals and the year. Put them on the Home Screen, the Lock Screen or the Mac desktop.
+
+### See the climb where it happened
+
+The route and its elevation share one set of colours: blue going down, red where it hurts.
+
+- Slide along a chart and the spot moves on the map
+
+- Pick a lap and it stands out on the charts and the map
+
+- Every pool length, with its strokes
+
+- Export as GPX or as the original FIT file
+
+### Look inside the effort
+
+Made for training by heart rate and watts.
+
+- Your best power for every duration, next to the 90 days before
+
+- Time in heart rate and power zones
+
+- Heart rate drift on sessions over 40 minutes
+
+### Sync that picks up where it stopped
+
+The first sync reads your whole history, later ones take seconds. While Kulvar is open it also syncs every hour. Edits and deletions made in Garmin Connect in the last 30 days are noticed too.
+
+<!-- https://bahattincinic.github.io/kulvar/ai.html -->
+## Ask about your training
+
+Kulvar on the Mac lets the AI assistant you already use read your training. It works with Claude, Claude Code, Codex, GitHub Copilot, Cursor and anything else that speaks MCP.
+
+### The chart comes with the answer
+
+In apps that support MCP Apps, Kulvar draws its own charts inside the conversation. Switch the range or open an activity right there. Everywhere else the answer comes as text.
+
+- “Should I go hard today?”
+
+- “Plan my next week around Sunday's race.”
+
+- “Where did I lose time on the last climb?”
+
+- “How much of my five-minute power is gone since summer?”
+
+### Three steps
+
+-
+
+#### Turn it on
+
+In Kulvar's settings, under AI apps. It is off until you do, and Kulvar makes a key for it.
+
+-
+
+#### Pick your assistant
+
+Kulvar shows what to paste and where, with the key already in it.
+
+-
+
+#### Ask
+
+Claude and the others start Kulvar in the background when they need it, so its window can stay closed.
+
+### What it can see
+
+- **Shared:** Activities with their names, places, heart rate, power and laps, and your form, records, goals and races. The assistant sends what it reads to its own AI service.
+
+- **Never shared:** Your Garmin key and map positions. A route is drawn as a shape, without where it is.
+
+- **Can change:** Nothing. Assistants can only read.
+
+- **Stopping it:** Turn it off, or create a new key. Every connected app is locked out at once.
+
+<!-- https://bahattincinic.github.io/kulvar/data.html -->
+## Your data stays with you
+
+There is no Kulvar account and no Kulvar server, so there is nowhere else for it to go.
+
+### What is kept where
+
+- **Your Garmin key:** In the Keychain of your Mac or iPhone. It is sent only to Garmin.
+
+- **Your activities:** In a SQLite file you can open yourself, next to Garmin's original FIT files. Each device fetches its own copy.
+
+- **Your goals and races:** In the app's settings, on the device where you set them.
+
+- **What widgets show:** In a small file of its own on the same device, without the names and places of your activities.
+
+### Who else is involved
+
+- **Garmin:** Sends your activities when you sync.
+
+- **Apple:** Draws the maps, and so sees which area a map shows.
+
+- **Your AI assistant:** Only if you connect one. It then sends what it reads to its own service. [What it can see](https://bahattincinic.github.io/kulvar/ai.html)
+
+- **GitHub:** Is asked for new versions by the Mac app. You can turn that off.
+
+### A backup that only grows
+
+On the Mac, choose a folder in Settings, in iCloud Drive if you like. Every original file is copied there under its date and name. Kulvar never deletes from it, even when an activity disappears from Garmin or you disconnect.
+
+```
+2026-12-26 Sella Ronda 20813.fit
+2026-12-27 Long run 20814.fit
+```
+
+### Good to know
+
+### What happens when I disconnect?
+
+The key and the activities on that device are deleted. Your Garmin account and your backup folder are not touched.
+
+### If I delete an activity in Garmin, is it deleted here too?
+
+Yes, at the next sync if it is from the last 30 days, or when you sync all history again. The copy in your backup folder stays.
+
+### May I share my Garmin key?
+
+No. Garmin allows a key to be used only by its owner, and only for non-commercial purposes.
+
+### Can I check all this?
+
+Yes, the [source code](https://github.com/bahattincinic/kulvar) is open.
+
+<!-- https://bahattincinic.github.io/kulvar/download.html -->
+## Kulvar for Mac
+
+Free. For macOS 15 or later, on Apple silicon and Intel.
+
+### Three steps
+
+-
+
+#### Drag it to Applications
+
+Open the DMG and drop Kulvar on the folder next to it.
+
+-
+
+#### Allow it once
+
+Apple has not checked this app, because that takes a paid developer account. macOS will say so and refuse to open it. Go to System Settings, Privacy & Security, and choose Open Anyway.
+
+-
+
+#### Paste your Garmin key
+
+[Create a key](https://connect.garmin.com/app/settings/personalApiToken) in Garmin Connect. It is yours alone and lasts up to a year. Without one, look around with demo data.
+
+### Updates
+
+Kulvar finds new versions by itself and asks before installing them. Each one is checked against Kulvar's own signing key first. You can turn this off in Settings.
+
+### iPhone
+
+For iOS 18 or later. Kulvar is not in the App Store, so you install it with Xcode from the source below. With a free Apple account it has to be installed again every 7 days.
+
+### From source
+
+You need a recent Xcode and Homebrew. The [README](https://github.com/bahattincinic/kulvar#readme) covers signing for your iPhone.
+
+```
+git clone https://github.com/bahattincinic/kulvar.git
+cd kulvar
+brew install xcodegen
+xcodegen generate
+open Kulvar.xcodeproj
+```
+
+### Before you install
+
+### Is Kulvar free?
+
+Yes. It is open source under the MIT license, with no subscription and no ads.
+
+### Which devices does it run on?
+
+Macs with macOS 15 or later, on Apple silicon or Intel, and iPhones with iOS 18 or later.
+
+### Can I try it without a Garmin account?
+
+Yes. Choose demo data on the first screen.
+
+### Is it on the App Store?
+
+No. The Mac app is a DMG on GitHub, and the iPhone app is built from source with Xcode.

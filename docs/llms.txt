@@ -1,0 +1,31 @@
+# Kulvar
+
+> Kulvar is a free, open source app for Mac and iPhone that syncs activities from Garmin with the owner's own Garmin Connect Personal API key and shows what they add up to: weekly summaries, comparisons, training calendar, form, records, goals, races, maps and charts.
+
+- Platforms: macOS 15 or later (Apple silicon and Intel), iOS 18 or later
+- Languages: English and Turkish
+- Price: free, MIT license, no account, no subscription
+- Current version: 0.5.0
+- Data: kept on the device in SQLite and FIT files; there is no Kulvar server
+- AI assistants: the Mac app is a read-only MCP server for Claude, Claude Code, Codex, GitHub Copilot and Cursor
+- Install: DMG for the Mac; the iPhone app is built from source with Xcode and is not on the App Store
+- Kulvar is not affiliated with Garmin. "Kulvar" is Turkish for a lane, in the pool and on the track.
+
+## Pages
+
+- [Kulvar: Garmin training on Mac and iPhone](https://bahattincinic.github.io/kulvar/): Free, open source app for Garmin runs, rides, swims and strength sessions on Mac and iPhone. Compare weeks and years, follow your form, own your data.
+- [Features: weekly summary, form, records and maps · Kulvar](https://bahattincinic.github.io/kulvar/features.html): Everything Kulvar does with your Garmin activities: weekly summary, training calendar, year comparison, form, records, goals, races, power curves and maps.
+- [Ask Claude, Codex or Copilot about your Garmin training · Kulvar](https://bahattincinic.github.io/kulvar/ai.html): Ask your own AI assistant about your training. Kulvar gives it the data, read only, through the Model Context Protocol.
+- [Where your Garmin data is kept · Kulvar](https://bahattincinic.github.io/kulvar/data.html): No account and no server: what Kulvar stores on your Mac and iPhone, where it stores it, and who else sees any of it.
+- [Download Kulvar for Mac and iPhone](https://bahattincinic.github.io/kulvar/download.html): Install Kulvar free on macOS 15 or iOS 18, allow it to open, and connect it to Garmin with your own key.
+
+## Source and documentation
+
+- [README](https://github.com/bahattincinic/kulvar/blob/main/README.md): features, installing, building for an iPhone, tests
+- [Architecture](https://github.com/bahattincinic/kulvar/blob/main/docs/architecture.md): modules and the decisions behind them
+- [Releases](https://github.com/bahattincinic/kulvar/releases): versions of the Mac app and what changed
+
+## Optional
+
+- [All pages as one text](https://bahattincinic.github.io/kulvar/llms-full.txt)
+- [Turkish website](https://bahattincinic.github.io/kulvar/tr/)

@@ -3,55 +3,239 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kulvar: your Garmin training on Mac and iPhone</title>
-<meta name="description" content="An open source app that syncs your Garmin activities to your own Mac and iPhone and shows what they add up to.">
-<meta property="og:title" content="Kulvar: your Garmin training on Mac and iPhone">
-<meta property="og:description" content="An open source app that syncs your Garmin activities to your own Mac and iPhone and shows what they add up to.">
-<meta property="og:image" content="https://bahattincinic.github.io/kulvar/images/overview-mac-en.webp">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="images/icon.png">
-<link rel="alternate" hreflang="tr" href="tr/">
+<title>Kulvar: Garmin training on Mac and iPhone</title>
+<meta name="description" content="Free, open source app for Garmin runs, rides, swims and strength sessions on Mac and iPhone. Compare weeks and years, follow your form, own your data.">
+<link rel="canonical" href="https://bahattincinic.github.io/kulvar/">
+<link rel="alternate" hreflang="en" href="https://bahattincinic.github.io/kulvar/">
+<link rel="alternate" hreflang="tr" href="https://bahattincinic.github.io/kulvar/tr/">
+<link rel="alternate" hreflang="x-default" href="https://bahattincinic.github.io/kulvar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kulvar">
+<meta property="og:url" content="https://bahattincinic.github.io/kulvar/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:title" content="Kulvar: Garmin training on Mac and iPhone">
+<meta property="og:description" content="Free, open source app for Garmin runs, rides, swims and strength sessions on Mac and iPhone. Compare weeks and years, follow your form, own your data.">
+<meta property="og:image" content="https://bahattincinic.github.io/kulvar/images/social-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kulvar on a Mac and an iPhone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8f8f5">
+<link rel="icon" href="images/kulvar.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://bahattincinic.github.io/kulvar/#website",
+   "name": "Kulvar",
+   "url": "https://bahattincinic.github.io/kulvar/",
+   "inLanguage": [
+    "en",
+    "tr"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://bahattincinic.github.io/kulvar/",
+   "url": "https://bahattincinic.github.io/kulvar/",
+   "name": "Kulvar: Garmin training on Mac and iPhone",
+   "description": "Free, open source app for Garmin runs, rides, swims and strength sessions on Mac and iPhone. Compare weeks and years, follow your form, own your data.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://bahattincinic.github.io/kulvar/#website"
+   },
+   "about": {
+    "@id": "https://bahattincinic.github.io/kulvar/#app"
+   },
+   "primaryImageOfPage": "https://bahattincinic.github.io/kulvar/images/social-en.png"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://bahattincinic.github.io/kulvar/#app",
+   "name": "Kulvar",
+   "url": "https://bahattincinic.github.io/kulvar/",
+   "description": "Free, open source app for Garmin runs, rides, swims and strength sessions on Mac and iPhone. Compare weeks and years, follow your form, own your data.",
+   "applicationCategory": "SportsApplication",
+   "operatingSystem": "macOS 15, iOS 18",
+   "softwareVersion": "0.5.0",
+   "downloadUrl": "https://github.com/bahattincinic/kulvar/releases/latest/download/Kulvar.dmg",
+   "installUrl": "https://bahattincinic.github.io/kulvar/download.html",
+   "releaseNotes": "https://github.com/bahattincinic/kulvar/releases",
+   "license": "https://github.com/bahattincinic/kulvar/blob/main/LICENSE",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "inLanguage": [
+    "en",
+    "tr"
+   ],
+   "author": {
+    "@type": "Person",
+    "name": "Bahattin Cinic",
+    "url": "https://github.com/bahattincinic"
+   },
+   "sameAs": "https://github.com/bahattincinic/kulvar",
+   "image": "https://bahattincinic.github.io/kulvar/images/icon.png",
+   "featureList": [
+    "Garmin Connect sync",
+    "Weekly training summary by sport",
+    "Training calendar",
+    "Year over year comparison",
+    "Fitness and fatigue",
+    "Personal records",
+    "Training goals",
+    "Race countdown",
+    "Route map coloured by gradient",
+    "Heart rate and power charts",
+    "Power curve",
+    "Heart rate and power zones",
+    "Swim lengths",
+    "GPX and FIT export",
+    "FIT backup",
+    "Home Screen widgets",
+    "MCP server for AI assistants"
+   ],
+   "screenshot": [
+    "https://bahattincinic.github.io/kulvar/images/overview-mac-dark-en.webp",
+    "https://bahattincinic.github.io/kulvar/images/overview-dark-en.webp",
+    "https://bahattincinic.github.io/kulvar/images/activity-en.webp"
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "Kulvar",
+   "codeRepository": "https://github.com/bahattincinic/kulvar",
+   "programmingLanguage": "Swift",
+   "license": "https://github.com/bahattincinic/kulvar/blob/main/LICENSE",
+   "author": {
+    "@type": "Person",
+    "name": "Bahattin Cinic",
+    "url": "https://github.com/bahattincinic"
+   },
+   "targetProduct": {
+    "@id": "https://bahattincinic.github.io/kulvar/#app"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Kulvar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A free, open source app for Mac and iPhone that syncs your activities from Garmin and shows weekly summaries, comparisons, form, records, goals and maps."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where are my activities stored?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Each device keeps a local copy of your activities. Your Garmin key stays in Apple Keychain. You don’t need a Kulvar account."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which services receive data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Kulvar syncs with Garmin. Apple Maps can see the region you view and GitHub can receive update checks. Connecting an AI assistant is optional."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I back up my training?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On Mac, choose a folder in Settings → Backup. Kulvar copies the original FIT files there. Those copies remain even if you delete an activity from Garmin."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
-<body class="index">
+<body class="page-index">
 <header>
-  <nav>
-    <a class="brand" href="./"><img src="images/icon.png" alt="" width="36" height="36">Kulvar</a>
-    <span class="pages"><a href="features.html">Features</a><a href="ai.html">AI</a><a href="download.html">Download</a><a href="data.html">Your data</a></span>
-    <span class="aside"><a href="tr/" lang="tr">Türkçe</a><a href="https://github.com/bahattincinic/kulvar">GitHub</a></span>
-  </nav>
-  <div class="intro">
-    <h1>Your training, lane by lane</h1>
-    <p>Kulvar brings every run, ride and swim from Garmin to your Mac and iPhone, and shows what they add up to. Free and open source.</p>
-    <p class="actions"><a class="button" href="download.html">Download</a><a class="quiet" href="features.html">See what it does</a></p>
-  </div>
-  <div class="stage">
-    <div class="lanes" aria-hidden="true"><i></i><i></i><i></i></div>
-    <img class="mac" src="images/overview-mac-en.webp" alt="The Mac overview: this week by sport, the year so far, goals and a two-week calendar" width="2000" height="1284">
-    <img class="phone" src="images/activity-en.webp" alt="A mountain ride on the iPhone, its route coloured by gradient" width="780" height="1696">
-  </div>
+ <div class="wrap">
+  <a href="./" class="brand"><img width="37" height="33" src="images/kulvar.svg" alt="">Kulvar</a>
+  <nav aria-label="Main menu"><a href="features.html">Features</a><a href="ai.html">AI assistant</a><a href="data.html">Your data</a><a href="download.html">Download</a></nav>
+  <div class="tools"><a class="lang" href="tr/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a class="github" href="https://github.com/bahattincinic/kulvar">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button class="menu" type="button" aria-label="Menu" aria-expanded="false"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h18M3 17h18"/></svg></button></div>
+ </div>
 </header>
 <main>
-<section class="questions">
-  <a href="features.html#week"><h2>How is this week going?</h2><p>Against the same days of last week, sport by sport.</p></a>
-  <a href="features.html#form"><h2>Push today, or rest?</h2><p>Fitness, fatigue and form, with a plain sentence for today.</p></a>
-  <a href="features.html#compare"><h2>Am I ahead of last year?</h2><p>Any two weeks, months or years, cut to the same number of days.</p></a>
-  <a href="features.html#activity"><h2>Where did that climb hurt?</h2><p>The route and every chart move together.</p></a>
-  <a href="ai.html"><h2>What would Claude say?</h2><p>Let the AI assistant you already use read your training.</p></a>
+<section class="hero">
+ <div class="wrap lead">
+  <div class="copy">
+   <div class="eyebrow"><span></span>Free and open source</div>
+   <h1>Every sport,<br><em>one lane.</em></h1>
+   <p>Track every Garmin run, ride, swim and strength session on Mac and iPhone. See how this week compares with last week.</p>
+   <div class="actions"><a class="cta" href="download.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" width="23" height="23"><path d="M17.4 1c.1 1.5-.6 2.8-1.5 3.8-.9 1-2.3 1.7-3.7 1.6-.2-1.3.5-2.8 1.4-3.8C14.5 1.6 16 .9 17.4 1ZM20.9 8.1c-3.4 2.1-3 7 1 8.4-.5 1.4-1.1 2.7-2 3.9-1.1 1.5-2 2.6-3.5 2.6-1.4 0-2.4-.9-4.1-.9-1.8 0-2.6.9-4 .9-1.5.1-2.6-1.2-3.7-2.8C2.2 16.8.5 10.8 3.5 7.6 5.1 6 7 5.6 8.8 6c1.1.2 2.5 1 3.4 1 1 0 2.7-1.2 4.6-1.1 1.6 0 3.1.7 4.1 2.2Z"/></svg> Download for Mac</a><a class="secondary" href="features.html">See what it does <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
+  <div class="devices"><button class="mac" type="button" data-zoom aria-label="Weekly summary and distance this year on the Mac"><img src="images/overview-mac-dark-en.webp" alt="Weekly summary and distance this year on the Mac" width="2000" height="1333" fetchpriority="high"></button><button class="phone" type="button" data-zoom aria-label="Sports and training days on the iPhone"><img src="images/overview-dark-en.webp" alt="Sports and training days on the iPhone" width="780" height="1696" fetchpriority="high"></button></div>
+ </div>
 </section>
-<section class="wide">
-  <img class="mac" src="images/form-mac-en.webp" alt="Fitness, fatigue and form over six months" width="2000" height="1284">
-</section>
-<section class="band">
-  <div><h2>Your data stays with you</h2>
-  <p>No Kulvar account and no Kulvar server. The app talks to Garmin with your own key and keeps everything on your device.</p>
-  <p><a href="data.html">What is kept where</a></p></div>
-</section>
+<section class="feature"><div class="wrap split">
+ <div><div class="eyebrow">Features</div>
+  <h2>How’s your week going?</h2>
+  <div class="options"><div class="option"><button aria-expanded="true" aria-controls="feature-0" type="button">Weekly summary<span aria-hidden="true"></span></button><p>See how much time you spent on each sport. On Wednesday, compare just the first three days of each week.</p></div><div class="option"><button aria-expanded="false" aria-controls="feature-1" type="button">Period comparison<span aria-hidden="true"></span></button><p hidden>Choose two weeks, months or years. Compare time, distance and elevation over the same number of days.</p></div><div class="option"><button aria-expanded="false" aria-controls="feature-2" type="button">Goals and races<span aria-hidden="true"></span></button><p hidden>Set a weekly, monthly or yearly target. Track your progress and count down to your next race.</p></div></div>
+ </div>
+ <div class="display" aria-live="polite"><div class="chart" id="feature-0"><div class="metric">This week<small class="tick">Same day last week</small></div> <div class="sport strength"><svg class="symbol" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11v2m3-6v10m3-12v14m6-14v14m3-12v10m3-6v2M1 12h22"/></svg>
+<div><div class="metric">Strength<b>2h 09m</b></div><div class="bar"><span style="width:86.00%"></span><i style="left:40.00%"></i></div></div></div> <div class="sport swim"><svg class="symbol" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M2 16q2.5 2.4 5 0 2.5-2.4 5 0t5 0 5 0M2 20q2.5 2.4 5 0 2.5-2.4 5 0t5 0 5 0M4 13l8-5-4-3 5-2m-1 5 4 5M18.5 6a2.3 2.3 0 1 0 .01 0"/></svg>
+<div><div class="metric">Swim<b>1h 46m</b></div><div class="bar"><span style="width:70.67%"></span><i style="left:40.67%"></i></div></div></div> <div class="sport ride"><svg class="symbol" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M5 13a4 4 0 1 0 .01 0M19 13a4 4 0 1 0 .01 0M5 17l4-8 4-3 4 4h3M13 17v-5l-4-3M16 2a1.55 1.55 0 1 0 .01 0"/></svg>
+<div><div class="metric">Ride<b>54m</b></div><div class="bar"><span style="width:36.00%"></span></div></div></div> <div class="sport run"><svg class="symbol" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M15 2a1.8 1.8 0 1 0 .01 0M5 10l2-3 5 .5 3 3.5h4M12 8l-3 6 5 2.5 1 5M8 16l-2 3-4 1"/></svg>
+<div><div class="metric">Run<b>0m</b></div><div class="bar"><span style="width:0.00%"></span><i style="left:30.00%"></i></div></div></div></div><div class="chart" id="feature-1" hidden><div class="metric">Annual distance<small class="years">2026　 2025</small></div><h3>5,851 <small>km</small></h3><p>259 km behind the same day last year</p>
+   <svg class="plot" viewBox="0 0 380 126" role="img" aria-label="259 km behind the same day last year">
+         <path d="M0 5H380M0 43H380M0 81H380M0 119H380" stroke="#ffffff20" stroke-dasharray="3 5"/>
+         <path d="M0 119 23 107 50 104 65 91 80 89 100 82 126 81 147 70 170 69 180 64 212 60 221 54 243 51 275 34 300 29 317 25 344 19 363 11 376 5" fill="none" stroke="#aeb3bc" stroke-width="2" stroke-dasharray="5 4"/>
+         <path d="M0 119 45 111 59 106 72 105 108 86 125 85 141 76 170 73 185 65 204 63 216 57 237 52 270 47 297 34 310 32 345 22 358 19 376 12" fill="none" stroke="#ff581f" stroke-width="3"/><circle cx="376" cy="12" r="4" fill="#ff581f"/></svg></div><div class="chart" id="feature-2" hidden><div class="metric">Weekly time goal <small>80%</small></div><h3>4h 49m <small>/ 6h</small></h3><div class="bar"><span style="width:80%"></span></div><p>1h 11m to go</p><div class="race">Istanbul Half Marathon<strong>109 days</strong></div></div></div>
+</div></section>
+<section class="more"><div class="wrap">
+ <h2>Every number leads somewhere</h2>
+ <div class="cards">
+  <a href="features.html#form"><img src="images/form-en.webp" alt="Fitness, fatigue and form on the iPhone" width="780" height="1696" loading="lazy" class="shot phone"><h3>Push today, or rest?</h3><p>Fitness, fatigue and form, with a plain sentence for today.</p></a>
+  <a href="features.html#activity"><img src="images/activity-en.webp" alt="A mountain ride, its route coloured by gradient" width="780" height="1696" loading="lazy" class="shot phone"><h3>Where did that climb hurt?</h3><p>The route and every chart move together.</p></a>
+  <a href="features.html#records"><img src="images/records-en.webp" alt="Personal records on the iPhone" width="780" height="1696" loading="lazy" class="shot phone"><h3>Is this my best?</h3><p>Your records, next to this year and last year.</p></a>
+ </div>
+ <p class="actions"><a class="secondary" href="features.html">All features <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+</div></section>
+<section class="ai"><div class="wrap split">
+ <div class="chat">
+  <p>How much did I swim compared with last week?</p>
+  <div><img width="28" height="25" src="images/kulvar.svg" alt="Kulvar">
+   <p>You swam for <strong>1 hour 46 minutes</strong> through Wednesday. That’s 45 minutes more than the same days last week.</p>
+  </div>
+  <small>Sample conversation</small>
+ </div>
+ <div><div class="eyebrow">AI on Mac</div><h2>Ask about your training.</h2>
+ <p>Connect Kulvar to Claude, Codex, GitHub Copilot or Cursor on your Mac. Turn on read-only access in Settings.</p>
+ <p class="actions"><a class="secondary" href="ai.html">How it works <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+ </div></div></section>
+<section class="privacy"><div class="wrap split">
+ <div><div class="eyebrow">Privacy</div><h2>Your data stays with you.</h2><p>Kulvar has no server of its own. Activities synced from Garmin live on your device.</p>
+ <p class="actions"><a class="secondary" href="data.html">What is kept where <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p></div>
+ <div><details><summary>What is Kulvar?</summary><p>A free, open source app for Mac and iPhone that syncs your activities from Garmin and shows weekly summaries, comparisons, form, records, goals and maps.</p></details><details><summary>Where are my activities stored?</summary><p>Each device keeps a local copy of your activities. Your Garmin key stays in Apple Keychain. You don’t need a Kulvar account.</p></details><details><summary>Which services receive data?</summary><p>Kulvar syncs with Garmin. Apple Maps can see the region you view and GitHub can receive update checks. Connecting an AI assistant is optional.</p></details><details><summary>Can I back up my training?</summary><p>On Mac, choose a folder in Settings → Backup. Kulvar copies the original FIT files there. Those copies remain even if you delete an activity from Garmin.</p></details></div>
+</div></section>
+<section class="install"><div class="wrap">
+ <h2>Get Kulvar.</h2>
+ <p>Free for macOS 15 and iOS 18. Look around with demo data, or connect with your own Garmin key.</p>
+ <p class="actions"><a class="cta" href="download.html">Install on Mac or iPhone</a></p>
+</div></section>
 
 </main>
-<footer>
-  <p>Kulvar is not affiliated with Garmin. Screenshots show demo data.</p>
-  <p>© OpenStreetMap contributors (demo routes) · <a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a></p>
-</footer>
+<footer class="wrap"><a href="./" class="brand"><img width="29" height="26" src="images/kulvar.svg" alt="">Kulvar</a><p>Kulvar is not affiliated with Garmin. Screens show demo data; demo routes © OpenStreetMap contributors.</p><a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a><a href="https://github.com/bahattincinic/kulvar">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<dialog aria-label="Screen preview"><form method="dialog"><button aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151618" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form><img alt=""></dialog>
 </body>
 </html>

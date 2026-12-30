@@ -2,31 +2,53 @@
 """Writes the website GitHub Pages serves from docs/.
 
 Each page in Scripts/site/pages has its text once per language, side by side:
-  [[English|Türkçe]]        a text in both languages
-  {{image name WxH: alt}}   a picture, which exists once per language
+  [[English|Türkçe]]             a text in both languages
+  {{image name WxH: alt}}        a picture, which exists once per language
+  {{image name WxH zoom: alt}}   the same, opening larger when clicked
+
+What search engines and AI assistants read comes from the same pages, so it cannot say anything else: the structured
+data in each page, sitemap.xml, llms.txt and llms-full.txt.
 """
 import html
+import json
 import pathlib
 import re
 
 root = pathlib.Path(__file__).parent.parent
 source = root / "Scripts/site"
 layout = (source / "layout.html").read_text()
+version = re.search(r"MARKETING_VERSION = (\S+)", (root / "Config/Base.xcconfig").read_text())[1]
 
+BASE = "https://bahattincinic.github.io/kulvar/"
+REPOSITORY = "https://github.com/bahattincinic/kulvar"
 PAGES = {
     "index": None,
     "features": "[[Features|Özellikler]]",
-    "ai": "[[AI|AI]]",
-    "download": "[[Download|İndir]]",
+    "ai": "[[AI assistant|Yapay zekâ]]",
     "data": "[[Your data|Verilerin]]",
+    "download": "[[Download|İndir]]",
 }
 LANGUAGES = {
-    "en": {"folder": "", "root": "", "other_lang": "tr", "other_name": "Türkçe", "other_root": "tr/"},
-    "tr": {"folder": "tr/", "root": "../", "other_lang": "en", "other_name": "English", "other_root": "../"},
+    "en": {"folder": "", "root": "", "other_lang": "tr", "other_short": "TR", "other_name": "Türkçe", "other_root": "tr/"},
+    "tr": {"folder": "tr/", "root": "../", "other_lang": "en", "other_short": "EN", "other_name": "English", "other_root": "../"},
 }
 FOOTER = (
-    "[[Kulvar is not affiliated with Garmin. Screenshots show demo data."
-    "|Kulvar'ın Garmin ile bir bağı yoktur. Ekran görüntüleri demo veridir.]]"
+    "[[Kulvar is not affiliated with Garmin. Screens show demo data; demo routes © OpenStreetMap contributors."
+    "|Kulvar’ın Garmin ile bir bağı yoktur. Görseller demo veri gösterir; demo rotalar © OpenStreetMap katkıcıları.]]"
+)
+# In the words people search with, unlike the headings on the pages.
+FEATURES = (
+    "[[Garmin Connect sync, Weekly training summary by sport, Training calendar, Year over year comparison, Fitness and fatigue, "
+    "Personal records, Training goals, Race countdown, Route map coloured by gradient, Heart rate and power charts, Power curve, "
+    "Heart rate and power zones, Swim lengths, GPX and FIT export, FIT backup, Home Screen widgets, MCP server for AI assistants"
+    "|Garmin Connect senkronizasyonu, Spora göre haftalık antrenman özeti, Antrenman takvimi, Yıl karşılaştırması, Kondisyon ve "
+    "yorgunluk, Kişisel rekorlar, Antrenman hedefleri, Yarış geri sayımı, Eğime göre renkli rota haritası, Nabız ve güç grafikleri, "
+    "Güç eğrisi, Nabız ve güç bölgeleri, Havuz boyları, GPX ve FIT dışa aktarma, FIT yedeği, Ana ekran widget'ları, AI asistanları "
+    "için MCP sunucusu]]"
+)
+ARROW = (
+    '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>'
 )
 
 
@@ -34,34 +56,177 @@ def translate(text: str, lang: str) -> str:
     return re.sub(r"\[\[(.*?)\|(.*?)\]\]", lambda m: m[1 if lang == "en" else 2], text, flags=re.S)
 
 
+def address(page: str, lang: str) -> str:
+    return BASE + LANGUAGES[lang]["folder"] + ("" if page == "index" else f"{page}.html")
+
+
 def pictures(text: str, lang: str, prefix: str) -> str:
+    seen = 0
+
     def picture(match: re.Match) -> str:
-        name, width, height, alt = match.groups()
+        nonlocal seen
+        name, width, height, zoom, alt = match.groups()
         file = f"images/{name}-{lang}.webp"
         if not (root / "docs" / file).exists():
             raise SystemExit(f"docs/{file} is missing")
-        return (
-            f'<img class="{"phone" if int(height) > int(width) else "mac"}" src="{prefix}{file}" '
-            f'alt="{html.escape(alt)}" width="{width}" height="{height}">'
-        )
+        kind = "phone" if int(height) > int(width) else "mac"
+        # The first pictures are on screen at once; the rest can wait until they are near.
+        loading = 'fetchpriority="high"' if zoom else 'loading="lazy"' if seen else ""
+        seen += 1
+        alt = html.escape(alt)
+        image = f'<img src="{prefix}{file}" alt="{alt}" width="{width}" height="{height}" {loading}'.rstrip()
+        if zoom:
+            return f'<button class="{kind}" type="button" data-zoom aria-label="{alt}">{image}></button>'
+        return f'{image} class="shot {kind}">'
 
-    return re.sub(r"{{image (\S+) (\d+)x(\d+): (.*?)}}", picture, text)
+    return re.sub(r"{{image (\S+) (\d+)x(\d+)( zoom)?: (.*?)}}", picture, text)
 
 
+def plain(text: str) -> str:
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", text)).split())
+
+
+def structured_data(page: str, lang: str, title: str, description: str, body: str) -> str:
+    url = address(page, lang)
+    author = {"@type": "Person", "name": "Bahattin Cinic", "url": "https://github.com/bahattincinic"}
+    site = {"@type": "WebSite", "@id": f"{BASE}#website", "name": "Kulvar", "url": BASE, "inLanguage": ["en", "tr"]}
+    graph: list[dict] = [
+        site,
+        {
+            "@type": "WebPage", "@id": url, "url": url, "name": title, "description": description, "inLanguage": lang,
+            "isPartOf": {"@id": site["@id"]}, "about": {"@id": f"{BASE}#app"},
+            "primaryImageOfPage": f"{BASE}images/social-{lang}.png",
+        },
+    ]
+    if page in ("index", "download"):
+        graph.append({
+            "@type": "SoftwareApplication", "@id": f"{BASE}#app", "name": "Kulvar", "url": address("index", lang),
+            "description": translate((source / "pages/index.html").read_text().split("\n---\n")[1], lang).strip(),
+            "applicationCategory": "SportsApplication", "operatingSystem": "macOS 15, iOS 18", "softwareVersion": version,
+            "downloadUrl": f"{REPOSITORY}/releases/latest/download/Kulvar.dmg", "installUrl": address("download", lang),
+            "releaseNotes": f"{REPOSITORY}/releases", "license": f"{REPOSITORY}/blob/main/LICENSE",
+            "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            "inLanguage": ["en", "tr"], "author": author, "sameAs": REPOSITORY,
+            "image": f"{BASE}images/icon.png", "featureList": translate(FEATURES, lang).split(", "),
+            "screenshot": [f"{BASE}images/{name}-{lang}.webp" for name in ("overview-mac-dark", "overview-dark", "activity")],
+        })
+        graph.append({
+            "@type": "SoftwareSourceCode", "name": "Kulvar", "codeRepository": REPOSITORY, "programmingLanguage": "Swift",
+            "license": f"{REPOSITORY}/blob/main/LICENSE", "author": author, "targetProduct": {"@id": f"{BASE}#app"},
+        })
+    if page != "index":
+        names = [("Kulvar", address("index", lang)), (translate(PAGES[page], lang), url)]
+        graph.append({
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": place, "name": name, "item": item}
+                for place, (name, item) in enumerate(names, 1)
+            ],
+        })
+    questions = re.findall(r"<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, flags=re.S)
+    if questions:
+        graph.append({
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
+                for q, a in questions
+            ],
+        })
+    # "</" would end the script element it is written into.
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1).replace("</", "<\\/")
+
+
+def markdown(body: str, page: str) -> str:
+    """The text of a page, for assistants that read text better than HTML."""
+    text = re.sub(r"<(svg|button|div class=\"(?:display|chat|contents)\"|p class=\"contents\").*?</\1>", "", body, flags=re.S)
+    text = re.sub(r'<div class="(?:display|chat)".*?(?=</section>|<div><div class="eyebrow">)', "", text, flags=re.S)
+    text = re.sub(r'<div class="eyebrow">.*?</div>|<p class="(?:contents|actions)">.*?</p>|<img[^>]*>', "", text, flags=re.S)
+    text = re.sub(r"<pre><code>(.*?)</code></pre>", lambda m: "\n```\n" + m[1].replace("\n", "\x00") + "\n```\n", text, flags=re.S)
+    # A card that is one big link reads better as its heading and text.
+    text = re.sub(r"<a [^>]*>(\s*<h3>.*?)</a>", r"\1", text, flags=re.S)
+    text = re.sub(r'<a [^>]*href="(https?:[^"]+)"[^>]*>(.*?)</a>', r"[\2](\1)", text, flags=re.S)
+    text = re.sub(r'<a [^>]*href="([a-z]+\.html)[^"]*"[^>]*>(.*?)</a>', rf"[\2]({BASE}\1)", text, flags=re.S)
+    text = re.sub(r"<h1>(.*?)</h1>", lambda m: "\n\n## " + plain(m[1].replace("<br>", " ")), text, flags=re.S)
+    text = re.sub(r"<(?:h2|summary)>", "\n\n### ", text)
+    text = re.sub(r"<h3>", "\n\n#### ", text)
+    text = re.sub(r"<dt>(.*?)</dt>\s*<dd>", r"\n- **\1:** ", text, flags=re.S)
+    text = re.sub(r"<ul>\s*<li>|<li>(?!\s*<h3>)", "\n- ", text)
+    text = re.sub(r"</?(?:p|h2|h3|summary)[^>]*>", "\n\n", text)
+    lines = [" ".join(html.unescape(re.sub(r"<[^>]+>", "", line)).split()) if "\x00" not in line else html.unescape(line).replace("\x00", "\n")
+             for line in text.splitlines()]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
+summaries, texts = [], []
 for lang, words in LANGUAGES.items():
-    for page, name in PAGES.items():
-        title, description, hero, main = (source / f"pages/{page}.html").read_text().split("\n---\n")
+    for page in PAGES:
+        title, description, hero, main = (
+            translate(part, lang) for part in (source / f"pages/{page}.html").read_text().split("\n---\n"))
+        title, description = title.strip(), description.strip()
         nav = "".join(
             f'<a href="{other}.html"{" aria-current=page" if other == page else ""}>{label}</a>'
             for other, label in PAGES.items() if label
         )
-        file = "" if page == "index" else f"{page}.html"
+        alternates = "\n".join(
+            f'<link rel="alternate" hreflang="{code}" href="{address(page, other)}">'
+            for code, other in (("en", "en"), ("tr", "tr"), ("x-default", "en"))
+        )
         values = words | {
-            "lang": lang, "page": page, "title": title.strip(), "description": description.strip(), "hero": hero,
-            "main": main, "nav": nav, "footer": FOOTER, "other_href": words["other_root"] + file,
+            "lang": lang, "page": page, "title": title, "description": description, "hero": hero, "main": main, "nav": nav,
+            "footer": FOOTER, "url": address(page, lang), "base": BASE, "alternates": alternates, "arrow": ARROW,
+            "other_href": words["other_root"] + ("" if page == "index" else f"{page}.html"),
+            "data": structured_data(page, lang, title, description, hero + main),
         }
-        text = re.sub(r"{{(\w+)}}", lambda m: values[m[1]], layout)
+        text = layout
+        # Twice, because the pages name the folder of the pictures too.
+        for _ in range(2):
+            text = re.sub(r"{{(\w+)}}", lambda m: values[m[1]], text)
         text = pictures(translate(text, lang), lang, words["root"])
         target = root / "docs" / words["folder"] / f"{page}.html"
         target.parent.mkdir(exist_ok=True)
         target.write_text(text)
+        if lang == "en":
+            summaries.append(f"- [{title}]({address(page, lang)}): {description}")
+            body = re.sub(r"{{image .*?}}", "", hero + main)
+            texts.append(f"<!-- {address(page, lang)} -->\n" + markdown(body, page))
+
+urls = "".join(
+    f"  <url>\n    <loc>{address(page, lang)}</loc>\n"
+    + "".join(
+        f'    <xhtml:link rel="alternate" hreflang="{code}" href="{address(page, other)}"/>\n'
+        for code, other in (("en", "en"), ("tr", "tr"), ("x-default", "en")))
+    + "  </url>\n"
+    for page in PAGES for lang in LANGUAGES
+)
+(root / "docs/sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+    f'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}</urlset>\n')
+
+intro = f"""# Kulvar
+
+> Kulvar is a free, open source app for Mac and iPhone that syncs activities from Garmin with the owner's own Garmin Connect Personal API key and shows what they add up to: weekly summaries, comparisons, training calendar, form, records, goals, races, maps and charts.
+
+- Platforms: macOS 15 or later (Apple silicon and Intel), iOS 18 or later
+- Languages: English and Turkish
+- Price: free, MIT license, no account, no subscription
+- Current version: {version}
+- Data: kept on the device in SQLite and FIT files; there is no Kulvar server
+- AI assistants: the Mac app is a read-only MCP server for Claude, Claude Code, Codex, GitHub Copilot and Cursor
+- Install: DMG for the Mac; the iPhone app is built from source with Xcode and is not on the App Store
+- Kulvar is not affiliated with Garmin. "Kulvar" is Turkish for a lane, in the pool and on the track.
+"""
+(root / "docs/llms.txt").write_text(
+    intro + "\n## Pages\n\n" + "\n".join(summaries) + f"""
+
+## Source and documentation
+
+- [README]({REPOSITORY}/blob/main/README.md): features, installing, building for an iPhone, tests
+- [Architecture]({REPOSITORY}/blob/main/docs/architecture.md): modules and the decisions behind them
+- [Releases]({REPOSITORY}/releases): versions of the Mac app and what changed
+
+## Optional
+
+- [All pages as one text]({BASE}llms-full.txt)
+- [Turkish website]({BASE}tr/)
+""")
+(root / "docs/llms-full.txt").write_text(intro + "\n" + "\n\n".join(texts) + "\n")
