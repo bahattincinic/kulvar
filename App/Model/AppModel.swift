@@ -109,6 +109,13 @@ final class AppModel {
             open(try .health())
             Source.remember(.health)
         }
+
+        /// Asks for access first, so that nothing is deleted when that fails.
+        func switchToHealth() async throws {
+            if !launch.usesDemoServer { try await HealthKitReader().requestAccess() }
+            try await disconnect()
+            try await connectHealth()
+        }
     #endif
 
     func startDemo() {

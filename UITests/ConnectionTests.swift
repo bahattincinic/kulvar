@@ -49,6 +49,24 @@ final class ConnectionTests: XCTestCase {
             kulvar.waitFor("connect-health")
         }
 
+        func testSettingsSwitchFromGarminToAppleHealth() {
+            let kulvar = KulvarApp(.keyScreen)
+            let field = kulvar.waitFor("key-field")
+            kulvar.press(field)
+            field.typeText("right-key")
+            kulvar.tap("connect")
+            kulvar.waitFor("week-card", timeout: 30)
+            kulvar.open(.settings)
+            kulvar.scrollTo("switch-to-health", above: 0.9)
+            kulvar.tap("switch-to-health")
+            kulvar.press(kulvar.app.buttons["Switch and delete Garmin data"].firstMatch)
+            kulvar.waitFor("week-card", timeout: 30)
+            kulvar.open(.settings)
+            kulvar.scrollTo("disconnect", above: 0.9)
+            XCTAssertTrue(kulvar.app.staticTexts["Apple Health"].firstMatch.exists)
+            XCTAssertFalse(kulvar.element("switch-to-health").exists)
+        }
+
         func testDisconnectingReturnsToTheKeyScreen() {
             let kulvar = KulvarApp(.demo)
             kulvar.waitFor("week-card")

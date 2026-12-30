@@ -59,7 +59,9 @@ struct SyncSection: View {
 struct SourceSection: View {
     @Environment(AppModel.self) private var model
     @State private var asksToDisconnect = false
+    @State private var asksToSwitch = false
     @State private var disconnectFailed = false
+    @State private var switchFailed = false
 
     var body: some View {
         let isHealth = model.source == .health
@@ -80,7 +82,14 @@ struct SourceSection: View {
                 Text("Your key is in this device's Keychain. Activities stay on this device.").settingsNote()
             }
             #if os(iOS)
-                Text("Kulvar uses one source at a time. To change it, disconnect and choose again.").settingsNote()
+                if model.phase == .ready, !isHealth {
+                    Button("Switch to Apple Health") { asksToSwitch = true }
+                        .accessibilityIdentifier("switch-to-health")
+                    Text("Shows the workouts of your Apple Watch and of other apps instead. Kulvar uses one source at a time, because Garmin Connect also writes to Apple Health.")
+                        .settingsNote()
+                } else {
+                    Text("Kulvar uses one source at a time. To change it, disconnect and choose again.").settingsNote()
+                }
             #else
                 Text("Apple Health can be the source on an iPhone or iPad. A Mac has no Apple Health data for apps to read.").settingsNote()
             #endif
@@ -100,6 +109,18 @@ struct SourceSection: View {
                 : "The key and all activities on this device are deleted. Your Garmin account and backup folder are not touched.")
         }
         .alert("Some data could not be deleted", isPresented: $disconnectFailed) {}
+        #if os(iOS)
+            .confirmationDialog("Switch to Apple Health?", isPresented: $asksToSwitch, titleVisibility: .visible) {
+                Button("Switch and delete Garmin data", role: .destructive) {
+                    Task {
+                        do { try await model.switchToHealth() } catch { switchFailed = true }
+                    }
+                }
+            } message: {
+                Text("The key and all activities on this device are deleted, then your workouts are read from Apple Health. Goals and races stay. Your Garmin account is not touched.")
+            }
+            .alert("Apple Health could not be opened", isPresented: $switchFailed) {}
+        #endif
     }
 }
 

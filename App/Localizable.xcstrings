@@ -585,6 +585,16 @@
         }
       }
     },
+    "Apple Health could not be opened": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık açılamadı"
+          }
+        }
+      }
+    },
     "Apple Health could not be opened. Try again.": {
       "localizations": {
         "tr": {
@@ -3125,6 +3135,16 @@
         }
       }
     },
+    "Shows the workouts of your Apple Watch and of other apps instead. Kulvar uses one source at a time, because Garmin Connect also writes to Apple Health.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunun yerine Apple Watch'undaki ve diğer uygulamalardaki antrenmanları gösterir. Garmin Connect de Apple Sağlık'a yazdığı için Kulvar aynı anda tek kaynak kullanır."
+          }
+        }
+      }
+    },
     "Skiing": {
       "localizations": {
         "tr": {
@@ -3265,6 +3285,36 @@
         }
       }
     },
+    "Switch and delete Garmin data": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geç ve Garmin verisini sil"
+          }
+        }
+      }
+    },
+    "Switch to Apple Health": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık'a geç"
+          }
+        }
+      }
+    },
+    "Switch to Apple Health?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık'a geçilsin mi?"
+          }
+        }
+      }
+    },
     "Sync": {
       "localizations": {
         "tr": {
@@ -3381,6 +3431,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Klasöre ulaşılamıyor, bu yüzden yedek alınmıyor. Diski bağla veya başka bir klasör seç."
+          }
+        }
+      }
+    },
+    "The key and all activities on this device are deleted, then your workouts are read from Apple Health. Goals and races stay. Your Garmin account is not touched.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihazdaki anahtar ve tüm aktiviteler silinir, ardından antrenmanların Apple Sağlık'tan okunur. Hedeflerin ve yarışların kalır. Garmin hesabına dokunulmaz."
           }
         }
       }
