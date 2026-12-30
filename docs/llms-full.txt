@@ -122,11 +122,11 @@ Fitness is six weeks of training load, fatigue is one. Form is the gap between t
 
 ### Your best, by year
 
-From the fastest kilometre to the biggest climb, next to this year and last year. Each one opens the day you did it.
+From the fastest kilometre to the biggest climb, next to this year and last year. Each one opens the day you did it. Or put two years against each other and see how much faster, longer or stronger you got.
 
 #### And what comes next
 
-Set a goal for the week, month or year. A mark shows where an even pace would have you.
+Set a goal for the week, month or year. A mark shows where an even pace would have you, and Kulvar says where you are heading and how often you got there before.
 
 ### Know what you are training for
 
@@ -139,6 +139,8 @@ Add your races, and the next one counts down under Plan.
 - A checklist for the registration, the hotel, the flight and whatever else it needs
 
 - Reminders on the days you choose, and a week and a day before the race
+
+- What is still open for all your races, in one list
 
 - Once it is over, open its recording from the same place
 
