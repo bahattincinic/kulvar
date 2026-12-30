@@ -81,12 +81,12 @@
      "name": "Bağlantıyı kesersem ne olur?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Anahtar ve o cihazda Kulvar'daki aktiviteler silinir. Garmin hesabına, Apple Sağlık'a ve yedek klasörüne dokunulmaz."
+      "text": "Anahtar ve o cihazda Kulvar'daki aktiviteler silinir. Garmin veya Polar hesabına, Apple Sağlık'a ve yedek klasörüne dokunulmaz."
      }
     },
     {
      "@type": "Question",
-     "name": "Garmin'de bir aktiviteyi silersem burada da silinir mi?",
+     "name": "Garmin'de veya Polar'da bir aktiviteyi silersem burada da silinir mi?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Evet. Son 30 gündense bir sonraki senkronizasyonda, daha eskiyse tüm geçmişi yeniden aldığında. Yedek klasöründeki kopya kalır."
@@ -134,7 +134,7 @@
 <header>
  <div class="wrap">
   <a href="./" class="brand"><img width="37" height="33" src="../images/kulvar.svg" alt="">Kulvar</a>
-  <nav aria-label="Ana menü"><a href="features.html">Özellikler</a><a href="ai.html">Yapay zekâ</a><a href="data.html" aria-current=page>Verilerin</a><a href="download.html">İndir</a></nav>
+  <nav aria-label="Ana menü"><a href="features.html">Özellikler</a><a href="sources.html">Kaynaklar</a><a href="ai.html">Yapay zekâ</a><a href="data.html" aria-current=page>Verilerin</a><a href="download.html">İndir</a></nav>
   <div class="tools"><a class="lang" href="../data.html" lang="en" hreflang="en" aria-label="English">EN</a><a class="github" href="https://github.com/bahattincinic/kulvar">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button class="menu" type="button" aria-label="Menü" aria-expanded="false"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h18M3 17h18"/></svg></button></div>
  </div>
 </header>
@@ -146,8 +146,8 @@
 <section class="facts">
   <h2>Ne nerede duruyor</h2>
   <dl>
-    <div><dt>Garmin anahtarın</dt><dd>Mac'inin, iPhone'unun veya iPad'inin Anahtar Zinciri'nde. Yalnızca Garmin'e gönderilir.</dd></div>
-    <div><dt>Aktivitelerin</dt><dd>Kendin de açabileceğin bir SQLite dosyasında, Garmin'in orijinal FIT dosyalarının yanında. Her cihaz kendi kopyasını alır.</dd></div>
+    <div><dt>Garmin anahtarın veya Polar client'ın</dt><dd>Mac'inin, iPhone'unun veya iPad'inin Anahtar Zinciri'nde. Yalnızca ait olduğu yere, Garmin'e veya Polar'a gönderilir.</dd></div>
+    <div><dt>Aktivitelerin</dt><dd>Kendin de açabileceğin bir SQLite dosyasında, kayıtların yanında: Garmin'in orijinal FIT dosyaları ya da Kulvar'ın Polar verisinden oluşturdukları. Her cihaz kendi kopyasını alır.</dd></div>
     <div><dt>Apple Sağlık antrenmanların</dt><dd>Toplamlar, bölgeler ve rekorlar cihazdaki aynı SQLite dosyasına yazılır. Rotalar ve nabız eğrileri Apple Sağlık'ta kalır, antrenmanı açtığında okunur. Dosya iCloud yedeğine girmez.</dd></div>
     <div><dt>Hedeflerin ve yarışların</dt><dd>Uygulamanın ayarlarında, koyduğun cihazda.</dd></div>
     <div><dt>Widget'ların gösterdiği</dt><dd>Aynı cihazda ayrı, küçük bir dosyada; aktivitelerinin adı ve yeri olmadan. iPhone bir kopyasını Apple Watch'una gönderir.</dd></div>
@@ -156,7 +156,7 @@
 <section class="facts">
   <h2>Başka kim var</h2>
   <dl>
-    <div><dt>Garmin</dt><dd>Bağladıysan senkronizasyonda aktivitelerini gönderir.</dd></div>
+    <div><dt>Garmin veya Polar</dt><dd>Bağladıysan senkronizasyonda aktivitelerini gönderir.</dd></div>
     <div><dt>Apple</dt><dd>Haritaları çizer, bu yüzden haritanın hangi bölgeyi gösterdiğini görür.</dd></div>
     <div><dt>AI asistanın</dt><dd>Yalnızca bağlarsan. O zaman okuduklarını kendi servisine gönderir. <a href="ai.html">Ne görebilir</a></dd></div>
     <div><dt>GitHub</dt><dd>Mac uygulaması yeni sürüm olup olmadığını ona sorar. Kapatabilirsin.</dd></div>
@@ -164,14 +164,14 @@
 </section>
 <section class="plain">
   <h2>Hep büyüyen bir yedek</h2>
-  <p>Mac'te Ayarlar'dan bir klasör seç, istersen iCloud Drive'da. Her orijinal dosya tarihi ve adıyla oraya kopyalanır. Aktivite Garmin'den silinse de, bağlantıyı kessen de Kulvar oradan hiçbir şey silmez.</p>
+  <p>Mac'te Ayarlar'dan bir klasör seç, istersen iCloud Drive'da. Garmin'den veya Polar'dan gelen her kayıt, tarihi ve adıyla FIT dosyası olarak oraya kopyalanır. Aktivite kaynağından silinse de, bağlantıyı kessen de Kulvar oradan hiçbir şey silmez.</p>
   <pre><code>2026-12-26 Sella Ronda 20813.fit
 2026-12-27 Long run 20814.fit</code></pre>
 </section>
 <section class="questions-list">
   <h2>Bilmekte fayda var</h2>
-  <details><summary>Bağlantıyı kesersem ne olur?</summary><p>Anahtar ve o cihazda Kulvar'daki aktiviteler silinir. Garmin hesabına, Apple Sağlık'a ve yedek klasörüne dokunulmaz.</p></details>
-  <details><summary>Garmin'de bir aktiviteyi silersem burada da silinir mi?</summary><p>Evet. Son 30 gündense bir sonraki senkronizasyonda, daha eskiyse tüm geçmişi yeniden aldığında. Yedek klasöründeki kopya kalır.</p></details>
+  <details><summary>Bağlantıyı kesersem ne olur?</summary><p>Anahtar ve o cihazda Kulvar'daki aktiviteler silinir. Garmin veya Polar hesabına, Apple Sağlık'a ve yedek klasörüne dokunulmaz.</p></details>
+  <details><summary>Garmin'de veya Polar'da bir aktiviteyi silersem burada da silinir mi?</summary><p>Evet. Son 30 gündense bir sonraki senkronizasyonda, daha eskiyse tüm geçmişi yeniden aldığında. Yedek klasöründeki kopya kalır.</p></details>
   <details><summary>Kulvar Apple Sağlık'ta bir şey değiştirir mi?</summary><p>Hayır. Yalnızca okuma izni ister: antrenmanlar, rotalar, nabız, mesafe, güç, enerji, kulaçlar ve nabız bölgelerini belirleyen doğum tarihin. İstediğine izin vermeyebilirsin.</p></details>
   <details><summary>Paylaştığım görsel neyi ele verir?</summary><p>Üzerinde ne görüyorsan onu: ad, tarih, rakamlar ve açık bıraktıysan haritasız bir çizgi olarak rota. İçinde konum bilgisi yoktur.</p></details>
   <details><summary>Garmin anahtarımı paylaşabilir miyim?</summary><p>Hayır. Garmin, anahtarın yalnızca sahibi tarafından ve ticari olmayan amaçla kullanılmasına izin verir.</p></details>

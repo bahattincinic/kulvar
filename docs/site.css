@@ -269,3 +269,36 @@ pre{margin:26px 0 0;overflow-x:auto;background:#191b1f;color:#f4f4f2;border-radi
  .platform,.platform:nth-child(n){grid-column:span 12;height:auto}
  .platform>.shot.phone{aspect-ratio:78/110;object-fit:cover;object-position:top}
 }
+
+/* Where the training comes from: three cards on the first page, and the same with a table on their own. */
+.sources{padding-block:var(--spacing);background:var(--paper);border-top:1px solid var(--edge)}
+.source-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.4vw,38px);margin-top:44px}
+.source-cards>*{display:flex;flex-direction:column;background:#fff;border:1px solid var(--edge);border-radius:24px;padding:clamp(22px,2.4vw,38px)}
+.source-cards h3{font-size:clamp(28px,2.4vw,40px)}
+.source-cards p{color:var(--muted);font-size:17px;margin-top:16px;text-wrap:pretty}
+.source-cards .where{font-size:14px;font-weight:600;margin-top:10px;color:var(--ink)}
+.source-cards strong{color:var(--ink);font-weight:660}
+.source-cards a:hover{color:inherit;border-color:var(--orange)}
+.source-cards .actions{margin-top:auto;padding-top:14px}
+.compare-sources{padding-top:0!important}
+.compare-sources table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:17px;line-height:1.4;margin-top:36px}
+.compare-sources :is(th,td){text-align:left;vertical-align:top;padding:18px 24px 18px 0;border-bottom:1px solid var(--edge)}
+.compare-sources thead th{font-size:21px;font-weight:720;letter-spacing:-.03em;border-bottom:2px solid var(--ink)}
+.compare-sources thead td{border-bottom:2px solid var(--ink)}
+.compare-sources tbody th{font-weight:660;letter-spacing:-.015em}
+.compare-sources tbody td{color:var(--muted)}
+.compare-sources :is(.yes,.own){padding-left:22px;position:relative}
+.compare-sources :is(.yes,.own):before{content:'';position:absolute;left:0;top:25px;width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.compare-sources .own:before{background:none;border:2px solid var(--orange)}
+.compare-sources .note{margin-top:28px;max-width:70ch;color:var(--muted);font-size:17px;text-wrap:pretty}
+@media(max-width:1100px){nav{gap:20px}}
+@media(max-width:900px){
+ nav{gap:0}
+ .source-cards{grid-template-columns:minmax(0,1fr);max-width:520px}
+ .compare-sources :is(table,tbody,tr,th,td){display:block}
+ .compare-sources thead{display:none}
+ .compare-sources tr{padding-block:18px;border-bottom:1px solid var(--edge)}
+ .compare-sources :is(tbody th,tbody td){border:0;padding-block:4px}
+ .compare-sources tbody td[data-source]{padding-left:128px;position:relative}
+ .compare-sources tbody td[data-source]:before{content:attr(data-source);position:absolute;left:0;top:4px;width:auto;height:auto;border:0;border-radius:0;background:none;color:var(--ink);font-weight:560;white-space:nowrap}
+}

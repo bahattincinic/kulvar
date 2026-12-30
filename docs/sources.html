@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garmin, Polar and Apple Health: what Kulvar reads from each</title>
+<meta name="description" content="Connect Garmin, Polar or Apple Health to Kulvar. What each one needs, and which data comes from it: routes, heart rate, power, laps, pool lengths and training load.">
+<link rel="canonical" href="https://bahattincinic.github.io/kulvar/sources.html">
+<link rel="alternate" hreflang="en" href="https://bahattincinic.github.io/kulvar/sources.html">
+<link rel="alternate" hreflang="tr" href="https://bahattincinic.github.io/kulvar/tr/sources.html">
+<link rel="alternate" hreflang="x-default" href="https://bahattincinic.github.io/kulvar/sources.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kulvar">
+<meta property="og:url" content="https://bahattincinic.github.io/kulvar/sources.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:title" content="Garmin, Polar and Apple Health: what Kulvar reads from each">
+<meta property="og:description" content="Connect Garmin, Polar or Apple Health to Kulvar. What each one needs, and which data comes from it: routes, heart rate, power, laps, pool lengths and training load.">
+<meta property="og:image" content="https://bahattincinic.github.io/kulvar/images/social-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kulvar on a Mac and an iPhone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8f8f5">
+<link rel="icon" href="images/kulvar.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://bahattincinic.github.io/kulvar/#website",
+   "name": "Kulvar",
+   "url": "https://bahattincinic.github.io/kulvar/",
+   "inLanguage": [
+    "en",
+    "tr"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://bahattincinic.github.io/kulvar/sources.html",
+   "url": "https://bahattincinic.github.io/kulvar/sources.html",
+   "name": "Garmin, Polar and Apple Health: what Kulvar reads from each",
+   "description": "Connect Garmin, Polar or Apple Health to Kulvar. What each one needs, and which data comes from it: routes, heart rate, power, laps, pool lengths and training load.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://bahattincinic.github.io/kulvar/#website"
+   },
+   "about": {
+    "@id": "https://bahattincinic.github.io/kulvar/#app"
+   },
+   "primaryImageOfPage": "https://bahattincinic.github.io/kulvar/images/social-en.png"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Kulvar",
+     "item": "https://bahattincinic.github.io/kulvar/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Sources",
+     "item": "https://bahattincinic.github.io/kulvar/sources.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "My watch is from another brand",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If its app can save workouts to Apple Health, choose Apple Health on the iPhone or iPad and they appear in Kulvar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use two sources together?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, one at a time. Garmin Connect also writes to Apple Health, so sessions would be there twice. Each device can have a source of its own."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens when I switch?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Settings has a button for it. Once the new source is connected, the activities on that device are deleted and read again from there. Goals and races stay, and nothing is deleted at Garmin, Polar or Apple Health."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why no Apple Health on the Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A Mac has no Apple Health data for apps to read. There the source is Garmin or Polar."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="page-sources">
+<header>
+ <div class="wrap">
+  <a href="./" class="brand"><img width="37" height="33" src="images/kulvar.svg" alt="">Kulvar</a>
+  <nav aria-label="Main menu"><a href="features.html">Features</a><a href="sources.html" aria-current=page>Sources</a><a href="ai.html">AI assistant</a><a href="data.html">Your data</a><a href="download.html">Download</a></nav>
+  <div class="tools"><a class="lang" href="tr/sources.html" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a><a class="github" href="https://github.com/bahattincinic/kulvar">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button class="menu" type="button" aria-label="Menu" aria-expanded="false"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h18M3 17h18"/></svg></button></div>
+ </div>
+</header>
+<main>
+<section class="intro">
+    <h1>Bring your own watch</h1>
+    <p>Kulvar reads your training from Garmin, Polar or Apple Health. You connect it with access of your own, and nobody stands in between.</p>
+</section>
+<section class="connections">
+  <h2>Three ways in</h2>
+  <div class="source-cards">
+    <div id="garmin"><h3>Garmin</h3><p class="where">Mac, iPhone, iPad</p>
+      <p>For Garmin watches and bike computers. Your whole history from Garmin Connect, with the original recordings.</p>
+      <p><strong>You need</strong> a Personal API key of your own. You create it in Garmin Connect, and it lasts up to a year.</p>
+      <p class="actions"><a class="secondary" href="https://connect.garmin.com/app/settings/personalApiToken">Create a key <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p></div>
+    <div id="polar"><h3>Polar</h3><p class="where">Mac, iPhone, iPad</p>
+      <p>For Polar watches. Your training sessions from Polar Flow, with their recordings.</p>
+      <p><strong>You need</strong> a free client of your own on Polar's page. The app walks you through it in four steps, about five minutes, once.</p>
+      <p>New in 0.8, and tested with sample data only so far. <a href="support.html">Tell us</a> how it goes.</p>
+      <p class="actions"><a class="secondary" href="https://admin.polaraccesslink.com">Create a client <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p></div>
+    <div id="health"><h3>Apple Health</h3><p class="where">iPhone, iPad</p>
+      <p>For Apple Watch, and for every app that saves its workouts to Apple Health.</p>
+      <p><strong>You need</strong> only your permission. No key and no account. Kulvar reads and never writes.</p></div>
+  </div>
+</section>
+<section class="compare-sources" id="data">
+  <h2>What comes from each</h2>
+  <table>
+    <thead><tr><td></td><th scope="col">Garmin</th><th scope="col">Polar</th><th scope="col">Apple Health</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Time, distance, climb, calories</th><td data-source="Garmin" class="yes">Yes</td><td data-source="Polar" class="yes">Yes</td><td data-source="Apple Health" class="yes">Yes</td></tr>
+      <tr><th scope="row">Route and elevation</th><td data-source="Garmin" class="yes">Yes</td><td data-source="Polar" class="yes">Yes</td><td data-source="Apple Health" class="yes">Yes, if the app that recorded it saved one</td></tr>
+      <tr><th scope="row">Heart rate</th><td data-source="Garmin" class="yes">Yes, with Garmin's zones</td><td data-source="Polar" class="yes">Yes, with Polar's zones</td><td data-source="Apple Health" class="yes">Yes, zones estimated from your date of birth</td></tr>
+      <tr><th scope="row">Power</th><td data-source="Garmin" class="yes">Yes, with zones and normalized power</td><td data-source="Polar" class="yes">Yes, from power pedals and cranks, with zones</td><td data-source="Apple Health" class="yes">Yes, without zones</td></tr>
+      <tr><th scope="row">Laps</th><td data-source="Garmin" class="yes">As recorded</td><td data-source="Polar" class="yes">As recorded</td><td data-source="Apple Health" class="own">Cut by Kulvar at round distances</td></tr>
+      <tr><th scope="row">Pool lengths</th><td data-source="Garmin" class="yes">Yes</td><td data-source="Polar" class="yes">Yes</td><td data-source="Apple Health" class="yes">Yes</td></tr>
+      <tr><th scope="row">Training load, for form</th><td data-source="Garmin" class="yes">Garmin's training load</td><td data-source="Polar" class="yes">Polar's Cardio Load</td><td data-source="Apple Health" class="own">Estimated by Kulvar from heart rate</td></tr>
+      <tr><th scope="row">Records and best power</th><td data-source="Garmin" class="yes">Garmin's own values</td><td data-source="Polar" class="own">Worked out by Kulvar</td><td data-source="Apple Health" class="own">Worked out by Kulvar</td></tr>
+      <tr><th scope="row">Files to take with you</th><td data-source="Garmin" class="yes">GPX and the original FIT</td><td data-source="Polar" class="yes">GPX</td><td data-source="Apple Health" class="yes">GPX</td></tr>
+      <tr><th scope="row">Looks for new training</th><td data-source="Garmin">Every hour while Kulvar is open</td><td data-source="Polar">Every hour while Kulvar is open</td><td data-source="Apple Health">Every five minutes while Kulvar is open</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Kulvar shows what was recorded. Without a heart rate strap or a power meter there is no heart rate or power to show. It reads training only: no sleep, weight or daily steps from any of the three.</p>
+</section>
+<section class="questions-list">
+  <h2>Good to know</h2>
+  <details><summary>My watch is from another brand</summary><p>If its app can save workouts to Apple Health, choose Apple Health on the iPhone or iPad and they appear in Kulvar.</p></details>
+  <details><summary>Can I use two sources together?</summary><p>No, one at a time. Garmin Connect also writes to Apple Health, so sessions would be there twice. Each device can have a source of its own.</p></details>
+  <details><summary>What happens when I switch?</summary><p>Settings has a button for it. Once the new source is connected, the activities on that device are deleted and read again from there. Goals and races stay, and nothing is deleted at Garmin, Polar or Apple Health.</p></details>
+  <details><summary>Why no Apple Health on the Mac?</summary><p>A Mac has no Apple Health data for apps to read. There the source is Garmin or Polar.</p></details>
+</section>
+
+</main>
+<footer class="wrap"><a href="./" class="brand"><img width="29" height="26" src="images/kulvar.svg" alt="">Kulvar</a><p>Kulvar is not affiliated with Garmin, Polar or Apple. Screens show demo data; demo routes © OpenStreetMap contributors.</p><a href="support.html">Help</a><a href="privacy.html">Privacy policy</a><a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a><a href="https://github.com/bahattincinic/kulvar">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<dialog aria-label="Screen preview"><form method="dialog"><button aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151618" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form><img alt=""></dialog>
+</body>
+</html>

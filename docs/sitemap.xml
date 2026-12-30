@@ -25,6 +25,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bahattincinic.github.io/kulvar/features.html"/>
   </url>
   <url>
+    <loc>https://bahattincinic.github.io/kulvar/sources.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bahattincinic.github.io/kulvar/sources.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bahattincinic.github.io/kulvar/tr/sources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bahattincinic.github.io/kulvar/sources.html"/>
+  </url>
+  <url>
+    <loc>https://bahattincinic.github.io/kulvar/tr/sources.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bahattincinic.github.io/kulvar/sources.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bahattincinic.github.io/kulvar/tr/sources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bahattincinic.github.io/kulvar/sources.html"/>
+  </url>
+  <url>
     <loc>https://bahattincinic.github.io/kulvar/ai.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://bahattincinic.github.io/kulvar/ai.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://bahattincinic.github.io/kulvar/tr/ai.html"/>

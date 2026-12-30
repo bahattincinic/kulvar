@@ -24,6 +24,7 @@ REPOSITORY = "https://github.com/bahattincinic/kulvar"
 PAGES = {
     "index": None,
     "features": "[[Features|Özellikler]]",
+    "sources": "[[Sources|Kaynaklar]]",
     "ai": "[[AI assistant|Yapay zekâ]]",
     "data": "[[Your data|Verilerin]]",
     "download": "[[Download|İndir]]",
@@ -42,10 +43,10 @@ FOOTER = (
 )
 # In the words people search with, unlike the headings on the pages.
 FEATURES = (
-    "[[Garmin Connect sync, Apple Health workouts on iPhone and iPad, Weekly training summary by sport, Training calendar, Year over year comparison, Fitness and fatigue, "
+    "[[Garmin Connect sync, Polar Flow sync, Apple Health workouts on iPhone and iPad, Weekly training summary by sport, Training calendar, Year over year comparison, Fitness and fatigue, "
     "Personal records, Training goals, Race countdown, Route map coloured by gradient, Heart rate and power charts, Power curve, "
     "Heart rate and power zones, Swim lengths, GPX and FIT export, FIT backup, Share pictures for stories and posts, Home Screen widgets, Apple Watch app and complications, MCP server for AI assistants"
-    "|Garmin Connect senkronizasyonu, iPhone ve iPad'de Apple Sağlık antrenmanları, Spora göre haftalık antrenman özeti, Antrenman takvimi, Yıl karşılaştırması, Kondisyon ve "
+    "|Garmin Connect senkronizasyonu, Polar Flow senkronizasyonu, iPhone ve iPad'de Apple Sağlık antrenmanları, Spora göre haftalık antrenman özeti, Antrenman takvimi, Yıl karşılaştırması, Kondisyon ve "
     "yorgunluk, Kişisel rekorlar, Antrenman hedefleri, Yarış geri sayımı, Eğime göre renkli rota haritası, Nabız ve güç grafikleri, "
     "Güç eğrisi, Nabız ve güç bölgeleri, Havuz boyları, GPX ve FIT dışa aktarma, FIT yedeği, Hikâye ve gönderi görselleri, Ana ekran widget'ları, Apple Watch uygulaması ve komplikasyonları, AI asistanları "
     "için MCP sunucusu]]"
@@ -140,6 +141,27 @@ def structured_data(page: str, lang: str, title: str, description: str, body: st
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1).replace("</", "<\\/")
 
 
+def label_cells(text: str) -> str:
+    """Gives every cell the name of its column, which a narrow screen shows in place of the head of the table."""
+    def label(match: re.Match) -> str:
+        names = [plain(name) for name in re.findall(r'<th scope="col">(.*?)</th>', match[0], flags=re.S)]
+
+        def row(line: re.Match) -> str:
+            left = iter(names)
+            return re.sub(r"<td", lambda _: f'<td data-source="{html.escape(next(left))}"', line[0])
+
+        return re.sub(r'<tr><th scope="row">.*?</tr>', row, match[0], flags=re.S)
+
+    return re.sub(r"<table>.*?</table>", label, text, flags=re.S)
+
+
+def rows(table: re.Match) -> str:
+    """A table as one line for each of its rows."""
+    lines = re.findall(r'<th scope="row">(.*?)</th>(.*?)</tr>', table[0], flags=re.S)
+    cells = lambda text: re.findall(r'<td data-source="(.*?)"[^>]*>(.*?)</td>', text)
+    return "".join(f"\n- **{name}:** " + "; ".join(f"{source}: {value}" for source, value in cells(rest)) for name, rest in lines) + "\n\n"
+
+
 def markdown(body: str, page: str) -> str:
     """The text of a page, for assistants that read text better than HTML."""
     text = re.sub(r"<(svg|button|div class=\"(?:display|chat|contents)\"|p class=\"contents\").*?</\1>", "", body, flags=re.S)
@@ -154,6 +176,7 @@ def markdown(body: str, page: str) -> str:
     text = re.sub(r"<(?:h2|summary)>", "\n\n### ", text)
     text = re.sub(r"<h3>", "\n\n#### ", text)
     text = re.sub(r"<dt>(.*?)</dt>\s*<dd>", r"\n- **\1:** ", text, flags=re.S)
+    text = re.sub(r"<table>.*?</table>", rows, text, flags=re.S)
     text = re.sub(r"<ul>\s*<li>|<li>(?!\s*<h3>)", "\n- ", text)
     text = re.sub(r"</?(?:p|h2|h3|summary)[^>]*>", "\n\n", text)
     lines = [" ".join(html.unescape(re.sub(r"<[^>]+>", "", line)).split()) if "\x00" not in line else html.unescape(line).replace("\x00", "\n")
@@ -167,6 +190,7 @@ for lang, words in LANGUAGES.items():
         title, description, hero, main = (
             translate(part, lang) for part in (source / f"pages/{page}.html").read_text().split("\n---\n"))
         title, description = title.strip(), description.strip()
+        main = label_cells(main)
         nav = "".join(
             f'<a href="{other}.html"{" aria-current=page" if other == page else ""}>{label}</a>'
             for other, label in PAGES.items() if label and other not in QUIET
@@ -209,13 +233,13 @@ urls = "".join(
 
 intro = f"""# Kulvar
 
-> Kulvar is a free, open source app for Mac, iPhone, iPad and Apple Watch that reads activities from Garmin with the owner's own Garmin Connect Personal API key, or from Apple Health on iPhone and iPad, and shows what they add up to: weekly summaries, comparisons, training calendar, form, records, goals, races, maps and charts.
+> Kulvar is a free, open source app for Mac, iPhone, iPad and Apple Watch that reads activities from Garmin with the owner's own Garmin Connect Personal API key, from Polar with the owner's own AccessLink client, or from Apple Health on iPhone and iPad, and shows what they add up to: weekly summaries, comparisons, training calendar, form, records, goals, races, maps and charts.
 
 - Platforms: macOS 15 or later (Apple silicon and Intel), iOS 18, iPadOS 18, watchOS 11 or later. The watch app shows the week, form, goals and next race and records nothing
 - Languages: English and Turkish
 - Price: free, MIT license, no account, no subscription
 - Current version: {version}
-- Sources: Garmin Connect on Mac, iPhone and iPad; Apple Health (Apple Watch and other apps) on iPhone and iPad only; one at a time
+- Sources: Garmin Connect and Polar Flow on Mac, iPhone and iPad; Apple Health (Apple Watch and other apps) on iPhone and iPad only; one at a time
 - Data: kept on the device in SQLite and FIT files; there is no Kulvar server
 - AI assistants: the Mac app is a read-only MCP server for Claude, Claude Code, Codex, GitHub Copilot and Cursor
 - Install: DMG for the Mac; the app for iPhone, iPad and Apple Watch is built from source with Xcode and is not on the App Store

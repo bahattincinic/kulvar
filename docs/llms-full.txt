@@ -1,12 +1,12 @@
 # Kulvar
 
-> Kulvar is a free, open source app for Mac, iPhone, iPad and Apple Watch that reads activities from Garmin with the owner's own Garmin Connect Personal API key, or from Apple Health on iPhone and iPad, and shows what they add up to: weekly summaries, comparisons, training calendar, form, records, goals, races, maps and charts.
+> Kulvar is a free, open source app for Mac, iPhone, iPad and Apple Watch that reads activities from Garmin with the owner's own Garmin Connect Personal API key, from Polar with the owner's own AccessLink client, or from Apple Health on iPhone and iPad, and shows what they add up to: weekly summaries, comparisons, training calendar, form, records, goals, races, maps and charts.
 
 - Platforms: macOS 15 or later (Apple silicon and Intel), iOS 18, iPadOS 18, watchOS 11 or later. The watch app shows the week, form, goals and next race and records nothing
 - Languages: English and Turkish
 - Price: free, MIT license, no account, no subscription
-- Current version: 0.8.0
-- Sources: Garmin Connect on Mac, iPhone and iPad; Apple Health (Apple Watch and other apps) on iPhone and iPad only; one at a time
+- Current version: 0.8.1
+- Sources: Garmin Connect and Polar Flow on Mac, iPhone and iPad; Apple Health (Apple Watch and other apps) on iPhone and iPad only; one at a time
 - Data: kept on the device in SQLite and FIT files; there is no Kulvar server
 - AI assistants: the Mac app is a read-only MCP server for Claude, Claude Code, Codex, GitHub Copilot and Cursor
 - Install: DMG for the Mac; the app for iPhone, iPad and Apple Watch is built from source with Xcode and is not on the App Store
@@ -15,7 +15,7 @@
 <!-- https://bahattincinic.github.io/kulvar/ -->
 ## Every sport, one lane.
 
-Every run, ride, swim and strength session, from Garmin or from Apple Health. See how this week compares with last week.
+Every run, ride, swim and strength session, from Garmin, Polar or Apple Health. See how this week compares with last week.
 
 [ Download for Mac](https://bahattincinic.github.io/kulvar/download.html)[See what it does ](https://bahattincinic.github.io/kulvar/features.html)
 
@@ -26,6 +26,26 @@ See how much time you spent on each sport. On Wednesday, compare just the first 
 Choose two weeks, months or years. Compare time, distance and elevation over the same number of days.
 
 Set a weekly, monthly or yearly target. Track your progress and count down to your next race.
+
+### Bring your own watch
+
+#### Garmin
+
+Mac, iPhone, iPad
+
+Your whole history from Garmin Connect, with routes, heart rate, power and training load.
+
+#### Polar
+
+Mac, iPhone, iPad
+
+Your sessions from Polar Flow, with routes, heart rate, power and Cardio Load.
+
+#### Apple Health
+
+iPhone, iPad
+
+Your Apple Watch, and every app that saves workouts there. No key and no account.
 
 ### Every number leads somewhere
 
@@ -65,11 +85,11 @@ Connect Kulvar to Claude, Codex, GitHub Copilot or Cursor on your Mac. Turn on r
 
 ### Your data stays with you.
 
-Kulvar has no server of its own. What it reads from Garmin or Apple Health stays on your device.
+Kulvar has no server of its own. What it reads from Garmin, Polar or Apple Health stays on your device.
 
 ### What is Kulvar?
 
-A free, open source app for Mac, iPhone, iPad and Apple Watch that reads your activities from Garmin, or from Apple Health on iPhone and iPad, and shows weekly summaries, comparisons, form, records, goals and maps.
+A free, open source app for Mac, iPhone, iPad and Apple Watch that reads your activities from Garmin or Polar, or from Apple Health on iPhone and iPad, and shows weekly summaries, comparisons, form, records, goals and maps.
 
 ### Does it work with an Apple Watch?
 
@@ -77,11 +97,11 @@ Yes, in two ways. Choose Apple Health on the iPhone and Kulvar shows the workout
 
 ### Where are my activities stored?
 
-Each device keeps a local copy of your activities. Your Garmin key stays in Apple Keychain. You don’t need a Kulvar account.
+Each device keeps a local copy of your activities. Your Garmin key or Polar client stays in Apple Keychain. You don’t need a Kulvar account.
 
 ### Which services receive data?
 
-If you connect Garmin, Kulvar syncs with it. Workouts from Apple Health stay on the iPhone. Apple Maps can see the region you view and GitHub can receive update checks. Connecting an AI assistant is optional.
+If you connect Garmin or Polar, Kulvar syncs with it. Workouts from Apple Health stay on the iPhone. Apple Maps can see the region you view and GitHub can receive update checks. Connecting an AI assistant is optional.
 
 ### Can I back up my training?
 
@@ -89,7 +109,7 @@ On Mac, choose a folder in Settings → Backup. Kulvar copies the original FIT f
 
 ### Get Kulvar.
 
-Free for Mac, iPhone, iPad and Apple Watch. Look around with demo data, connect with your own Garmin key, or use Apple Health on iPhone and iPad.
+Free for Mac, iPhone, iPad and Apple Watch. Look around with demo data, connect Garmin or Polar, or use Apple Health on iPhone and iPad.
 
 <!-- https://bahattincinic.github.io/kulvar/features.html -->
 ## Every session, put to use
@@ -118,7 +138,7 @@ Any two weeks, months or years. If one is still running, both are cut to the sam
 
 ### Push today, or rest?
 
-Fitness is six weeks of training load, fatigue is one. Form is the gap between them. Where there is no training load from Garmin, Kulvar estimates it from your heart rate zones and says so.
+Fitness is six weeks of training load, fatigue is one. Form is the gap between them. Where Garmin or Polar sends no training load, Kulvar estimates it from your heart rate zones and says so.
 
 ### Your best, by year
 
@@ -182,31 +202,97 @@ Turn the crown for this week, your form, your goals and the next race.
 
 ### A picture for your story
 
-On iPhone and iPad, turn an activity, or a whole week, month or year, into a picture for Instagram or any other app.
+On iPhone and iPad, turn an activity, a race, your goals, or a whole week, month or year into a picture for Instagram or any other app.
 
 - Sized for a story or a post
 
 - Choose what a recap shows: totals, chart, sports, records and more
 
+- Count down to one race, or show every race ahead in one list
+
 - On Kulvar's own track, a map, a satellite picture or your photo
 
 - A map leaves out the first and last 300 metres, unless you want them
 
-### No Garmin? Apple Health will do
+### Garmin, Polar or Apple Health
 
-On iPhone and iPad, Kulvar can read from Apple Health instead: your Apple Watch and every app that saves workouts there. No key and no account.
+Kulvar reads from the watch you already have, with access of your own.
 
-- Routes, heart rate, power and pool lengths, where they were recorded
+- Garmin and Polar on Mac, iPhone and iPad
 
-- Kulvar works out zones, records and kilometre laps itself
+- Apple Health on iPhone and iPad: your Apple Watch, and every app that saves workouts there
 
-- It only reads, and nothing leaves your devices
+- One source at a time, with a button in Settings to switch
 
-One source at a time, because Garmin Connect also writes to Apple Health. A Mac has no Apple Health data for apps, so there Kulvar uses Garmin.
+### Sync that picks up where it stopped
 
-### Garmin sync that picks up where it stopped
+The first sync reads your whole history, later ones take seconds. While Kulvar is open it also syncs every hour. Edits and deletions made in Garmin Connect or Polar Flow in the last 30 days are noticed too.
 
-The first sync reads your whole history, later ones take seconds. While Kulvar is open it also syncs every hour. Edits and deletions made in Garmin Connect in the last 30 days are noticed too.
+<!-- https://bahattincinic.github.io/kulvar/sources.html -->
+## Bring your own watch
+
+Kulvar reads your training from Garmin, Polar or Apple Health. You connect it with access of your own, and nobody stands in between.
+
+### Three ways in
+
+#### Garmin
+
+Mac, iPhone, iPad
+
+For Garmin watches and bike computers. Your whole history from Garmin Connect, with the original recordings.
+
+You need a Personal API key of your own. You create it in Garmin Connect, and it lasts up to a year.
+
+#### Polar
+
+Mac, iPhone, iPad
+
+For Polar watches. Your training sessions from Polar Flow, with their recordings.
+
+You need a free client of your own on Polar's page. The app walks you through it in four steps, about five minutes, once.
+
+New in 0.8, and tested with sample data only so far. [Tell us](https://bahattincinic.github.io/kulvar/support.html) how it goes.
+
+#### Apple Health
+
+iPhone, iPad
+
+For Apple Watch, and for every app that saves its workouts to Apple Health.
+
+You need only your permission. No key and no account. Kulvar reads and never writes.
+
+### What comes from each
+
+- **Time, distance, climb, calories:** Garmin: Yes; Polar: Yes; Apple Health: Yes
+- **Route and elevation:** Garmin: Yes; Polar: Yes; Apple Health: Yes, if the app that recorded it saved one
+- **Heart rate:** Garmin: Yes, with Garmin's zones; Polar: Yes, with Polar's zones; Apple Health: Yes, zones estimated from your date of birth
+- **Power:** Garmin: Yes, with zones and normalized power; Polar: Yes, from power pedals and cranks, with zones; Apple Health: Yes, without zones
+- **Laps:** Garmin: As recorded; Polar: As recorded; Apple Health: Cut by Kulvar at round distances
+- **Pool lengths:** Garmin: Yes; Polar: Yes; Apple Health: Yes
+- **Training load, for form:** Garmin: Garmin's training load; Polar: Polar's Cardio Load; Apple Health: Estimated by Kulvar from heart rate
+- **Records and best power:** Garmin: Garmin's own values; Polar: Worked out by Kulvar; Apple Health: Worked out by Kulvar
+- **Files to take with you:** Garmin: GPX and the original FIT; Polar: GPX; Apple Health: GPX
+- **Looks for new training:** Garmin: Every hour while Kulvar is open; Polar: Every hour while Kulvar is open; Apple Health: Every five minutes while Kulvar is open
+
+Kulvar shows what was recorded. Without a heart rate strap or a power meter there is no heart rate or power to show. It reads training only: no sleep, weight or daily steps from any of the three.
+
+### Good to know
+
+### My watch is from another brand
+
+If its app can save workouts to Apple Health, choose Apple Health on the iPhone or iPad and they appear in Kulvar.
+
+### Can I use two sources together?
+
+No, one at a time. Garmin Connect also writes to Apple Health, so sessions would be there twice. Each device can have a source of its own.
+
+### What happens when I switch?
+
+Settings has a button for it. Once the new source is connected, the activities on that device are deleted and read again from there. Goals and races stay, and nothing is deleted at Garmin, Polar or Apple Health.
+
+### Why no Apple Health on the Mac?
+
+A Mac has no Apple Health data for apps to read. There the source is Garmin or Polar.
 
 <!-- https://bahattincinic.github.io/kulvar/ai.html -->
 ## Ask about your training
@@ -249,7 +335,7 @@ Claude and the others start Kulvar in the background when they need it, so its w
 
 - **Shared:** Activities with their names, places, heart rate, power and laps, and your form, records, goals and races. The assistant sends what it reads to its own AI service.
 
-- **Never shared:** Your Garmin key and map positions. A route is drawn as a shape, without where it is.
+- **Never shared:** Your Garmin key, your Polar client and map positions. A route is drawn as a shape, without where it is.
 
 - **Can change:** Nothing. Assistants can only read.
 
@@ -262,9 +348,9 @@ There is no Kulvar account and no Kulvar server, so there is nowhere else for it
 
 ### What is kept where
 
-- **Your Garmin key:** In the Keychain of your Mac, iPhone or iPad. It is sent only to Garmin.
+- **Your Garmin key or Polar client:** In the Keychain of your Mac, iPhone or iPad. It is sent only to Garmin or Polar, whichever it belongs to.
 
-- **Your activities:** In a SQLite file you can open yourself, next to Garmin's original FIT files. Each device fetches its own copy.
+- **Your activities:** In a SQLite file you can open yourself, next to the recordings: Garmin's original FIT files, or FIT files Kulvar makes from Polar's data. Each device fetches its own copy.
 
 - **Apple Health workouts:** Totals, zones and records go into the same SQLite file on the device. Routes and heart rate curves stay in Apple Health and are read when you open a workout. The file is left out of iCloud backups.
 
@@ -274,7 +360,7 @@ There is no Kulvar account and no Kulvar server, so there is nowhere else for it
 
 ### Who else is involved
 
-- **Garmin:** Sends your activities when you sync, if you connected it.
+- **Garmin or Polar:** Sends your activities when you sync, if you connected it.
 
 - **Apple:** Draws the maps, and so sees which area a map shows.
 
@@ -284,7 +370,7 @@ There is no Kulvar account and no Kulvar server, so there is nowhere else for it
 
 ### A backup that only grows
 
-On the Mac, choose a folder in Settings, in iCloud Drive if you like. Every original file is copied there under its date and name. Kulvar never deletes from it, even when an activity disappears from Garmin or you disconnect.
+On the Mac, choose a folder in Settings, in iCloud Drive if you like. Every recording from Garmin or Polar is copied there as a FIT file, under its date and name. Kulvar never deletes from it, even when an activity disappears from its source or you disconnect.
 
 ```
 2026-12-26 Sella Ronda 20813.fit
@@ -295,9 +381,9 @@ On the Mac, choose a folder in Settings, in iCloud Drive if you like. Every orig
 
 ### What happens when I disconnect?
 
-The key and the activities in Kulvar on that device are deleted. Your Garmin account, Apple Health and your backup folder are not touched.
+The key and the activities in Kulvar on that device are deleted. Your Garmin or Polar account, Apple Health and your backup folder are not touched.
 
-### If I delete an activity in Garmin, is it deleted here too?
+### If I delete an activity in Garmin or Polar, is it deleted here too?
 
 Yes, at the next sync if it is from the last 30 days, or when you sync all history again. The copy in your backup folder stays.
 
@@ -338,9 +424,9 @@ Apple has not checked this app, because that takes a paid developer account. mac
 
 -
 
-#### Paste your Garmin key
+#### Connect Garmin or Polar
 
-[Create a key](https://connect.garmin.com/app/settings/personalApiToken) in Garmin Connect. It is yours alone and lasts up to a year. Without one, look around with demo data.
+[Create a key](https://connect.garmin.com/app/settings/personalApiToken) in Garmin Connect and paste it, or follow the four steps for Polar. [What each one needs](https://bahattincinic.github.io/kulvar/sources.html). Without either, look around with demo data.
 
 ### Updates
 
@@ -348,7 +434,7 @@ Kulvar finds new versions by itself and asks before installing them. Each one is
 
 ### iPhone, iPad and Watch
 
-For iOS 18, iPadOS 18 and watchOS 11 or later. Kulvar is not in the App Store, so you install it with Xcode from the source below. The watch app comes with the iPhone app. With a free Apple account it has to be installed again every 7 days. On first launch choose Apple Health or paste your Garmin key.
+For iOS 18, iPadOS 18 and watchOS 11 or later. Kulvar is not in the App Store, so you install it with Xcode from the source below. The watch app comes with the iPhone app. With a free Apple account it has to be installed again every 7 days. On first launch choose Apple Health, Garmin or Polar.
 
 ### From source
 
@@ -374,7 +460,7 @@ Macs with macOS 15 or later, on Apple silicon or Intel, iPhones with iOS 18, iPa
 
 ### Can I try it without a Garmin account?
 
-Yes. On iPhone and iPad you can use Apple Health instead. On Mac, iPhone and iPad you can choose demo data on the first screen.
+Yes. Connect Polar instead, or Apple Health on iPhone and iPad. On Mac, iPhone and iPad you can choose demo data on the first screen.
 
 ### Is it on the App Store?
 
@@ -405,7 +491,7 @@ Open the Health app, tap your picture, then Apps, Kulvar, and turn everything on
 
 ### Can I use two sources together?
 
-No. Garmin Connect also writes to Apple Health, so sessions would be there twice. To change the source, disconnect in Settings and choose again.
+No. Garmin Connect also writes to Apple Health, so sessions would be there twice. Settings has a button to switch to another source. Your goals and races stay.
 
 ### The Apple Watch app is empty
 

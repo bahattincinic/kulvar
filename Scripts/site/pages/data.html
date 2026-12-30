@@ -10,8 +10,8 @@
 <section class="facts">
   <h2>[[What is kept where|Ne nerede duruyor]]</h2>
   <dl>
-    <div><dt>[[Your Garmin key|Garmin anahtarın]]</dt><dd>[[In the Keychain of your Mac, iPhone or iPad. It is sent only to Garmin.|Mac'inin, iPhone'unun veya iPad'inin Anahtar Zinciri'nde. Yalnızca Garmin'e gönderilir.]]</dd></div>
-    <div><dt>[[Your activities|Aktivitelerin]]</dt><dd>[[In a SQLite file you can open yourself, next to Garmin's original FIT files. Each device fetches its own copy.|Kendin de açabileceğin bir SQLite dosyasında, Garmin'in orijinal FIT dosyalarının yanında. Her cihaz kendi kopyasını alır.]]</dd></div>
+    <div><dt>[[Your Garmin key or Polar client|Garmin anahtarın veya Polar client'ın]]</dt><dd>[[In the Keychain of your Mac, iPhone or iPad. It is sent only to Garmin or Polar, whichever it belongs to.|Mac'inin, iPhone'unun veya iPad'inin Anahtar Zinciri'nde. Yalnızca ait olduğu yere, Garmin'e veya Polar'a gönderilir.]]</dd></div>
+    <div><dt>[[Your activities|Aktivitelerin]]</dt><dd>[[In a SQLite file you can open yourself, next to the recordings: Garmin's original FIT files, or FIT files Kulvar makes from Polar's data. Each device fetches its own copy.|Kendin de açabileceğin bir SQLite dosyasında, kayıtların yanında: Garmin'in orijinal FIT dosyaları ya da Kulvar'ın Polar verisinden oluşturdukları. Her cihaz kendi kopyasını alır.]]</dd></div>
     <div><dt>[[Apple Health workouts|Apple Sağlık antrenmanların]]</dt><dd>[[Totals, zones and records go into the same SQLite file on the device. Routes and heart rate curves stay in Apple Health and are read when you open a workout. The file is left out of iCloud backups.|Toplamlar, bölgeler ve rekorlar cihazdaki aynı SQLite dosyasına yazılır. Rotalar ve nabız eğrileri Apple Sağlık'ta kalır, antrenmanı açtığında okunur. Dosya iCloud yedeğine girmez.]]</dd></div>
     <div><dt>[[Your goals and races|Hedeflerin ve yarışların]]</dt><dd>[[In the app's settings, on the device where you set them.|Uygulamanın ayarlarında, koyduğun cihazda.]]</dd></div>
     <div><dt>[[What widgets show|Widget'ların gösterdiği]]</dt><dd>[[In a small file of its own on the same device, without the names and places of your activities. The iPhone sends a copy to your Apple Watch.|Aynı cihazda ayrı, küçük bir dosyada; aktivitelerinin adı ve yeri olmadan. iPhone bir kopyasını Apple Watch'una gönderir.]]</dd></div>
@@ -20,7 +20,7 @@
 <section class="facts">
   <h2>[[Who else is involved|Başka kim var]]</h2>
   <dl>
-    <div><dt>Garmin</dt><dd>[[Sends your activities when you sync, if you connected it.|Bağladıysan senkronizasyonda aktivitelerini gönderir.]]</dd></div>
+    <div><dt>[[Garmin or Polar|Garmin veya Polar]]</dt><dd>[[Sends your activities when you sync, if you connected it.|Bağladıysan senkronizasyonda aktivitelerini gönderir.]]</dd></div>
     <div><dt>Apple</dt><dd>[[Draws the maps, and so sees which area a map shows.|Haritaları çizer, bu yüzden haritanın hangi bölgeyi gösterdiğini görür.]]</dd></div>
     <div><dt>[[Your AI assistant|AI asistanın]]</dt><dd>[[Only if you connect one. It then sends what it reads to its own service. <a href="ai.html">What it can see</a>|Yalnızca bağlarsan. O zaman okuduklarını kendi servisine gönderir. <a href="ai.html">Ne görebilir</a>]]</dd></div>
     <div><dt>GitHub</dt><dd>[[Is asked for new versions by the Mac app. You can turn that off.|Mac uygulaması yeni sürüm olup olmadığını ona sorar. Kapatabilirsin.]]</dd></div>
@@ -28,14 +28,14 @@
 </section>
 <section class="plain">
   <h2>[[A backup that only grows|Hep büyüyen bir yedek]]</h2>
-  <p>[[On the Mac, choose a folder in Settings, in iCloud Drive if you like. Every original file is copied there under its date and name. Kulvar never deletes from it, even when an activity disappears from Garmin or you disconnect.|Mac'te Ayarlar'dan bir klasör seç, istersen iCloud Drive'da. Her orijinal dosya tarihi ve adıyla oraya kopyalanır. Aktivite Garmin'den silinse de, bağlantıyı kessen de Kulvar oradan hiçbir şey silmez.]]</p>
+  <p>[[On the Mac, choose a folder in Settings, in iCloud Drive if you like. Every recording from Garmin or Polar is copied there as a FIT file, under its date and name. Kulvar never deletes from it, even when an activity disappears from its source or you disconnect.|Mac'te Ayarlar'dan bir klasör seç, istersen iCloud Drive'da. Garmin'den veya Polar'dan gelen her kayıt, tarihi ve adıyla FIT dosyası olarak oraya kopyalanır. Aktivite kaynağından silinse de, bağlantıyı kessen de Kulvar oradan hiçbir şey silmez.]]</p>
   <pre><code>2026-12-26 Sella Ronda 20813.fit
 2026-12-27 Long run 20814.fit</code></pre>
 </section>
 <section class="questions-list">
   <h2>[[Good to know|Bilmekte fayda var]]</h2>
-  <details><summary>[[What happens when I disconnect?|Bağlantıyı kesersem ne olur?]]</summary><p>[[The key and the activities in Kulvar on that device are deleted. Your Garmin account, Apple Health and your backup folder are not touched.|Anahtar ve o cihazda Kulvar'daki aktiviteler silinir. Garmin hesabına, Apple Sağlık'a ve yedek klasörüne dokunulmaz.]]</p></details>
-  <details><summary>[[If I delete an activity in Garmin, is it deleted here too?|Garmin'de bir aktiviteyi silersem burada da silinir mi?]]</summary><p>[[Yes, at the next sync if it is from the last 30 days, or when you sync all history again. The copy in your backup folder stays.|Evet. Son 30 gündense bir sonraki senkronizasyonda, daha eskiyse tüm geçmişi yeniden aldığında. Yedek klasöründeki kopya kalır.]]</p></details>
+  <details><summary>[[What happens when I disconnect?|Bağlantıyı kesersem ne olur?]]</summary><p>[[The key and the activities in Kulvar on that device are deleted. Your Garmin or Polar account, Apple Health and your backup folder are not touched.|Anahtar ve o cihazda Kulvar'daki aktiviteler silinir. Garmin veya Polar hesabına, Apple Sağlık'a ve yedek klasörüne dokunulmaz.]]</p></details>
+  <details><summary>[[If I delete an activity in Garmin or Polar, is it deleted here too?|Garmin'de veya Polar'da bir aktiviteyi silersem burada da silinir mi?]]</summary><p>[[Yes, at the next sync if it is from the last 30 days, or when you sync all history again. The copy in your backup folder stays.|Evet. Son 30 gündense bir sonraki senkronizasyonda, daha eskiyse tüm geçmişi yeniden aldığında. Yedek klasöründeki kopya kalır.]]</p></details>
   <details><summary>[[Does Kulvar change anything in Apple Health?|Kulvar Apple Sağlık'ta bir şey değiştirir mi?]]</summary><p>[[No. It asks only to read workouts, routes, heart rate, distance, power, energy, swimming strokes and your date of birth, which sets the heart rate zones. You can refuse any of them.|Hayır. Yalnızca okuma izni ister: antrenmanlar, rotalar, nabız, mesafe, güç, enerji, kulaçlar ve nabız bölgelerini belirleyen doğum tarihin. İstediğine izin vermeyebilirsin.]]</p></details>
   <details><summary>[[What does a shared picture give away?|Paylaştığım görsel neyi ele verir?]]</summary><p>[[What you see on it: name, date, figures and, if you leave it on, the route as a line without a map. It carries no positions.|Üzerinde ne görüyorsan onu: ad, tarih, rakamlar ve açık bıraktıysan haritasız bir çizgi olarak rota. İçinde konum bilgisi yoktur.]]</p></details>
   <details><summary>[[May I share my Garmin key?|Garmin anahtarımı paylaşabilir miyim?]]</summary><p>[[No. Garmin allows a key to be used only by its owner, and only for non-commercial purposes.|Hayır. Garmin, anahtarın yalnızca sahibi tarafından ve ticari olmayan amaçla kullanılmasına izin verir.]]</p></details>

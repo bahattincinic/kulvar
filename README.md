@@ -139,6 +139,8 @@ The one in **Plan → Races** makes a countdown to one race or a list of all of 
   <img alt="Choosing Apple Health or Garmin on the first screen" src="docs/images/connect-en.webp" width="200">
 </p>
 
+What comes from each source is on [one page](https://bahattincinic.github.io/kulvar/sources.html).
+
 ### Apple Health instead of Garmin
 
 On iPhone or iPad, choose Apple Health on the first screen and Kulvar shows the workouts of your Apple Watch and of every app that
