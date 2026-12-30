@@ -14,6 +14,18 @@ NEREDE OLDUĞUNU GÖR
 - Tempo işaretli hedefler ve sıradaki yarışına geri sayım
 - Her yarış için hazırlık listesi; kayıt, konaklama ve ulaşım hatırlatmaları
 
+ANTRENMANINI OYNAT
+- Salonda: hareketli figür, son kaldırdığın ağırlık ve tekrar, dinlenme sayacı
+- Türkçe anlatımlı 1.324 egzersiz, 900'den fazlası çizili
+- Havuzda: her stil için çizili 64 drill, yüzme setine hazır
+- Güç, nabız veya tempo hedefli bisiklet ve koşu intervalleri
+- Antrenmanı Apple Watch'una gönder
+
+ROTA PLANLA
+- Haritada çiz ya da 10 km'lik bir tur iste, üçünden birini seç
+- Tırmanışlar, yükselti ve kendi temponla süre
+- Garmin, Polar ve diğer uygulamalar için GPX
+
 AKTİVİTENİN İÇİNDE
 - Eğime göre renklenen rota ve yükselti
 - Grafikte gezin, haritadaki nokta da ilerlesin

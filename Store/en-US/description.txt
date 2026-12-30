@@ -14,6 +14,18 @@ SEE WHERE YOU STAND
 - Goals with an even-pace mark, and a countdown to your next race
 - A checklist for each race, with reminders for registration, hotel and travel
 
+PLAY YOUR WORKOUT
+- At the gym: the movement as a moving figure, your last weight and repetitions, a rest timer
+- 1,324 exercises with instructions, more than 900 of them drawn
+- In the pool: 64 drawn drills for every stroke, ready for your swim set
+- Bike and run intervals by power, heart rate or pace
+- Send workouts to your Apple Watch
+
+PLAN A ROUTE
+- Draw on the map, or ask for a loop of 10 km and pick one of three
+- Climbs, elevation and the time at your usual pace
+- GPX for Garmin, Polar and other apps
+
 INSIDE AN ACTIVITY
 - Route and elevation coloured by gradient
 - Slide along a chart and the spot moves on the map
