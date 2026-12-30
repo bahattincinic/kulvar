@@ -32,7 +32,7 @@ struct OnboardingView: View {
                     Text("Create a Personal API key in Garmin Connect and paste it here. It is kept in this device's Keychain and sent only to Garmin.")
                         .foregroundStyle(Theme.secondary)
                         .fixedSize(horizontal: false, vertical: true)
-                    Link("Create a key in Garmin Connect", destination: keyPage)
+                    Link("Create a key in Garmin Connect", destination: keyPage).fontWeight(.medium).foregroundStyle(Theme.accent)
                 }
                 VStack(alignment: .leading, spacing: 12) {
                     SecureField("Garmin API key", text: $key)
@@ -43,7 +43,7 @@ struct OnboardingView: View {
                         .onSubmit(connect)
                         .accessibilityIdentifier("key-field")
                     if let failure {
-                        Text(failure == .other ? "The key could not be saved or checked. Try again." : failure.message)
+                        Text(failure == .other ? "The key could not be saved or checked. Try again." : failure.message(for: .garmin))
                             .font(.callout)
                             .foregroundStyle(Theme.heart)
                             .fixedSize(horizontal: false, vertical: true)
@@ -61,6 +61,8 @@ struct OnboardingView: View {
                     }
                     .controlSize(.large)
                 }
+                Divider()
+                PolarChoice()
             }
             .frame(maxWidth: 440, alignment: .leading)
             .padding(32)

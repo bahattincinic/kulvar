@@ -1,8 +1,10 @@
 import Foundation
 import KulvarConnect
+import KulvarDemo
 import KulvarGarmin
 import KulvarHealth
 import KulvarModel
+import KulvarPolar
 import KulvarStats
 import KulvarStorage
 import KulvarSync
@@ -50,6 +52,7 @@ final class AppModel {
     #endif
 
     private let keys: any KeyStore
+    private let polarKeys: PolarKeys
     private let launch: LaunchOptions
     private var syncTask: Task<Void, Never>?
     private var lastAttempt: Date?
@@ -57,7 +60,9 @@ final class AppModel {
 
     init(launch: LaunchOptions) {
         self.launch = launch
-        keys = launch.usesDemoServer || launch.startsInDemo ? InMemoryKeyStore() : KeychainKeyStore()
+        let isInvented = launch.usesDemoServer || launch.startsInDemo
+        keys = isInvented ? InMemoryKeyStore() : KeychainKeyStore()
+        polarKeys = isInvented ? PolarKeys(InMemoryKeyStore()) : PolarKeys()
         goals.onChange = { [weak self] in Task { await self?.updateWidgets() } }
         races.onChange = { [weak self] in
             self?.goals.onChange()
@@ -92,6 +97,9 @@ final class AppModel {
             }
         #endif
         do {
+            if Source.remembered == .polar, !launch.usesDemoServer, let credentials = try polarKeys.load() {
+                return open(try .polar(makePolarClient(credentials)))
+            }
             guard let key = try keys.load() else {
                 phase = .needsKey
                 return
@@ -110,6 +118,28 @@ final class AppModel {
         let session = try makeSession(client)
         try keys.save(key)
         open(session)
+    }
+
+    /// Connects with the person's own Polar client. `ask` shows Polar's permission page and gives back where it led.
+    func connectPolar(clientID: String, secret: String, ask: (URL) async throws -> URL) async throws {
+        let credentials = PolarCredentials(
+            clientID: clientID.trimmingCharacters(in: .whitespacesAndNewlines),
+            clientSecret: secret.trimmingCharacters(in: .whitespacesAndNewlines))
+        let client = makePolarClient(credentials)
+        if launch.usesDemoServer {
+            try await client.signIn(code: "demo-code")
+            return open(try .demoPolar(client))
+        }
+        let page = PolarSignIn(clientID: credentials.clientID)
+        try await client.signIn(code: page.code(from: ask(page.url)))
+        open(try .polar(client))
+        Source.remember(.polar)
+    }
+
+    private func makePolarClient(_ credentials: PolarCredentials) -> PolarClient {
+        launch.usesDemoServer
+            ? PolarClient(credentials, keys: polarKeys, transport: DemoPolar(), pacing: .immediate)
+            : PolarClient(credentials, keys: polarKeys, transport: URLSessionTransport())
     }
 
     #if os(iOS)
@@ -139,7 +169,10 @@ final class AppModel {
         syncTask?.cancel()
         await syncTask?.value
         observation?.cancel()
-        if !isDemo || launch.usesDemoServer { try keys.delete() }
+        if !isDemo || launch.usesDemoServer {
+            try keys.delete()
+            try polarKeys.delete()
+        }
         if !isDemo { Source.remember(nil) }
         try await session?.erase()
         #if os(macOS)
@@ -243,6 +276,12 @@ final class AppModel {
                     await self?.update(.downloading(done: done, total: total))
                 }
             case .garmin: break
+            case .polar:
+                // Always all of them: the list lacks the zones and the load that the reports are made of.
+                try await session.engine.syncDetails { [weak self] done, total in
+                    await self?.update(.downloading(done: done, total: total))
+                }
+                await updateWidgets()
             case .health:
                 try await session.engine.syncDetails { [weak self] done, total in
                     await self?.update(.readingDetails(done: done, total: total))
@@ -266,7 +305,7 @@ final class AppModel {
 
     private func countFiles(_ session: Session) async {
         let counts = try? await session.store.fileCounts()
-        let isWanted = session.source == .garmin && FilePolicy.current == .all && !session.isDemo
+        let isWanted = !session.isDemo && (session.source == .polar || session.source == .garmin && FilePolicy.current == .all)
         unfinishedFiles = isWanted ? counts.flatMap { $0.pending > 0 ? $0 : nil } : nil
     }
 

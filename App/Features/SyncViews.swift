@@ -76,7 +76,7 @@ private struct SyncStatusView: View {
                 ProgressView(value: Double(done), total: Double(max(total, 1)))
                 Text("Reading heart rate and distances: \(done) of \(total)")
             case .failed(let failure):
-                Text(failure.message).accessibilityIdentifier("sync-failed")
+                Text(failure.message(for: model.source)).accessibilityIdentifier("sync-failed")
             }
         }
         .font(.subheadline)

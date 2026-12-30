@@ -24,6 +24,38 @@ final class ConnectionTests: XCTestCase {
         kulvar.waitFor("sports-card")
     }
 
+    /// Polar's own permission page is left out: the invented Polar has already said yes.
+    func testPolarIsSetUpWithAClientOfOnesOwn() {
+        let kulvar = KulvarApp(.keyScreen)
+        kulvar.scrollTo("set-up-polar", above: 0.95)
+        kulvar.attachScreenshot("sources", to: self)
+        kulvar.tap("set-up-polar")
+        let secret = kulvar.waitFor("polar-secret")
+        kulvar.attachScreenshot("polar-setup", to: self)
+        type("my-client", into: kulvar.element("polar-id"), kulvar)
+        type("wrong-key\n", into: secret, kulvar)
+        kulvar.scrollTo("connect-polar", above: 0.95)
+        kulvar.tap("connect-polar")
+        kulvar.waitFor("polar-error")
+        kulvar.press(secret)
+        #if os(macOS)
+            secret.typeKey("a", modifierFlags: .command)
+        #endif
+        secret.typeText("right-key\n")
+        kulvar.tap("connect-polar")
+        kulvar.waitFor("week-card", timeout: 30)
+        kulvar.open(.records)
+        kulvar.waitFor("records-ride", timeout: 60)
+        kulvar.open(.settings)
+        kulvar.scrollTo("disconnect", above: 0.9)
+        XCTAssertTrue(kulvar.app.staticTexts["Polar"].firstMatch.exists)
+    }
+
+    private func type(_ text: String, into field: XCUIElement, _ kulvar: KulvarApp) {
+        kulvar.press(field)
+        field.typeText(text)
+    }
+
     func testDemoDataNeedsNoKey() {
         let kulvar = KulvarApp(.keyScreen)
         kulvar.tap("try-demo")

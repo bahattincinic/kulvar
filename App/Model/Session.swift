@@ -3,17 +3,27 @@ import KulvarDemo
 import KulvarConnect
 import KulvarGarmin
 import KulvarHealth
+import KulvarPolar
 import KulvarStorage
 import KulvarSync
 
 /// Where the training comes from. One at a time: Garmin Connect also writes to Apple Health, so with both every
 /// session would be there twice.
 enum Source: String {
-    case garmin, health
+    case garmin, health, polar
+
+    /// Brand names, the same in every language.
+    var name: String {
+        switch self {
+        case .garmin: "Garmin"
+        case .health: "Apple Health"
+        case .polar: "Polar"
+        }
+    }
 
     private static let storageKey = "source"
 
-    /// Whether Apple Health was chosen earlier. A Garmin key in the Keychain speaks for itself.
+    /// Which source other than Garmin was chosen earlier. A Garmin key in the Keychain speaks for itself.
     static var remembered: Source? { UserDefaults.standard.string(forKey: storageKey).flatMap(Source.init) }
     static func remember(_ source: Source?) { UserDefaults.standard.set(source?.rawValue, forKey: storageKey) }
 }
@@ -45,6 +55,16 @@ struct Session: Sendable {
         }
     #endif
 
+    static func polar(_ client: PolarClient) throws -> Session {
+        try keepOutOfBackups(folder)
+        return try Session(
+            isDemo: false, client: client, store: ActivityStore(at: databaseFile), files: FileArchive(folder: filesFolder))
+    }
+
+    static func demoPolar(_ client: PolarClient) throws -> Session {
+        try Session(isDemo: true, client: client, store: ActivityStore(), files: demoFiles())
+    }
+
     static func demo(_ client: GarminClient = demoClient(key: "demo")) throws -> Session {
         try Session(isDemo: true, client: client, store: ActivityStore(), files: demoFiles())
     }
@@ -67,6 +87,14 @@ struct Session: Sendable {
         self.store = store
         self.files = files
         engine = SyncEngine(client: client, store: store, files: files)
+    }
+
+    private init(isDemo: Bool, client: PolarClient, store: ActivityStore, files: FileArchive) throws {
+        self.isDemo = isDemo
+        source = .polar
+        self.store = store
+        self.files = files
+        engine = PolarSync(client: client, store: store, files: files) { WorkoutName.of($0) }
     }
 
     private init(isDemo: Bool, reader: any HealthReader, store: ActivityStore, files: FileArchive) throws {

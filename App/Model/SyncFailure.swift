@@ -1,5 +1,6 @@
 import Foundation
 import KulvarGarmin
+import KulvarPolar
 
 /// Why a sync or a connection attempt stopped, in terms a person can act on.
 enum SyncFailure: Error, Equatable {
@@ -9,8 +10,8 @@ enum SyncFailure: Error, Equatable {
         self =
             switch error {
             case let failure as SyncFailure: failure
-            case GarminError.invalidKey: .invalidKey
-            case GarminError.rateLimited: .rateLimited
+            case GarminError.invalidKey, PolarError.refused: .invalidKey
+            case GarminError.rateLimited, PolarError.rateLimited: .rateLimited
             case is URLError: .offline
             default: .other
             }
@@ -20,8 +21,13 @@ enum SyncFailure: Error, Equatable {
         error is CancellationError || (error as? URLError)?.code == .cancelled
     }
 
-    var message: LocalizedStringResource {
+    func message(for source: Source) -> LocalizedStringResource {
         switch self {
+        case .invalidKey where source == .polar:
+            "Polar did not accept the client ID and secret, or access was withdrawn. Disconnect and connect again."
+        case .rateLimited where source == .polar:
+            "Polar asked for a break. Try again in a while; Kulvar continues where it stopped."
+        case .offline where source == .polar: "Polar could not be reached. Check your connection and sync again."
         case .invalidKey: "Garmin did not accept the key. It may have expired; create a new one and reconnect."
         case .rateLimited: "Garmin asked for a break. Try again in a while; Kulvar continues where it stopped."
         case .offline: "Garmin could not be reached. Check your connection and sync again."

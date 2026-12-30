@@ -114,7 +114,7 @@ struct ActivityDetailView: View {
         case .failed(let failure):
             SummaryTiles(activity: activity)
             Card {
-                Text(failure.message).fixedSize(horizontal: false, vertical: true)
+                Text(failure.message(for: model.source)).fixedSize(horizontal: false, vertical: true)
                 Button("Try again") { Task { await load() } }
             }
         }

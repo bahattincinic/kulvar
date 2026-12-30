@@ -1,6 +1,46 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ faster": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ daha hızlı"
+          }
+        }
+      }
+    },
+    "%@ less": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ daha az"
+          }
+        }
+      }
+    },
+    "%@ more": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ daha fazla"
+          }
+        }
+      }
+    },
+    "%@ slower": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ daha yavaş"
+          }
+        }
+      }
+    },
     "%@ W": {
       "localizations": {
         "tr": {
@@ -395,6 +435,16 @@
         }
       }
     },
+    "Access was not allowed. If Polar showed an error instead, check the client ID and the redirect URL.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin verilmedi. Polar bunun yerine bir hata gösterdiyse client ID ile redirect URL adresini kontrol et."
+          }
+        }
+      }
+    },
     "AI apps": {
       "localizations": {
         "tr": {
@@ -555,6 +605,26 @@
         }
       }
     },
+    "All time": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm zamanlar"
+          }
+        }
+      }
+    },
+    "Allow access": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin ver"
+          }
+        }
+      }
+    },
     "Allow notifications for Kulvar in the system's settings, or no reminder will come.": {
       "localizations": {
         "tr": {
@@ -581,6 +651,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Miktar"
+          }
+        }
+      }
+    },
+    "An average month": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalama bir ay"
+          }
+        }
+      }
+    },
+    "An average week": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalama bir hafta"
+          }
+        }
+      }
+    },
+    "An average year": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalama bir yıl"
           }
         }
       }
@@ -745,12 +845,32 @@
         }
       }
     },
+    "Best ever": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En iyin"
+          }
+        }
+      }
+    },
     "Best of the 90 days before": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Önceki 90 günün en iyisi"
+          }
+        }
+      }
+    },
+    "Both are kept in this device's Keychain and sent only to Polar.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İkisi de bu cihazın Anahtar Zinciri'nde saklanır ve yalnızca Polar'a gönderilir."
           }
         }
       }
@@ -945,6 +1065,26 @@
         }
       }
     },
+    "Client ID": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Client ID"
+          }
+        }
+      }
+    },
+    "Client secret": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Client secret"
+          }
+        }
+      }
+    },
     "Climb": {
       "localizations": {
         "tr": {
@@ -956,6 +1096,16 @@
       }
     },
     "Compare": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karşılaştır"
+          }
+        }
+      }
+    },
+    "Compare with": {
       "localizations": {
         "tr": {
           "stringUnit": {
@@ -995,6 +1145,16 @@
         }
       }
     },
+    "Connect Polar": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar'ı bağla"
+          }
+        }
+      }
+    },
     "Connect with your own Garmin key": {
       "localizations": {
         "tr": {
@@ -1011,6 +1171,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bağlı"
+          }
+        }
+      }
+    },
+    "Connecting": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlanıyor"
           }
         }
       }
@@ -1041,6 +1211,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Merkez bölge antrenmanı"
+          }
+        }
+      }
+    },
+    "Create a client": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir client oluştur"
           }
         }
       }
@@ -1271,6 +1451,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Garmin bağlantısı kesilsin mi?"
+          }
+        }
+      }
+    },
+    "Disconnect from Polar?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar bağlantısı kesilsin mi?"
           }
         }
       }
@@ -2203,6 +2393,16 @@
         }
       }
     },
+    "List or calendar": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste ya da takvim"
+          }
+        }
+      }
+    },
     "Load": {
       "localizations": {
         "tr": {
@@ -2429,6 +2629,16 @@
         }
       }
     },
+    "Name it Kulvar and describe it as you like, for example “My own training app”. Where it asks for a redirect URL, paste this address:": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adına Kulvar yaz, açıklamaya istediğini yazabilirsin, örneğin “Kendi antrenman uygulamam”. Redirect URL sorulan yere bu adresi yapıştır:"
+          }
+        }
+      }
+    },
     "Name or place": {
       "localizations": {
         "tr": {
@@ -2599,12 +2809,42 @@
         }
       }
     },
+    "Not this year": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yıl yok"
+          }
+        }
+      }
+    },
+    "Nothing": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbiri"
+          }
+        }
+      }
+    },
     "Nothing by this day last week, so everything counts.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Geçen hafta bugüne kadar antrenman yoktu, her dakika kâr."
+          }
+        }
+      }
+    },
+    "Nothing in this time": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dönemde bir şey yok"
           }
         }
       }
@@ -2649,6 +2889,26 @@
         }
       }
     },
+    "Open admin.polaraccesslink.com": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "admin.polaraccesslink.com adresini aç"
+          }
+        }
+      }
+    },
+    "Open it": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aç"
+          }
+        }
+      }
+    },
     "Open Kulvar on your iPhone to fill this in.": {
       "localizations": {
         "tr": {
@@ -2675,6 +2935,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Haritayı büyüt"
+          }
+        }
+      }
+    },
+    "Open Polar's page for clients": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar'ın client sayfasını aç"
           }
         }
       }
@@ -2799,6 +3069,16 @@
         }
       }
     },
+    "Paste what Polar shows you": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar'ın gösterdiklerini yapıştır"
+          }
+        }
+      }
+    },
     "Per week": {
       "localizations": {
         "tr": {
@@ -2875,6 +3155,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plan"
+          }
+        }
+      }
+    },
+    "Polar asked for a break. Try again in a while; Kulvar continues where it stopped.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar ara vermemizi istedi. Bir süre sonra yeniden dene; Kulvar kaldığı yerden devam eder."
+          }
+        }
+      }
+    },
+    "Polar asks whether Kulvar may read your training. Say yes, and you are done.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar, Kulvar antrenmanlarını okuyabilir mi diye sorar. Evet de, bu kadar."
+          }
+        }
+      }
+    },
+    "Polar could not be reached. Check your connection and sync again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar'a ulaşılamadı. Bağlantını kontrol edip yeniden senkronla."
+          }
+        }
+      }
+    },
+    "Polar did not accept the client ID and secret, or access was withdrawn. Disconnect and connect again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar client ID ile secret bilgisini kabul etmedi ya da izin geri alındı. Bağlantıyı kesip yeniden bağlan."
+          }
+        }
+      }
+    },
+    "Polar did not accept these. Check the client ID and the secret, and that the redirect URL is exactly the one above.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar bunları kabul etmedi. Client ID ile secret bilgisini ve redirect URL adresinin yukarıdakiyle birebir aynı olduğunu kontrol et."
+          }
+        }
+      }
+    },
+    "Polar gave an answer Kulvar does not understand. Try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar'dan anlaşılmayan bir yanıt geldi. Yeniden dene."
           }
         }
       }
@@ -3045,6 +3385,16 @@
         }
       }
     },
+    "Reads your training from Polar Flow with a free client of your own. Setting it up takes about five minutes, once.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenmanlarını Polar Flow'dan, sana ait ücretsiz bir client ile okur. Kurulum bir kez yapılır, yaklaşık beş dakika sürer."
+          }
+        }
+      }
+    },
     "Ready to go hard": {
       "localizations": {
         "tr": {
@@ -3071,6 +3421,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rekorlar"
+          }
+        }
+      }
+    },
+    "records are better in %@ than in %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rekor %1$@ yılında %2$@ yılına göre daha iyi"
           }
         }
       }
@@ -3415,6 +3775,16 @@
         }
       }
     },
+    "Set up Polar": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar'ı kur"
+          }
+        }
+      }
+    },
     "Settings": {
       "localizations": {
         "tr": {
@@ -3485,6 +3855,16 @@
         }
       }
     },
+    "Show all years": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm yılları göster"
+          }
+        }
+      }
+    },
     "Show everything": {
       "localizations": {
         "tr": {
@@ -3531,6 +3911,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bunun yerine Apple Watch'undaki ve diğer uygulamalardaki antrenmanları gösterir. Garmin Connect de Apple Sağlık'a yazdığı için Kulvar aynı anda tek kaynak kullanır."
+          }
+        }
+      }
+    },
+    "Sign in with the account you use in Polar Flow. A client is Polar's word for an app that may read your training.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar Flow'da kullandığın hesapla giriş yap. Polar, antrenmanlarını okuyabilen uygulamalara client diyor."
           }
         }
       }
@@ -3755,6 +4145,16 @@
         }
       }
     },
+    "Sync to fetch your history from Polar Flow.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişini Polar Flow'dan almak için senkronla."
+          }
+        }
+      }
+    },
     "Synced %@": {
       "localizations": {
         "tr": {
@@ -3791,6 +4191,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bağladığın uygulama okuduklarını kendi yapay zekâ servisine gönderir: adları ve yerleriyle aktiviteler, nabız, güç, hedefler ve yarışlar. Harita konumları asla paylaşılmaz ve hiçbir şey değiştirilemez."
+          }
+        }
+      }
+    },
+    "The client and all activities on this device are deleted. Your Polar account and backup folder are not touched.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Client bilgisi ve bu cihazdaki tüm aktiviteler silinir. Polar hesabına ve yedek klasörüne dokunulmaz."
           }
         }
       }
@@ -3895,6 +4305,16 @@
         }
       }
     },
+    "The latest was %@ on %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonuncusu: %1$@, %2$@."
+          }
+        }
+      }
+    },
     "The map could not be loaded. Check the internet connection.": {
       "localizations": {
         "tr": {
@@ -3935,6 +4355,26 @@
         }
       }
     },
+    "The same": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı"
+          }
+        }
+      }
+    },
+    "The training load is Polar's Cardio Load. Where there is none, it is estimated from heart rate zones, or from time.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenman yükü Polar'ın Cardio Load değeridir. Olmadığında nabız bölgelerinden ya da süreden tahmin edilir."
+          }
+        }
+      }
+    },
     "The week before": {
       "localizations": {
         "tr": {
@@ -3961,6 +4401,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tema"
+          }
+        }
+      }
+    },
+    "There is nothing yet that both %@ and %@ have.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ve %2$@ yıllarında ortak bir rekor türü henüz yok."
           }
         }
       }
@@ -4101,6 +4551,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Süreler ve güç, Apple Sağlık'taki her antrenmanın mesafe ve güç kayıtlarından hesaplanır."
+          }
+        }
+      }
+    },
+    "Times and power are worked out from the distance and power Polar has for each session.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süreler ve güç, Polar'ın her antrenman için verdiği mesafe ve güçten hesaplanır."
           }
         }
       }
@@ -4375,6 +4835,16 @@
         }
       }
     },
+    "Use Polar": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar kullan"
+          }
+        }
+      }
+    },
     "Value": {
       "localizations": {
         "tr": {
@@ -4525,6 +4995,16 @@
         }
       }
     },
+    "Your Polar client is in this device's Keychain. Activities stay on this device. Training data comes from Polar Flow.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar client bilgin bu cihazın Anahtar Zinciri'nde. Aktiviteler bu cihazda kalır. Antrenman verisi Polar Flow'dan gelir."
+          }
+        }
+      }
+    },
     "Your training, lane by lane.": {
       "localizations": {
         "tr": {
@@ -4591,36 +5071,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "saat"
-          }
-        }
-      }
-    },
-    "in an average month": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ortalama bir ayda"
-          }
-        }
-      }
-    },
-    "in an average week": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ortalama bir haftada"
-          }
-        }
-      }
-    },
-    "in an average year": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ortalama bir yılda"
           }
         }
       }

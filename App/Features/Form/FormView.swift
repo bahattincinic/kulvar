@@ -74,6 +74,8 @@ struct FormView: View {
                 Text("Fitness is your training load averaged over six weeks, fatigue over one week. Form is the gap between them at the start of the day.")
                 if model.source == .health {
                     Text("Apple Health has no training load, so it is estimated from heart rate zones, or from time when there is no heart rate.")
+                } else if model.source == .polar {
+                    Text("The training load is Polar's Cardio Load. Where there is none, it is estimated from heart rate zones, or from time.")
                 } else if result.estimated > 0 {
                     Text("Garmin sent no training load for \(result.estimated) of \(model.activities.count) activities. Theirs is estimated from heart rate zones, or from time when there is no heart rate.")
                         .accessibilityIdentifier("estimated-load")

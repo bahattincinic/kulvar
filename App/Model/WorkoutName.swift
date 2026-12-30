@@ -1,7 +1,7 @@
 import Foundation
 import KulvarModel
 
-/// Names for the workouts of Apple Health, which have none of their own.
+/// Names for workouts that have none of their own, as all in Apple Health and some in Polar Flow.
 enum WorkoutName {
     static func of(_ typeKey: String) -> String {
         let name: LocalizedStringResource =

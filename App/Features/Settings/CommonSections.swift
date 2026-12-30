@@ -42,9 +42,12 @@ struct SyncSection: View {
                     .settingsNote()
             } else {
                 Toggle("Sync every hour while Kulvar is open", isOn: $syncsAutomatically)
-                Picker("Maps and charts", selection: $filePolicy) {
-                    Text("Download all").tag(FilePolicy.all)
-                    Text("When an activity is opened").tag(FilePolicy.whenOpened)
+                // Polar's reports need every file, so there is nothing to choose.
+                if model.source == .garmin {
+                    Picker("Maps and charts", selection: $filePolicy) {
+                        Text("Download all").tag(FilePolicy.all)
+                        Text("When an activity is opened").tag(FilePolicy.whenOpened)
+                    }
                 }
                 Button("Sync all history again") { model.sync(full: true) }
                     .disabled(!model.canSync)
@@ -64,10 +67,9 @@ struct SourceSection: View {
     @State private var switchFailed = false
 
     var body: some View {
-        let isHealth = model.source == .health
         Section("Training source") {
             if model.phase == .ready {
-                LabeledContent(isHealth ? "Apple Health" : "Garmin") {
+                LabeledContent(model.source.name) {
                     Text(model.isDemo ? "Demo data" : "Connected").accessibilityIdentifier("connection-status")
                 }
                 Button("Disconnect", role: .destructive) { asksToDisconnect = true }
@@ -75,14 +77,17 @@ struct SourceSection: View {
             } else {
                 Text("Not connected")
             }
-            if isHealth {
+            switch model.source {
+            case .health:
                 Text("Kulvar only reads from Apple Health and never writes to it. Zones are counted from your maximum heart rate, estimated from your date of birth. To change what Kulvar may read, open the Health app, tap your picture, then Apps, Kulvar.")
                     .settingsNote()
-            } else {
+            case .garmin:
                 Text("Your key is in this device's Keychain. Activities stay on this device.").settingsNote()
+            case .polar:
+                Text("Your Polar client is in this device's Keychain. Activities stay on this device. Training data comes from Polar Flow.").settingsNote()
             }
             #if os(iOS)
-                if model.phase == .ready, !isHealth {
+                if model.phase == .ready, model.source == .garmin {
                     Button("Switch to Apple Health") { asksToSwitch = true }
                         .accessibilityIdentifier("switch-to-health")
                     Text("Shows the workouts of your Apple Watch and of other apps instead. Kulvar uses one source at a time, because Garmin Connect also writes to Apple Health.")
@@ -95,7 +100,7 @@ struct SourceSection: View {
             #endif
         }
         .confirmationDialog(
-            isHealth ? "Disconnect from Apple Health?" : "Disconnect from Garmin?", isPresented: $asksToDisconnect,
+            disconnectTitle, isPresented: $asksToDisconnect,
             titleVisibility: .visible
         ) {
             Button("Disconnect and delete", role: .destructive) {
@@ -104,9 +109,7 @@ struct SourceSection: View {
                 }
             }
         } message: {
-            Text(isHealth
-                ? "All activities in Kulvar are deleted. Nothing changes in Apple Health."
-                : "The key and all activities on this device are deleted. Your Garmin account and backup folder are not touched.")
+            Text(disconnectMessage)
         }
         .alert("Some data could not be deleted", isPresented: $disconnectFailed) {}
         #if os(iOS)
@@ -121,6 +124,22 @@ struct SourceSection: View {
             }
             .alert("Apple Health could not be opened", isPresented: $switchFailed) {}
         #endif
+    }
+
+    private var disconnectTitle: LocalizedStringResource {
+        switch model.source {
+        case .garmin: "Disconnect from Garmin?"
+        case .health: "Disconnect from Apple Health?"
+        case .polar: "Disconnect from Polar?"
+        }
+    }
+
+    private var disconnectMessage: LocalizedStringResource {
+        switch model.source {
+        case .garmin: "The key and all activities on this device are deleted. Your Garmin account and backup folder are not touched."
+        case .health: "All activities in Kulvar are deleted. Nothing changes in Apple Health."
+        case .polar: "The client and all activities on this device are deleted. Your Polar account and backup folder are not touched."
+        }
     }
 }
 
