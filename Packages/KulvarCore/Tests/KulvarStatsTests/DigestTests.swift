@@ -41,3 +41,22 @@ import Testing
         #expect(try JSONDecoder().decode(TrainingDigest.self, from: JSONEncoder().encode(digest)) == digest)
     }
 }
+
+@Test func aBusyAthletesDigestFitsOnTheWayToAWatch() throws {
+    let now = Date(timeIntervalSince1970: 1_798_000_000)
+    let types = ["running", "cycling", "lap_swimming", "strength_training"]
+    // Two sessions on every day of two years, with figures that do not repeat.
+    let activities = (0..<1460).map { index in
+        let start = now.addingTimeInterval(Double(index) * -43_200)
+        let value = Double((index * 7919) % 10_007)
+        return Activity(
+            id: Int64(20_000_000_000 + index * 977), name: "Session", typeKey: types[index % 4], start: start,
+            localStart: start, duration: 1800 + value * 0.731, movingDuration: 1700 + value * 0.713,
+            distance: value * 4.137, elevationGain: value * 0.0917, averageSpeed: value * 0.00071,
+            averageHeartRate: 110 + value * 0.0053, maxHeartRate: 150 + value * 0.0037, calories: value * 0.193)
+    }
+    let digest = TrainingDigest(activities: activities, goals: [], updated: now, language: "en", now: now)
+    let packed = try digest.packed()
+    #expect(packed.count < 200_000)
+    #expect(try TrainingDigest(packed: packed) == digest)
+}

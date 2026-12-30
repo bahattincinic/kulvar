@@ -18,7 +18,7 @@ struct WidgetFrame<Content: View>: View {
             } else if family.isOnLockScreen {
                 Image(systemName: "figure.run")
             } else {
-                Text("Open Kulvar to connect it to Garmin.")
+                Text("Open Kulvar to connect your training.")
                     .font(.subheadline)
                     .foregroundStyle(Theme.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -39,7 +39,7 @@ struct WeekWidgetView: View {
 
     var body: some View {
         let summary = WeekSummary(activities: digest.activities, now: now)
-        let isWide = family == .systemMedium
+        let isWide = family.isMedium
         // Time leads, so when lanes have to go it is the shortest ones.
         let lanes = Array(
             summary.lanes.sorted { $0.longest > $1.longest }.prefix(isWide ? 5 : 3))
@@ -96,8 +96,12 @@ struct FormWidgetView: View {
         if let day = digest.form(now: now) {
             let state = Fitness.state(day)
             switch family {
-            #if os(iOS)
+            #if !os(macOS)
                 case .accessoryInline: Text("Form \(Format.signed(day.form)), \(state.advice)")
+                #if os(watchOS)
+                    case .accessoryCorner:
+                        Text(Format.signed(day.form)).font(.figure(22)).widgetCurvesContent().widgetLabel(state.advice)
+                #endif
                 case .accessoryCircular:
                     ZStack {
                         AccessoryWidgetBackground()
@@ -156,8 +160,12 @@ struct RaceWidgetView: View {
         if let race = digest.races.upcoming(now: now).first {
             let days = race.daysLeft(now: now)
             switch family {
-            #if os(iOS)
+            #if !os(macOS)
                 case .accessoryInline: Text("\(race.title), \(race.countdown(now: now))")
+                #if os(watchOS)
+                    case .accessoryCorner:
+                        Text(Format.whole(Double(days))).font(.figure(22)).widgetCurvesContent().widgetLabel(race.title)
+                #endif
                 case .accessoryCircular:
                     ZStack {
                         AccessoryWidgetBackground()
@@ -214,7 +222,7 @@ struct GoalsWidgetView: View {
         if let goal = digest.goals.first {
             let progress = progress(goal)
             switch family {
-            #if os(iOS)
+            #if !os(macOS)
                 case .accessoryCircular:
                     Gauge(value: min(progress.share, 1)) {
                         Image(systemName: goal.sport?.symbol ?? "flag.fill")
@@ -231,7 +239,7 @@ struct GoalsWidgetView: View {
                         ProgressView(value: min(progress.share, 1)).widgetAccentable()
                     }
             #endif
-            case .systemMedium:
+            case _ where family.isMedium:
                 VStack(alignment: .leading, spacing: 0) {
                     WidgetTitle("Goals")
                     Spacer(minLength: 4)
@@ -308,7 +316,7 @@ struct YearWidgetView: View {
         VStack(alignment: .leading, spacing: 2) {
             WidgetTitle(verbatim: year.title)
             Text(Format.kilometres(comparison.current.distance))
-                .font(.figure(family == .systemMedium ? 30 : 24)).lineLimit(1).minimumScaleFactor(0.5)
+                .font(.figure(family.isMedium ? 30 : 24)).lineLimit(1).minimumScaleFactor(0.5)
             Text(Compared.sentence(comparison, metric: .distance, with: last))
                 .font(.caption).foregroundStyle(Theme.secondary).lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)
@@ -342,7 +350,7 @@ struct YearWidgetView: View {
 }
 
 /// One lane: how far, with a mark for last week or an even pace.
-private struct LaneBar: View {
+struct LaneBar: View {
     var share: Double
     var mark: Double?
     var color: Color
@@ -373,7 +381,7 @@ private struct WidgetTitle: View {
 }
 
 /// Says how old the numbers are, once they are too old to pass for today's.
-private struct Age: View {
+struct Age: View {
     var digest: TrainingDigest
     var now: Date
 
@@ -386,9 +394,19 @@ private struct Age: View {
 }
 
 extension WidgetFamily {
+    fileprivate var isMedium: Bool {
+        #if os(watchOS)
+            false
+        #else
+            self == .systemMedium
+        #endif
+    }
+
     fileprivate var isOnLockScreen: Bool {
         #if os(iOS)
             [.accessoryCircular, .accessoryRectangular, .accessoryInline].contains(self)
+        #elseif os(watchOS)
+            true
         #else
             false
         #endif

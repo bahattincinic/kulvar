@@ -52,3 +52,14 @@ public struct TrainingDigest: Codable, Equatable, Sendable {
         return day
     }
 }
+
+extension TrainingDigest {
+    /// Squeezed for the way to a watch, which takes no more than about 260 kB at a time.
+    public func packed() throws -> Data {
+        try (JSONEncoder().encode(self) as NSData).compressed(using: .lzma) as Data
+    }
+
+    public init(packed data: Data) throws {
+        self = try JSONDecoder().decode(Self.self, from: (data as NSData).decompressed(using: .lzma) as Data)
+    }
+}

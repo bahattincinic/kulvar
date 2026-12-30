@@ -41,6 +41,7 @@ func draw(pixels: Int, rounded: Bool, to name: String) {
 }
 
 draw(pixels: 1024, rounded: false, to: "ios-1024.png")
+draw(pixels: 1024, rounded: false, to: "../../../Watch/Assets.xcassets/AppIcon.appiconset/watch-1024.png")
 var images = [#"{"filename":"ios-1024.png","idiom":"universal","platform":"ios","size":"1024x1024"}"#]
 for points in [16, 32, 128, 256, 512] {
     for scale in [1, 2] {

@@ -70,6 +70,9 @@ extension Color {
                 nsColor: NSColor(name: nil) { appearance in
                     NSColor(Color(hex: appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? dark : light))
                 })
+        #elseif os(watchOS)
+            // A watch is always dark.
+            self.init(hex: dark)
         #else
             self.init(uiColor: UIColor { UIColor(Color(hex: $0.userInterfaceStyle == .dark ? dark : light)) })
         #endif

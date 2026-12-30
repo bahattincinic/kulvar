@@ -3,7 +3,7 @@ options:
   # Signing comes from Config/*.xcconfig alone.
   settingPresets: project
   bundleIdPrefix: app.kulvar
-  deploymentTarget: { macOS: "15.0", iOS: "18.0" }
+  deploymentTarget: { macOS: "15.0", iOS: "18.0", watchOS: "11.0" }
   developmentLanguage: en
 configFiles: { Debug: Config/Base.xcconfig, Release: Config/Base.xcconfig }
 packages:
@@ -24,6 +24,8 @@ targets:
       - package: Sparkle
         destinationFilters: [macOS]
       - target: KulvarWidgets
+      - target: KulvarWatch
+        destinationFilters: [iOS]
     info:
       path: Config/Info.plist
       properties:
@@ -108,6 +110,80 @@ targets:
       SWIFT_EMIT_LOC_STRINGS: true
       TARGETED_DEVICE_FAMILY: "1,2"
       SKIP_INSTALL: true
+  # Shows what the iPhone sends it. It records nothing and asks nobody.
+  KulvarWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - Watch/App
+      - Watch/Assets.xcassets
+      - App/Shared
+      - App/Design/Theme.swift
+      - App/Design/Brand.swift
+      - App/Design/Format.swift
+      - App/Design/Labels.swift
+      - Widgets/WidgetViews.swift
+      - Widgets/DigestProvider.swift
+      - Widgets/Sample.swift
+      - App/Localizable.xcstrings
+    dependencies:
+      - package: KulvarCore
+        product: KulvarStats
+      - target: KulvarWatchWidgets
+    info:
+      path: Config/Watch-Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDisplayName: Kulvar
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: $(KULVAR_BUNDLE_ID)
+        KulvarAppGroup: group.$(KULVAR_BUNDLE_ID)
+        CFBundleURLTypes: [{ CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER), CFBundleURLSchemes: [kulvar] }]
+    settings:
+      CODE_SIGN_ENTITLEMENTS: Config/AppGroup.entitlements
+      PRODUCT_BUNDLE_IDENTIFIER: $(KULVAR_BUNDLE_ID).watchkitapp
+      GENERATE_INFOPLIST_FILE: true
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      SWIFT_EMIT_LOC_STRINGS: true
+      SUPPORTED_PLATFORMS: watchos watchsimulator
+      SDKROOT: watchos
+      TARGETED_DEVICE_FAMILY: "4"
+      SKIP_INSTALL: true
+  KulvarWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - Watch/Widgets
+      - App/Shared
+      - App/Design/Theme.swift
+      - App/Design/Format.swift
+      - App/Design/Labels.swift
+      - Widgets/WidgetViews.swift
+      - Widgets/DigestProvider.swift
+      - Widgets/Sample.swift
+      - App/Localizable.xcstrings
+    dependencies:
+      - package: KulvarCore
+        product: KulvarStats
+    info:
+      path: Config/WatchWidgets-Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDisplayName: Kulvar
+        KulvarAppGroup: group.$(KULVAR_BUNDLE_ID)
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+    settings:
+      CODE_SIGN_ENTITLEMENTS: Config/AppGroup.entitlements
+      PRODUCT_BUNDLE_IDENTIFIER: $(KULVAR_BUNDLE_ID).watchkitapp.Widgets
+      GENERATE_INFOPLIST_FILE: true
+      SWIFT_EMIT_LOC_STRINGS: true
+      SUPPORTED_PLATFORMS: watchos watchsimulator
+      SDKROOT: watchos
+      TARGETED_DEVICE_FAMILY: "4"
+      SKIP_INSTALL: true
   KulvarUITests:
     type: bundle.ui-testing
     supportedDestinations: [macOS, iOS]
@@ -127,6 +203,9 @@ schemes:
         - name: KulvarUITests
           parallelizable: true
           skippedTests: [Screenshots]
+  Watch:
+    build: { targets: { KulvarWatch: all } }
+    run: { executable: KulvarWatch }
   Screenshots:
     build: { targets: { Kulvar: all, KulvarUITests: [test] } }
     test:

@@ -4,7 +4,7 @@ import PackageDescription
 // Dependencies point one way: Model at the bottom, Sync at the top. Only Storage knows about SQLite.
 let package = Package(
     name: "KulvarCore",
-    platforms: [.macOS(.v15), .iOS(.v18)],
+    platforms: [.macOS(.v15), .iOS(.v18), .watchOS(.v11)],
     products: [
         .library(
             name: "KulvarCore",
@@ -12,6 +12,8 @@ let package = Package(
                 "KulvarModel", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarStorage",
                 "KulvarSync", "KulvarStats", "KulvarDemo",
             ]),
+        // All a watch needs.
+        .library(name: "KulvarStats", targets: ["KulvarModel", "KulvarStats"]),
         // Apart from the rest, because only the Mac app needs it.
         .library(name: "KulvarMCP", targets: ["KulvarMCP"]),
     ],

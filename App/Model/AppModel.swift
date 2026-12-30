@@ -67,6 +67,9 @@ final class AppModel {
 
     func start() async {
         guard phase == .loading else { return }
+        #if os(iOS)
+            WatchLink.shared.start()
+        #endif
         #if os(macOS)
             // Tests and the demo must not take the address from the real app.
             if !launch.usesDemoServer, !launch.startsInDemo { Task { await aiAccess.start() } }
@@ -128,6 +131,7 @@ final class AppModel {
         if showsInWidgets {
             WidgetFile.delete()
             WidgetCenter.shared.reloadAllTimelines()
+            updateWatch()
         }
         session = nil
         activities = []
@@ -281,6 +285,13 @@ final class AppModel {
             try? WidgetFile.write(digest)
         }.value
         WidgetCenter.shared.reloadAllTimelines()
+        updateWatch()
+    }
+
+    private func updateWatch() {
+        #if os(iOS)
+            WatchLink.shared.update()
+        #endif
     }
 
     private func update(_ status: SyncStatus) { syncStatus = status }
