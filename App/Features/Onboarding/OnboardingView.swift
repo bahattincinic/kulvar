@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// First launch: ask for the Garmin key, or look around with demo data.
+/// First launch: choose where the training comes from, or look around with demo data.
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
     @State private var key = ""
@@ -23,6 +23,10 @@ struct OnboardingView: View {
                 .frame(maxWidth: .infinity, minHeight: 210, alignment: .leading)
                 .background { TrackBackground() }
                 .clipShape(.rect(cornerRadius: Theme.corner))
+                #if os(iOS)
+                    HealthChoice()
+                    Divider()
+                #endif
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Connect with your own Garmin key").font(.headline)
                     Text("Create a Personal API key in Garmin Connect and paste it here. It is kept in this device's Keychain and sent only to Garmin.")
@@ -62,7 +66,9 @@ struct OnboardingView: View {
             .padding(32)
             .frame(maxWidth: .infinity)
         }
-        .defaultScrollAnchor(.center)
+        #if os(macOS)
+            .defaultScrollAnchor(.center)
+        #endif
     }
 
     private func connect() {
@@ -75,3 +81,39 @@ struct OnboardingView: View {
         }
     }
 }
+
+#if os(iOS)
+    private struct HealthChoice: View {
+        @Environment(AppModel.self) private var model
+        @State private var isConnecting = false
+        @State private var hasFailed = false
+
+        var body: some View {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Use Apple Health").font(.headline)
+                Text("Shows the workouts of your Apple Watch and of every app that saves to Apple Health. No key and no account, and nothing leaves this device.")
+                    .foregroundStyle(Theme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button(action: connect) {
+                    Label("Connect Apple Health", systemImage: "heart.fill").foregroundStyle(.white).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .disabled(isConnecting)
+                .accessibilityIdentifier("connect-health")
+                if hasFailed {
+                    Text("Apple Health could not be opened. Try again.").font(.callout).foregroundStyle(Theme.heart)
+                }
+            }
+        }
+
+        private func connect() {
+            isConnecting = true
+            hasFailed = false
+            Task {
+                do { try await model.connectHealth() } catch { hasFailed = true }
+                isConnecting = false
+            }
+        }
+    }
+#endif

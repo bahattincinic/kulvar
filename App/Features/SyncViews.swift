@@ -72,6 +72,9 @@ private struct SyncStatusView: View {
             case .downloading(let done, let total):
                 ProgressView(value: Double(done), total: Double(max(total, 1)))
                 Text("Downloading maps and charts: \(done) of \(total)")
+            case .readingDetails(let done, let total):
+                ProgressView(value: Double(done), total: Double(max(total, 1)))
+                Text("Reading heart rate and distances: \(done) of \(total)")
             case .failed(let failure):
                 Text(failure.message).accessibilityIdentifier("sync-failed")
             }

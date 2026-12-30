@@ -1,5 +1,6 @@
 import Foundation
 import KulvarGarmin
+import KulvarHealth
 import KulvarModel
 import KulvarStats
 import KulvarStorage
@@ -16,6 +17,7 @@ final class AppModel {
         case idle
         case readingList(count: Int)
         case downloading(done: Int, total: Int)
+        case readingDetails(done: Int, total: Int)
         case failed(SyncFailure)
     }
 
@@ -57,6 +59,7 @@ final class AppModel {
     }
 
     var isDemo: Bool { session?.isDemo ?? false }
+    var source: Source { session?.source ?? .garmin }
     var isSyncing: Bool { syncTask != nil }
     var canSync: Bool { phase == .ready && !isSyncing }
 
@@ -69,12 +72,17 @@ final class AppModel {
             if !launch.usesDemoServer, !launch.startsInDemo { Task { await aiAccess.start() } }
         #endif
         if launch.startsInDemo { return startDemo() }
+        #if os(iOS)
+            if Source.remembered == .health, !launch.usesDemoServer, let session = try? Session.health() {
+                return open(session)
+            }
+        #endif
         do {
             guard let key = try keys.load() else {
                 phase = .needsKey
                 return
             }
-            open(try makeSession(key: key))
+            open(try makeSession(makeClient(key: key)))
         } catch {
             phase = .needsKey
         }
@@ -83,11 +91,22 @@ final class AppModel {
     /// Checks the key with Garmin before keeping it.
     func connect(key: String) async throws {
         let key = key.trimmingCharacters(in: .whitespacesAndNewlines)
-        let session = try makeSession(key: key)
-        try await session.checkKey()
+        let client = makeClient(key: key)
+        try await client.checkKey()
+        let session = try makeSession(client)
         try keys.save(key)
         open(session)
     }
+
+    #if os(iOS)
+        /// Asks for permission first. iOS does not say what the answer was, so an empty list is explained later.
+        func connectHealth() async throws {
+            if launch.usesDemoServer { return open(try .demoHealth()) }
+            try await HealthKitReader().requestAccess()
+            open(try .health())
+            Source.remember(.health)
+        }
+    #endif
 
     func startDemo() {
         guard let session = try? Session.demo() else { return phase = .needsKey }
@@ -100,6 +119,7 @@ final class AppModel {
         await syncTask?.value
         observation?.cancel()
         if !isDemo || launch.usesDemoServer { try keys.delete() }
+        if !isDemo { Source.remember(nil) }
         try await session?.erase()
         #if os(macOS)
             // The next account must not end up in the same folder.
@@ -117,8 +137,12 @@ final class AppModel {
         phase = .needsKey
     }
 
-    private func makeSession(key: String) throws -> Session {
-        try launch.usesDemoServer ? .demo(key: key) : .live(key: key)
+    private func makeClient(key: String) -> GarminClient {
+        launch.usesDemoServer ? Session.demoClient(key: key) : GarminClient(apiKey: key, transport: URLSessionTransport())
+    }
+
+    private func makeSession(_ client: GarminClient) throws -> Session {
+        try launch.usesDemoServer ? .demo(client) : .live(client)
     }
 
     private func open(_ session: Session) {
@@ -158,7 +182,7 @@ final class AppModel {
     /// forward and while it stays open.
     func syncIfDue(now: Date = .now) {
         guard AutoSync.isOn, canSync, !isDemo else { return }
-        var pause: TimeInterval? = AutoSync.interval
+        var pause: TimeInterval? = source == .health ? AutoSync.healthInterval : AutoSync.interval
         if case .failed(let failure) = syncStatus { pause = AutoSync.pause(after: failure) }
         guard let pause, now.timeIntervalSince(lastAttempt ?? .distantPast) >= pause else { return }
         sync()
@@ -180,22 +204,33 @@ final class AppModel {
     private func run(_ session: Session, full: Bool) async {
         // The first download takes about an hour. Without this, macOS slows it down behind other windows.
         let activity = ProcessInfo.processInfo.beginActivity(
-            options: .userInitiatedAllowingIdleSystemSleep, reason: "Syncing with Garmin")
+            options: .userInitiatedAllowingIdleSystemSleep, reason: "Syncing training")
         defer { ProcessInfo.processInfo.endActivity(activity) }
         do {
             syncStatus = .readingList(count: 0)
-            _ = try await session.engine.syncActivities(full: full) { [weak self] count in
+            try await session.engine.syncActivities(full: full) { [weak self] count in
                 await self?.update(.readingList(count: count))
             }
             lastSync = try await session.store.date(for: .lastSync)
             await updateWidgets()
             await backUp()
-            if FilePolicy.current == .all, !session.isDemo {
-                try await session.engine.downloadFiles { [weak self] done, total in
+            switch session.source {
+            case .garmin where FilePolicy.current == .all && !session.isDemo:
+                try await session.engine.syncDetails { [weak self] done, total in
                     await self?.update(.downloading(done: done, total: total))
                 }
+            case .garmin: break
+            case .health:
+                try await session.engine.syncDetails { [weak self] done, total in
+                    await self?.update(.readingDetails(done: done, total: total))
+                }
+                await updateWidgets()
             }
             syncStatus = .idle
+        } catch is HealthLocked {
+            // Woken in the background with the iPhone locked. Worth another try as soon as it is opened.
+            syncStatus = .idle
+            lastAttempt = nil
         } catch {
             syncStatus = SyncFailure.isCancellation(error) ? .idle : .failed(SyncFailure(error))
             lastAttempt = .now
@@ -208,7 +243,7 @@ final class AppModel {
 
     private func countFiles(_ session: Session) async {
         let counts = try? await session.store.fileCounts()
-        let isWanted = FilePolicy.current == .all && !session.isDemo
+        let isWanted = session.source == .garmin && FilePolicy.current == .all && !session.isDemo
         unfinishedFiles = isWanted ? counts.flatMap { $0.pending > 0 ? $0 : nil } : nil
     }
 
@@ -253,7 +288,7 @@ final class AppModel {
     func track(for activity: Activity) async throws -> Track? {
         guard let engine = session?.engine else { return nil }
         // Reading and decoding a file takes a moment, so it stays off the main actor.
-        return try await Task.detached { try await engine.track(for: activity.id) }.value
+        return try await Task.detached { try await engine.track(for: activity) }.value
     }
 
     /// The original FIT file, once it has been downloaded.

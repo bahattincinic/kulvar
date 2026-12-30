@@ -142,6 +142,7 @@ struct MainView: View {
     private struct MacBar: ToolbarContent {
         var tab: MainTab
         var open: (MainTab) -> Void
+        @Environment(\.openWindow) private var openWindow
 
         var body: some ToolbarContent {
             if #available(macOS 26, *) {
@@ -158,7 +159,10 @@ struct MainView: View {
         }
 
         private var settings: some View {
-            SettingsLink { Label("Settings", systemImage: "gearshape").foregroundStyle(Theme.secondary) }
+            Button { openWindow(id: SettingsView.windowID) } label: {
+                Label("Settings", systemImage: "gearshape").foregroundStyle(Theme.secondary)
+            }
+            .accessibilityIdentifier("settings")
         }
 
         private var tabs: some View {

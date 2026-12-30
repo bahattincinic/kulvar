@@ -96,7 +96,14 @@ struct NoActivitiesView: View {
         ContentUnavailableView {
             Label(model.isSyncing ? "Reading your activities" : "No activities yet", systemImage: "figure.run")
         } description: {
-            Text(model.isSyncing ? "They appear here page by page." : "Sync to fetch your history from Garmin.")
+            if model.isSyncing {
+                Text("They appear here page by page.")
+            } else if model.source == .health {
+                // iOS never tells an app that it was refused.
+                Text("If there are workouts in Apple Health, open the Health app, tap your picture, then Apps, Kulvar, and turn everything on.")
+            } else {
+                Text("Sync to fetch your history from Garmin.")
+            }
         }
         .frame(maxWidth: .infinity, minHeight: 320)
     }

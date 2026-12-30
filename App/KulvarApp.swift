@@ -18,6 +18,7 @@ struct KulvarApp: App {
     @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
     #if os(macOS)
         @State private var updater = Updater()
+        @Environment(\.openWindow) private var openWindow
     #endif
 
     var body: some Scene {
@@ -38,6 +39,9 @@ struct KulvarApp: App {
             .defaultSize(width: 1320, height: 880)
             .windowToolbarStyle(.unified(showsTitle: false))
             .commands {
+                CommandGroup(replacing: .appSettings) {
+                    Button("Settings…") { openWindow(id: SettingsView.windowID) }.keyboardShortcut(",")
+                }
                 CommandGroup(after: .appInfo) { Button("Check for Updates…") { updater.check() } }
                 CommandGroup(replacing: .newItem) {
                     Button("Sync") { model.sync() }
@@ -48,14 +52,19 @@ struct KulvarApp: App {
         #endif
 
         #if os(macOS)
-            Settings {
+            // Not a Settings scene, whose window is a fixed panel that cannot be made larger.
+            Window("Settings", id: SettingsView.windowID) {
                 SettingsView()
                     .environment(model)
                     .environment(updater)
                     .preferredColorScheme(appearance.colorScheme)
                     .tint(Theme.accent)
-                    .frame(width: 480, height: 640)
             }
+            .defaultSize(width: 880, height: 620)
+            .defaultLaunchBehavior(.suppressed)
+            .restorationBehavior(.disabled)
+            .commandsRemoved()
+            .handlesExternalEvents(matching: [])
         #endif
     }
 }

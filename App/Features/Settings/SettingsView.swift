@@ -1,169 +1,87 @@
 import SwiftUI
 
-struct SettingsView: View {
-    @Environment(AppModel.self) private var model
-    @AppStorage(FilePolicy.storageKey) private var filePolicy = FilePolicy.platformDefault
-    @AppStorage(AutoSync.storageKey) private var syncsAutomatically = true
-    @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
-    @State private var asksToDisconnect = false
-    @State private var disconnectFailed = false
-
-    var body: some View {
-        Form {
-            LanguageSection()
-            Section("Appearance") {
-                Picker("Theme", selection: $appearance) {
-                    Text("Same as the system").tag(Appearance.system)
-                    Text("Light").tag(Appearance.light)
-                    Text("Dark").tag(Appearance.dark)
-                }
-                .accessibilityIdentifier("appearance")
-            }
-            Section("Sync") {
-                Toggle("Sync every hour while Kulvar is open", isOn: $syncsAutomatically)
-                Picker("Maps and charts", selection: $filePolicy) {
-                    Text("Download all").tag(FilePolicy.all)
-                    Text("When an activity is opened").tag(FilePolicy.whenOpened)
-                }
-                Button("Sync all history again") { model.sync(full: true) }
-                    .disabled(!model.canSync)
-                Text("A normal sync notices edits and deletions from the last 30 days. This one checks everything.")
-                    .font(.caption)
-                    .foregroundStyle(Theme.secondary)
-            }
-            #if os(macOS)
-                AISection(access: model.aiAccess)
-                BackupSection(backup: model.backup)
-                UpdateSection()
-            #endif
-            Section("Garmin") {
-                if model.phase == .ready {
-                    LabeledContent("Status") {
-                        Text(model.isDemo ? "Demo data" : "Connected").accessibilityIdentifier("connection-status")
-                    }
-                    Button("Disconnect", role: .destructive) { asksToDisconnect = true }
-                        .accessibilityIdentifier("disconnect")
-                } else {
-                    Text("Not connected")
-                }
-                Text("Your key is in this device's Keychain. Activities stay on this device.")
-                    .font(.caption)
-                    .foregroundStyle(Theme.secondary)
-            }
-        }
-        .formStyle(.grouped)
-        .confirmationDialog("Disconnect from Garmin?", isPresented: $asksToDisconnect, titleVisibility: .visible) {
-            Button("Disconnect and delete", role: .destructive) {
-                Task {
-                    do { try await model.disconnect() } catch { disconnectFailed = true }
-                }
-            }
-        } message: {
-            Text("The key and all activities on this device are deleted. Your Garmin account and backup folder are not touched.")
-        }
-        .alert("Some data could not be deleted", isPresented: $disconnectFailed) {}
-    }
-}
-
 #if os(macOS)
-    private struct BackupSection: View {
+    /// A window of its own, with one subject at a time and room to read it.
+    struct SettingsView: View {
+        static let windowID = "settings"
+
         @Environment(AppModel.self) private var model
-        var backup: Backup
-        @State private var isChoosing = false
-        @State private var hasFailed = false
+        @State private var pane: Pane? = .general
+
+        private enum Pane: String, CaseIterable, Identifiable {
+            case general, training, ai, backup, updates
+
+            // The list selects by this, so it has to be of the type of `pane`.
+            var id: Self { self }
+
+            var title: LocalizedStringResource {
+                switch self {
+                case .general: "General"
+                case .training: "Training data"
+                case .ai: "AI apps"
+                case .backup: "Backup"
+                case .updates: "Updates"
+                }
+            }
+
+            var symbol: String {
+                switch self {
+                case .general: "gearshape"
+                case .training: "figure.run"
+                case .ai: "sparkles"
+                case .backup: "externaldrive"
+                case .updates: "arrow.down.circle"
+                }
+            }
+        }
 
         var body: some View {
-            Section("Backup") {
-                if backup.isOn {
-                    LabeledContent("Folder") {
-                        Text(backup.folder?.lastPathComponent ?? "–").lineLimit(1).truncationMode(.middle)
-                    }
-                    switch backup.status {
-                    case .waiting: Text("Files are copied with every sync.").foregroundStyle(Theme.secondary)
-                    case .done(let files): Text("\(files) activities in the folder").foregroundStyle(Theme.secondary)
-                    case .unreachable:
-                        Label(
-                            "The folder cannot be reached, so nothing is being backed up. Connect its disk or choose another.",
-                            systemImage: "exclamationmark.triangle.fill")
-                    }
-                    HStack {
-                        if let folder = backup.folder {
-                            Button("Show in Finder") { NSWorkspace.shared.open(folder) }
-                        }
-                        Button("Change…") { isChoosing = true }
-                        Button("Turn off") { backup.turnOff() }
-                    }
-                } else {
-                    Button("Choose a backup folder…") { isChoosing = true }.disabled(model.isDemo)
+            NavigationSplitView {
+                List(Pane.allCases, selection: $pane) { pane in
+                    Label { Text(pane.title) } icon: { Image(systemName: pane.symbol) }
+                        .padding(.vertical, 3)
+                        .accessibilityIdentifier("settings-\(pane.rawValue)")
                 }
-                Text("Every original file is copied there under its date and name. Kulvar never deletes from this folder.")
-                    .font(.caption)
-                    .foregroundStyle(Theme.secondary)
+                .toolbar(removing: .sidebarToggle)
+                .frame(minWidth: 210)
+                .navigationSplitViewColumnWidth(min: 210, ideal: 220, max: 280)
+            } detail: {
+                let pane = pane ?? .general
+                Form { sections(pane) }
+                    .formStyle(.grouped)
+                    .frame(maxWidth: 720)
+                    .frame(maxWidth: .infinity)
+                    .navigationTitle(Text(pane.title))
+                    // Every subject starts at its top.
+                    .id(pane)
             }
-            .fileImporter(isPresented: $isChoosing, allowedContentTypes: [.folder]) { result in
-                do {
-                    try backup.choose(try result.get())
-                    Task { await model.backUp() }
-                } catch {
-                    hasFailed = true
-                }
+            .frame(minWidth: 720, minHeight: 460)
+        }
+
+        @ViewBuilder private func sections(_ pane: Pane) -> some View {
+            switch pane {
+            case .general:
+                LanguageSection()
+                AppearanceSection()
+            case .training:
+                SourceSection()
+                SyncSection()
+            case .ai: AISection(access: model.aiAccess)
+            case .backup: BackupSection(backup: model.backup)
+            case .updates: UpdateSection()
             }
-            .alert("This folder cannot be used", isPresented: $hasFailed) {}
         }
     }
-
-    private struct UpdateSection: View {
-        @Environment(Updater.self) private var updater
-
+#else
+    struct SettingsView: View {
         var body: some View {
-            @Bindable var updater = updater
-            Section("Updates") {
-                Toggle("Check for new versions automatically", isOn: $updater.checksAutomatically)
-                LabeledContent("Version") {
-                    Text(verbatim: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "–")
-                }
-                Button("Check now") { updater.check() }
+            Form {
+                LanguageSection()
+                AppearanceSection()
+                SyncSection()
+                SourceSection()
             }
+            .formStyle(.grouped)
         }
     }
 #endif
-
-private struct LanguageSection: View {
-    @State private var language = AppLanguage.chosen
-    @State private var hasChanged = false
-
-    var body: some View {
-        Section("Language") {
-            Picker("Language", selection: $language) {
-                Text("Same as the system").tag(AppLanguage.system)
-                Text(verbatim: "Türkçe").tag(AppLanguage.turkish)
-                Text(verbatim: "English").tag(AppLanguage.english)
-            }
-            .accessibilityIdentifier("language")
-            if hasChanged {
-                Text("The new language shows when Kulvar is opened again.")
-                    .font(.caption)
-                    .foregroundStyle(Theme.secondary)
-                    .accessibilityIdentifier("language-note")
-                #if os(macOS)
-                    Button("Reopen now", action: reopen)
-                #endif
-            }
-        }
-        .onChange(of: language) {
-            language.choose()
-            hasChanged = true
-        }
-    }
-
-    #if os(macOS)
-        private func reopen() {
-            let configuration = NSWorkspace.OpenConfiguration()
-            configuration.createsNewApplicationInstance = true
-            NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration) { _, error in
-                guard error == nil else { return }
-                Task { @MainActor in NSApp.terminate(nil) }
-            }
-        }
-    #endif
-}

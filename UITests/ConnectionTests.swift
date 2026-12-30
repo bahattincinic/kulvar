@@ -34,6 +34,21 @@ final class ConnectionTests: XCTestCase {
     }
 
     #if os(iOS)
+        /// The permission itself belongs to iOS, so an invented Apple Health stands in for the real one.
+        func testAppleHealthNeedsNoKey() {
+            let kulvar = KulvarApp(.keyScreen)
+            kulvar.tap("connect-health")
+            kulvar.waitFor("week-card", timeout: 30)
+            kulvar.open(.records)
+            kulvar.waitFor("records-run", timeout: 30)
+            kulvar.open(.settings)
+            kulvar.scrollTo("disconnect", above: 0.9)
+            XCTAssertTrue(kulvar.app.staticTexts["Apple Health"].firstMatch.exists)
+            kulvar.tap("disconnect")
+            kulvar.press(kulvar.app.buttons["Disconnect and delete"].firstMatch)
+            kulvar.waitFor("connect-health")
+        }
+
         func testDisconnectingReturnsToTheKeyScreen() {
             let kulvar = KulvarApp(.demo)
             kulvar.waitFor("week-card")

@@ -194,9 +194,10 @@ struct PoolLengthsCard: View {
         let median = known.map(\.element.duration).sorted()[safe: known.count / 2] ?? 0
         Card("Pool lengths", subtitle: subtitle(median)) {
             Chart(known, id: \.offset) { index, length in
-                BarMark(
-                    x: .value("Length", index + 1), y: .value("Seconds", min(length.duration, median * 2)),
-                    width: .ratio(0.7)
+                // A bar on a number axis has no width of its own.
+                RectangleMark(
+                    xStart: .value("Length", Double(index) + 0.65), xEnd: .value("Length", Double(index) + 1.35),
+                    yStart: .value("Seconds", 0), yEnd: .value("Seconds", min(length.duration, median * 2))
                 )
                 .foregroundStyle(Theme.color(.swim))
                 .opacity(cursor == nil || cursor == index + 1 ? 1 : 0.45)

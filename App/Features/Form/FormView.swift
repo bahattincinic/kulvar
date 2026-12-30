@@ -72,7 +72,9 @@ struct FormView: View {
         Card("How to read this") {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Fitness is your training load averaged over six weeks, fatigue over one week. Form is the gap between them at the start of the day.")
-                if result.estimated > 0 {
+                if model.source == .health {
+                    Text("Apple Health has no training load, so it is estimated from heart rate zones, or from time when there is no heart rate.")
+                } else if result.estimated > 0 {
                     Text("Garmin sent no training load for \(result.estimated) of \(model.activities.count) activities. Theirs is estimated from heart rate zones, or from time when there is no heart rate.")
                         .accessibilityIdentifier("estimated-load")
                 }

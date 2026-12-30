@@ -1,0 +1,143 @@
+import KulvarModel
+import SwiftUI
+
+extension View {
+    /// The explanation under a setting. A Mac's caption is too small to read a sentence in.
+    func settingsNote() -> some View {
+        #if os(macOS)
+            font(.callout).foregroundStyle(Theme.secondary).fixedSize(horizontal: false, vertical: true)
+        #else
+            font(.caption).foregroundStyle(Theme.secondary)
+        #endif
+    }
+}
+
+struct AppearanceSection: View {
+    @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
+
+    var body: some View {
+        Section("Appearance") {
+            Picker("Theme", selection: $appearance) {
+                Text("Same as the system").tag(Appearance.system)
+                Text("Light").tag(Appearance.light)
+                Text("Dark").tag(Appearance.dark)
+            }
+            .accessibilityIdentifier("appearance")
+        }
+    }
+}
+
+struct SyncSection: View {
+    @Environment(AppModel.self) private var model
+    @AppStorage(FilePolicy.storageKey) private var filePolicy = FilePolicy.platformDefault
+    @AppStorage(AutoSync.storageKey) private var syncsAutomatically = true
+
+    var body: some View {
+        Section("Sync") {
+            if model.source == .health {
+                Toggle("Look for new workouts while Kulvar is open", isOn: $syncsAutomatically)
+                Button("Read all workouts again") { model.sync(full: true) }
+                    .disabled(!model.canSync)
+                Text("Works out zones, records and climbs once more for every workout. Needed only when something looks wrong.")
+                    .settingsNote()
+            } else {
+                Toggle("Sync every hour while Kulvar is open", isOn: $syncsAutomatically)
+                Picker("Maps and charts", selection: $filePolicy) {
+                    Text("Download all").tag(FilePolicy.all)
+                    Text("When an activity is opened").tag(FilePolicy.whenOpened)
+                }
+                Button("Sync all history again") { model.sync(full: true) }
+                    .disabled(!model.canSync)
+                Text("A normal sync notices edits and deletions from the last 30 days. This one checks everything.")
+                    .settingsNote()
+            }
+        }
+    }
+}
+
+/// Where the training comes from, and the way out.
+struct SourceSection: View {
+    @Environment(AppModel.self) private var model
+    @State private var asksToDisconnect = false
+    @State private var disconnectFailed = false
+
+    var body: some View {
+        let isHealth = model.source == .health
+        Section("Training source") {
+            if model.phase == .ready {
+                LabeledContent(isHealth ? "Apple Health" : "Garmin") {
+                    Text(model.isDemo ? "Demo data" : "Connected").accessibilityIdentifier("connection-status")
+                }
+                Button("Disconnect", role: .destructive) { asksToDisconnect = true }
+                    .accessibilityIdentifier("disconnect")
+            } else {
+                Text("Not connected")
+            }
+            if isHealth {
+                Text("Kulvar only reads from Apple Health and never writes to it. Zones are counted from your maximum heart rate, estimated from your date of birth. To change what Kulvar may read, open the Health app, tap your picture, then Apps, Kulvar.")
+                    .settingsNote()
+            } else {
+                Text("Your key is in this device's Keychain. Activities stay on this device.").settingsNote()
+            }
+            #if os(iOS)
+                Text("Kulvar uses one source at a time. To change it, disconnect and choose again.").settingsNote()
+            #else
+                Text("Apple Health can be the source on an iPhone or iPad. A Mac has no Apple Health data for apps to read.").settingsNote()
+            #endif
+        }
+        .confirmationDialog(
+            isHealth ? "Disconnect from Apple Health?" : "Disconnect from Garmin?", isPresented: $asksToDisconnect,
+            titleVisibility: .visible
+        ) {
+            Button("Disconnect and delete", role: .destructive) {
+                Task {
+                    do { try await model.disconnect() } catch { disconnectFailed = true }
+                }
+            }
+        } message: {
+            Text(isHealth
+                ? "All activities in Kulvar are deleted. Nothing changes in Apple Health."
+                : "The key and all activities on this device are deleted. Your Garmin account and backup folder are not touched.")
+        }
+        .alert("Some data could not be deleted", isPresented: $disconnectFailed) {}
+    }
+}
+
+struct LanguageSection: View {
+    @State private var language = AppLanguage.chosen
+    @State private var hasChanged = false
+
+    var body: some View {
+        Section("Language") {
+            Picker("Language", selection: $language) {
+                Text("Same as the system").tag(AppLanguage.system)
+                Text(verbatim: "Türkçe").tag(AppLanguage.turkish)
+                Text(verbatim: "English").tag(AppLanguage.english)
+            }
+            .accessibilityIdentifier("language")
+            if hasChanged {
+                Text("The new language shows when Kulvar is opened again.")
+                    .settingsNote()
+                    .accessibilityIdentifier("language-note")
+                #if os(macOS)
+                    Button("Reopen now", action: reopen)
+                #endif
+            }
+        }
+        .onChange(of: language) {
+            language.choose()
+            hasChanged = true
+        }
+    }
+
+    #if os(macOS)
+        private func reopen() {
+            let configuration = NSWorkspace.OpenConfiguration()
+            configuration.createsNewApplicationInstance = true
+            NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration) { _, error in
+                guard error == nil else { return }
+                Task { @MainActor in NSApp.terminate(nil) }
+            }
+        }
+    #endif
+}

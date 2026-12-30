@@ -24,8 +24,7 @@
                     }
                 }
                 Text("The app you connect sends what it reads to its own AI service: activities with their names and places, heart rate, power, goals and races. Map positions are never shared, and nothing can be changed.")
-                    .font(.caption)
-                    .foregroundStyle(Theme.secondary)
+                    .settingsNote()
             }
             .confirmationDialog("Create a new key?", isPresented: $asksToRenew, titleVisibility: .visible) {
                 Button("Create a new key", role: .destructive) { access.renewKey() }
@@ -66,7 +65,7 @@
         private func snippet(_ text: String, shown: String, id: String) -> some View {
             HStack(alignment: .top) {
                 Text(verbatim: shown)
-                    .font(.system(.caption, design: .monospaced))
+                    .font(.system(.callout, design: .monospaced))
                     .textSelection(.disabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityIdentifier("ai-\(id)")

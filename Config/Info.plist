@@ -35,6 +35,10 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>KulvarAppGroup</key>
 	<string>group.$(KULVAR_BUNDLE_ID)</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Kulvar shows your workouts with their heart rate, distance, power and routes. Your date of birth sets the heart rate zones. Everything stays on this device.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Saves the picture you made of an activity.</string>
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUEnableInstallerLauncherService</key>

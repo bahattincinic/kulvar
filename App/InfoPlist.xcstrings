@@ -1,0 +1,40 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSHealthShareUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar shows your workouts with their heart rate, distance, power and routes. Your date of birth sets the heart rate zones. Everything stays on this device."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar antrenmanlarını nabız, mesafe, güç ve rotalarıyla gösterir. Doğum tarihin nabız bölgelerini belirler. Her şey bu cihazda kalır."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saves the picture you made of an activity."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir aktiviteden hazırladığın görseli kaydeder."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

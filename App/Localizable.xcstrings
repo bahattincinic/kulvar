@@ -120,6 +120,16 @@
         }
       }
     },
+    "%@ vs last week": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "geçen haftaya göre %@"
+          }
+        }
+      }
+    },
     "%@ · %@": {
       "localizations": {
         "en": {
@@ -465,6 +475,16 @@
         }
       }
     },
+    "All activities in Kulvar are deleted. Nothing changes in Apple Health.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar'daki tüm aktiviteler silinir. Apple Sağlık'ta hiçbir şey değişmez."
+          }
+        }
+      }
+    },
     "All dates": {
       "localizations": {
         "tr": {
@@ -545,6 +565,46 @@
         }
       }
     },
+    "Apple Health": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık"
+          }
+        }
+      }
+    },
+    "Apple Health can be the source on an iPhone or iPad. A Mac has no Apple Health data for apps to read.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık iPhone'da ve iPad'de kaynak olabilir. Mac'te uygulamaların okuyabileceği Apple Sağlık verisi yok."
+          }
+        }
+      }
+    },
+    "Apple Health could not be opened. Try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık açılamadı. Tekrar dene."
+          }
+        }
+      }
+    },
+    "Apple Health has no training load, so it is estimated from heart rate zones, or from time when there is no heart rate.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık'ta antrenman yükü yok; bu yüzden nabız bölgelerinden, nabız yoksa süreden tahmin edilir."
+          }
+        }
+      }
+    },
     "Aquathlon": {
       "localizations": {
         "tr": {
@@ -591,6 +651,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taban"
+          }
+        }
+      }
+    },
+    "Basketball": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basketbol"
           }
         }
       }
@@ -681,6 +751,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Değişim"
+          }
+        }
+      }
+    },
+    "Change photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğrafı değiştir"
           }
         }
       }
@@ -795,6 +875,16 @@
         }
       }
     },
+    "Connect Apple Health": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık'a bağlan"
+          }
+        }
+      }
+    },
     "Connect with your own Garmin key": {
       "localizations": {
         "tr": {
@@ -831,6 +921,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopyala"
+          }
+        }
+      }
+    },
+    "Core training": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merkez bölge antrenmanı"
           }
         }
       }
@@ -885,6 +985,16 @@
         }
       }
     },
+    "Cross-country skiing": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayaklı koşu"
+          }
+        }
+      }
+    },
     "Customize overview": {
       "localizations": {
         "tr": {
@@ -901,6 +1011,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Günlük"
+          }
+        }
+      }
+    },
+    "Dance": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans"
           }
         }
       }
@@ -1011,6 +1131,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bağlantıyı kes ve sil"
+          }
+        }
+      }
+    },
+    "Disconnect from Apple Health?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık bağlantısı kesilsin mi?"
           }
         }
       }
@@ -1171,6 +1301,16 @@
         }
       }
     },
+    "Elliptical": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliptik"
+          }
+        }
+      }
+    },
     "Every": {
       "localizations": {
         "tr": {
@@ -1301,6 +1441,16 @@
         }
       }
     },
+    "Football": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Futbol"
+          }
+        }
+      }
+    },
     "For apps that connect to an MCP server by address. Kulvar has to be open.": {
       "localizations": {
         "tr": {
@@ -1333,6 +1483,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Form %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "Format": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biçim"
           }
         }
       }
@@ -1429,6 +1589,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Garmin %2$lld aktivitenin %1$lld tanesi için antrenman yükü göndermedi. Onlarınki nabız bölgelerinden, nabız yoksa süreden tahmin edildi."
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genel"
           }
         }
       }
@@ -1533,6 +1703,16 @@
         }
       }
     },
+    "Hike": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğa yürüyüşü"
+          }
+        }
+      }
+    },
     "How far you are, and whether you are on pace.": {
       "localizations": {
         "tr": {
@@ -1549,6 +1729,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nasıl okunur"
+          }
+        }
+      }
+    },
+    "If there are workouts in Apple Health, open the Health app, tap your picture, then Apps, Kulvar, and turn everything on.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık'ta antrenmanların varsa Sağlık uygulamasını aç, resmine dokun, Uygulamalar'dan Kulvar'ı seç ve hepsini aç."
           }
         }
       }
@@ -1603,6 +1793,36 @@
         }
       }
     },
+    "Indoor ride": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı alan bisikleti"
+          }
+        }
+      }
+    },
+    "Indoor run": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı alan koşusu"
+          }
+        }
+      }
+    },
+    "Interval training": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnterval antrenman"
+          }
+        }
+      }
+    },
     "It counts training only, not sleep, stress or illness.": {
       "localizations": {
         "tr": {
@@ -1619,6 +1839,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kulvar"
+          }
+        }
+      }
+    },
+    "Kulvar only reads from Apple Health and never writes to it. Zones are counted from your maximum heart rate, estimated from your date of birth. To change what Kulvar may read, open the Health app, tap your picture, then Apps, Kulvar.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar Apple Sağlık'tan yalnızca okur, oraya hiçbir şey yazmaz. Bölgeler, doğum tarihinden tahmin edilen en yüksek nabzına göre hesaplanır. Kulvar'ın neleri okuyabileceğini değiştirmek için Sağlık uygulamasını aç, resmine dokun, Uygulamalar'dan Kulvar'ı seç."
+          }
+        }
+      }
+    },
+    "Kulvar uses one source at a time. To change it, disconnect and choose again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar aynı anda tek kaynak kullanır. Değiştirmek için bağlantıyı kesip yeniden seç."
           }
         }
       }
@@ -1829,6 +2069,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "En uzun süre"
+          }
+        }
+      }
+    },
+    "Look for new workouts while Kulvar is open": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar açıkken yeni antrenmanlara bak"
           }
         }
       }
@@ -2149,12 +2399,22 @@
         }
       }
     },
-    "Open Kulvar to connect it to Garmin.": {
+    "Open Kulvar on your iPhone to fill this in.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Garmin'e bağlanmak için Kulvar'ı aç."
+            "value": "Burayı doldurmak için iPhone'unda Kulvar'ı aç."
+          }
+        }
+      }
+    },
+    "Open Kulvar to connect your training.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenmanlarını bağlamak için Kulvar'ı aç."
           }
         }
       }
@@ -2229,6 +2489,26 @@
         }
       }
     },
+    "Outdoor ride": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık hava bisikleti"
+          }
+        }
+      }
+    },
+    "Outdoor run": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık hava koşusu"
+          }
+        }
+      }
+    },
     "Overview": {
       "localizations": {
         "tr": {
@@ -2269,6 +2549,16 @@
         }
       }
     },
+    "Pilates": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilates"
+          }
+        }
+      }
+    },
     "Plan": {
       "localizations": {
         "tr": {
@@ -2305,6 +2595,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Konum"
+          }
+        }
+      }
+    },
+    "Post": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderi"
           }
         }
       }
@@ -2379,12 +2679,38 @@
         }
       }
     },
+    "Read all workouts again": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm antrenmanları yeniden oku"
+          }
+        }
+      }
+    },
     "Reading activities: %lld": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Aktiviteler okunuyor: %lld"
+          }
+        }
+      }
+    },
+    "Reading heart rate and distances: %lld of %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Reading heart rate and distances: %1$lld of %2$lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nabız ve mesafeler okunuyor: %1$lld / %2$lld"
           }
         }
       }
@@ -2435,6 +2761,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ kartını çıkar"
+          }
+        }
+      }
+    },
+    "Remove photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğrafı kaldır"
           }
         }
       }
@@ -2535,6 +2871,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yol yarışı"
+          }
+        }
+      }
+    },
+    "Route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rota"
+          }
+        }
+      }
+    },
+    "Rowing": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kürek"
           }
         }
       }
@@ -2679,6 +3035,46 @@
         }
       }
     },
+    "Settings…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar…"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaş"
+          }
+        }
+      }
+    },
+    "Share picture": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görsel paylaş"
+          }
+        }
+      }
+    },
+    "Share picture…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görsel paylaş…"
+          }
+        }
+      }
+    },
     "Show all activities": {
       "localizations": {
         "tr": {
@@ -2715,6 +3111,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu aktiviteleri göster"
+          }
+        }
+      }
+    },
+    "Shows the workouts of your Apple Watch and of every app that saves to Apple Health. No key and no account, and nothing leaves this device.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch'undaki ve Apple Sağlık'a kaydeden her uygulamadaki antrenmanları gösterir. Anahtar ve hesap gerekmez, bu cihazdan dışarı hiçbir şey çıkmaz."
+          }
+        }
+      }
+    },
+    "Skiing": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayak"
+          }
+        }
+      }
+    },
+    "Snowboarding": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snowboard"
           }
         }
       }
@@ -2779,12 +3205,12 @@
         }
       }
     },
-    "Status": {
+    "Stair climbing": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durum"
+            "value": "Merdiven"
           }
         }
       }
@@ -2805,6 +3231,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Senkronizasyonu durdur"
+          }
+        }
+      }
+    },
+    "Story": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hikâye"
           }
         }
       }
@@ -2885,6 +3321,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Son senkronizasyon: %@"
+          }
+        }
+      }
+    },
+    "Tennis": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tenis"
           }
         }
       }
@@ -3019,12 +3465,12 @@
         }
       }
     },
-    "This activity has no recorded file, so there is no map or chart.": {
+    "This activity has no recording, so there is no map or chart.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu aktivitenin kayıt dosyası yok, bu yüzden harita ve grafik gösterilemiyor."
+            "value": "Bu aktivitenin kaydı yok, bu yüzden harita ve grafik gösterilemiyor."
           }
         }
       }
@@ -3049,12 +3495,32 @@
         }
       }
     },
+    "This photo could not be opened": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu fotoğraf açılamadı"
+          }
+        }
+      }
+    },
     "This week": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bu hafta"
+          }
+        }
+      }
+    },
+    "This week: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hafta: %@"
           }
         }
       }
@@ -3095,6 +3561,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zamana karşı"
+          }
+        }
+      }
+    },
+    "Times and power are worked out from the distance and power Apple Health has for each workout.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süreler ve güç, Apple Sağlık'taki her antrenmanın mesafe ve güç kayıtlarından hesaplanır."
           }
         }
       }
@@ -3199,12 +3675,32 @@
         }
       }
     },
+    "Training data": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenman verisi"
+          }
+        }
+      }
+    },
     "Training load": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Antrenman yükü"
+          }
+        }
+      }
+    },
+    "Training source": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenman kaynağı"
           }
         }
       }
@@ -3309,6 +3805,26 @@
         }
       }
     },
+    "Use Apple Health": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık'ı kullan"
+          }
+        }
+      }
+    },
+    "Use my photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğrafımı kullan"
+          }
+        }
+      }
+    },
     "Value": {
       "localizations": {
         "tr": {
@@ -3409,12 +3925,32 @@
         }
       }
     },
+    "Works out zones, records and climbs once more for every workout. Needed only when something looks wrong.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her antrenmanın bölgelerini, rekorlarını ve tırmanışını yeniden hesaplar. Yalnızca bir şey yanlış görünüyorsa gerekir."
+          }
+        }
+      }
+    },
     "Year": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yıl"
+          }
+        }
+      }
+    },
+    "Yoga": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yoga"
           }
         }
       }

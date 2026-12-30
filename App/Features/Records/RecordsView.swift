@@ -22,7 +22,9 @@ struct RecordsView: View {
                         RecordsCard(sport: sport, records: records.filter { $0.kind.sport == sport })
                     }
                 }
-                Text("Times and power come from what Garmin worked out for each activity. Older activities may have none.")
+                Text(model.source == .health
+                    ? "Times and power are worked out from the distance and power Apple Health has for each workout."
+                    : "Times and power come from what Garmin worked out for each activity. Older activities may have none.")
                     .font(.subheadline)
                     .foregroundStyle(Theme.secondary)
             } else {

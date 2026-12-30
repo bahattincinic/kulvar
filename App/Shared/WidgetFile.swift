@@ -3,7 +3,7 @@ import KulvarStats
 
 /// The one file the app writes for its widgets to read.
 ///
-/// On the iPhone it is in the app group. An app group on the Mac needs a paid Apple account, so there it is a folder
+/// On the iPhone and the watch it is in the app group, each with its own. An app group on the Mac needs a paid Apple account, so there it is a folder
 /// outside both sandboxes that each is allowed to use. The names and places of activities are left
 /// out of it for that reason.
 enum WidgetFile {
@@ -30,6 +30,13 @@ enum WidgetFile {
         guard let url else { throw CocoaError(.fileNoSuchFile) }
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         try JSONEncoder().encode(digest).write(to: url, options: .atomic)
+        #if os(iOS)
+            // Totals of health data stay out of the iPhone's iCloud backup like the rest. Every write is a new file.
+            var file = url
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            try file.setResourceValues(values)
+        #endif
     }
 
     static func delete() { if let url { try? FileManager.default.removeItem(at: url) } }

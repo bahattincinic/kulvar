@@ -30,7 +30,7 @@
             if LaunchOptions.current.startsInDemo {
                 let demo = Task {
                     let session = try Session.demo()
-                    _ = try await session.engine.syncActivities()
+                    try await session.engine.syncActivities(full: false) { _ in }
                     return session.trainingSource(goals: Goal.demo, races: Race.demo)
                 }
                 return { try await demo.value }
@@ -49,7 +49,7 @@
         func trainingSource(goals: [Goal], races: [Race]) -> TrainingSource {
             let engine = engine
             return TrainingSource(store: store, goals: goals, races: races, isDemo: isDemo) {
-                try await engine.track(for: $0.id)
+                try await engine.track(for: $0)
             }
         }
 

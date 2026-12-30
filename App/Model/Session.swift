@@ -1,45 +1,92 @@
 import Foundation
 import KulvarDemo
 import KulvarGarmin
+import KulvarHealth
 import KulvarStorage
 import KulvarSync
+
+/// Where the training comes from. One at a time: Garmin Connect also writes to Apple Health, so with both every
+/// session would be there twice.
+enum Source: String {
+    case garmin, health
+
+    private static let storageKey = "source"
+
+    /// Whether Apple Health was chosen earlier. A Garmin key in the Keychain speaks for itself.
+    static var remembered: Source? { UserDefaults.standard.string(forKey: storageKey).flatMap(Source.init) }
+    static func remember(_ source: Source?) { UserDefaults.standard.set(source?.rawValue, forKey: storageKey) }
+}
 
 /// Everything tied to one connected account. Demo sessions keep nothing after the app closes.
 struct Session: Sendable {
     let isDemo: Bool
+    let source: Source
     let store: ActivityStore
     let files: FileArchive
-    let engine: SyncEngine
-    private let client: GarminClient
+    let engine: any TrainingSync
 
     private static let folder = URL.applicationSupportDirectory.appending(path: "Kulvar")
     static let databaseFile = folder.appending(path: "kulvar.sqlite")
     static let filesFolder = folder.appending(path: "FIT")
 
-    static func live(key: String) throws -> Session {
+    static func live(_ client: GarminClient) throws -> Session {
+        try keepOutOfBackups(folder)
         return try Session(
-            isDemo: false, client: GarminClient(apiKey: key, transport: URLSessionTransport()),
-            store: ActivityStore(at: databaseFile),
-            files: FileArchive(folder: filesFolder))
+            isDemo: false, client: client, store: ActivityStore(at: databaseFile), files: FileArchive(folder: filesFolder))
     }
 
-    static func demo(key: String = "demo") throws -> Session {
-        let folder = URL.temporaryDirectory.appending(path: "KulvarDemo-\(UUID().uuidString)")
-        return try Session(
-            isDemo: true,
-            client: GarminClient(apiKey: key, transport: DemoGarmin(delay: .milliseconds(60)), pacing: .immediate),
-            store: ActivityStore(), files: FileArchive(folder: folder))
+    #if os(iOS)
+        static func health() throws -> Session {
+            try keepOutOfBackups(folder)
+            return try Session(
+                isDemo: false, reader: HealthKitReader(), store: ActivityStore(at: databaseFile),
+                files: FileArchive(folder: filesFolder))
+        }
+    #endif
+
+    static func demo(_ client: GarminClient = demoClient(key: "demo")) throws -> Session {
+        try Session(isDemo: true, client: client, store: ActivityStore(), files: demoFiles())
+    }
+
+    static func demoHealth() throws -> Session {
+        try Session(isDemo: true, reader: DemoHealth(), store: ActivityStore(), files: demoFiles())
+    }
+
+    static func demoClient(key: String) -> GarminClient {
+        GarminClient(apiKey: key, transport: DemoGarmin(delay: .milliseconds(60)), pacing: .immediate)
+    }
+
+    private static func demoFiles() throws -> FileArchive {
+        try FileArchive(folder: .temporaryDirectory.appending(path: "KulvarDemo-\(UUID().uuidString)"))
     }
 
     private init(isDemo: Bool, client: GarminClient, store: ActivityStore, files: FileArchive) throws {
         self.isDemo = isDemo
-        self.client = client
+        source = .garmin
         self.store = store
         self.files = files
         engine = SyncEngine(client: client, store: store, files: files)
     }
 
-    func checkKey() async throws { try await client.checkKey() }
+    private init(isDemo: Bool, reader: any HealthReader, store: ActivityStore, files: FileArchive) throws {
+        self.isDemo = isDemo
+        source = .health
+        self.store = store
+        self.files = files
+        engine = HealthSync(reader: reader, store: store) { WorkoutName.of($0.typeKey) }
+    }
+
+    /// An iPhone's own backup goes to iCloud, where health data has no business. On a Mac the same mark would keep the
+    /// folder out of Time Machine.
+    private static func keepOutOfBackups(_ folder: URL) throws {
+        #if os(iOS)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            var folder = folder
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            try folder.setResourceValues(values)
+        #endif
+    }
 
     func erase() async throws {
         try await store.erase()
