@@ -9,7 +9,7 @@ let package = Package(
         .library(
             name: "KulvarCore",
             targets: [
-                "KulvarModel", "KulvarFIT", "KulvarGarmin", "KulvarStorage",
+                "KulvarModel", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarStorage",
                 "KulvarSync", "KulvarStats", "KulvarDemo",
             ]),
         // Apart from the rest, because only the Mac app needs it.
@@ -23,16 +23,19 @@ let package = Package(
         .target(name: "KulvarModel"),
         .target(name: "KulvarFIT", dependencies: ["KulvarModel"]),
         .target(name: "KulvarGarmin", dependencies: ["KulvarModel", "KulvarFIT"]),
+        .target(name: "KulvarHealth", dependencies: ["KulvarModel", "KulvarStats"]),
         .target(
             name: "KulvarStorage",
             dependencies: ["KulvarModel", .product(name: "GRDB", package: "GRDB.swift")]),
         .target(
             name: "KulvarSync",
-            dependencies: ["KulvarModel", "KulvarFIT", "KulvarGarmin", "KulvarStorage"]),
+            dependencies: [
+                "KulvarModel", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarStats", "KulvarStorage",
+            ]),
         .target(name: "KulvarStats", dependencies: ["KulvarModel"]),
         .target(
             name: "KulvarDemo",
-            dependencies: ["KulvarModel", "KulvarFIT", "KulvarGarmin"],
+            dependencies: ["KulvarModel", "KulvarFIT", "KulvarGarmin", "KulvarHealth"],
             resources: [.process("Resources")]),
         .target(
             name: "KulvarMCP",
@@ -42,6 +45,7 @@ let package = Package(
             resources: [.copy("Resources/view.html")]),
         .testTarget(name: "KulvarFITTests", dependencies: ["KulvarFIT"]),
         .testTarget(name: "KulvarGarminTests", dependencies: ["KulvarGarmin"]),
+        .testTarget(name: "KulvarHealthTests", dependencies: ["KulvarHealth"]),
         .testTarget(
             name: "KulvarStorageTests",
             dependencies: ["KulvarStorage", .product(name: "GRDB", package: "GRDB.swift")]),

@@ -2,7 +2,7 @@ import Foundation
 import GRDB
 import KulvarModel
 
-/// The local SQLite database. It is never put in iCloud: every device fills its own from Garmin.
+/// The local SQLite database. It is never put in iCloud: every device fills its own.
 public final class ActivityStore: Sendable {
     private let database: any DatabaseWriter
 
@@ -165,6 +165,11 @@ public final class ActivityStore: Sendable {
             try db.execute(
                 sql: "UPDATE activitySource SET fileState = ? WHERE id = ?", arguments: [state.rawValue, id])
         }
+    }
+
+    /// Has everything read again.
+    public func markFilesPending() async throws {
+        try await database.write { try $0.execute(sql: "UPDATE activitySource SET fileState = 'pending'") }
     }
 
     // MARK: - Sync bookkeeping
