@@ -80,10 +80,10 @@ final class ConnectionTests: XCTestCase {
         func testTheLanguageCanBeChangedInSettings() {
             pickLanguage("Türkçe")
             var kulvar = KulvarApp(.demo, language: nil)
-            XCTAssertTrue(kulvar.app.tabBars.buttons["Özet"].waitForExistence(timeout: 15))
+            XCTAssertTrue(kulvar.app.buttons["Özet"].firstMatch.waitForExistence(timeout: 15))
             pickLanguage("English")
             kulvar = KulvarApp(.demo, language: nil)
-            XCTAssertTrue(kulvar.app.tabBars.buttons["Overview"].waitForExistence(timeout: 15))
+            XCTAssertTrue(kulvar.app.buttons["Overview"].firstMatch.waitForExistence(timeout: 15))
             pickLanguage("Same as the system")
         }
 

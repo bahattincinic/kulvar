@@ -46,6 +46,16 @@ final class Screenshots: XCTestCase {
         // The map gives no sign when its tiles are in.
         Thread.sleep(forTimeInterval: 6)
         kulvar.attachScreenshot("activity", to: self)
+        #if os(iOS)
+            kulvar.tap("export")
+            kulvar.tap("share-picture")
+            kulvar.waitFor("share-card")
+            Thread.sleep(forTimeInterval: 1)
+            kulvar.attachScreenshot("share", to: self)
+            kulvar.press(kulvar.app.buttons[isTurkish ? "Gönderi" : "Post"].firstMatch)
+            kulvar.attachScreenshot("share-post", to: self)
+            kulvar.press(kulvar.app.buttons[isTurkish ? "Vazgeç" : "Cancel"].firstMatch)
+        #endif
         kulvar.scrollTo("chart-heart-rate", above: 0.65)
         kulvar.attachScreenshot("charts", to: self)
         kulvar.scrollTo("power-curve", above: 0.4)
@@ -55,5 +65,10 @@ final class Screenshots: XCTestCase {
         kulvar.tap("lap-3")
         kulvar.waitFor("chosen-lap")
         kulvar.attachScreenshot("lap", to: self)
+        kulvar.app.terminate()
+        let start = isTurkish
+            ? KulvarApp(.keyScreen, language: "tr", locale: "tr_TR") : KulvarApp(.keyScreen)
+        start.waitFor("key-field")
+        start.attachScreenshot("connect", to: self)
     }
 }

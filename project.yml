@@ -193,6 +193,7 @@ targets:
     settings:
       GENERATE_INFOPLIST_FILE: true
       PRODUCT_NAME: KulvarUITests
+      TARGETED_DEVICE_FAMILY: "1,2"
       LD_RUNPATH_SEARCH_PATHS: $(inherited) @executable_path/Frameworks @loader_path/Frameworks @executable_path/../Frameworks @loader_path/../Frameworks
       PRODUCT_BUNDLE_IDENTIFIER: $(KULVAR_BUNDLE_ID).UITests
 schemes:
