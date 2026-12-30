@@ -375,7 +375,7 @@ No. The Mac app is a DMG on GitHub, and the app for iPhone, iPad and Apple Watch
 <!-- https://bahattincinic.github.io/kulvar/support.html -->
 ## Help and contact
 
-Something not working, or an idea? Write on GitHub, in English or Turkish. Please leave out your Garmin key and anything private, because everyone can read it.
+Something not working, or an idea? Write to bahattincinic@gmail.com, in English or Turkish, or open an issue on GitHub, where everyone can read it. Never send your Garmin key.
 
 ### Common questions
 
@@ -438,4 +438,4 @@ Kulvar has no server, no account, no ads and no analytics. Its developer never r
 
 ### Questions and changes
 
-Kulvar is made by Bahattin Cinic. [Ways to ask are on the help page.](https://bahattincinic.github.io/kulvar/support.html) If this policy changes, the new text appears here with its date, and [every earlier version stays public](https://github.com/bahattincinic/kulvar/commits/main/Scripts/site/pages/privacy.html).
+Kulvar is made by Bahattin Cinic. Write to bahattincinic@gmail.com with any question about your data. If this policy changes, the new text appears here with its date, and [every earlier version stays public](https://github.com/bahattincinic/kulvar/commits/main/Scripts/site/pages/privacy.html).
