@@ -28,6 +28,7 @@
 
         var activity: Activity
         var profile: TrackProfile?
+        @Environment(\.displayScale) private var displayScale
         @State private var format = PictureFormat.story
         @State private var backdrop = Backdrop.track
         @State private var showsRoute = true
@@ -99,7 +100,8 @@
             map = nil
             let image = await RoutePicture.make(
                 mapRoute, style: request.style, size: ActivityPicture.mapSize(format),
-                insets: EdgeInsets(top: format.insets.top + 40, leading: 34, bottom: 34, trailing: 34))
+                insets: EdgeInsets(top: format.insets.top + 40, leading: 34, bottom: 34, trailing: 34),
+                displayScale: displayScale)
             if !Task.isCancelled { map = (request, image) }
         }
 

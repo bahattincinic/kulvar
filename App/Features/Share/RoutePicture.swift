@@ -6,9 +6,10 @@
     enum RoutePicture {
         enum Style: Hashable { case map, satellite }
 
-        /// `insets` keep the route clear of what is written on the map. Nil when the map cannot be loaded.
+        /// `insets` keep the route clear of what is written on the map. `displayScale` must be the screen's own,
+        /// as maps refuse any other. Nil when the map cannot be loaded.
         static func make(
-            _ route: [CLLocationCoordinate2D], style: Style, size: CGSize, insets: EdgeInsets
+            _ route: [CLLocationCoordinate2D], style: Style, size: CGSize, insets: EdgeInsets, displayScale: CGFloat
         ) async -> UIImage? {
             guard route.count > 1 else { return nil }
             let points = route.map(MKMapPoint.init)
@@ -31,7 +32,7 @@
             }
             options.traitCollection = UITraitCollection { traits in
                 traits.userInterfaceStyle = .dark
-                traits.displayScale = 3
+                traits.displayScale = displayScale
             }
             guard let snapshot = try? await MKMapSnapshotter(options: options).start() else { return nil }
             let format = UIGraphicsImageRendererFormat()

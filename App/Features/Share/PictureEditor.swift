@@ -33,30 +33,38 @@
             NavigationStack {
                 VStack(spacing: 14) {
                     GeometryReader { space in
-                        if space.size.width > 600 {
+                        // Beside each other only on a wide screen. On a tall one they would drift apart.
+                        if space.size.width > max(600, space.size.height) {
                             HStack(spacing: 24) {
                                 preview
-                                ScrollView { VStack(alignment: .leading, spacing: 14) { controls } }.frame(width: 320)
+                                choices.frame(width: 340)
                             }
                         } else {
                             VStack(spacing: 14) {
                                 preview
-                                ViewThatFits(in: .vertical) {
-                                    VStack(alignment: .leading, spacing: 14) { controls }
-                                    ScrollView { VStack(alignment: .leading, spacing: 14) { controls } }
-                                }
-                                .frame(maxHeight: space.size.height * 0.46)
-                                .fixedSize(horizontal: false, vertical: true)
+                                choices
+                                    .frame(maxWidth: 520, maxHeight: space.size.height * 0.5)
+                                    .fixedSize(horizontal: false, vertical: true)
                             }
+                            .frame(maxWidth: .infinity)
                         }
                     }
-                    send
+                    send.frame(maxWidth: 520)
                 }
                 .padding(Theme.spacing)
                 .background(Theme.background)
                 .navigationTitle(Text(title))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+            }
+            // The usual sheet of an iPad is too small for the picture and its choices.
+            .presentationSizing(.page)
+        }
+
+        private var choices: some View {
+            ViewThatFits(in: .vertical) {
+                VStack(alignment: .leading, spacing: 14) { controls }
+                ScrollView { VStack(alignment: .leading, spacing: 14) { controls } }
             }
         }
 
