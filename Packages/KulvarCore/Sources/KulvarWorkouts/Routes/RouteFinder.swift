@@ -67,7 +67,7 @@ public actor RouteFinder {
         var best: (points: [Route.Point], length: Double)?
         // Real paths wind, so it begins with a circle shorter than asked for.
         var radius = metres / (2 * .pi) * 0.8
-        for _ in 0..<3 {
+        for round in 0..<5 {
             let centre = start.moved(radius, bearing: bearing)
             let corners = [90.0, 180, 270].map { centre.moved(radius, bearing: bearing + 180 + $0) }
             let places = [start] + corners + [start]
@@ -76,7 +76,8 @@ public actor RouteFinder {
             guard let points = way?.withoutDeadEnds(), points.count > 2 else { break }
             let length = points.length
             if best == nil || abs(length - metres) < abs(best!.length - metres) { best = (points, length) }
-            if abs(length - metres) / metres < 0.05 { break }
+            // Later rounds ask for less, because each one costs the server work and the athlete a second.
+            if abs(best!.length - metres) / metres < (round < 3 ? 0.05 : 0.1) { break }
             radius *= max(0.5, min(1.8, metres / max(length, metres / 4)))
         }
         guard let best, abs(best.length - metres) / metres <= 0.2, best.points.repeated <= 0.4 else { return nil }
