@@ -115,6 +115,7 @@ targets:
     type: application
     platform: watchOS
     sources:
+      - App/AppIcon.icon
       - Watch/App
       - Watch/Assets.xcassets
       - App/Shared
