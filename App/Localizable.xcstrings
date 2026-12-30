@@ -307,6 +307,16 @@
         }
       }
     },
+    "%lld of %lld on pace": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld hedeften %1$lld tanesi yolunda"
+          }
+        }
+      }
+    },
     "%lld of %lld ready": {
       "localizations": {
         "tr": {
@@ -441,6 +451,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "İzin verilmedi. Polar bunun yerine bir hata gösterdiyse client ID ile redirect URL adresini kontrol et."
+          }
+        }
+      }
+    },
+    "Ahead": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşan yarışlar"
           }
         }
       }
@@ -591,6 +611,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tüm tarihler"
+          }
+        }
+      }
+    },
+    "All open tasks: %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekleyen tüm işler: %lld"
           }
         }
       }
@@ -1571,6 +1601,16 @@
         }
       }
     },
+    "Due": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamanı geldi"
+          }
+        }
+      }
+    },
     "Duration": {
       "localizations": {
         "tr": {
@@ -1661,6 +1701,16 @@
         }
       }
     },
+    "Every month": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her ay"
+          }
+        }
+      }
+    },
     "Every original file is copied there under its date and name. Kulvar never deletes from this folder.": {
       "localizations": {
         "tr": {
@@ -1677,6 +1727,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Her spor kendi kulvarında, geçen haftanın aynı günlerine karşı."
+          }
+        }
+      }
+    },
+    "Every week": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her hafta"
+          }
+        }
+      }
+    },
+    "Every year": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her yıl"
           }
         }
       }
@@ -2749,6 +2819,36 @@
         }
       }
     },
+    "No goals yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz hedef yok"
+          }
+        }
+      }
+    },
+    "No race ahead.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşan yarış yok."
+          }
+        }
+      }
+    },
+    "No races yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz yarış yok"
+          }
+        }
+      }
+    },
     "No records yet": {
       "localizations": {
         "tr": {
@@ -2875,6 +2975,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Olimpik triatlon"
+          }
+        }
+      }
+    },
+    "On course for %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Böyle giderse %@"
           }
         }
       }
@@ -3055,6 +3165,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tempo"
+          }
+        }
+      }
+    },
+    "Past": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş"
           }
         }
       }
@@ -3335,6 +3455,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tamamlandı"
+          }
+        }
+      }
+    },
+    "Reached %lld of %lld before": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki %2$lld dönemin %1$lld tanesinde tuttu"
           }
         }
       }
@@ -4605,6 +4735,16 @@
         }
       }
     },
+    "To do": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapılacaklar"
+          }
+        }
+      }
+    },
     "Today": {
       "localizations": {
         "tr": {
@@ -4791,6 +4931,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "3:30 altı"
+          }
+        }
+      }
+    },
+    "Up next": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sırada"
+          }
+        }
+      }
+    },
+    "Upcoming": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradakiler"
           }
         }
       }

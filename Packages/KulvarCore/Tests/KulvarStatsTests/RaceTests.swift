@@ -64,4 +64,19 @@ import Testing
         #expect(reminders.map(\.subject) == [.task(soon.tasks[0]), .race])
         #expect(reminders.map(\.daysLeft) == [3, 1])
     }
+
+    @Test func listsWhatIsLeftToArrangeOverAllRaces() {
+        var near = race(5), far = race(40), over = race(-3)
+        near.tasks = [Race.Task(title: "By the race"), Race.Task(title: "Done", isDone: true)]
+        far.tasks = [
+            Race.Task(title: "Late", reminder: now.addingTimeInterval(-86_400)),
+            Race.Task(title: "Next month", reminder: now.addingTimeInterval(30 * 86_400)),
+        ]
+        over.tasks = [Race.Task(title: "Too late")]
+        let races = [far, over, near]
+        let open = races.openTasks(now: now)
+        #expect(open.map(\.task.title) == ["Late", "By the race", "Next month"])
+        #expect(open.map { $0.isDue(now: now) } == [true, false, false])
+        #expect(races.openTasks(now: now, keeping: [near.tasks[1].id]).map(\.task.title) == ["Late", "By the race", "Done", "Next month"])
+    }
 }

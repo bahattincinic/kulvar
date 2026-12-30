@@ -107,6 +107,30 @@ extension [Race] {
     public func past(now: Date) -> [Race] { filter { $0.daysLeft(now: now) < 0 }.sorted { $0.day > $1.day } }
 }
 
+/// A task still to do, with the race it is for.
+public struct OpenTask: Equatable, Identifiable, Sendable {
+    public var race: Race
+    public var task: Race.Task
+
+    public var id: UUID { task.id }
+    /// The day to do it by: the one to be reminded on, or else the race itself.
+    public var due: Date { task.reminder ?? race.day }
+
+    /// Its day has come, and it is still open.
+    public func isDue(now: Date) -> Bool { !task.isDone && due <= now }
+}
+
+extension [Race] {
+    /// What is left to arrange for the races ahead, the most urgent first. Tasks in `keeping` are listed even when they
+    /// are done, so that a line does not vanish under the finger that ticked it.
+    public func openTasks(now: Date, keeping: Set<UUID> = []) -> [OpenTask] {
+        upcoming(now: now)
+            .flatMap { race in race.tasks.map { OpenTask(race: race, task: $0) } }
+            .filter { !$0.task.isDone || keeping.contains($0.id) }
+            .enumerated().sorted { ($0.element.due, $0.offset) < ($1.element.due, $1.offset) }.map(\.element)
+    }
+}
+
 /// One notification about a race, on the morning of its day.
 public struct RaceReminder: Equatable, Sendable {
     public enum Subject: Equatable, Sendable {

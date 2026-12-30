@@ -46,7 +46,7 @@ final class ProgressTests: XCTestCase {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")
         kulvar.open(.plan)
-        kulvar.scrollTo("add-race")
+        kulvar.tap("plan-races")
         kulvar.tap("add-race")
         let title = kulvar.waitFor("race-title")
         kulvar.press(title)
@@ -84,12 +84,40 @@ final class ProgressTests: XCTestCase {
         XCTAssertFalse(race.exists)
     }
 
+    func testWhatARaceStillNeedsIsTickedFromThePlan() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("week-card")
+        kulvar.open(.plan)
+        kulvar.waitFor("races-card")
+        kulvar.attachScreenshot("plan", to: self)
+        // Both cards fit on the screen of a phone, which is what they are for.
+        XCTAssertTrue(kulvar.element("plan-goals").isHittable)
+        let tasks = kulvar.app.descendants(matching: .any).matching(identifier: "open-task")
+        XCTAssertTrue(tasks.firstMatch.label.contains("Travel"), tasks.firstMatch.label)
+        kulvar.press(tasks.firstMatch)
+        XCTAssertTrue(kulvar.text(containing: "3 of 5 ready").waitForExistence(timeout: 5))
+        XCTAssertTrue(tasks.firstMatch.label.contains("Health certificate"), tasks.firstMatch.label)
+        kulvar.tap("plan-races")
+        kulvar.waitFor("races-waiting")
+        kulvar.attachScreenshot("races", to: self)
+        // In the list a ticked line stays until the next visit, so that it can be opened again.
+        let first = tasks.firstMatch
+        kulvar.press(first)
+        XCTAssertTrue(first.label.contains("Health certificate") && first.isSelected, first.label)
+        kulvar.press(first)
+        XCTAssertFalse(first.isSelected)
+    }
+
     func testAPastRaceOpensItsRecording() {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")
         kulvar.open(.plan)
-        kulvar.scrollTo("past-races", above: 0.88)
-        kulvar.press(kulvar.app.staticTexts["Past races"].firstMatch)
+        kulvar.tap("plan-races")
+        kulvar.waitFor("races-ahead")
+        XCTAssertFalse(kulvar.element("race-result").exists)
+        kulvar.choose("Past")
+        XCTAssertTrue(kulvar.element("races-ahead").waitForNonExistence(timeout: 5))
+        kulvar.attachScreenshot("races-past", to: self)
         kulvar.tap("race-result")
         kulvar.waitFor("summary")
     }
@@ -98,7 +126,9 @@ final class ProgressTests: XCTestCase {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")
         kulvar.open(.plan)
-        kulvar.scrollTo("add-goal")
+        kulvar.tap("plan-goals")
+        kulvar.waitFor("add-goal")
+        kulvar.attachScreenshot("goals", to: self)
         let goals = kulvar.app.descendants(matching: .any).matching(identifier: "goal")
         let count = goals.count
         kulvar.tap("add-goal")

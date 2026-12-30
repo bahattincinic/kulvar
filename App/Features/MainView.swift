@@ -71,7 +71,9 @@ struct MainView: View {
                 if Destination.reports.contains(screen) { report = screen }
                 open(MainTab(screen))
                 if screen == .plan, let race = model.requestedRace {
-                    paths[.plan] = NavigationPath([RaceLink(id: race)])
+                    var path = NavigationPath([PlanPage.races])
+                    path.append(RaceLink(id: race))
+                    paths[.plan] = path
                     model.requestedRace = nil
                 }
                 model.requestedScreen = nil
@@ -110,6 +112,12 @@ struct MainView: View {
         NavigationStack(path: path(section)) {
             screen(section)
                 .navigationDestination(for: Activity.self) { ActivityDetailView(activity: $0) }
+                .navigationDestination(for: PlanPage.self) { page in
+                    switch page {
+                    case .races: RacesView()
+                    case .goals: GoalsView()
+                    }
+                }
                 .navigationDestination(for: RaceLink.self) { RaceDetailView(id: $0.id) }
                 #if os(iOS)
                     .modifier(PhoneBar())

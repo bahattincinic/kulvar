@@ -1,7 +1,11 @@
 import KulvarModel
+import KulvarStats
 import SwiftUI
 
-/// What the training is for: goals to keep up with and races to get to.
+/// The two lists behind the plan.
+enum PlanPage: Hashable { case races, goals }
+
+/// What the training is for, in short: the next race with what it still needs, and how the goals stand.
 struct PlanView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.isWideLayout) private var isWide
@@ -13,15 +17,165 @@ struct PlanView: View {
                 NoActivitiesView()
             } else if isWide {
                 Pair(ratio: 1) {
-                    GoalsCard(activities: model.activities, now: now)
-                    RacesCard(activities: model.activities, now: now)
+                    RacesSummary(now: now)
+                    GoalsSummary(now: now)
                 }
                 .environment(\.fillsRow, true)
             } else {
-                GoalsCard(activities: model.activities, now: now)
-                RacesCard(activities: model.activities, now: now)
+                RacesSummary(now: now)
+                GoalsSummary(now: now)
             }
         }
         .accessibilityIdentifier("screen-plan")
+    }
+}
+
+private struct RacesSummary: View {
+    var now: Date
+    @Environment(AppModel.self) private var model
+    @State private var edited: Race?
+
+    var body: some View {
+        let upcoming = model.races.all.upcoming(now: now)
+        let tasks = model.races.all.openTasks(now: now)
+        Card {
+            PlanHeader(title: "Races", symbol: "flag.checkered", color: Theme.speed, page: .races, identifier: "plan-races")
+            if let next = upcoming.first {
+                RaceButton(race: next) { RaceGlance(race: next, now: now) }
+                if !tasks.isEmpty {
+                    Divider().overlay(Theme.line)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("Up next").font(.caption.weight(.semibold)).foregroundStyle(Theme.secondary)
+                        ForEach(tasks.prefix(1)) { TaskLine(item: $0, now: now) }
+                        if tasks.count > 1 {
+                            NavigationLink(value: PlanPage.races) {
+                                Text("All open tasks: \(tasks.count)").font(.subheadline.weight(.medium))
+                                    .foregroundStyle(Theme.accent).frame(minHeight: 36).contentShape(.rect)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("all-tasks")
+                        }
+                    }
+                }
+            } else {
+                Text("Add the race you are training for and see the days count down.").foregroundStyle(Theme.secondary)
+                Button("Add race") { edited = .new(for: model.activities, now: now) }
+                    .buttonStyle(.bordered).accessibilityIdentifier("add-first-race")
+            }
+        }
+        .sheet(item: $edited) { RaceEditor(race: $0) }
+        .accessibilityRegion("races-card")
+    }
+}
+
+/// The days left beside the race they lead to.
+private struct RaceGlance: View {
+    var race: Race
+    var now: Date
+
+    var body: some View {
+        let days = race.daysLeft(now: now)
+        HStack(spacing: 16) {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(days > 1 ? Format.whole(Double(days)) : race.countdown(now: now))
+                    .font(.figure(days > 1 ? 44 : 24)).lineLimit(1)
+                if days > 1 { Text("days to go").font(.caption).foregroundStyle(Theme.secondary) }
+            }
+            .fixedSize()
+            .padding(.leading, 14)
+            .overlay(alignment: .leading) { Capsule().fill(Theme.color(race.sport)).frame(width: 4) }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(race.title).font(.headline).lineLimit(2)
+                Text("\(String(localized: race.kind.title)) · \(Format.day(race.day))")
+                    .font(.subheadline).foregroundStyle(Theme.secondary).lineLimit(1).minimumScaleFactor(0.75)
+                if !race.tasks.isEmpty { ChecklistCount(tasks: race.tasks).font(.subheadline) }
+            }
+            Spacer(minLength: 0)
+        }
+    }
+}
+
+private struct GoalsSummary: View {
+    var now: Date
+    @Environment(AppModel.self) private var model
+    @State private var edited: Goal?
+
+    var body: some View {
+        let goals = model.goals.all.map { (goal: $0, progress: GoalProgress($0, activities: model.activities, now: now)) }
+        Card {
+            PlanHeader(title: "Goals", symbol: "target", color: Theme.accent, page: .goals, identifier: "plan-goals")
+            if goals.isEmpty {
+                Text("Set an amount for the week, month or year, and see whether you are on pace.").foregroundStyle(Theme.secondary)
+                Button("Add goal") { edited = Goal(granularity: .year, metric: .distance, target: 0) }
+                    .buttonStyle(.bordered).accessibilityIdentifier("add-first-goal")
+            } else {
+                NavigationLink(value: PlanPage.goals) {
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text("\(goals.count { $0.progress.isOnPace }) of \(goals.count) on pace").font(.title3.weight(.semibold))
+                        ForEach(goals, id: \.goal.id) { goal, progress in
+                            VStack(alignment: .leading, spacing: 4) {
+                                HStack(alignment: .firstTextBaseline) {
+                                    Text(goal.title(in: progress.period)).lineLimit(1)
+                                    Spacer(minLength: 8)
+                                    Text(Format.portion(progress.share)).fontWeight(.semibold).monospacedDigit()
+                                }
+                                .font(.subheadline)
+                                GoalBar(goal: goal, progress: progress)
+                                Text(goal.sentence(progress)).font(.caption).foregroundStyle(Theme.secondary)
+                            }
+                        }
+                    }
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .sheet(item: $edited) { GoalEditor(goal: $0) }
+        .accessibilityRegion("goals-card")
+    }
+}
+
+/// A summary's name, which leads to everything behind it.
+private struct PlanHeader: View {
+    var title: LocalizedStringResource
+    var symbol: String
+    var color: Color
+    var page: PlanPage
+    var identifier: String
+
+    var body: some View {
+        NavigationLink(value: page) {
+            CardHeader(title, symbol: symbol, color: color) {
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.secondary)
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier(identifier)
+    }
+}
+
+struct AddButton: View {
+    var title: LocalizedStringResource
+    var identifier: String
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) { Label { Text(title) } icon: { Image(systemName: "plus") } }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier(identifier)
+    }
+}
+
+/// The page names itself in large letters, so the bar needs no title of its own.
+struct InlineTitle: ViewModifier {
+    func body(content: Content) -> some View {
+        #if os(iOS)
+            content.navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1).accessibilityHidden(true) } }
+        #else
+            content
+        #endif
     }
 }

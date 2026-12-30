@@ -36,12 +36,11 @@ struct GoalsCard: View {
     }
 }
 
-private struct GoalLane: View {
+struct GoalLane: View {
     var goal: Goal
     var progress: GoalProgress
 
     var body: some View {
-        let color = goal.sport.map(Theme.color) ?? Theme.brand
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 Text(goal.title(in: progress.period)).font(.subheadline).foregroundStyle(Theme.secondary)
@@ -54,21 +53,7 @@ private struct GoalLane: View {
             }
             .lineLimit(1)
             .minimumScaleFactor(0.7)
-            GeometryReader { geometry in
-                let width = geometry.size.width
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Theme.groove).frame(height: 7)
-                    Capsule().fill(color).frame(width: max(min(progress.share, 1) * width, 7), height: 7)
-                    if !progress.isReached {
-                        Capsule()
-                            .fill(Theme.text)
-                            .frame(width: 3, height: 15)
-                            .offset(x: min(progress.expected / max(goal.target, 1), 1) * width - 1.5)
-                    }
-                }
-                .frame(height: 20)
-            }
-            .frame(height: 20)
+            GoalBar(goal: goal, progress: progress)
             Text(goal.sentence(progress)).font(.subheadline)
         }
         .contentShape(.rect)
@@ -76,7 +61,31 @@ private struct GoalLane: View {
     }
 }
 
-private struct GoalEditor: View {
+/// How full a goal is, with a mark where an even pace would be.
+struct GoalBar: View {
+    var goal: Goal
+    var progress: GoalProgress
+
+    var body: some View {
+        GeometryReader { geometry in
+            let width = geometry.size.width
+            ZStack(alignment: .leading) {
+                Capsule().fill(Theme.groove).frame(height: 7)
+                Capsule().fill(goal.color).frame(width: max(min(progress.share, 1) * width, 7), height: 7)
+                if !progress.isReached {
+                    Capsule()
+                        .fill(Theme.text)
+                        .frame(width: 3, height: 15)
+                        .offset(x: min(progress.expected / max(goal.target, 1), 1) * width - 1.5)
+                }
+            }
+            .frame(height: 20)
+        }
+        .frame(height: 20)
+    }
+}
+
+struct GoalEditor: View {
     @State var goal: Goal
     @State private var amount: Double?
     @Environment(AppModel.self) private var model

@@ -89,7 +89,8 @@ year. Or pick a year and see how much faster, longer or stronger it was than ano
 
 Add the races you are training for, from a 5K to a full-distance triathlon, with what you want from the day, a checklist for
 registration, hotel and travel, and reminders for each. The next one
-counts down there too, and once it is over it links to its recording.
+counts down there too, with the next thing left to arrange. **Races** lists what is open over all of them, and what is over with its
+recording. **Goals** says where each is heading and how often it was reached before.
 
 ### Widgets
 

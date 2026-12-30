@@ -15,36 +15,24 @@ struct RacesCard: View {
         Card {
             CardHeader("Races", symbol: "flag.checkered", color: Theme.speed) {
                 Button("Add race", systemImage: "plus") {
-                    edited = Race(title: "", on: now.addingTimeInterval(30 * 86_400), kind: usualKind)
+                    edited = .new(for: activities, now: now)
                 }
                 .accessibilityIdentifier("add-race")
             }
             if let next = upcoming.first {
-                button(next) { NextRace(race: next, now: now) }
+                RaceButton(race: next) { NextRace(race: next, now: now) }
             } else {
                 Text("Add the race you are training for and see the days count down.").foregroundStyle(Theme.secondary)
             }
             ForEach(upcoming.dropFirst()) { race in
                 Divider().overlay(Theme.line)
-                button(race) { RaceRow(race: race, trailing: race.countdown(now: now)) }
+                RaceButton(race: race) { RaceRow(race: race, trailing: race.countdown(now: now)) }
             }
             if !past.isEmpty {
                 DisclosureGroup {
                     VStack(spacing: 10) {
                         ForEach(past) { race in
-                            HStack(spacing: 12) {
-                                button(race) { RaceRow(race: race) }
-                                if let result = race.result(in: activities) {
-                                    NavigationLink(value: result) {
-                                        Label(Format.clock(result.duration), systemImage: "chevron.right")
-                                            .labelStyle(TrailingIconLabelStyle())
-                                            .fontWeight(.semibold)
-                                            .monospacedDigit()
-                                    }
-                                    .buttonStyle(.plain)
-                                    .accessibilityIdentifier("race-result")
-                                }
-                            }
+                            PastRace(race: race, activities: activities)
                         }
                     }
                     .padding(.top, 10)
@@ -56,22 +44,53 @@ struct RacesCard: View {
         .sheet(item: $edited) { RaceEditor(race: $0) }
         .accessibilityRegion("races-card")
     }
+}
 
-    private func button(_ race: Race, @ViewBuilder label: () -> some View) -> some View {
-        NavigationLink(value: RaceLink(id: race.id)) { label().contentShape(.rect) }
+extension Race {
+    /// A race to fill in, a month from now, of the first type in the sport done most.
+    static func new(for activities: [Activity], now: Date) -> Race {
+        let sport = Dictionary(grouping: activities.prefix(100), by: \.sport).max { $0.value.count < $1.value.count }?.key
+        return Race(
+            title: "", on: now.addingTimeInterval(30 * 86_400), kind: Kind.allCases.first { $0.sport == sport } ?? .fiveK)
+    }
+}
+
+/// Whatever stands for a race leads to its page.
+struct RaceButton<Label: View>: View {
+    var race: Race
+    @ViewBuilder var label: Label
+
+    var body: some View {
+        NavigationLink(value: RaceLink(id: race.id)) { label.contentShape(.rect) }
             .buttonStyle(.plain)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("race")
     }
+}
 
-    /// The first type in the sport done most, as a guess for a new race.
-    private var usualKind: Race.Kind {
-        let sport = Dictionary(grouping: activities.prefix(100), by: \.sport).max { $0.value.count < $1.value.count }?.key
-        return Race.Kind.allCases.first { $0.sport == sport } ?? .fiveK
+/// A race that is over, with the time it was recorded in.
+struct PastRace: View {
+    var race: Race
+    var activities: [Activity]
+
+    var body: some View {
+        HStack(spacing: 12) {
+            RaceButton(race: race) { RaceRow(race: race) }
+            if let result = race.result(in: activities) {
+                NavigationLink(value: result) {
+                    Label(Format.clock(result.duration), systemImage: "chevron.right")
+                        .labelStyle(TrailingIconLabelStyle())
+                        .fontWeight(.semibold)
+                        .monospacedDigit()
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("race-result")
+            }
+        }
     }
 }
 
-private struct NextRace: View {
+struct NextRace: View {
     var race: Race
     var now: Date
 
@@ -120,9 +139,11 @@ struct ChecklistCount: View {
     }
 }
 
-private struct RaceRow: View {
+struct RaceRow: View {
     var race: Race
     var trailing: String?
+    /// Whether to say how much of the checklist is done.
+    var showsChecklist = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -131,6 +152,7 @@ private struct RaceRow: View {
                 Text(race.title).fontWeight(.medium)
                 Text("\(String(localized: race.kind.title)) · \(Format.day(race.day))")
                     .font(.subheadline).foregroundStyle(Theme.secondary).lineLimit(1).minimumScaleFactor(0.75)
+                if showsChecklist, !race.tasks.isEmpty { ChecklistCount(tasks: race.tasks).font(.caption) }
             }
             Spacer(minLength: 8)
             if let trailing { Text(trailing).fontWeight(.semibold).monospacedDigit() }
@@ -138,7 +160,7 @@ private struct RaceRow: View {
     }
 }
 
-private struct TrailingIconLabelStyle: LabelStyle {
+struct TrailingIconLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 5) {
             configuration.title
