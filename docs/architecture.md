@@ -13,6 +13,7 @@ A SwiftUI app over a package with no interface code. Inside the package, depende
 | `KulvarStorage` | SQLite through GRDB, folder of FIT files, backup folder      | Model                       |
 | `KulvarSync`    | decides what to fetch, save and delete                       | FIT, Garmin, Health, Polar, Storage |
 | `KulvarStats`   | totals, comparisons, track profiles, power; pure functions   | Model                       |
+| `KulvarWorkouts` | workouts and their files, exercises, drills, the player, moving figures, route planning | Model, Connect, FIT, Stats |
 | `KulvarMCP`     | tools and chat views for AI assistants, Mac only             | Stats, Storage, MCP SDK     |
 | `KulvarDemo`    | an invented athlete behind a stand-in Garmin, Polar and Apple Health | Model, FIT, Garmin, Health, Polar |
 
@@ -61,6 +62,14 @@ In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, an
 **The watch shows the same digest.** The iPhone hands it over with `updateApplicationContext`, which keeps only the newest and delivers it when the watch is in reach. It is compressed, because the system takes about 260 kB. The watch keeps it in its own app group, where its complications read it, and never talks to Garmin or Apple Health.
 
 **Goals and races live in the app's preferences**, not in the database, which holds only what can be fetched again.
+
+**Workouts are apart from activities.** They live in one JSON file, `Workouts.json`, with the last weight per exercise. Changing the source deletes activities, never these. A file that cannot be read is renamed, not overwritten.
+
+**Figures are worked out, not filmed.** A movement is a function from time to a pose, and one skeleton draws them all, in light and dark and at any speed. Exercises are matched to 56 patterns by name; one that fits none is shown without a figure rather than with a wrong one. The pictures of the exercise dataset have another license and are not used.
+
+**Route servers are run by volunteers.** So requests go one at a time, a second apart, and Valhalla and BRouter stand in for each other. Answers stay in the drawing's history, so undoing asks nothing. The demo and the tests use `DemoRoads`, which answers on the device.
+
+**Kulvar uploads nothing.** Garmin's personal key only reads, and TrainingPeaks and Zwift open their doors to companies. So the app makes the file and shows the steps. An Apple Watch takes workouts directly, through WorkoutKit.
 
 **AI assistants get two doors and one key.** An assistant on the same Mac starts the app's own program with `--mcp` and talks over standard input and output: no window, and it works while the app is closed. It opens the database read only. Anything else can use `http://127.0.0.1:47831/mcp` while the app is open. Access is checked on every request, so turning it off or renewing the key works at once. The key is in the app's preferences rather than the Keychain: assistants store it in plain files anyway, and a background process must never bring up a Keychain question.
 

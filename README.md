@@ -92,6 +92,31 @@ registration, hotel and travel, and reminders for each. The next one
 counts down there too, with the next thing left to arrange. **Races** lists what is open over all of them, and what is over with its
 recording. **Goals** says where each is heading and how often it was reached before.
 
+### Workouts you can play
+
+**Plan → Workouts** keeps what you take along to a session. Press play at the gym and Kulvar leads the way: the movement as a moving
+figure, the weight and repetitions of last time, a rest timer, and what comes next. There are 1,324 exercises to choose from, with
+instructions in English and Turkish; more than 900 of them are drawn.
+
+The pool gets the same. 64 drills for every stroke, for turns and for open water are drawn, explained, and ready to go into a swim set.
+
+Bike and run workouts have warm-ups, repeats and targets by power, heart rate or pace. Kulvar suggests your FTP from your best 20 minutes.
+
+<p align="center">
+  <img alt="A squat in the player" src="docs/images/play-en.webp" width="200">
+  <img alt="The rest timer" src="docs/images/rest-en.webp" width="200">
+  <img alt="A swimming drill" src="docs/images/drill-en.webp" width="200">
+  <img alt="Three loops on the map" src="docs/images/loops-en.webp" width="200">
+</p>
+
+### Routes
+
+Draw on the map and the line follows roads and paths, or ask for a loop of 10 km and pick one of three. Each route shows its elevation,
+its climbs and the time it takes at your usual pace, and takes notes such as "water here". GPX, FIT and ZWO files open as well.
+
+**Send** makes the file for Garmin, Polar, TrainingPeaks or Zwift and lists the steps to upload it. From an iPhone, a workout goes straight to an
+Apple Watch. To a friend, it goes as a `.kulvarworkout` file.
+
 ### Widgets
 
 This week, form, the next race, goals and the year on the Home Screen, the Lock Screen or the Mac desktop. A tap opens the
@@ -238,10 +263,14 @@ docs/                  website, sitemap and llms.txt (built by Scripts/build-sit
   is opened. On iPhone and iPad all of Kulvar's files are left out of iCloud backups.
 - Widgets read a small file with your numbers, coming races and goals. It holds no names or places of activities. The iPhone sends a copy to your watch.
 - The Mac app asks GitHub for new versions. Turn that off in Settings.
+- Workouts and routes you make stay in a file on the device. When you plan a route, its points go to the public servers of
+  [Valhalla](https://valhalla.openstreetmap.de) or [BRouter](https://brouter.de), and heights come from public terrain tiles on Amazon.
 - Maps come from Apple, so Apple sees which area a map shows.
 - Garmin allows a key to be used only by its owner, and only for non-commercial purposes. Do not share yours.
 
-Kulvar is not affiliated with Garmin, Polar or Apple. Demo routes © OpenStreetMap contributors.
+Kulvar is not affiliated with Garmin, Polar or Apple. Demo routes and planned routes © OpenStreetMap contributors. Heights:
+[Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). Exercise texts:
+[exercises-dataset](https://github.com/hasaneyldrm/exercises-dataset), MIT. All figures are Kulvar's own.
 
 ## License
 

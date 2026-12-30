@@ -35,6 +35,11 @@ Kulvar'ın sunucusu da hesabı da yok. Uygulama Garmin'le senin anahtarınla kon
 - **Form:** Kondisyon altı haftalık, yorgunluk bir haftalık antrenman yükü ortalaması. Form ikisinin farkı, yanında bugün ne anlama geldiğini söyleyen bir cümleyle. Garmin'in yük göndermediği eski aktiviteler nabız bölgelerinden veya süreden tahmin edilir; kaç tane olduğu ekranda yazar.
 - **Rekorlar ve hedefler:** Her mesafede en iyi süre, her sürede en iyi güç, en uzun ve en çok tırmanışlı antrenmanlar; bu yıl ve geçen yılla yan yana. Hafta, ay veya yıl hedefleri **Plan** ekranında, tempo işaretiyle.
 - **Yarışlar:** 5K'dan tam mesafe triatlona, hazırlandığın yarışlar ve o günden beklediklerin. Kayıt, konaklama ve ulaşım için hazırlık listesi, her biri için hatırlatma. Sıradaki yarış aynı ekranda geri sayar, bitince kaydına bağlanır.
+- **Oynatılan antrenmanlar:** **Plan → Antrenmanlar** altında antrenmanını hazırla, salonda oynat'a bas. Hareketli figür, son kaldırdığın ağırlık ve tekrar, dinlenme sayacı ve sıradaki hareket karşında. 1.324 egzersizin Türkçe anlatımı var, 900'den fazlası çizili.
+- **Yüzme drill'leri:** Dört stil, dönüşler ve açık su için 64 drill; hareketli figürle, ne işe yaradığı ve sık yapılan hatalarla. Yüzme setine ekle, havuz kenarında oynat.
+- **Bisiklet ve koşu intervalleri:** Isınma, tekrar ve soğuma; güç, nabız veya tempo hedefiyle. FTP'ni en iyi 20 dakikandan önerir.
+- **Rotalar:** Haritada çiz ya da "bana 10 km ver" de, üç turdan birini seç. Yükselti, tırmanışlar, kendi temponla süre ve yol üzerine notlar. GPX, FIT ve ZWO dosyaları da açılır.
+- **Gönder:** Garmin, Polar, TrainingPeaks ve Zwift için dosyayı hazırlar, yükleme adımlarını gösterir. iPhone'dan doğrudan Apple Watch'a gider.
 - **Widget'lar:** Bu hafta, form, sıradaki yarış, hedefler ve yıl; ana ekranda, kilit ekranında veya Mac masaüstünde. Mac uygulaması ücretli Apple hesabıyla imzalanmadığı için macOS bunları her yerde göstermeyebilir. iOS, seçtiği anlarda Kulvar'ın arka planda senkronize olmasına da izin verir.
 - **iPad:** İki sütuna yer var: bir yanda harita ve bütün grafikler, öbür yanda ayrıntılar ve bölgeler. Dikey de yatay da kullanılır.
 - **Apple Watch:** Kurmayı çevir: bu hafta, formun, hedeflerin ve sıradaki yarış. Hepsi saat kadranına ve Akıllı Yığın'a da eklenir. Veriyi her senkronizasyondan sonra iPhone gönderir, saate anahtar gerekmez. Yalnızca gösterir, antrenman kaydetmez.
@@ -93,12 +98,13 @@ bundle ID yaz. Ücretsiz Apple hesabı yeter, ama uygulama 7 günde bir Xcode'da
   iPhone'da ve iPad'de Kulvar'ın hiçbir dosyası iCloud yedeğine girmez.
 - Widget'lar rakamlarını, gelecek yarışlarını ve hedeflerini içeren küçük bir dosyayı okur. İçinde aktivite adı veya yeri yoktur. iPhone bir kopyasını saatine gönderir.
 - Mac uygulaması yeni sürüm için GitHub'a bakar. Ayarlar'dan kapatabilirsin.
+- Hazırladığın antrenmanlar ve rotalar cihazındaki bir dosyada durur. Rota planlarken noktaların herkese açık [Valhalla](https://valhalla.openstreetmap.de) veya [BRouter](https://brouter.de) sunucularına gider; yükseltiler Amazon'daki açık arazi haritasından okunur.
 - Haritalar Apple'dan gelir, bu yüzden Apple hangi bölgeye baktığını görür.
 - Garmin, anahtarın yalnızca sahibi tarafından ve ticari olmayan amaçla kullanılmasına izin verir. Anahtarını paylaşma.
 
 Testler, klasör düzeni ve mimari için [English README](README.md) ve [docs/architecture.md](docs/architecture.md).
 
-Kulvar'ın Garmin veya Apple ile bir bağı yoktur. Demo rotaları © OpenStreetMap katkıcıları.
+Kulvar'ın Garmin veya Apple ile bir bağı yoktur. Demo rotaları ve planlanan rotalar © OpenStreetMap katkıcıları. Yükselti: [Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). Egzersiz metinleri: [exercises-dataset](https://github.com/hasaneyldrm/exercises-dataset), MIT. Figürlerin hepsi Kulvar'ın kendi çizimi.
 
 ## Lisans
 
