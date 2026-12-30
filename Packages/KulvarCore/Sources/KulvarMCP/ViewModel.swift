@@ -59,17 +59,17 @@ struct ViewModel: Encodable, Sendable {
 
 /// The app's colours, checked for contrast and colour-blind separation on the card colour.
 enum Palette {
-    static let accent = "#E76624", blue = "#338CED", red = "#EB6263", violet = "#9887EF", grey = "#9AA3AF"
+    static let accent = "#FF7643", blue = "#5B93F5", red = "#F2637D", violet = "#A274EE", grey = "#A4A6B0"
 
     static func color(_ sport: Sport) -> String {
         switch sport {
-        case .run: accent
+        case .run: red
         case .ride: blue
-        case .swim: "#00A888"
-        case .strength: "#D28E05"
-        case .multisport: "#E24D8B"
-        case .walk: "#0AAC23"
-        case .other: violet
+        case .swim: "#1BB09B"
+        case .strength: "#CF9026"
+        case .multisport: "#A274EE"
+        case .walk: "#62AD3C"
+        case .other: "#C46FA8"
         }
     }
 
