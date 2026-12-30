@@ -64,7 +64,14 @@ extension Race: SavedItem {
         return [
             Race(
                 title: "Riverside Marathon", on: day(47), kind: .marathon, note: "Flat course, start at 9:00.",
-                goals: ["Under 3:30", "Even pace to 30 km"]),
+                goals: ["Under 3:30", "Even pace to 30 km"], place: "Riverside",
+                tasks: [
+                    Task(title: String(localized: "Registration"), isDone: true),
+                    Task(title: String(localized: "Place to stay"), isDone: true),
+                    Task(title: String(localized: "Travel"), reminder: day(5)),
+                    Task(title: String(localized: "Health certificate"), reminder: day(20)),
+                    Task(title: String(localized: "Pick up the start number"), reminder: day(46)),
+                ]),
             Race(title: "Alpine Gran Fondo", on: day(166), kind: .granFondo, goals: ["Finish strong on the last climb"]),
             Race(title: "City Half Marathon", on: lastSunday, kind: .halfMarathon, goals: ["Under 1:40"]),
         ]

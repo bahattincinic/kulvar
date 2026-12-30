@@ -26,6 +26,22 @@ public struct Race: Identifiable, Hashable, Codable, Sendable {
         }
     }
 
+    /// Something to arrange before the race.
+    public struct Task: Identifiable, Hashable, Codable, Sendable {
+        public var id: UUID
+        public var title: String
+        public var isDone: Bool
+        /// The day to be reminded of it, in the `localStart` convention.
+        public var reminder: Date?
+
+        public init(id: UUID = UUID(), title: String, isDone: Bool = false, reminder: Date? = nil) {
+            self.id = id
+            self.title = title
+            self.isDone = isDone
+            self.reminder = reminder.map { Calendar.training.startOfDay(for: $0) }
+        }
+    }
+
     public var id: UUID
     public var title: String
     /// The start of the day, in the `localStart` convention.
@@ -34,14 +50,38 @@ public struct Race: Identifiable, Hashable, Codable, Sendable {
     public var note: String
     /// What the person wants from the day, in their own words.
     public var goals: [String]
+    public var place: String
+    public var tasks: [Task]
+    /// Whether to say so a week and a day before.
+    public var isAnnounced: Bool
 
-    public init(id: UUID = UUID(), title: String, on date: Date, kind: Kind, note: String = "", goals: [String] = []) {
+    public init(
+        id: UUID = UUID(), title: String, on date: Date, kind: Kind, note: String = "", goals: [String] = [],
+        place: String = "", tasks: [Task] = [], isAnnounced: Bool = false
+    ) {
         self.id = id
         self.title = title
         self.kind = kind
         self.note = note
         self.goals = goals
+        self.place = place
+        self.tasks = tasks
+        self.isAnnounced = isAnnounced
         day = Calendar.training.startOfDay(for: date)
+    }
+
+    /// Races saved before 0.7 have no place, tasks or announcement, and must still open.
+    public init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        id = try values.decode(UUID.self, forKey: .id)
+        title = try values.decode(String.self, forKey: .title)
+        day = try values.decode(Date.self, forKey: .day)
+        kind = try values.decode(Kind.self, forKey: .kind)
+        note = try values.decode(String.self, forKey: .note)
+        goals = try values.decode([String].self, forKey: .goals)
+        place = try values.decodeIfPresent(String.self, forKey: .place) ?? ""
+        tasks = try values.decodeIfPresent([Task].self, forKey: .tasks) ?? []
+        isAnnounced = try values.decodeIfPresent(Bool.self, forKey: .isAnnounced) ?? false
     }
 
     public var sport: Sport { kind.sport }
@@ -65,4 +105,44 @@ extension [Race] {
 
     /// The latest first.
     public func past(now: Date) -> [Race] { filter { $0.daysLeft(now: now) < 0 }.sorted { $0.day > $1.day } }
+}
+
+/// One notification about a race, on the morning of its day.
+public struct RaceReminder: Equatable, Sendable {
+    public enum Subject: Equatable, Sendable {
+        case task(Race.Task)
+        case race
+    }
+
+    public static let hour = 9
+
+    public var race: Race
+    public var day: Date
+    public var subject: Subject
+
+    /// Stays the same as long as the reminder is the same one.
+    public var id: String {
+        switch subject {
+        case .task(let task): task.id.uuidString
+        case .race: "\(race.id.uuidString)-\(race.daysLeft(now: day))"
+        }
+    }
+
+    public var daysLeft: Int { race.daysLeft(now: day) }
+}
+
+extension [Race] {
+    /// Everything still to be reminded of, the soonest first. What is done or over is left out.
+    public func reminders(now: Date) -> [RaceReminder] {
+        upcoming(now: now).flatMap { race in
+            let tasks = race.tasks.compactMap { task in
+                task.isDone ? nil : task.reminder.map { RaceReminder(race: race, day: $0, subject: .task(task)) }
+            }
+            let race = race.isAnnounced
+                ? [7, 1].map { RaceReminder(race: race, day: race.day.addingTimeInterval(-Double($0) * 86_400), subject: .race) } : []
+            return tasks + race
+        }
+        .filter { $0.day.addingTimeInterval(Double(RaceReminder.hour) * 3600) > now }
+        .sorted { $0.day < $1.day }
+    }
 }

@@ -37,4 +37,31 @@ import Testing
         #expect(race(0, .openWater).result(in: activities) == nil)
         #expect(race(0, .other).result(in: activities)?.id == 3)
     }
+
+    @Test func racesSavedBeforeTheChecklistStillOpen() throws {
+        let old = """
+            [{"id":"6F9619FF-8B86-D011-B42D-00C04FC964FF","title":"Old","day":812000000,"kind":"marathon","note":"n","goals":["g"]}]
+            """
+        let race = try #require(try JSONDecoder().decode([Race].self, from: Data(old.utf8)).first)
+        #expect(race.title == "Old" && race.goals == ["g"] && race.tasks.isEmpty && race.place.isEmpty && !race.isAnnounced)
+        var changed = race
+        changed.tasks = [Race.Task(title: "Hotel", reminder: now)]
+        #expect(try JSONDecoder().decode(Race.self, from: JSONEncoder().encode(changed)) == changed)
+    }
+
+    @Test func remindsOnlyOfWhatIsStillToDo() {
+        var soon = race(5)
+        soon.isAnnounced = true
+        soon.tasks = [
+            Race.Task(title: "Hotel", reminder: now.addingTimeInterval(2 * 86_400)),
+            Race.Task(title: "Done", isDone: true, reminder: now.addingTimeInterval(2 * 86_400)),
+            Race.Task(title: "This morning is over", reminder: now), Race.Task(title: "Some day"),
+        ]
+        var over = race(-3)
+        over.tasks = [Race.Task(title: "Late", reminder: now.addingTimeInterval(86_400))]
+        let reminders = [over, soon].reminders(now: now)
+        // A week before has passed, a day before has not.
+        #expect(reminders.map(\.subject) == [.task(soon.tasks[0]), .race])
+        #expect(reminders.map(\.daysLeft) == [3, 1])
+    }
 }

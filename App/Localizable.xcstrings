@@ -178,6 +178,16 @@
         }
       }
     },
+    "%@. Still to do: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@. Kalanlar: %2$@"
+          }
+        }
+      }
+    },
     "%@: %@": {
       "localizations": {
         "en": {
@@ -253,6 +263,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld dk"
+          }
+        }
+      }
+    },
+    "%lld of %lld ready": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld / %2$lld hazır"
           }
         }
       }
@@ -475,6 +495,16 @@
         }
       }
     },
+    "Add your own": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kendin ekle"
+          }
+        }
+      }
+    },
     "All": {
       "localizations": {
         "tr": {
@@ -521,6 +551,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tüm sporlar"
+          }
+        }
+      }
+    },
+    "Allow notifications for Kulvar in the system's settings, or no reminder will come.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem ayarlarından Kulvar bildirimlerine izin ver, yoksa hatırlatma gelmez."
           }
         }
       }
@@ -845,12 +885,32 @@
         }
       }
     },
+    "Check the gear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekipman kontrolü"
+          }
+        }
+      }
+    },
     "Checking the key": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Anahtar kontrol ediliyor"
+          }
+        }
+      }
+    },
+    "Checklist": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazırlık listesi"
           }
         }
       }
@@ -1135,6 +1195,16 @@
         }
       }
     },
+    "Delete task": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapılacağı sil"
+          }
+        }
+      }
+    },
     "Demo data": {
       "localizations": {
         "tr": {
@@ -1321,6 +1391,16 @@
         }
       }
     },
+    "Edit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenle"
+          }
+        }
+      }
+    },
     "Edit goal": {
       "localizations": {
         "tr": {
@@ -1337,6 +1417,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yarışı düzenle"
+          }
+        }
+      }
+    },
+    "Edit task": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapılacağı düzenle"
           }
         }
       }
@@ -1487,6 +1577,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Klasör"
+          }
+        }
+      }
+    },
+    "Food for the race": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarış beslenmesi"
           }
         }
       }
@@ -1719,6 +1819,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yarım mesafe triatlon"
+          }
+        }
+      }
+    },
+    "Health certificate": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlık raporu"
           }
         }
       }
@@ -2123,6 +2233,16 @@
         }
       }
     },
+    "Longest": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En uzun"
+          }
+        }
+      }
+    },
     "Longest activity": {
       "localizations": {
         "tr": {
@@ -2339,6 +2459,16 @@
         }
       }
     },
+    "New task": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni yapılacak"
+          }
+        }
+      }
+    },
     "Newest records": {
       "localizations": {
         "tr": {
@@ -2425,6 +2555,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu iki haftada antrenman yok."
+          }
+        }
+      }
+    },
+    "No training in this sport yet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sporda henüz antrenman yok."
           }
         }
       }
@@ -2659,6 +2799,16 @@
         }
       }
     },
+    "Per week": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftada"
+          }
+        }
+      }
+    },
     "Period": {
       "localizations": {
         "tr": {
@@ -2679,12 +2829,42 @@
         }
       }
     },
+    "Pick up the start number": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarış numarasını alma"
+          }
+        }
+      }
+    },
     "Pilates": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Pilates"
+          }
+        }
+      }
+    },
+    "Place": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yer"
+          }
+        }
+      }
+    },
+    "Place to stay": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konaklama"
           }
         }
       }
@@ -2895,6 +3075,46 @@
         }
       }
     },
+    "Registration": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarış kaydı"
+          }
+        }
+      }
+    },
+    "Remind me": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlat"
+          }
+        }
+      }
+    },
+    "Remind me a week and a day before": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir hafta ve bir gün önce hatırlat"
+          }
+        }
+      }
+    },
+    "Reminders are turned off": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatmalar kapalı"
+          }
+        }
+      }
+    },
     "Remove": {
       "localizations": {
         "tr": {
@@ -2981,6 +3201,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dinlenmiş; zor bir güne veya yarışa hazır."
+          }
+        }
+      }
+    },
+    "Result": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonuç"
           }
         }
       }
@@ -3535,6 +3765,16 @@
         }
       }
     },
+    "Task": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapılacak"
+          }
+        }
+      }
+    },
     "Tennis": {
       "localizations": {
         "tr": {
@@ -3561,6 +3801,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sıradaki yarışına kalan gün."
+          }
+        }
+      }
+    },
+    "The demo sends no reminders.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo hatırlatma göndermez."
           }
         }
       }
@@ -3635,6 +3885,16 @@
         }
       }
     },
+    "The last four weeks": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son dört hafta"
+          }
+        }
+      }
+    },
     "The map could not be loaded. Check the internet connection.": {
       "localizations": {
         "tr": {
@@ -3661,6 +3921,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni dil, Kulvar yeniden açılınca geçerli olur."
+          }
+        }
+      }
+    },
+    "The reminder comes at nine in the morning.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatma sabah dokuzda gelir."
           }
         }
       }
@@ -3975,6 +4245,16 @@
         }
       }
     },
+    "Travel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulaşım (uçak, tren)"
+          }
+        }
+      }
+    },
     "Try again": {
       "localizations": {
         "tr": {
@@ -4171,6 +4451,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Haftalık hacim"
+          }
+        }
+      }
+    },
+    "What does this race need? Tap what applies, or add your own.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yarış için ne gerekiyor? Gerekenlere dokun veya kendin ekle."
           }
         }
       }

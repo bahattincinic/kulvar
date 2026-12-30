@@ -58,7 +58,7 @@ struct RacesCard: View {
     }
 
     private func button(_ race: Race, @ViewBuilder label: () -> some View) -> some View {
-        Button { edited = race } label: { label().contentShape(.rect) }
+        NavigationLink(value: RaceLink(id: race.id)) { label().contentShape(.rect) }
             .buttonStyle(.plain)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("race")
@@ -103,7 +103,20 @@ private struct NextRace: View {
                 ForEach(race.goals, id: \.self) { Label($0, systemImage: "target") }
             }
             .font(.callout.weight(.medium))
+            if !race.tasks.isEmpty { ChecklistCount(tasks: race.tasks).font(.callout) }
         }
+    }
+}
+
+/// "2 of 5 ready", in green once everything is.
+struct ChecklistCount: View {
+    var tasks: [Race.Task]
+
+    var body: some View {
+        let done = tasks.count(where: \.isDone)
+        Label("\(done) of \(tasks.count) ready", systemImage: done == tasks.count ? "checkmark.circle.fill" : "checklist")
+            .foregroundStyle(done == tasks.count ? Theme.good : Theme.secondary)
+            .fixedSize()
     }
 }
 

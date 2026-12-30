@@ -290,6 +290,12 @@ extension Facts {
             "title": .string(race.title), "date": day(race.day), "days_left": .int(race.daysLeft(now: now)),
             "type": .string(race.kind.rawValue), "sport": .string(race.sport.rawValue),
             "note": race.note.isEmpty ? nil : .string(race.note), "goals": .array(race.goals.map(Value.string)),
+            "place": race.place.isEmpty ? nil : .string(race.place),
+            "checklist": race.tasks.isEmpty
+                ? nil
+                : .array(race.tasks.map {
+                    object(["task": .string($0.title), "done": .bool($0.isDone), "reminder": $0.reminder.map { day($0) }])
+                }),
         ])
     }
 

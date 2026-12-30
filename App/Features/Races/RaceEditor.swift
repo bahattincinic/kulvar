@@ -14,6 +14,7 @@ struct RaceEditor: View {
     @State private var day: Date
     @State private var kind: Race.Kind
     @State private var note: String
+    @State private var place: String
     @State private var goals: [GoalLine]
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -26,6 +27,7 @@ struct RaceEditor: View {
         _day = State(initialValue: race.day)
         _kind = State(initialValue: race.kind)
         _note = State(initialValue: race.note)
+        _place = State(initialValue: race.place)
         _goals = State(initialValue: race.goals.map { GoalLine(text: $0) })
     }
 
@@ -50,6 +52,7 @@ struct RaceEditor: View {
                         }
                     }
                     .accessibilityIdentifier("race-type")
+                    TextField("Place", text: $place).accessibilityIdentifier("race-place")
                     TextField("Description", text: $note, axis: .vertical).lineLimit(1...4)
                 }
                 Section {
@@ -105,7 +108,8 @@ struct RaceEditor: View {
         model.races.save(
             Race(
                 id: race.id, title: name, on: day, kind: kind,
-                note: note.trimmingCharacters(in: .whitespacesAndNewlines), goals: goals))
+                note: note.trimmingCharacters(in: .whitespacesAndNewlines), goals: goals,
+                place: place.trimmingCharacters(in: .whitespacesAndNewlines), tasks: race.tasks, isAnnounced: race.isAnnounced))
         dismiss()
     }
 }

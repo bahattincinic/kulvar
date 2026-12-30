@@ -33,10 +33,13 @@ final class AppModel {
     var requestedScreen: Destination?
     /// What the activities screen should show, until it does.
     var requestedFilter: ActivityFilter?
+    /// The race a reminder was about, until its page is open.
+    var requestedRace: Race.ID?
 
     let goals = SavedList<Goal>()
     let races = SavedList<Race>()
     let overview = OverviewLayout()
+    let reminders = RaceReminders()
     #if os(macOS)
         let backup = Backup()
         @ObservationIgnored private(set) lazy var aiAccess = AIAccess { [weak self] in
@@ -55,7 +58,14 @@ final class AppModel {
         self.launch = launch
         keys = launch.usesDemoServer || launch.startsInDemo ? InMemoryKeyStore() : KeychainKeyStore()
         goals.onChange = { [weak self] in Task { await self?.updateWidgets() } }
-        races.onChange = goals.onChange
+        races.onChange = { [weak self] in
+            self?.goals.onChange()
+            self?.updateReminders()
+        }
+        reminders.onOpen = { [weak self] race in
+            self?.requestedRace = race
+            self?.requestedScreen = .plan
+        }
     }
 
     var isDemo: Bool { session?.isDemo ?? false }
@@ -160,6 +170,7 @@ final class AppModel {
         self.session = session
         goals.load(demo: session.isDemo)
         races.load(demo: session.isDemo)
+        updateReminders()
         overview.load(demo: session.isDemo)
         observation = Task { [weak self] in
             do {
@@ -293,6 +304,18 @@ final class AppModel {
         }.value
         WidgetCenter.shared.reloadAllTimelines()
         updateWatch()
+    }
+
+    /// Asks for permission if nobody has yet. What was planned before the answer is lost, so it is planned again.
+    func allowReminders() async -> Bool {
+        let isAllowed = await reminders.requestPermission()
+        if isAllowed { updateReminders() }
+        return isAllowed
+    }
+
+    /// The demo's races are invented, so nobody is woken for them.
+    private func updateReminders() {
+        if !isDemo { reminders.schedule(races.all.reminders(now: Calendar.trainingNow())) }
     }
 
     private func updateWatch() {
