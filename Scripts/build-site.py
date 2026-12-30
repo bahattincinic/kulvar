@@ -9,6 +9,7 @@ Each page in Scripts/site/pages has its text once per language, side by side:
 What search engines and AI assistants read comes from the same pages, so it cannot say anything else: the structured
 data in each page, sitemap.xml, llms.txt and llms-full.txt.
 """
+import hashlib
 import html
 import json
 import pathlib
@@ -16,7 +17,14 @@ import re
 
 root = pathlib.Path(__file__).parent.parent
 source = root / "Scripts/site"
-layout = (source / "layout.html").read_text()
+
+
+def stamped(match: re.Match) -> str:
+    """Browsers keep these files for a while. A new address with every change keeps old styles off new pages."""
+    return f"{match[0]}?{hashlib.sha256((root / 'docs' / match[0]).read_bytes()).hexdigest()[:8]}"
+
+
+layout = re.sub(r"site\.(?:css|js)", stamped, (source / "layout.html").read_text())
 version = re.search(r"MARKETING_VERSION = (\S+)", (root / "Config/Base.xcconfig").read_text())[1]
 
 BASE = "https://bahattincinic.github.io/kulvar/"
