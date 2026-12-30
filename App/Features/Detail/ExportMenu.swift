@@ -35,7 +35,7 @@ struct ExportMenu: View {
         }
         .accessibilityIdentifier("export")
         #if os(iOS)
-            .sheet(isPresented: $isSharing) { ShareSheet(activity: activity, profile: profile) }
+            .sheet(isPresented: $isSharing) { ActivityShareSheet(activity: activity, profile: profile) }
         #endif
         .fileExporter(
             isPresented: $isExporting, document: document, contentType: document?.type ?? .data,

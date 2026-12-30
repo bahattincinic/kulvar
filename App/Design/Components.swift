@@ -284,6 +284,9 @@ struct Page<Content: View, Controls: View>: View {
                     Spacer(minLength: 8)
                     // Dates lose their meaning when they are cut short. A title only gets smaller.
                     controls.layoutPriority(1)
+                    #if os(iOS)
+                        if report != nil { RecapButton() }
+                    #endif
                 }
                 .frame(minHeight: 40)
                 if let report {

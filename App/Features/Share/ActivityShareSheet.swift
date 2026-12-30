@@ -1,119 +1,114 @@
 #if os(iOS)
     import KulvarModel
     import KulvarStats
-    import PhotosUI
+    import MapKit
     import SwiftUI
 
-    /// Makes the picture and hands it to whichever app is chosen, Instagram among them.
-    struct ShareSheet: View {
+    /// Makes the picture of an activity and hands it to whichever app is chosen, Instagram among them.
+    struct ActivityShareSheet: View {
+        private enum Backdrop: Hashable {
+            case track, map, satellite, photo
+
+            var title: LocalizedStringResource {
+                switch self {
+                case .track: "Track"
+                case .map: "Map"
+                case .satellite: "Satellite"
+                case .photo: "Photo"
+                }
+            }
+        }
+
+        /// Everything a map picture depends on.
+        private struct MapRequest: Equatable {
+            var style: RoutePicture.Style
+            var format: PictureFormat
+            var hidesEnds: Bool
+        }
+
         var activity: Activity
         var profile: TrackProfile?
-        @Environment(\.dismiss) private var dismiss
-        @State private var format = ShareCard.Format.story
+        @State private var format = PictureFormat.story
+        @State private var backdrop = Backdrop.track
         @State private var showsRoute = true
-        @State private var choice: PhotosPickerItem?
+        /// Asked for on purpose, because a story reaches people who should not know the address.
+        @State private var hidesEnds = true
         @State private var photo: UIImage?
-        @State private var photoFailed = false
+        @State private var map: (request: MapRequest, image: UIImage?)?
 
         var body: some View {
-            NavigationStack {
-                VStack(spacing: 16) {
-                    Picker("Format", selection: $format) {
-                        Text("Story").tag(ShareCard.Format.story)
-                        Text("Post").tag(ShareCard.Format.post)
-                    }
-                    .pickerStyle(.segmented)
-                    preview
-                    let hasPhoto = photo != nil
-                    HStack {
-                        PhotosPicker(selection: $choice, matching: .images) {
-                            Label(hasPhoto ? "Change photo" : "Use my photo", systemImage: "photo")
-                        }
-                        .accessibilityIdentifier("share-photo")
-                        if hasPhoto {
-                            Button("Remove photo", systemImage: "xmark.circle.fill") { (choice, photo) = (nil, nil) }
-                                .labelStyle(.iconOnly)
-                        }
-                        Spacer()
-                        if profile?.hasRoute == true {
-                            Text("Route")
-                            Toggle("Route", isOn: $showsRoute).labelsHidden().accessibilityIdentifier("share-route")
-                        }
-                    }
-                    ShareLink(item: SharePicture(make: render), preview: SharePreview(activity.name)) {
-                        Label("Share", systemImage: "square.and.arrow.up").foregroundStyle(.white).frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                    .accessibilityIdentifier("share-send")
+            let name = activity.name.isEmpty ? String(localized: activity.sport.title) : activity.name
+            PictureEditor(title: "Share picture", name: name, format: format, isReady: request == nil || currentMap?.image != nil) {
+                ActivityPicture(
+                    activity: activity, route: showsRoute && request == nil ? line : [], format: format, photo: photo,
+                    map: request == nil ? nil : currentMap?.image)
+                .overlay { if request != nil, currentMap == nil { ProgressView().tint(.white) } }
+            } controls: {
+                Segments(selection: $format, options: PictureFormat.allCases, identifier: "share-format") { $0.title }
+                if hasRoute {
+                    Segments(
+                        selection: Binding { photo == nil ? backdrop : .photo } set: { (backdrop, photo) = ($0, nil) },
+                        options: [.track, .map, .satellite] + (photo == nil ? [] : [.photo]), identifier: "share-backdrop"
+                    ) { $0.title }
                 }
-                .padding(Theme.spacing)
-                .background(Theme.background)
-                .navigationTitle("Share picture")
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+                HStack {
+                    PhotoChoice(photo: $photo)
+                    Spacer()
+                    if request != nil {
+                        toggle("Hide the ends", isOn: $hidesEnds, identifier: "share-hide-ends")
+                    } else if hasRoute {
+                        toggle("Route", isOn: $showsRoute, identifier: "share-route")
+                    }
+                }
+                if let note { Text(note).font(.footnote).foregroundStyle(Theme.secondary).fixedSize(horizontal: false, vertical: true) }
             }
-            .task(id: choice) { await loadPhoto() }
-            .alert("This photo could not be opened", isPresented: $photoFailed) {}
+            .task(id: request) { await loadMap() }
         }
 
-        private var card: ShareCard {
-            ShareCard(activity: activity, route: showsRoute ? route : [], format: format, photo: photo)
+        private func toggle(_ title: LocalizedStringResource, isOn: Binding<Bool>, identifier: String) -> some View {
+            HStack {
+                Text(title).lineLimit(1)
+                Toggle(isOn: isOn) { Text(title) }.labelsHidden().accessibilityIdentifier(identifier)
+            }
         }
 
-        private var route: [CGPoint] {
+        private var hasRoute: Bool { profile?.hasRoute == true }
+
+        private var request: MapRequest? {
+            guard hasRoute, photo == nil, backdrop == .map || backdrop == .satellite else { return nil }
+            return MapRequest(style: backdrop == .map ? .map : .satellite, format: format, hidesEnds: hidesEnds)
+        }
+
+        private var currentMap: (request: MapRequest, image: UIImage?)? { map?.request == request ? map : nil }
+
+        private var note: LocalizedStringResource? {
+            guard let request else { return nil }
+            if request.hidesEnds, mapRoute.isEmpty { return "This route stays too close to where it began to hide that." }
+            if let currentMap, currentMap.image == nil { return "The map could not be loaded. Check the internet connection." }
+            return request.hidesEnds
+                ? "The first and last 300 metres are left out." : "The map shows where you started and finished."
+        }
+
+        private var mapRoute: [CLLocationCoordinate2D] {
+            guard let profile else { return [] }
+            return (hidesEnds ? profile.routeWithoutEnds() : profile.points).compactMap(\.coordinate)
+        }
+
+        private func loadMap() async {
+            guard let request, currentMap?.image == nil else { return }
+            map = nil
+            let image = await RoutePicture.make(
+                mapRoute, style: request.style, size: ActivityPicture.mapSize(format),
+                insets: EdgeInsets(top: format.insets.top + 40, leading: 34, bottom: 34, trailing: 34))
+            if !Task.isCancelled { map = (request, image) }
+        }
+
+        private var line: [CGPoint] {
             guard let profile, profile.hasRoute else { return [] }
             return profile.points.compactMap { point in
                 guard let latitude = point.latitude, let longitude = point.longitude else { return nil }
                 return CGPoint(x: latitude, y: longitude)
             }
-        }
-
-        private var preview: some View {
-            GeometryReader { space in
-                let size = format.size
-                let scale = min(space.size.width / size.width, space.size.height / size.height)
-                card
-                    .clipShape(.rect(cornerRadius: Theme.corner / scale))
-                    .scaleEffect(scale)
-                    .frame(width: space.size.width, height: space.size.height)
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("share-card")
-        }
-
-        /// 1080 pixels wide, which is what Instagram keeps.
-        private func render() -> Data? {
-            let renderer = ImageRenderer(content: card)
-            renderer.scale = 3
-            renderer.isOpaque = true
-            return renderer.uiImage?.jpegData(compressionQuality: 0.92)
-        }
-
-        private func loadPhoto() async {
-            guard let choice else { return }
-            guard let data = try? await choice.loadTransferable(type: Data.self), let image = UIImage(data: data) else {
-                if !Task.isCancelled { photoFailed = true }
-                return
-            }
-            // Photos have many times the pixels of the picture.
-            let scale = min(1, 1920 / min(image.size.width, image.size.height))
-            let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
-            let small = await image.byPreparingThumbnail(ofSize: size)
-            if !Task.isCancelled { photo = small ?? image }
-        }
-    }
-
-    /// Drawn only once an app asks for it.
-    private struct SharePicture: Transferable {
-        var make: @MainActor @Sendable () -> Data?
-
-        static var transferRepresentation: some TransferRepresentation {
-            DataRepresentation(exportedContentType: .jpeg) { picture in
-                guard let data = await picture.make() else { throw CocoaError(.fileWriteUnknown) }
-                return data
-            }
-            .suggestedFileName("Kulvar.jpg")
         }
     }
 #endif

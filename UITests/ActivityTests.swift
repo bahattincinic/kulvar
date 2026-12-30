@@ -56,6 +56,14 @@ final class ActivityTests: XCTestCase {
             kulvar.press(kulvar.app.buttons["Post"].firstMatch)
             kulvar.attachScreenshot("share-post", to: self)
             kulvar.press(kulvar.app.switches["share-route"].switches.firstMatch)
+            // On a map, both ends of the route stay hidden until somebody wants them seen.
+            kulvar.press(kulvar.app.buttons["Map"].firstMatch)
+            XCTAssertEqual(kulvar.waitFor("share-hide-ends").value as? String, "1")
+            XCTAssertTrue(kulvar.text(containing: "300 metres").exists)
+            let send = kulvar.element("share-send")
+            let ready = expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: send)
+            wait(for: [ready], timeout: 30)
+            kulvar.attachScreenshot("share-map", to: self)
             kulvar.tap("share-send")
             // The system's own list of apps to send it to.
             XCTAssertTrue(kulvar.app.otherElements["ActivityListView"].waitForExistence(timeout: 15), "no share sheet")

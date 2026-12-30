@@ -3,34 +3,26 @@
     import KulvarStats
     import SwiftUI
 
-    /// The picture of an activity for a story or a post. It draws the route without a map, so nobody can read an
-    /// address off it.
-    struct ShareCard: View {
-        enum Format: String, CaseIterable, Identifiable {
-            case story, post
-
-            var id: String { rawValue }
-            /// A third of the pixels Instagram shows.
-            var size: CGSize { self == .story ? CGSize(width: 360, height: 640) : CGSize(width: 360, height: 450) }
-            /// Instagram puts its own buttons over the ends of a story.
-            var insets: EdgeInsets {
-                self == .story
-                    ? EdgeInsets(top: 84, leading: 28, bottom: 104, trailing: 28)
-                    : EdgeInsets(top: 26, leading: 28, bottom: 26, trailing: 28)
-            }
+    /// The picture of an activity for a story or a post. Its route is a bare line, unless a map was asked for.
+    struct ActivityPicture: View {
+        /// The part of the picture a map takes. Under it the figures stand on plain ground, and Apple's name stays readable.
+        static func mapSize(_ format: PictureFormat) -> CGSize {
+            CGSize(width: format.size.width, height: format == .story ? 404 : 292)
         }
 
         var activity: Activity
         /// Latitude and longitude, or empty for no route.
         var route: [CGPoint]
-        var format: Format
+        var format: PictureFormat
         var photo: UIImage?
+        /// Takes the place of the bare line. It has the route on it already.
+        var map: UIImage?
 
         var body: some View {
             VStack(alignment: .leading, spacing: 0) {
                 Wordmark()
                 Group {
-                    if route.count > 1 {
+                    if route.count > 1, map == nil {
                         RouteLine(route: route)
                             .stroke(Theme.brand, style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
                             .shadow(color: .black.opacity(0.35), radius: 6)
@@ -56,23 +48,23 @@
             VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 5) {
                     Label {
-                        Text(Kulvar.Format.day(activity.localStart))
+                        Text(Format.day(activity.localStart))
                     } icon: {
                         Image(systemName: activity.sport.symbol).foregroundStyle(Theme.color(activity.sport))
                     }
                     .font(.system(size: 13, weight: .medium))
                     Text(activity.name.isEmpty ? String(localized: activity.sport.title) : activity.name)
-                        .font(.system(size: 28, weight: .bold)).tracking(-0.6).lineLimit(2).minimumScaleFactor(0.7)
+                        .font(.system(size: 28, weight: .bold)).tracking(-0.6).lineLimit(map == nil ? 2 : 1).minimumScaleFactor(0.7)
                 }
                 HStack(alignment: .top, spacing: 20) {
-                    if activity.distance > 0 { figure("Distance", Kulvar.Format.distance(activity)) }
-                    figure("Time", Kulvar.Format.clock(activity.duration))
-                    if let effort = Kulvar.Format.effort(activity.averageSpeed, sport: activity.sport) {
+                    if activity.distance > 0 { figure("Distance", Format.distance(activity)) }
+                    figure("Time", Format.clock(activity.duration))
+                    if let effort = Format.effort(activity.averageSpeed, sport: activity.sport) {
                         figure(activity.sport == .ride ? "Speed" : "Pace", effort)
                     }
                     // A fourth figure does not fit beside the others.
                     if activity.distance == 0, let calories = activity.calories, calories > 0 {
-                        figure("Calories", "\(Kulvar.Format.whole(calories)) kcal")
+                        figure("Calories", "\(Format.whole(calories)) kcal")
                     }
                 }
             }
@@ -87,28 +79,17 @@
         }
 
         @ViewBuilder private var background: some View {
-            if let photo {
-                Image(uiImage: photo).resizable().scaledToFill()
-                    .frame(width: format.size.width, height: format.size.height)
-                    .overlay {
-                        LinearGradient(
-                            stops: [
-                                .init(color: .black.opacity(0.45), location: 0), .init(color: .black.opacity(0.1), location: 0.3),
-                                .init(color: .black.opacity(0.2), location: 0.5), .init(color: .black.opacity(0.75), location: 1),
-                            ], startPoint: .top, endPoint: .bottom)
+            if let map {
+                Color(hex: 0x18191D).overlay(alignment: .top) {
+                    Image(uiImage: map).overlay(alignment: .top) {
+                        LinearGradient(colors: [.black.opacity(0.55), .clear], startPoint: .top, endPoint: .bottom)
+                            .frame(height: format.insets.top + 50)
                     }
+                }
+            } else if let photo {
+                PhotoBackground(photo: photo, size: format.size)
             } else {
-                // The lanes are at the right end of a wide picture.
-                Color(hex: 0x18191D)
-                    .overlay(alignment: .topTrailing) {
-                        let height = format.size.height * 0.6
-                        Image("Track").resizable().frame(width: height * 1680 / 846, height: height)
-                    }
-                    .overlay {
-                        LinearGradient(
-                            colors: [.black.opacity(0.3), Color(hex: 0x18191D).opacity(0.75), Color(hex: 0x18191D)],
-                            startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.66))
-                    }
+                NightBackground(size: format.size)
             }
         }
     }

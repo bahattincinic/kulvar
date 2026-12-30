@@ -395,6 +395,16 @@
         }
       }
     },
+    "Active days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktif gün"
+          }
+        }
+      }
+    },
     "Activities": {
       "localizations": {
         "tr": {
@@ -795,6 +805,16 @@
         }
       }
     },
+    "Chart": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafik"
+          }
+        }
+      }
+    },
     "Check for Updates…": {
       "localizations": {
         "tr": {
@@ -881,6 +901,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Karşılaştır"
+          }
+        }
+      }
+    },
+    "Comparison": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karşılaştırma"
           }
         }
       }
@@ -1733,6 +1763,16 @@
         }
       }
     },
+    "Hide the ends": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uçları gizle"
+          }
+        }
+      }
+    },
     "Hike": {
       "localizations": {
         "tr": {
@@ -2083,6 +2123,16 @@
         }
       }
     },
+    "Longest activity": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En uzun aktivite"
+          }
+        }
+      }
+    },
     "Longest distance": {
       "localizations": {
         "tr": {
@@ -2109,6 +2159,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kulvar açıkken yeni antrenmanlara bak"
+          }
+        }
+      }
+    },
+    "Map": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harita"
           }
         }
       }
@@ -2165,6 +2225,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ay"
+          }
+        }
+      }
+    },
+    "More figures": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer sayılar"
           }
         }
       }
@@ -2305,6 +2375,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sıradaki yarış"
+          }
+        }
+      }
+    },
+    "Night": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gece"
           }
         }
       }
@@ -2469,6 +2549,16 @@
         }
       }
     },
+    "Orange": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turuncu"
+          }
+        }
+      }
+    },
     "Original FIT file": {
       "localizations": {
         "tr": {
@@ -2575,6 +2665,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dönem"
+          }
+        }
+      }
+    },
+    "Photo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf"
           }
         }
       }
@@ -2771,6 +2871,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yüklenmeye hazır"
+          }
+        }
+      }
+    },
+    "Record": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekor"
           }
         }
       }
@@ -2985,6 +3095,16 @@
         }
       }
     },
+    "Satellite": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uydu"
+          }
+        }
+      }
+    },
     "Save": {
       "localizations": {
         "tr": {
@@ -3091,6 +3211,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paylaş"
+          }
+        }
+      }
+    },
+    "Share a recap": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özet paylaş"
           }
         }
       }
@@ -3455,6 +3585,16 @@
         }
       }
     },
+    "The first and last 300 metres are left out.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk ve son 300 metre gösterilmiyor."
+          }
+        }
+      }
+    },
     "The folder cannot be reached, so nothing is being backed up. Connect its disk or choose another.": {
       "localizations": {
         "tr": {
@@ -3491,6 +3631,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anahtar kaydedilemedi veya kontrol edilemedi. Tekrar dene."
+          }
+        }
+      }
+    },
+    "The map could not be loaded. Check the internet connection.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harita yüklenemedi. İnternet bağlantını kontrol et."
+          }
+        }
+      }
+    },
+    "The map shows where you started and finished.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harita nerede başlayıp bitirdiğini gösterir."
           }
         }
       }
@@ -3591,6 +3751,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu fotoğraf açılamadı"
+          }
+        }
+      }
+    },
+    "This route stays too close to where it began to hide that.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu rota başladığı yere çok yakın, orası gizlenemiyor."
           }
         }
       }
@@ -3751,6 +3921,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toplamlar"
+          }
+        }
+      }
+    },
+    "Track": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pist"
           }
         }
       }
@@ -4085,6 +4265,26 @@
         }
       }
     },
+    "climbed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tırmanış"
+          }
+        }
+      }
+    },
+    "covered": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yol"
+          }
+        }
+      }
+    },
     "days to go": {
       "localizations": {
         "tr": {
@@ -4165,6 +4365,16 @@
         }
       }
     },
+    "of training": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "antrenman"
+          }
+        }
+      }
+    },
     "seconds": {
       "localizations": {
         "tr": {
@@ -4205,6 +4415,16 @@
         }
       }
     },
+    "vs the month before": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "önceki aya göre"
+          }
+        }
+      }
+    },
     "vs the same days last week": {
       "localizations": {
         "tr": {
@@ -4221,6 +4441,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "önceki haftaya göre"
+          }
+        }
+      }
+    },
+    "vs the year before": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "önceki yıla göre"
           }
         }
       }
