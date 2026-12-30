@@ -24,4 +24,4 @@ for folder in sorted(path for path in store.iterdir() if path.is_dir()):
 notes = len((store / "review_notes.txt").read_bytes())
 if notes > 4000:
     problems.append(f"review_notes: {notes} of 4000 bytes")
-sys.exit("\n".join(problems))
+sys.exit("\n".join(problems) or 0)
