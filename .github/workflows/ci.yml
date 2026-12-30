@@ -18,6 +18,7 @@ jobs:
       - run: swift test
         working-directory: Packages/KulvarCore
       - run: Scripts/check-translations.py
+      - run: Scripts/check-store.py
       - run: brew install xcodegen && xcodegen generate
       - run: xcodebuild build -project Kulvar.xcodeproj -scheme Kulvar -destination 'platform=macOS' -quiet
   iphone:

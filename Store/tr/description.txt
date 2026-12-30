@@ -1,0 +1,36 @@
+Kulvar koşu, bisiklet, yüzme ve kuvvet antrenmanlarını cevaplara çevirir. Bu hafta nasıl gidiyor? Geçen yılın önünde miyim? Bugün yüklenmeli miyim?
+
+Her branşın kendi kulvarı var.
+
+BU HAFTA, ADİL BİR KARŞILAŞTIRMAYLA
+Her kulvardaki işaret, geçen hafta aynı gün nerede olduğunu gösterir. Salı günü koca bir haftayla kıyaslanmaz.
+
+NEREDE OLDUĞUNU GÖR
+- İlk aktivitene kadar uzanan antrenman takvimi
+- Haftalık, aylık ve yıllık hacim
+- İstediğin iki hafta, ay veya yıl yan yana
+- Kondisyon, yorgunluk ve form; bugün ne anlama geldiklerini söyleyen bir cümleyle
+- Her mesafede rekorların, her sürede en iyi gücün
+- Tempo işaretli hedefler ve sıradaki yarışına geri sayım
+
+AKTİVİTENİN İÇİNDE
+- Eğime göre renklenen rota ve yükselti
+- Grafikte gezin, haritadaki nokta da ilerlesin
+- Turlar, nabız ve güç bölgeleri, güç eğrisi, her havuz boyu
+- GPX veya orijinal FIT dosyası olarak dışa aktarma
+- Hikâye veya gönderi için görsel, istersen kendi fotoğrafında
+
+HER EKRANDA
+iPad'de iki sütun, ana ekranda ve kilit ekranında widget'lar, Apple Watch'ta haftan, formun, hedeflerin ve sıradaki yarışın. Saat uygulaması antrenmanını gösterir, kayıt yapmaz.
+
+KAYNAĞINI SEÇ
+- Apple Sağlık: Apple Watch'undaki ve oraya kaydeden her uygulamadaki antrenmanlar. Kulvar yalnızca okur.
+- Garmin Connect: kendi Garmin hesabında oluşturduğun kişisel anahtarla.
+Aynı anda tek kaynak. Cihazın yok mu? Demo veriyle gez.
+
+VERİLERİN SENDE KALIR
+Hesap yok, sunucu yok, reklam yok, takip yok. Her şey cihazında durur.
+
+Kulvar ticari olmayan, açık kaynak bir projedir ve içinde satın alma yoktur. Kodu herkese açık: github.com/bahattincinic/kulvar
+
+Kulvar tıbbi tavsiye vermez. Garmin veya Apple ile bir bağı yoktur.

@@ -1,0 +1,36 @@
+Kulvar turns your runs, rides, swims and strength sessions into answers. How is this week going? Am I ahead of last year? Should I go hard today?
+
+"Kulvar" is Turkish for a lane, in the pool and on the track. Every sport has its own.
+
+THIS WEEK, FAIRLY COMPARED
+A mark in each lane shows where you were on the same day last week, so a Tuesday is never compared with a whole week.
+
+SEE WHERE YOU STAND
+- Training calendar back to your first activity
+- Volume by week, month and year
+- Any two weeks, months or years side by side
+- Fitness, fatigue and form, with a sentence on what they mean today
+- Records over each distance, and best power for each duration
+- Goals with an even-pace mark, and a countdown to your next race
+
+INSIDE AN ACTIVITY
+- Route and elevation coloured by gradient
+- Slide along a chart and the spot moves on the map
+- Laps, heart rate and power zones, power curve, every pool length
+- Export as GPX or the original FIT file
+- A picture for a story or a post, on your own photo if you like
+
+ON EVERY SCREEN
+Two columns on the iPad, widgets on the Home Screen and Lock Screen, and your week, form, goals and next race on the Apple Watch. The watch app shows your training and does not record workouts.
+
+CHOOSE YOUR SOURCE
+- Apple Health: workouts from your Apple Watch and every app that saves there. Kulvar only reads.
+- Garmin Connect: with a personal key you create in your own Garmin account.
+One source at a time. No device? Look around with demo data.
+
+YOUR DATA STAYS WITH YOU
+No account, no server, no ads and no tracking. Everything is kept on your device.
+
+Kulvar is a non-commercial, open source project without purchases. Its code is public at github.com/bahattincinic/kulvar.
+
+Kulvar gives no medical advice. It is not affiliated with Garmin or Apple.
