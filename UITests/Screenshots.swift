@@ -31,6 +31,7 @@ final class Screenshots: XCTestCase {
             kulvar.tap("library-drills")
             kulvar.waitFor("drill")
             kulvar.tap("stroke-freestyle")
+            Thread.sleep(forTimeInterval: 1)
             kulvar.attachScreenshot("drills", to: self)
             kulvar.press(kulvar.app.descendants(matching: .any).matching(identifier: "drill").element(boundBy: 1))
             kulvar.waitFor("screen-drill")

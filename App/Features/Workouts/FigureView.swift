@@ -22,8 +22,12 @@ struct MotionView: View {
                 if motion.isInWater { (painter.yaw, painter.pitch) = (-0.3, 0.12) }
                 if !motion.isLoop { context.opacity = min(1, moment * 12, (1 - moment) * 12) }
                 // A wide place shows more room at the sides, not a larger figure that is cut off.
-                let metres = max(motion.width, motion.width * size.width / size.height * (motion.isInWater ? 0.55 : 0.86))
-                painter.draw(motion.skeleton(at: moment), in: &context, size: size, center: motion.center, metres: metres)
+                // A kickboard reaches further than the hands.
+                let hasBoard = motion.props.contains(.board)
+                let width = motion.width + (hasBoard ? 0.35 : 0)
+                let center = Vector(motion.center.x + (hasBoard ? 0.16 : 0), motion.center.y, motion.center.z)
+                let metres = max(width, width * size.width / size.height * (motion.isInWater ? 0.55 : 0.86))
+                painter.draw(motion.skeleton(at: moment), in: &context, size: size, center: center, metres: metres)
             }
         }
         .onChange(of: isPlaying) { old, _ in settle(wasPlaying: old, speed: speed) }

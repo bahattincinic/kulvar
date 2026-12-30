@@ -96,6 +96,7 @@ struct RouteSections: View {
                     Text(terrain.isRide ? "Your speed on the flat" : "Your pace on the flat")
                     Text(Format.effort(speed, sport: terrain.sport) ?? "–").font(.subheadline).foregroundStyle(Theme.secondary)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
             } onIncrement: { change(by: 1) } onDecrement: { change(by: -1) }
             .accessibilityIdentifier("route-speed")
         }
