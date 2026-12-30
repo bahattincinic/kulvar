@@ -1,4 +1,5 @@
 import KulvarModel
+import KulvarWorkouts
 import SwiftUI
 
 /// Every screen that can be asked for by name, from a widget or a card.
@@ -116,9 +117,15 @@ struct MainView: View {
                     switch page {
                     case .races: RacesView()
                     case .goals: GoalsView()
+                    case .workouts: WorkoutsView()
+                    case .drills: DrillLibraryView()
+                    case .exercises: ExerciseLibraryView()
                     }
                 }
                 .navigationDestination(for: RaceLink.self) { RaceDetailView(id: $0.id) }
+                .navigationDestination(for: WorkoutLink.self) { WorkoutDetailView(id: $0.id) }
+                .navigationDestination(for: Drill.self) { DrillView(drill: $0) }
+                .navigationDestination(for: Exercise.self) { ExerciseView(exercise: $0) }
                 #if os(iOS)
                     .modifier(PhoneBar())
                 #endif

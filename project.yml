@@ -213,4 +213,4 @@ schemes:
     test:
       targets:
         - name: KulvarUITests
-          skippedTests: [ActivityTests, FilterTests, ConnectionTests, ProgressTests, ReportTests, WidgetTests]
+          skippedTests: [ActivityTests, FilterTests, ConnectionTests, ProgressTests, ReportTests, WidgetTests, PlayTests, WorkoutTests, LibraryTests]

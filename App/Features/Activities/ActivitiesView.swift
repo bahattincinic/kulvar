@@ -102,13 +102,14 @@ struct ActivitiesView: View {
 }
 
 /// Finds activities by name or place.
-private struct SearchField: View {
+struct SearchField: View {
     @Binding var text: String
+    var prompt: LocalizedStringResource = "Name or place"
 
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass").foregroundStyle(Theme.secondary)
-            TextField("Name or place", text: $text)
+            TextField(String(localized: prompt), text: $text)
                 .textFieldStyle(.plain)
                 .autocorrectionDisabled()
                 .accessibilityIdentifier("search")

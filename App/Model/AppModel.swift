@@ -41,6 +41,7 @@ final class AppModel {
 
     let goals = SavedList<Goal>()
     let races = SavedList<Race>()
+    let workouts = WorkoutStore()
     let overview = OverviewLayout()
     let reminders = RaceReminders()
     #if os(macOS)
@@ -221,6 +222,7 @@ final class AppModel {
         self.session = session
         goals.load(demo: session.isDemo)
         races.load(demo: session.isDemo)
+        workouts.load(demo: session.isDemo)
         updateReminders()
         overview.load(demo: session.isDemo)
         observation = Task { [weak self] in

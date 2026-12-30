@@ -1,9 +1,10 @@
 import KulvarModel
 import KulvarStats
+import KulvarWorkouts
 import SwiftUI
 
-/// The two lists behind the plan.
-enum PlanPage: Hashable { case races, goals }
+/// What lies behind the plan. The two libraries are reached from the workouts.
+enum PlanPage: Hashable { case races, goals, workouts, drills, exercises }
 
 /// What the training is for, in short: the next race with what it still needs, and how the goals stand.
 struct PlanView: View {
@@ -13,6 +14,8 @@ struct PlanView: View {
     var body: some View {
         let now = Calendar.trainingNow()
         Page(title: "Plan") {
+            // Workouts need no activities, and are what someone opens in the middle of a session.
+            WorkoutsSummary()
             if model.activities.isEmpty {
                 NoActivitiesView()
             } else if isWide {
@@ -27,6 +30,63 @@ struct PlanView: View {
             }
         }
         .accessibilityIdentifier("screen-plan")
+    }
+}
+
+/// The workouts changed last, ready to play.
+private struct WorkoutsSummary: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.isWideLayout) private var isWide
+    @State private var edited: Workout?
+    @State private var played: Workout?
+
+    var body: some View {
+        let shown = Array(model.workouts.all.prefix(isWide ? 4 : 3))
+        Card {
+            PlanHeader(
+                title: "Workouts", symbol: "figure.strengthtraining.traditional", color: Theme.color(.strength), page: .workouts,
+                identifier: "plan-workouts")
+            if shown.isEmpty {
+                Text("Put a session together, then play it at the gym or at the pool.").foregroundStyle(Theme.secondary)
+                NewWorkoutMenu { edited = $0 }
+            } else {
+                LazyVGrid(columns: Array(repeating: GridItem(spacing: 28), count: isWide ? 2 : 1), spacing: 6) {
+                    ForEach(shown) { workout in line(workout) }
+                }
+            }
+        }
+        .sheet(item: $edited) { WorkoutEditor(workout: $0) }
+        .modifier(PlayerCover(workout: $played))
+        .accessibilityRegion("workouts-card")
+    }
+
+    private func line(_ workout: Workout) -> some View {
+        HStack(spacing: 12) {
+            NavigationLink(value: WorkoutLink(id: workout.id)) {
+                HStack(spacing: 12) {
+                    Image(systemName: workout.sport.symbol).foregroundStyle(Theme.color(workout.sport)).frame(width: 26)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(workout.title).fontWeight(.medium).lineLimit(1)
+                        Text(workout.summary(for: model.workouts.athlete)).font(.subheadline).foregroundStyle(Theme.secondary).lineLimit(1)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            if workout.canPlay {
+                Button { played = workout } label: {
+                    Label("Play", systemImage: "play.fill").labelStyle(.iconOnly).foregroundStyle(Theme.accent)
+                        .frame(width: 44, height: 44).background(Theme.accent.opacity(0.13), in: .circle)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("play-summary")
+            } else {
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.secondary).frame(width: 44)
+            }
+        }
+        .frame(minHeight: 50)
     }
 }
 
