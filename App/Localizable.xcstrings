@@ -877,12 +877,12 @@
         }
       }
     },
-    "All activities on this device are deleted, then your workouts are read from Apple Health. Goals and races stay. Nothing is deleted at %@.": {
+    "All activities on this device are deleted, then your workouts are read from Apple Health. Goals, races and the workouts you made stay. Nothing is deleted at %@.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu cihazdaki tüm aktiviteler silinir, sonra antrenmanların Apple Sağlık'tan okunur. Hedefler ve yarışlar kalır. %@ tarafında hiçbir şey silinmez."
+            "value": "Bu cihazdaki tüm aktiviteler silinir, sonra antrenmanların Apple Sağlık'tan okunur. Hedefler, yarışlar ve hazırladığın antrenmanlar kalır. %@ tarafında hiçbir şey silinmez."
           }
         }
       }
@@ -3531,6 +3531,16 @@
         }
       }
     },
+    "Kulvar may not see where you are": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar konumunu göremiyor"
+          }
+        }
+      }
+    },
     "Kulvar only reads from Apple Health and never writes to it. Zones are counted from your maximum heart rate, estimated from your date of birth. To change what Kulvar may read, open the Health app, tap your picture, then Apps, Kulvar.": {
       "localizations": {
         "tr": {
@@ -3551,12 +3561,12 @@
         }
       }
     },
-    "Kulvar uses one source at a time. The activities on this device are replaced by those of the new source. Goals and races stay.": {
+    "Kulvar uses one source at a time. The activities on this device are replaced by those of the new source. Goals, races and the workouts you made stay.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kulvar aynı anda tek kaynak kullanır. Bu cihazdaki aktivitelerin yerini yeni kaynağınkiler alır. Hedefler ve yarışlar kalır."
+            "value": "Kulvar aynı anda tek kaynak kullanır. Bu cihazdaki aktivitelerin yerini yeni kaynağınkiler alır. Hedefler, yarışlar ve hazırladığın antrenmanlar kalır."
           }
         }
       }
@@ -4507,12 +4517,12 @@
         }
       }
     },
-    "Once %@ is connected, the activities on this device are deleted and read again from there. Goals and races stay.": {
+    "Once %@ is connected, the activities on this device are deleted and read again from there. Goals, races and the workouts you made stay.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ bağlanınca bu cihazdaki aktiviteler silinir ve oradan yeniden okunur. Hedefler ve yarışlar kalır."
+            "value": "%@ bağlanınca bu cihazdaki aktiviteler silinir ve oradan yeniden okunur. Hedefler, yarışlar ve hazırladığın antrenmanlar kalır."
           }
         }
       }
@@ -7539,6 +7549,16 @@
         }
       }
     },
+    "Where I am": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulunduğum yer"
+          }
+        }
+      }
+    },
     "Where should it go?": {
       "localizations": {
         "tr": {
@@ -7615,6 +7635,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yoga"
+          }
+        }
+      }
+    },
+    "You can allow it in the Settings app, or search for a place.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar uygulamasından izin verebilir ya da bir yer arayabilirsin."
           }
         }
       }
@@ -7725,36 +7755,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zwift"
-          }
-        }
-      }
-    },
-    "Where I am": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bulunduğum yer"
-          }
-        }
-      }
-    },
-    "Kulvar may not see where you are": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kulvar konumunu göremiyor"
-          }
-        }
-      }
-    },
-    "You can allow it in the Settings app, or search for a place.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ayarlar uygulamasından izin verebilir ya da bir yer arayabilirsin."
           }
         }
       }

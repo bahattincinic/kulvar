@@ -72,6 +72,19 @@ struct SourceSection: View {
                 }
                 Button("Disconnect", role: .destructive) { asksToDisconnect = true }
                     .accessibilityIdentifier("disconnect")
+                    // On the button: a section gives the question the capitals of its header.
+                    .confirmationDialog(
+                        disconnectTitle, isPresented: $asksToDisconnect,
+                        titleVisibility: .visible
+                    ) {
+                        Button("Disconnect and delete", role: .destructive) {
+                            Task {
+                                do { try await model.disconnect() } catch { disconnectFailed = true }
+                            }
+                        }
+                    } message: {
+                        Text(disconnectMessage)
+                    }
             } else {
                 Text("Not connected")
             }
@@ -84,18 +97,6 @@ struct SourceSection: View {
             case .polar:
                 Text("Your Polar client is in this device's Keychain. Activities stay on this device. Training data comes from Polar Flow.").settingsNote()
             }
-        }
-        .confirmationDialog(
-            disconnectTitle, isPresented: $asksToDisconnect,
-            titleVisibility: .visible
-        ) {
-            Button("Disconnect and delete", role: .destructive) {
-                Task {
-                    do { try await model.disconnect() } catch { disconnectFailed = true }
-                }
-            }
-        } message: {
-            Text(disconnectMessage)
         }
         .alert("Some data could not be deleted", isPresented: $disconnectFailed) {}
     }
@@ -125,7 +126,7 @@ struct SwitchSourceSection: View {
         if model.phase == .ready {
             Section("Change the source") {
                 ForEach(model.otherSources) { SwitchSourceButton(source: $0) }
-                Text("Kulvar uses one source at a time. The activities on this device are replaced by those of the new source. Goals and races stay.")
+                Text("Kulvar uses one source at a time. The activities on this device are replaced by those of the new source. Goals, races and the workouts you made stay.")
                     .settingsNote()
                 #if os(macOS)
                     Text("Apple Health can be the source on an iPhone or iPad. A Mac has no Apple Health data for apps to read.").settingsNote()
@@ -158,7 +159,7 @@ private struct SwitchSourceButton: View {
                             }
                         }
                     } message: {
-                        Text("All activities on this device are deleted, then your workouts are read from Apple Health. Goals and races stay. Nothing is deleted at \(model.source.name).")
+                        Text("All activities on this device are deleted, then your workouts are read from Apple Health. Goals, races and the workouts you made stay. Nothing is deleted at \(model.source.name).")
                     }
                     .alert("Apple Health could not be opened", isPresented: $hasFailed) {}
             #endif
@@ -174,7 +175,7 @@ struct ReplacementNote: View {
     var body: some View {
         if model.phase == .ready {
             Label {
-                Text("Once \(source.name) is connected, the activities on this device are deleted and read again from there. Goals and races stay.")
+                Text("Once \(source.name) is connected, the activities on this device are deleted and read again from there. Goals, races and the workouts you made stay.")
             } icon: {
                 Image(systemName: "arrow.triangle.2.circlepath")
             }
