@@ -33,17 +33,14 @@ struct ChecklistCard: View {
                     }
                 }
             }
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    chip("Add your own", "plus", "add-task") { edited = Race.Task(title: "") }
-                    ForEach(open, id: \.id) { suggestion in
-                        chip(suggestion.title, suggestion.symbol, "suggestion-\(suggestion.id)") {
-                            save(Race.Task(title: String(localized: suggestion.title)))
-                        }
+            WrappingRow {
+                ForEach(open, id: \.id) { suggestion in
+                    chip(suggestion.title, suggestion.symbol, "suggestion-\(suggestion.id)") {
+                        save(Race.Task(title: String(localized: suggestion.title)))
                     }
                 }
+                chip("Add your own", "plus", "add-task") { edited = Race.Task(title: "") }
             }
-            .scrollClipDisabled()
             if race.daysLeft(now: now) > 0 {
                 Divider().overlay(Theme.line)
                 Toggle("Remind me a week and a day before", isOn: announcement).accessibilityIdentifier("announce-race")
