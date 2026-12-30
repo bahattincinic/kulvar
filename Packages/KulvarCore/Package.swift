@@ -10,7 +10,7 @@ let package = Package(
             name: "KulvarCore",
             targets: [
                 "KulvarModel", "KulvarConnect", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarPolar",
-                "KulvarStorage", "KulvarSync", "KulvarStats", "KulvarDemo",
+                "KulvarStorage", "KulvarSync", "KulvarStats", "KulvarWorkouts", "KulvarDemo",
             ]),
         // All a watch needs.
         .library(name: "KulvarStats", targets: ["KulvarModel", "KulvarStats"]),
@@ -39,6 +39,10 @@ let package = Package(
                 "KulvarStorage",
             ]),
         .target(name: "KulvarStats", dependencies: ["KulvarModel"]),
+        // Planned sessions: what they are made of, and the files that carry them elsewhere.
+        .target(
+            name: "KulvarWorkouts", dependencies: ["KulvarModel", "KulvarFIT", "KulvarStats"],
+            resources: [.process("Resources")]),
         .target(
             name: "KulvarDemo",
             dependencies: ["KulvarModel", "KulvarConnect", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarPolar"],
@@ -62,6 +66,7 @@ let package = Package(
             dependencies: ["KulvarDemo", "KulvarSync", "KulvarStats", "KulvarPolar", "KulvarStorage"]),
         .testTarget(
             name: "KulvarMCPTests", dependencies: ["KulvarMCP", "KulvarDemo", "KulvarSync"]),
+        .testTarget(name: "KulvarWorkoutsTests", dependencies: ["KulvarWorkouts"]),
         .testTarget(name: "KulvarStatsTests", dependencies: ["KulvarStats"]),
     ]
 )

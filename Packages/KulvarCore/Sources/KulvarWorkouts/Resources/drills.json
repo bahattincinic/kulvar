@@ -1,0 +1,2068 @@
+[
+ {
+  "id": "streamline-glide",
+  "stroke": "any",
+  "focus": "body",
+  "level": 1,
+  "equipment": [],
+  "name": {
+   "en": "Streamline glide",
+   "tr": "Streamline kayma"
+  },
+  "aim": {
+   "en": "Feel the position with the least drag.",
+   "tr": "Suyun en az direnç gösterdiği duruşu hissetmek."
+  },
+  "steps": {
+   "en": [
+    "Push off the wall with arms stretched, one hand on the other, head between the arms.",
+    "Hold still and glide until you slow down.",
+    "Stand up, or start swimming before you stop."
+   ],
+   "tr": [
+    "Duvardan it; kollar gergin, bir el diğerinin üstünde, baş kolların arasında.",
+    "Kıpırdamadan yavaşlayana kadar kay.",
+    "Tamamen durmadan yüzmeye başla ya da ayağa kalk."
+   ]
+  },
+  "watch": {
+   "en": "Looking forward. It drops the hips.",
+   "tr": "Öne bakmak. Kalçayı batırır."
+  }
+ },
+ {
+  "id": "streamline-kick",
+  "stroke": "freestyle",
+  "focus": "kick",
+  "level": 1,
+  "equipment": [
+   "snorkel"
+  ],
+  "name": {
+   "en": "Streamline kick",
+   "tr": "Streamline ayak vuruşu"
+  },
+  "aim": {
+   "en": "Kick from the hip with the body in one line.",
+   "tr": "Vücut tek çizgideyken kalçadan ayak vurmak."
+  },
+  "steps": {
+   "en": [
+    "Lie on your front with arms stretched ahead, head between them.",
+    "Kick small and quick from the hips, ankles loose.",
+    "Every six kicks or so, take a short breath and go back into line."
+   ],
+   "tr": [
+    "Yüzüstü uzan; kollar önde gergin, baş aralarında.",
+    "Kalçadan küçük ve hızlı vur, bilekler gevşek.",
+    "Yaklaşık altı vuruşta bir kısa nefes al, çizgiye dön."
+   ]
+  },
+  "watch": {
+   "en": "Bending the knees like riding a bike.",
+   "tr": "Dizleri bisiklet çevirir gibi bükmek."
+  }
+ },
+ {
+  "id": "board-kick",
+  "stroke": "freestyle",
+  "focus": "kick",
+  "level": 1,
+  "equipment": [
+   "board"
+  ],
+  "name": {
+   "en": "Kick with a board",
+   "tr": "Tahtalı ayak vuruşu"
+  },
+  "aim": {
+   "en": "Build the kick on its own.",
+   "tr": "Ayak vuruşunu tek başına geliştirmek."
+  },
+  "steps": {
+   "en": [
+    "Hold the board with straight arms.",
+    "Keep the hips at the surface and kick from the hip.",
+    "Put the face in the water between breaths if your lower back tires."
+   ],
+   "tr": [
+    "Tahtayı kollar gergin tut.",
+    "Kalça su yüzeyinde kalsın, kalçadan vur.",
+    "Belin yorulursa nefesler arasında yüzünü suya sok."
+   ]
+  },
+  "watch": {
+   "en": "Pressing on the board, so the legs sink.",
+   "tr": "Tahtaya abanmak; bacaklar batar."
+  }
+ },
+ {
+  "id": "arms-side-kick",
+  "stroke": "freestyle",
+  "focus": "body",
+  "level": 1,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Kick with arms at your sides",
+   "tr": "Kollar yanda ayak vuruşu"
+  },
+  "aim": {
+   "en": "Balance on the chest without help from the arms.",
+   "tr": "Kolların yardımı olmadan göğüs üzerinde dengelenmek."
+  },
+  "steps": {
+   "en": [
+    "Lie on your front with both arms along the body.",
+    "Look at the bottom and lean gently on the chest.",
+    "Kick steadily and turn the head to breathe."
+   ],
+   "tr": [
+    "Yüzüstü uzan, iki kol gövdenin yanında.",
+    "Dibe bak, hafifçe göğsüne yaslan.",
+    "Düzenli vur, nefes için başını çevir."
+   ]
+  },
+  "watch": {
+   "en": "Lifting the head to breathe instead of turning it.",
+   "tr": "Nefeste başı çevirmek yerine kaldırmak."
+  }
+ },
+ {
+  "id": "side-kick",
+  "stroke": "freestyle",
+  "focus": "rotation",
+  "level": 1,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Side kick",
+   "tr": "Yan ayak vuruşu"
+  },
+  "aim": {
+   "en": "Hold a long, balanced position on the side.",
+   "tr": "Yan yatarken uzun ve dengeli kalmak."
+  },
+  "steps": {
+   "en": [
+    "Lie on one side: lower arm stretched ahead, upper arm along the body.",
+    "Look at the bottom, with the shoulder and hip stacked.",
+    "Turn the head to breathe, then look down again.",
+    "Change sides halfway or at the wall."
+   ],
+   "tr": [
+    "Yan yat: alttaki kol önde gergin, üstteki kol gövdenin yanında.",
+    "Dibe bak; omuz ve kalça üst üste.",
+    "Nefes için başını çevir, sonra yine aşağı bak.",
+    "Yarı yolda ya da duvarda taraf değiştir."
+   ]
+  },
+  "watch": {
+   "en": "The front arm sinking or crossing to the other side.",
+   "tr": "Öndeki kolun batması ya da karşı tarafa kayması."
+  }
+ },
+ {
+  "id": "six-kick-switch",
+  "stroke": "freestyle",
+  "focus": "rotation",
+  "level": 2,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "6-kick switch (6-1-6)",
+   "tr": "6 ayak kol değiştirme (6-1-6)"
+  },
+  "aim": {
+   "en": "Turn from the hips and join the stroke to the roll.",
+   "tr": "Kalçadan dönmek, kulacı rotasyona bağlamak."
+  },
+  "steps": {
+   "en": [
+    "Start in the side kick position.",
+    "After six kicks, recover the upper arm over the water.",
+    "As it passes the head, pull with the front arm and roll to the other side.",
+    "Six kicks, and again."
+   ],
+   "tr": [
+    "Yan ayak pozisyonunda başla.",
+    "Altı vuruştan sonra üstteki kolu suyun üzerinden öne getir.",
+    "Kol başı geçerken öndeki kolla çek ve öbür yana dön.",
+    "Altı vuruş, sonra tekrar."
+   ]
+  },
+  "watch": {
+   "en": "Pulling before the other arm has come forward.",
+   "tr": "Diğer kol öne gelmeden çekişe başlamak."
+  }
+ },
+ {
+  "id": "six-three-six",
+  "stroke": "freestyle",
+  "focus": "rotation",
+  "level": 2,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "6-3-6",
+   "tr": "6-3-6"
+  },
+  "aim": {
+   "en": "Carry the side position into real strokes.",
+   "tr": "Yan pozisyonu gerçek kulaçlara taşımak."
+  },
+  "steps": {
+   "en": [
+    "Kick six times on one side.",
+    "Swim three full strokes.",
+    "You are now on the other side: kick six times there."
+   ],
+   "tr": [
+    "Bir yanda altı ayak vur.",
+    "Üç tam kulaç at.",
+    "Artık öbür yandasın: orada altı ayak vur."
+   ]
+  },
+  "watch": {
+   "en": "Hurrying the three strokes.",
+   "tr": "Üç kulacı aceleye getirmek."
+  }
+ },
+ {
+  "id": "catch-up",
+  "stroke": "freestyle",
+  "focus": "timing",
+  "level": 1,
+  "equipment": [],
+  "name": {
+   "en": "Catch-up",
+   "tr": "Yakalama (catch-up)"
+  },
+  "aim": {
+   "en": "Lengthen the stroke and stop the front arm from slipping early.",
+   "tr": "Kulacı uzatmak, öndeki kolun erken kaçmasını önlemek."
+  },
+  "steps": {
+   "en": [
+    "Start with both arms stretched ahead.",
+    "Pull with one arm while the other waits in front.",
+    "Start the next pull only when the hands are side by side."
+   ],
+   "tr": [
+    "İki kol önde gergin başla.",
+    "Bir kol çekerken diğeri önde beklesin.",
+    "Eller yan yana gelince sıradaki çekişe başla."
+   ]
+  },
+  "watch": {
+   "en": "Swimming flat. Keep rolling with every stroke.",
+   "tr": "Düz yüzmek. Her kulaçta dönmeye devam et."
+  }
+ },
+ {
+  "id": "three-quarter-catch-up",
+  "stroke": "freestyle",
+  "focus": "timing",
+  "level": 2,
+  "equipment": [],
+  "name": {
+   "en": "3/4 catch-up",
+   "tr": "3/4 yakalama"
+  },
+  "aim": {
+   "en": "The length of catch-up with a more natural rhythm.",
+   "tr": "Yakalamanın uzunluğu, daha doğal bir ritimle."
+  },
+  "steps": {
+   "en": [
+    "Swim as in catch-up, with the front arm waiting.",
+    "Start the pull when the other hand passes the head.",
+    "Let the two movements flow into each other."
+   ],
+   "tr": [
+    "Yakalamadaki gibi yüz, öndeki kol beklesin.",
+    "Diğer el başı geçerken çekişe başla.",
+    "İki hareketi birbirine bağla."
+   ]
+  },
+  "watch": {
+   "en": "A stop in front that kills the speed.",
+   "tr": "Önde durup hızı öldürmek."
+  }
+ },
+ {
+  "id": "fingertip-drag",
+  "stroke": "freestyle",
+  "focus": "recovery",
+  "level": 1,
+  "equipment": [],
+  "name": {
+   "en": "Fingertip drag",
+   "tr": "Parmak sürükleme"
+  },
+  "aim": {
+   "en": "A relaxed recovery with a high elbow.",
+   "tr": "Rahat ve yüksek dirsekli toparlanma."
+  },
+  "steps": {
+   "en": [
+    "Swim easy freestyle.",
+    "On the way forward, let the fingertips draw a line on the water close to the body.",
+    "Keep the elbow the highest point and the hand loose."
+   ],
+   "tr": [
+    "Rahat serbest yüz.",
+    "Kol öne gelirken parmak uçları gövdeye yakın, suya çizgi çizsin.",
+    "En yüksek nokta dirsek olsun, el gevşek kalsın."
+   ]
+  },
+  "watch": {
+   "en": "Swinging the hand out wide.",
+   "tr": "Eli yana doğru savurmak."
+  }
+ },
+ {
+  "id": "zipper",
+  "stroke": "freestyle",
+  "focus": "recovery",
+  "level": 1,
+  "equipment": [],
+  "name": {
+   "en": "Zipper",
+   "tr": "Fermuar"
+  },
+  "aim": {
+   "en": "Keep the recovering hand close and the elbow up.",
+   "tr": "Toparlanan eli gövdeye yakın, dirseği yukarıda tutmak."
+  },
+  "steps": {
+   "en": [
+    "Swim freestyle slowly.",
+    "Slide the thumb from the hip up to the armpit, as if closing a zip.",
+    "From there, reach forward into the water."
+   ],
+   "tr": [
+    "Yavaş serbest yüz.",
+    "Başparmağı kalçadan koltuk altına, fermuar çeker gibi kaydır.",
+    "Oradan öne, suya uzan."
+   ]
+  },
+  "watch": {
+   "en": "Lifting the shoulder towards the ear.",
+   "tr": "Omzu kulağa doğru kaldırmak."
+  }
+ },
+ {
+  "id": "shark-fin",
+  "stroke": "freestyle",
+  "focus": "recovery",
+  "level": 2,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Shark fin",
+   "tr": "Köpekbalığı yüzgeci"
+  },
+  "aim": {
+   "en": "Find the high elbow while balanced on the side.",
+   "tr": "Yanda dengedeyken yüksek dirseği bulmak."
+  },
+  "steps": {
+   "en": [
+    "Kick on your side with the lower arm ahead.",
+    "Slide the upper hand up the body until the elbow points at the ceiling.",
+    "Hold for a moment, then slide it back.",
+    "After three, take one stroke and change sides."
+   ],
+   "tr": [
+    "Yan ayak vur, alttaki kol önde.",
+    "Üstteki eli gövde boyunca kaydır; dirsek tavanı göstersin.",
+    "Bir an bekle, geri kaydır.",
+    "Üç tekrardan sonra bir kulaçla taraf değiştir."
+   ]
+  },
+  "watch": {
+   "en": "Rolling onto the chest when the elbow rises.",
+   "tr": "Dirsek kalkarken göğsün üzerine dönmek."
+  }
+ },
+ {
+  "id": "three-touches",
+  "stroke": "freestyle",
+  "focus": "recovery",
+  "level": 2,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Hip, shoulder, reach",
+   "tr": "3 dokunuş"
+  },
+  "aim": {
+   "en": "Break the recovery into parts you can feel.",
+   "tr": "Toparlanmayı hissedilir parçalara ayırmak."
+  },
+  "steps": {
+   "en": [
+    "Hold one arm ahead and kick.",
+    "Touch the hip with the other hand, then bring the elbow high past the shoulder.",
+    "Reach over the front hand and change arms."
+   ],
+   "tr": [
+    "Bir kol önde, ayak vur.",
+    "Diğer elle kalçana dokun, dirseği yükselterek omzu geç.",
+    "Öndeki elin üzerine uzan ve kol değiştir."
+   ]
+  },
+  "watch": {
+   "en": "Letting the kick stop while the arm moves.",
+   "tr": "Kol hareket ederken ayağı durdurmak."
+  }
+ },
+ {
+  "id": "fist",
+  "stroke": "freestyle",
+  "focus": "catch",
+  "level": 2,
+  "equipment": [],
+  "name": {
+   "en": "Fist swimming",
+   "tr": "Yumruk yüzme"
+  },
+  "aim": {
+   "en": "Feel the forearm hold the water.",
+   "tr": "Ön kolun suyu tuttuğunu hissetmek."
+  },
+  "steps": {
+   "en": [
+    "Swim freestyle with both hands closed.",
+    "Bend the elbow early and press back with the forearm.",
+    "After half the length, open the hands and notice the difference."
+   ],
+   "tr": [
+    "İki el yumruk, serbest yüz.",
+    "Dirseği erken bük, ön kolla geriye bastır.",
+    "Yarı yoldan sonra elleri aç, farkı hisset."
+   ]
+  },
+  "watch": {
+   "en": "Dropping the elbow to make it easier.",
+   "tr": "Kolaylaştırmak için dirseği düşürmek."
+  }
+ },
+ {
+  "id": "single-arm-front",
+  "stroke": "freestyle",
+  "focus": "catch",
+  "level": 1,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Single arm, other arm ahead",
+   "tr": "Tek kol, diğer kol önde"
+  },
+  "aim": {
+   "en": "Work on one arm at a time.",
+   "tr": "Her kola tek tek çalışmak."
+  },
+  "steps": {
+   "en": [
+    "Keep one arm stretched ahead.",
+    "Swim with the other, breathing to the side of the working arm.",
+    "Change arms at the wall."
+   ],
+   "tr": [
+    "Bir kol önde gergin kalsın.",
+    "Diğeriyle yüz, nefesi çalışan kol tarafından al.",
+    "Duvarda kol değiştir."
+   ]
+  },
+  "watch": {
+   "en": "Pushing down on the resting arm to breathe.",
+   "tr": "Nefes alırken duran kola abanmak."
+  }
+ },
+ {
+  "id": "single-arm-side",
+  "stroke": "freestyle",
+  "focus": "rotation",
+  "level": 3,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Single arm, other arm at your side",
+   "tr": "Tek kol, diğer kol yanda"
+  },
+  "aim": {
+   "en": "Rotation and breathing without a supporting arm.",
+   "tr": "Destek kolu olmadan rotasyon ve nefes."
+  },
+  "steps": {
+   "en": [
+    "Rest one arm along the body.",
+    "Swim with the other and breathe to the resting side.",
+    "Roll both shoulders, also the one that rests."
+   ],
+   "tr": [
+    "Bir kol gövdenin yanında dursun.",
+    "Diğeriyle yüz, nefesi duran kol tarafından al.",
+    "Duran taraf dahil iki omzunu da döndür."
+   ]
+  },
+  "watch": {
+   "en": "Breathing late, when the hand is already pulling.",
+   "tr": "Nefesi geç almak; el çoktan çekişe başlamış olur."
+  }
+ },
+ {
+  "id": "three-three-three",
+  "stroke": "freestyle",
+  "focus": "timing",
+  "level": 2,
+  "equipment": [],
+  "name": {
+   "en": "3-3-3",
+   "tr": "3-3-3 serbest"
+  },
+  "aim": {
+   "en": "Bring what each arm learned into the full stroke.",
+   "tr": "Her kolun öğrendiğini tam kulaca taşımak."
+  },
+  "steps": {
+   "en": [
+    "Three strokes with the right arm, the left one ahead.",
+    "Three with the left arm.",
+    "Three full strokes, and start over."
+   ],
+   "tr": [
+    "Sol kol önde, sağ kolla üç kulaç.",
+    "Sol kolla üç kulaç.",
+    "Üç tam kulaç, baştan başla."
+   ]
+  },
+  "watch": {
+   "en": "Changing the rhythm in the full strokes.",
+   "tr": "Tam kulaçlarda ritmi değiştirmek."
+  }
+ },
+ {
+  "id": "front-scull",
+  "stroke": "freestyle",
+  "focus": "catch",
+  "level": 2,
+  "equipment": [
+   "buoy",
+   "snorkel"
+  ],
+  "name": {
+   "en": "Front scull",
+   "tr": "Önde kürek (sculling)"
+  },
+  "aim": {
+   "en": "Feel for the water where the stroke begins.",
+   "tr": "Kulacın başladığı yerde su hissi."
+  },
+  "steps": {
+   "en": [
+    "Lie on your front, arms ahead, elbows high and still.",
+    "Sweep the hands out and in, palms turned slightly each way.",
+    "Move forward slowly on the pressure alone."
+   ],
+   "tr": [
+    "Yüzüstü uzan; kollar önde, dirsekler yüksek ve sabit.",
+    "Elleri dışa ve içe süpür, avuçları her yöne hafifçe çevir.",
+    "Yalnız bu baskıyla yavaşça ilerle."
+   ]
+  },
+  "watch": {
+   "en": "Moving the whole arm instead of the forearm.",
+   "tr": "Ön kol yerine bütün kolu oynatmak."
+  }
+ },
+ {
+  "id": "mid-scull",
+  "stroke": "freestyle",
+  "focus": "catch",
+  "level": 3,
+  "equipment": [
+   "buoy",
+   "snorkel"
+  ],
+  "name": {
+   "en": "Mid scull",
+   "tr": "Orta kürek (sculling)"
+  },
+  "aim": {
+   "en": "Hold the water below the elbows.",
+   "tr": "Dirseklerin altındaki suyu tutmak."
+  },
+  "steps": {
+   "en": [
+    "Elbows bent and wide near the surface, fingers pointing down.",
+    "Sweep the forearms out and in like windscreen wipers.",
+    "Keep the upper arms still."
+   ],
+   "tr": [
+    "Dirsekler bükük, geniş ve yüzeye yakın; parmaklar dibi göstersin.",
+    "Ön kolları silecek gibi dışa ve içe süpür.",
+    "Üst kollar sabit kalsın."
+   ]
+  },
+  "watch": {
+   "en": "Elbows sliding back to the ribs.",
+   "tr": "Dirseklerin kaburgalara kaçması."
+  }
+ },
+ {
+  "id": "rear-scull",
+  "stroke": "freestyle",
+  "focus": "catch",
+  "level": 2,
+  "equipment": [
+   "buoy"
+  ],
+  "name": {
+   "en": "Rear scull",
+   "tr": "Arkada kürek (sculling)"
+  },
+  "aim": {
+   "en": "Feel the end of the stroke by the hips.",
+   "tr": "Kulacın kalça yanındaki sonunu hissetmek."
+  },
+  "steps": {
+   "en": [
+    "Lie on your front with the hands beside the hips.",
+    "Bend the wrists so the palms face back.",
+    "Sweep in and out quickly and travel head first."
+   ],
+   "tr": [
+    "Yüzüstü uzan, eller kalçanın yanında.",
+    "Avuçlar geriye bakacak şekilde bilekleri bük.",
+    "Hızlıca içe ve dışa süpür, baş önde ilerle."
+   ]
+  },
+  "watch": {
+   "en": "Stiff wrists and big movements.",
+   "tr": "Kilitli bilek ve büyük hareketler."
+  }
+ },
+ {
+  "id": "doggy-paddle",
+  "stroke": "freestyle",
+  "focus": "catch",
+  "level": 1,
+  "equipment": [
+   "buoy"
+  ],
+  "name": {
+   "en": "Doggy paddle",
+   "tr": "Köpekleme (su içi kol)"
+  },
+  "aim": {
+   "en": "Practise the pull with your eyes on it.",
+   "tr": "Çekişi gözünle görerek çalışmak."
+  },
+  "steps": {
+   "en": [
+    "Keep both arms under water all the time.",
+    "Reach ahead, tip the fingers down, then press straight back to the hip.",
+    "Slide the hand forward under the body."
+   ],
+   "tr": [
+    "İki kol hep suyun içinde kalsın.",
+    "Öne uzan, parmakları aşağı eğ, kalçaya kadar düz geriye bas.",
+    "Eli gövdenin altından öne kaydır."
+   ]
+  },
+  "watch": {
+   "en": "Pressing down at the start instead of back.",
+   "tr": "Başta geriye değil aşağıya bastırmak."
+  }
+ },
+ {
+  "id": "tarzan",
+  "stroke": "freestyle",
+  "focus": "openWater",
+  "level": 3,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Tarzan (head up)",
+   "tr": "Tarzan (baş yukarıda)"
+  },
+  "aim": {
+   "en": "Strength and a firm catch for swimming in a crowd.",
+   "tr": "Kalabalıkta yüzmek için kuvvet ve sağlam yakalama."
+  },
+  "steps": {
+   "en": [
+    "Swim freestyle with the chin at the surface, looking ahead.",
+    "Shorten the stroke and kick harder.",
+    "Keep it to 12-25 m at a time."
+   ],
+   "tr": [
+    "Çene su yüzeyinde, ileri bakarak serbest yüz.",
+    "Kulacı kısalt, daha güçlü ayak vur.",
+    "Bir seferde 12-25 m yeter."
+   ]
+  },
+  "watch": {
+   "en": "Going on when the neck or lower back hurts.",
+   "tr": "Boyun ya da bel ağrırken devam etmek."
+  }
+ },
+ {
+  "id": "sighting",
+  "stroke": "freestyle",
+  "focus": "openWater",
+  "level": 2,
+  "equipment": [],
+  "name": {
+   "en": "Sighting",
+   "tr": "Yön bulma"
+  },
+  "aim": {
+   "en": "Look where you are going without losing speed.",
+   "tr": "Hız kaybetmeden nereye gittiğini görmek."
+  },
+  "steps": {
+   "en": [
+    "Swim freestyle and pick something to aim at.",
+    "Every six strokes or so, lift only the eyes out of the water as a hand enters.",
+    "Then turn the head to the side to breathe."
+   ],
+   "tr": [
+    "Serbest yüz, kendine bir hedef seç.",
+    "Yaklaşık altı kulaçta bir, el suya girerken yalnız gözlerini sudan çıkar.",
+    "Ardından nefes için başını yana çevir."
+   ]
+  },
+  "watch": {
+   "en": "Lifting the whole head and taking the breath forward.",
+   "tr": "Başın tamamını kaldırıp nefesi önden almak."
+  }
+ },
+ {
+  "id": "eyes-closed",
+  "stroke": "freestyle",
+  "focus": "openWater",
+  "level": 2,
+  "equipment": [],
+  "name": {
+   "en": "Eyes closed",
+   "tr": "Gözler kapalı yüzme"
+  },
+  "aim": {
+   "en": "Find out whether you swim straight.",
+   "tr": "Düz yüzüp yüzmediğini görmek."
+  },
+  "steps": {
+   "en": [
+    "Use an empty lane with nobody ahead.",
+    "Close the eyes for six to ten strokes, then open them.",
+    "Notice which side you drift to and even out the pull."
+   ],
+   "tr": [
+    "Önünde kimse olmayan boş bir kulvarda çalış.",
+    "Altı ile on kulaç gözlerini kapat, sonra aç.",
+    "Hangi tarafa kaydığını gör, çekişini dengele."
+   ]
+  },
+  "watch": {
+   "en": "Doing it near the wall or in a shared lane.",
+   "tr": "Duvara yakın ya da paylaşılan kulvarda yapmak."
+  }
+ },
+ {
+  "id": "breathing-3-5-7",
+  "stroke": "freestyle",
+  "focus": "breathing",
+  "level": 2,
+  "equipment": [],
+  "name": {
+   "en": "Breathing 3-5-7",
+   "tr": "3-5-7 nefes"
+  },
+  "aim": {
+   "en": "Calm breathing on both sides.",
+   "tr": "İki taraftan da sakin nefes almak."
+  },
+  "steps": {
+   "en": [
+    "Swim a stretch breathing every three strokes.",
+    "Then every five, then every seven.",
+    "Breathe out steadily under water, and go back to three when it feels hard."
+   ],
+   "tr": [
+    "Bir süre üç kulaçta bir nefes al.",
+    "Sonra beşte bir, sonra yedide bir.",
+    "Su altında düzenli nefes ver; zorlanınca üçe dön."
+   ]
+  },
+  "watch": {
+   "en": "Holding your breath. Stop at once if you feel dizzy.",
+   "tr": "Nefesi tutmak. Başın dönerse hemen bırak."
+  }
+ },
+ {
+  "id": "vertical-kick",
+  "stroke": "any",
+  "focus": "kick",
+  "level": 3,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Vertical kick",
+   "tr": "Dikey ayak vuruşu"
+  },
+  "aim": {
+   "en": "A strong kick in both directions.",
+   "tr": "İki yöne de güçlü ayak vuruşu."
+  },
+  "steps": {
+   "en": [
+    "In deep water, stay upright with arms crossed on the chest.",
+    "Kick small and fast to keep the mouth above the water.",
+    "15 seconds of work, 15 of rest."
+   ],
+   "tr": [
+    "Derin suda dik dur, kollar göğüste çapraz.",
+    "Ağzın suyun üstünde kalacak kadar küçük ve hızlı vur.",
+    "15 saniye çalış, 15 saniye dinlen."
+   ]
+  },
+  "watch": {
+   "en": "Pedalling with the knees. Stay near the wall.",
+   "tr": "Dizlerle pedal çevirmek. Duvara yakın kal."
+  }
+ },
+ {
+  "id": "popov",
+  "stroke": "freestyle",
+  "focus": "recovery",
+  "level": 3,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Popov",
+   "tr": "Popov"
+  },
+  "aim": {
+   "en": "Patience and balance with the arm in the air.",
+   "tr": "Kol havadayken sabır ve denge."
+  },
+  "steps": {
+   "en": [
+    "Kick on your side with the lower arm ahead.",
+    "Bring the upper arm to the high elbow position beside the head.",
+    "Hold it there for a few kicks, then enter and roll."
+   ],
+   "tr": [
+    "Yan ayak vur, alttaki kol önde.",
+    "Üstteki kolu başın yanında yüksek dirsek pozisyonuna getir.",
+    "Birkaç vuruş orada tut, sonra suya gir ve dön."
+   ]
+  },
+  "watch": {
+   "en": "Sinking because the kick stops.",
+   "tr": "Ayak durduğu için batmak."
+  }
+ },
+ {
+  "id": "stroke-count",
+  "stroke": "freestyle",
+  "focus": "timing",
+  "level": 1,
+  "equipment": [],
+  "name": {
+   "en": "Fewer strokes",
+   "tr": "Kulaç sayma"
+  },
+  "aim": {
+   "en": "Travel further with each stroke.",
+   "tr": "Her kulaçta daha uzağa gitmek."
+  },
+  "steps": {
+   "en": [
+    "Count your strokes for one length.",
+    "Swim the next with one stroke less, at the same time.",
+    "Stop when the time gets worse."
+   ],
+   "tr": [
+    "Bir havuz boyunda kulaçlarını say.",
+    "Sonraki boyu aynı sürede bir kulaç eksik yüz.",
+    "Süre bozulunca bırak."
+   ]
+  },
+  "watch": {
+   "en": "Gliding to a halt just to save a stroke.",
+   "tr": "Bir kulaç kazanmak için durana kadar kaymak."
+  }
+ },
+ {
+  "id": "back-kick-side",
+  "stroke": "backstroke",
+  "focus": "kick",
+  "level": 1,
+  "equipment": [],
+  "name": {
+   "en": "Back kick, arms at your sides",
+   "tr": "Kollar yanda sırtüstü ayak"
+  },
+  "aim": {
+   "en": "A quiet head and hips at the surface.",
+   "tr": "Sakin bir baş ve yüzeyde kalan kalça."
+  },
+  "steps": {
+   "en": [
+    "Lie on your back with arms along the body.",
+    "Ears in the water, eyes on the ceiling, belly up.",
+    "Kick from the hips so the toes just stir the surface."
+   ],
+   "tr": [
+    "Sırtüstü uzan, kollar gövdenin yanında.",
+    "Kulaklar suda, gözler tavanda, karın yukarıda.",
+    "Kalçadan vur; parmak uçları yüzeyi hafifçe kıpırdatsın."
+   ]
+  },
+  "watch": {
+   "en": "Knees breaking the surface.",
+   "tr": "Dizlerin sudan çıkması."
+  }
+ },
+ {
+  "id": "back-kick-streamline",
+  "stroke": "backstroke",
+  "focus": "kick",
+  "level": 2,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Back kick in streamline",
+   "tr": "Streamline sırtüstü ayak"
+  },
+  "aim": {
+   "en": "The kick off the wall, in the least drag.",
+   "tr": "Duvardan çıkış vuruşu, en az dirençle."
+  },
+  "steps": {
+   "en": [
+    "Lie on your back with arms stretched past the ears.",
+    "Press the lower back flat and kick steadily.",
+    "Hold the line until the wall."
+   ],
+   "tr": [
+    "Sırtüstü uzan, kollar kulakların arkasında gergin.",
+    "Belini düzleştir, düzenli vur.",
+    "Duvara kadar çizgini koru."
+   ]
+  },
+  "watch": {
+   "en": "Arching the back.",
+   "tr": "Beli çukurlaştırmak."
+  }
+ },
+ {
+  "id": "cup-on-forehead",
+  "stroke": "backstroke",
+  "focus": "body",
+  "level": 2,
+  "equipment": [],
+  "name": {
+   "en": "Cup on the forehead",
+   "tr": "Alında bardak"
+  },
+  "aim": {
+   "en": "Keep the head still while the body turns.",
+   "tr": "Gövde dönerken başı sabit tutmak."
+  },
+  "steps": {
+   "en": [
+    "Put a half full plastic cup on the forehead.",
+    "Kick on your back first, then add slow strokes.",
+    "Roll the shoulders under a head that does not move."
+   ],
+   "tr": [
+    "Alnına yarısı dolu plastik bir bardak koy.",
+    "Önce sırtüstü ayak vur, sonra yavaş kulaç ekle.",
+    "Baş kıpırdamadan omuzlarını döndür."
+   ]
+  },
+  "watch": {
+   "en": "Stiffening the neck to save the cup.",
+   "tr": "Bardağı kurtarmak için boynu kasmak."
+  }
+ },
+ {
+  "id": "shoulder-roll-kick",
+  "stroke": "backstroke",
+  "focus": "rotation",
+  "level": 1,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Shoulder roll kick",
+   "tr": "Omuz rotasyonu"
+  },
+  "aim": {
+   "en": "Roll from the hips before the arms join in.",
+   "tr": "Kollar girmeden önce kalçadan dönmek."
+  },
+  "steps": {
+   "en": [
+    "Kick on your back with arms at your sides.",
+    "Every six kicks, roll one shoulder out of the water to the chin.",
+    "Six kicks, then the other side."
+   ],
+   "tr": [
+    "Kollar yanda sırtüstü ayak vur.",
+    "Altı vuruşta bir, bir omzunu sudan çıkarıp çenene getir.",
+    "Altı vuruş, sonra diğer taraf."
+   ]
+  },
+  "watch": {
+   "en": "Turning the head with the shoulder.",
+   "tr": "Başı omuzla birlikte çevirmek."
+  }
+ },
+ {
+  "id": "back-six-kick-switch",
+  "stroke": "backstroke",
+  "focus": "rotation",
+  "level": 2,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "6-kick switch on your back",
+   "tr": "Sırtüstü 6 ayak kol değiştirme"
+  },
+  "aim": {
+   "en": "Join the pull and the roll.",
+   "tr": "Çekişi ve rotasyonu birleştirmek."
+  },
+  "steps": {
+   "en": [
+    "Kick on your side: lower arm stretched past the head, upper arm at the hip.",
+    "After six kicks, lift the upper arm straight up, thumb first.",
+    "Pull with the lower arm and roll as the other enters."
+   ],
+   "tr": [
+    "Yan ayak vur: alttaki kol başın ötesinde gergin, üstteki kalçada.",
+    "Altı vuruştan sonra üstteki kolu başparmak önde dümdüz kaldır.",
+    "Diğer kol suya girerken alttakiyle çek ve dön."
+   ]
+  },
+  "watch": {
+   "en": "The entering hand crossing behind the head.",
+   "tr": "Suya giren elin başın arkasına kayması."
+  }
+ },
+ {
+  "id": "back-single-arm",
+  "stroke": "backstroke",
+  "focus": "catch",
+  "level": 1,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Single arm backstroke",
+   "tr": "Tek kol sırtüstü"
+  },
+  "aim": {
+   "en": "A clean path for one arm.",
+   "tr": "Tek kol için temiz bir yol."
+  },
+  "steps": {
+   "en": [
+    "Rest one arm at your side.",
+    "Swim with the other: little finger enters first, the elbow bends, the hand pushes to the hip.",
+    "Roll towards the working arm. Change at the wall."
+   ],
+   "tr": [
+    "Bir kol yanda dursun.",
+    "Diğeriyle yüz: önce serçe parmak girer, dirsek bükülür, el kalçaya iter.",
+    "Çalışan kola doğru dön. Duvarda değiştir."
+   ]
+  },
+  "watch": {
+   "en": "Pulling with a straight arm.",
+   "tr": "Dümdüz kolla çekmek."
+  }
+ },
+ {
+  "id": "back-double-arm",
+  "stroke": "backstroke",
+  "focus": "catch",
+  "level": 2,
+  "equipment": [],
+  "name": {
+   "en": "Double arm backstroke",
+   "tr": "Çift kol sırtüstü"
+  },
+  "aim": {
+   "en": "Where the hands enter, and how the elbows bend.",
+   "tr": "Ellerin nereden girdiği, dirseklerin nasıl büküldüğü."
+  },
+  "steps": {
+   "en": [
+    "Bring both arms over together.",
+    "Let them enter as wide as the shoulders.",
+    "Bend both elbows and push the water to the feet."
+   ],
+   "tr": [
+    "İki kolu birlikte geriye getir.",
+    "Omuz genişliğinde suya girsinler.",
+    "İki dirseği de bük, suyu ayaklara doğru it."
+   ]
+  },
+  "watch": {
+   "en": "Entering too close together behind the head.",
+   "tr": "Başın arkasında fazla dar girmek."
+  }
+ },
+ {
+  "id": "back-l",
+  "stroke": "backstroke",
+  "focus": "rotation",
+  "level": 2,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "L drill",
+   "tr": "90 derece kol"
+  },
+  "aim": {
+   "en": "A vertical recovery on a steady kick.",
+   "tr": "Düzenli ayakla dik toparlanma."
+  },
+  "steps": {
+   "en": [
+    "Kick on your back with one arm at your side.",
+    "Lift the other until it points at the ceiling and hold it for six kicks.",
+    "Finish the entry, pull, and change arms."
+   ],
+   "tr": [
+    "Bir kol yanda, sırtüstü ayak vur.",
+    "Diğerini tavanı gösterene kadar kaldır, altı vuruş tut.",
+    "Suya girişi tamamla, çek ve kol değiştir."
+   ]
+  },
+  "watch": {
+   "en": "Hips sinking under the raised arm.",
+   "tr": "Kalkan kolun altında kalçanın batması."
+  }
+ },
+ {
+  "id": "back-catch-up",
+  "stroke": "backstroke",
+  "focus": "timing",
+  "level": 3,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Backstroke catch-up",
+   "tr": "Sırtüstü yakalama"
+  },
+  "aim": {
+   "en": "A steady body between two strokes.",
+   "tr": "İki kulaç arasında dengeli gövde."
+  },
+  "steps": {
+   "en": [
+    "Lift one arm and stop it above the chest.",
+    "Bring the other one to meet it there.",
+    "Let the first arm go on into its stroke."
+   ],
+   "tr": [
+    "Bir kolu kaldır, göğsün üzerinde durdur.",
+    "Diğerini orada yanına getir.",
+    "İlk kol kulacına devam etsin."
+   ]
+  },
+  "watch": {
+   "en": "Waiting so long that the hips sink.",
+   "tr": "Kalça batacak kadar uzun beklemek."
+  }
+ },
+ {
+  "id": "back-spin",
+  "stroke": "backstroke",
+  "focus": "timing",
+  "level": 3,
+  "equipment": [],
+  "name": {
+   "en": "Spin drill",
+   "tr": "Hızlı kol (spin)"
+  },
+  "aim": {
+   "en": "Quick arms with a clean entry.",
+   "tr": "Temiz girişle hızlı kol."
+  },
+  "steps": {
+   "en": [
+    "Sit up slightly, head and shoulders out of the water.",
+    "Turn the arms as fast as you can for ten strokes.",
+    "Lie back and swim normally, keeping some of the speed."
+   ],
+   "tr": [
+    "Baş ve omuzlar sudan çıkacak kadar hafifçe otur.",
+    "On kulaç boyunca kolları olabildiğince hızlı çevir.",
+    "Geri uzan, hızın bir kısmını koruyarak normal yüz."
+   ]
+  },
+  "watch": {
+   "en": "Going on after the arms get heavy.",
+   "tr": "Kollar ağırlaştıktan sonra sürdürmek."
+  }
+ },
+ {
+  "id": "back-lane-line",
+  "stroke": "backstroke",
+  "focus": "catch",
+  "level": 1,
+  "equipment": [],
+  "name": {
+   "en": "Lane line pull",
+   "tr": "Kulvar ipiyle çekiş"
+  },
+  "aim": {
+   "en": "Feel the bent elbow and the roll.",
+   "tr": "Bükülen dirseği ve dönüşü hissetmek."
+  },
+  "steps": {
+   "en": [
+    "Swim on your back right beside the lane line.",
+    "Take hold of it as the hand enters.",
+    "Pull yourself past the hand and let go at the hip."
+   ],
+   "tr": [
+    "Kulvar ipinin hemen yanında sırtüstü yüz.",
+    "El suya girince ipi tut.",
+    "Kendini elinin önünden geçir, kalçada bırak."
+   ]
+  },
+  "watch": {
+   "en": "Pulling with the arm alone, without rolling.",
+   "tr": "Dönmeden yalnız kolla çekmek."
+  }
+ },
+ {
+  "id": "breast-wall-kick",
+  "stroke": "breaststroke",
+  "focus": "kick",
+  "level": 1,
+  "equipment": [],
+  "name": {
+   "en": "Breaststroke kick at the wall",
+   "tr": "Duvarda kurbağalama ayak"
+  },
+  "aim": {
+   "en": "Learn the turned-out feet.",
+   "tr": "Dışa dönük ayağı öğrenmek."
+  },
+  "steps": {
+   "en": [
+    "Hold the wall and lie on your front.",
+    "Bring the heels to the seat, then turn the toes out.",
+    "Press round and back until the legs meet."
+   ],
+   "tr": [
+    "Duvarı tut, yüzüstü uzan.",
+    "Topukları kalçaya getir, ayak uçlarını dışa çevir.",
+    "Bacaklar birleşene kadar çevirerek geriye bas."
+   ]
+  },
+  "watch": {
+   "en": "Pointed toes, which push no water.",
+   "tr": "Ayak uçlarının gergin olması; suyu itmez."
+  }
+ },
+ {
+  "id": "breast-board-kick",
+  "stroke": "breaststroke",
+  "focus": "kick",
+  "level": 1,
+  "equipment": [
+   "board"
+  ],
+  "name": {
+   "en": "Breaststroke kick with a board",
+   "tr": "Tahtalı kurbağalama ayak"
+  },
+  "aim": {
+   "en": "Slow in, fast out.",
+   "tr": "Yavaş topla, hızlı vur."
+  },
+  "steps": {
+   "en": [
+    "Hold the board with straight arms, face in the water.",
+    "Draw the heels up slowly and snap them back.",
+    "Glide with the legs together before the next kick."
+   ],
+   "tr": [
+    "Tahtayı kollar gergin tut, yüz suda.",
+    "Topukları yavaşça çek, hızla geriye vur.",
+    "Sıradaki vuruştan önce bacaklar bitişik kay."
+   ]
+  },
+  "watch": {
+   "en": "Starting the next kick before the glide.",
+   "tr": "Kaymadan sıradaki vuruşa başlamak."
+  }
+ },
+ {
+  "id": "heels-to-hands",
+  "stroke": "breaststroke",
+  "focus": "kick",
+  "level": 2,
+  "equipment": [],
+  "name": {
+   "en": "Heels to hands",
+   "tr": "Topuk ele"
+  },
+  "aim": {
+   "en": "Bring the heels up without dropping the knees.",
+   "tr": "Dizleri düşürmeden topukları kaldırmak."
+  },
+  "steps": {
+   "en": [
+    "Lie on your front with hands resting on the seat.",
+    "Kick so that both heels touch the fingers each time.",
+    "Lift the head briefly to breathe while the heels come up."
+   ],
+   "tr": [
+    "Yüzüstü uzan, eller kalçanın üzerinde.",
+    "Her vuruşta iki topuk da parmaklara değsin.",
+    "Topuklar kalkarken kısaca nefes al."
+   ]
+  },
+  "watch": {
+   "en": "Pulling the knees under the belly.",
+   "tr": "Dizleri karnın altına çekmek."
+  }
+ },
+ {
+  "id": "breast-kick-back",
+  "stroke": "breaststroke",
+  "focus": "kick",
+  "level": 2,
+  "equipment": [],
+  "name": {
+   "en": "Breaststroke kick on your back",
+   "tr": "Sırtüstü kurbağalama ayak"
+  },
+  "aim": {
+   "en": "Quiet knees and a full finish.",
+   "tr": "Sakin dizler ve tam bir bitiriş."
+  },
+  "steps": {
+   "en": [
+    "Lie on your back, arms stretched or at your sides.",
+    "Drop the heels below the knees, turn the feet out and kick round.",
+    "Watch that the knees stay under the water."
+   ],
+   "tr": [
+    "Sırtüstü uzan; kollar gergin ya da yanda.",
+    "Topukları dizlerin altına indir, ayakları dışa çevir, çevirerek vur.",
+    "Dizlerin suyun altında kaldığını izle."
+   ]
+  },
+  "watch": {
+   "en": "Knees wider than the feet.",
+   "tr": "Dizlerin ayaklardan daha açık olması."
+  }
+ },
+ {
+  "id": "eggbeater",
+  "stroke": "breaststroke",
+  "focus": "kick",
+  "level": 3,
+  "equipment": [],
+  "name": {
+   "en": "Eggbeater",
+   "tr": "Mikser ayak (eggbeater)"
+  },
+  "aim": {
+   "en": "Loose hips and a kick that catches water.",
+   "tr": "Gevşek kalça ve suyu yakalayan ayak."
+  },
+  "steps": {
+   "en": [
+    "Sit upright in deep water, hands resting on the surface.",
+    "Circle the lower legs in turn, one after the other.",
+    "Keep the head level for 20 to 30 seconds."
+   ],
+   "tr": [
+    "Derin suda oturur gibi dik dur, eller yüzeyde.",
+    "Alt bacakları sırayla, biri diğerinin ardından çevir.",
+    "20-30 saniye başın aynı yükseklikte kalsın."
+   ]
+  },
+  "watch": {
+   "en": "Any pain in the knees. Leave it out then.",
+   "tr": "Dizde ağrı. Varsa bu drill yapılmaz."
+  }
+ },
+ {
+  "id": "two-kicks-one-pull",
+  "stroke": "breaststroke",
+  "focus": "timing",
+  "level": 1,
+  "equipment": [],
+  "name": {
+   "en": "2 kicks, 1 pull",
+   "tr": "2 ayak 1 kol"
+  },
+  "aim": {
+   "en": "More glide and better timing.",
+   "tr": "Daha uzun kayma, daha iyi zamanlama."
+  },
+  "steps": {
+   "en": [
+    "Take one full stroke and stretch out.",
+    "Kick a second time with the arms still ahead.",
+    "Glide, then start the next stroke."
+   ],
+   "tr": [
+    "Bir tam kulaç at ve uzan.",
+    "Kollar önde dururken ikinci kez vur.",
+    "Kay, sonra yeni kulaca başla."
+   ]
+  },
+  "watch": {
+   "en": "Arms opening during the second kick.",
+   "tr": "İkinci vuruşta kolların açılması."
+  }
+ },
+ {
+  "id": "three-second-glide",
+  "stroke": "breaststroke",
+  "focus": "timing",
+  "level": 1,
+  "equipment": [],
+  "name": {
+   "en": "3-second glide",
+   "tr": "3 saniye kayma"
+  },
+  "aim": {
+   "en": "Learn how far one stroke carries you.",
+   "tr": "Tek kulacın seni ne kadar taşıdığını görmek."
+  },
+  "steps": {
+   "en": [
+    "Swim one stroke and finish the kick.",
+    "Hold the stretched line and count to three.",
+    "Next stroke only two, then one, and over again."
+   ],
+   "tr": [
+    "Bir kulaç at, vuruşu bitir.",
+    "Gergin çizgini koru, üçe kadar say.",
+    "Sonraki kulaçta iki, sonra bir, sonra baştan."
+   ]
+  },
+  "watch": {
+   "en": "Lifting the head while gliding.",
+   "tr": "Kayarken başı kaldırmak."
+  }
+ },
+ {
+  "id": "breast-pull-flutter",
+  "stroke": "breaststroke",
+  "focus": "catch",
+  "level": 2,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Breaststroke arms, flutter kick",
+   "tr": "Kurbağalama kol, serbest ayak"
+  },
+  "aim": {
+   "en": "Quick hands and a forward reach.",
+   "tr": "Hızlı eller ve ileri uzanma."
+  },
+  "steps": {
+   "en": [
+    "Kick as in freestyle the whole time.",
+    "Sweep out, turn the hands in, and shoot them forward.",
+    "Keep the hands in front of the shoulders."
+   ],
+   "tr": [
+    "Sürekli serbest ayak vur.",
+    "Dışa süpür, elleri içe çevir ve öne fırlat.",
+    "Eller omuzların önünde kalsın."
+   ]
+  },
+  "watch": {
+   "en": "Pulling back past the chest.",
+   "tr": "Göğsün gerisine kadar çekmek."
+  }
+ },
+ {
+  "id": "breast-pull-dolphin",
+  "stroke": "breaststroke",
+  "focus": "timing",
+  "level": 2,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Breaststroke arms, dolphin kick",
+   "tr": "Kurbağalama kol, dolfin ayak"
+  },
+  "aim": {
+   "en": "Rhythm and a hip that follows the hands.",
+   "tr": "Ritim ve elleri izleyen kalça."
+  },
+  "steps": {
+   "en": [
+    "Pull as in breaststroke.",
+    "As the hands shoot forward, press the chest down and add one dolphin kick.",
+    "Ride it, then pull again."
+   ],
+   "tr": [
+    "Kurbağalama kol çek.",
+    "Eller öne giderken göğsünü bastır, bir dolfin vur.",
+    "Bunun üzerinde kay, sonra yeniden çek."
+   ]
+  },
+  "watch": {
+   "en": "Diving deep instead of moving forward.",
+   "tr": "İlerlemek yerine derine dalmak."
+  }
+ },
+ {
+  "id": "breast-pull-buoy",
+  "stroke": "breaststroke",
+  "focus": "catch",
+  "level": 2,
+  "equipment": [
+   "buoy"
+  ],
+  "name": {
+   "en": "Breaststroke arms with a pull buoy",
+   "tr": "Pull buoy ile kurbağalama kol"
+  },
+  "aim": {
+   "en": "The pull on its own.",
+   "tr": "Yalnız kol çekişi."
+  },
+  "steps": {
+   "en": [
+    "Put the buoy between the thighs and keep the legs still.",
+    "Sweep out with high elbows, then squeeze in fast.",
+    "Stretch fully before the next one."
+   ],
+   "tr": [
+    "Pull buoy uyluk arasında, bacaklar sabit.",
+    "Dirsekler yüksek dışa süpür, sonra hızla içe topla.",
+    "Sıradakinden önce tam uzan."
+   ]
+  },
+  "watch": {
+   "en": "Elbows sliding behind the shoulders.",
+   "tr": "Dirseklerin omuzların gerisine kaçması."
+  }
+ },
+ {
+  "id": "breast-right-left-both",
+  "stroke": "breaststroke",
+  "focus": "catch",
+  "level": 2,
+  "equipment": [],
+  "name": {
+   "en": "Right, left, together",
+   "tr": "Sağ, sol, birlikte"
+  },
+  "aim": {
+   "en": "Even arms and attention to each hand.",
+   "tr": "Eşit kollar ve her ele ayrı dikkat."
+  },
+  "steps": {
+   "en": [
+    "One stroke with the right arm, the left one ahead.",
+    "One with the left arm.",
+    "One with both, kicking every time."
+   ],
+   "tr": [
+    "Sol kol önde, sağ kolla bir kulaç.",
+    "Sol kolla bir kulaç.",
+    "İki kolla bir kulaç; her seferinde ayak vur."
+   ]
+  },
+  "watch": {
+   "en": "The resting arm sinking.",
+   "tr": "Duran kolun batması."
+  }
+ },
+ {
+  "id": "pullout",
+  "stroke": "breaststroke",
+  "focus": "turns",
+  "level": 2,
+  "equipment": [],
+  "name": {
+   "en": "Underwater pullout",
+   "tr": "Su altı çıkışı (pullout)"
+  },
+  "aim": {
+   "en": "Make the most of every wall.",
+   "tr": "Her duvardan en fazlasını almak."
+  },
+  "steps": {
+   "en": [
+    "Push off in streamline and glide.",
+    "Pull both hands to the thighs with one dolphin kick, and glide again.",
+    "Slide the hands forward close to the body, kick, and come up."
+   ],
+   "tr": [
+    "Streamline ile it ve kay.",
+    "Bir dolfin vuruşuyla iki eli uyluklara çek, yine kay.",
+    "Elleri gövdeye yakın öne kaydır, vur ve yüzeye çık."
+   ]
+  },
+  "watch": {
+   "en": "Hurrying to the surface.",
+   "tr": "Yüzeye çıkmak için acele etmek."
+  }
+ },
+ {
+  "id": "body-dolphin",
+  "stroke": "butterfly",
+  "focus": "body",
+  "level": 1,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Body dolphin",
+   "tr": "Kollar yanda dolfin"
+  },
+  "aim": {
+   "en": "Let the wave start in the chest.",
+   "tr": "Dalgayı göğüsten başlatmak."
+  },
+  "steps": {
+   "en": [
+    "Lie on your front with arms at your sides.",
+    "Press the chest down, let the hips rise, and let the legs follow.",
+    "Breathe forward every three waves or so."
+   ],
+   "tr": [
+    "Yüzüstü uzan, kollar yanda.",
+    "Göğsünü bastır, kalça yükselsin, bacaklar izlesin.",
+    "Yaklaşık üç dalgada bir öne nefes al."
+   ]
+  },
+  "watch": {
+   "en": "Bending only the knees.",
+   "tr": "Yalnız dizleri bükmek."
+  }
+ },
+ {
+  "id": "streamline-dolphin",
+  "stroke": "butterfly",
+  "focus": "kick",
+  "level": 2,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Streamline dolphin kick",
+   "tr": "Streamline dolfin ayak"
+  },
+  "aim": {
+   "en": "A long line with a kick in both directions.",
+   "tr": "İki yöne vuruşla uzun bir çizgi."
+  },
+  "steps": {
+   "en": [
+    "Stretch the arms ahead, head between them.",
+    "Kick down and up with the same effort.",
+    "Keep the hands still and let the hips move."
+   ],
+   "tr": [
+    "Kollar önde gergin, baş aralarında.",
+    "Aşağı ve yukarı aynı güçle vur.",
+    "Eller sabit, kalça hareketli olsun."
+   ]
+  },
+  "watch": {
+   "en": "Hands going up and down with the wave.",
+   "tr": "Ellerin dalgayla inip çıkması."
+  }
+ },
+ {
+  "id": "dolphin-back",
+  "stroke": "butterfly",
+  "focus": "kick",
+  "level": 2,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Dolphin kick on your back",
+   "tr": "Sırtüstü dolfin ayak"
+  },
+  "aim": {
+   "en": "The upward kick, which often goes missing.",
+   "tr": "Çoğu zaman eksik kalan yukarı vuruş."
+  },
+  "steps": {
+   "en": [
+    "Lie on your back, arms stretched or at your sides.",
+    "Start in the belly and send the wave to the toes.",
+    "Kick up hard, and press down as well."
+   ],
+   "tr": [
+    "Sırtüstü uzan; kollar gergin ya da yanda.",
+    "Karından başla, dalgayı parmak uçlarına gönder.",
+    "Yukarı güçlü vur, aşağı da bastır."
+   ]
+  },
+  "watch": {
+   "en": "Knees coming out of the water.",
+   "tr": "Dizlerin sudan çıkması."
+  }
+ },
+ {
+  "id": "dolphin-side",
+  "stroke": "butterfly",
+  "focus": "kick",
+  "level": 2,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Dolphin kick on your side",
+   "tr": "Yan dolfin ayak"
+  },
+  "aim": {
+   "en": "An equal kick to the front and back.",
+   "tr": "Öne ve arkaya eşit vuruş."
+  },
+  "steps": {
+   "en": [
+    "Lie on one side, lower arm ahead, upper arm at the hip.",
+    "Kick forwards and backwards with the same width.",
+    "Change sides at the wall."
+   ],
+   "tr": [
+    "Yan yat; alttaki kol önde, üstteki kalçada.",
+    "Öne ve arkaya aynı genişlikte vur.",
+    "Duvarda taraf değiştir."
+   ]
+  },
+  "watch": {
+   "en": "Rolling onto the front.",
+   "tr": "Yüzüstüne dönmek."
+  }
+ },
+ {
+  "id": "underwater-dolphin",
+  "stroke": "butterfly",
+  "focus": "kick",
+  "level": 3,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Underwater dolphin kick",
+   "tr": "Su altı dolfin ayak"
+  },
+  "aim": {
+   "en": "Speed off the wall.",
+   "tr": "Duvardan çıkış hızı."
+  },
+  "steps": {
+   "en": [
+    "Push off under water in a tight streamline.",
+    "Kick four to eight times, quick and narrow.",
+    "Come up before you need air, and rest between repeats."
+   ],
+   "tr": [
+    "Su altında sıkı bir streamline ile it.",
+    "Dört ile sekiz kez, hızlı ve dar vur.",
+    "Nefese ihtiyacın olmadan çık, tekrarlar arasında dinlen."
+   ]
+  },
+  "watch": {
+   "en": "Long breath holds, or doing this alone.",
+   "tr": "Nefesi uzun tutmak ya da tek başına yapmak."
+  }
+ },
+ {
+  "id": "fly-single-arm-front",
+  "stroke": "butterfly",
+  "focus": "timing",
+  "level": 1,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Single arm fly, other arm ahead",
+   "tr": "Tek kol kelebek, diğer kol önde"
+  },
+  "aim": {
+   "en": "The timing of the two kicks.",
+   "tr": "İki vuruşun zamanlaması."
+  },
+  "steps": {
+   "en": [
+    "Keep one arm ahead and stroke with the other.",
+    "Kick once as the hand enters and once as it leaves.",
+    "Breathe to the side. Change arms at the wall."
+   ],
+   "tr": [
+    "Bir kol önde dursun, diğeriyle çek.",
+    "El suya girerken bir, çıkarken bir vur.",
+    "Nefesi yandan al. Duvarda kol değiştir."
+   ]
+  },
+  "watch": {
+   "en": "One kick missing.",
+   "tr": "Vuruşlardan birinin eksik kalması."
+  }
+ },
+ {
+  "id": "fly-single-arm-side",
+  "stroke": "butterfly",
+  "focus": "timing",
+  "level": 3,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Single arm fly, other arm at your side",
+   "tr": "Tek kol kelebek, diğer kol yanda"
+  },
+  "aim": {
+   "en": "The wave without a supporting arm.",
+   "tr": "Destek kolu olmadan dalga."
+  },
+  "steps": {
+   "en": [
+    "Rest one arm at your side.",
+    "Stroke with the other and press the chest down on entry.",
+    "Breathe forward or to the side, low over the water."
+   ],
+   "tr": [
+    "Bir kol yanda dursun.",
+    "Diğeriyle çek, suya girişte göğsünü bastır.",
+    "Nefesi öne ya da yana, suya yakın al."
+   ]
+  },
+  "watch": {
+   "en": "Twisting the body to one side.",
+   "tr": "Gövdeyi bir yana burmak."
+  }
+ },
+ {
+  "id": "fly-2-2-2",
+  "stroke": "butterfly",
+  "focus": "timing",
+  "level": 2,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "2-2-2 fly",
+   "tr": "2-2-2 kelebek"
+  },
+  "aim": {
+   "en": "Full strokes before you get tired.",
+   "tr": "Yorulmadan tam kulaç atmak."
+  },
+  "steps": {
+   "en": [
+    "Two strokes with the right arm.",
+    "Two with the left.",
+    "Two full strokes with the same rhythm."
+   ],
+   "tr": [
+    "Sağ kolla iki kulaç.",
+    "Sol kolla iki kulaç.",
+    "Aynı ritimle iki tam kulaç."
+   ]
+  },
+  "watch": {
+   "en": "Muscling the full strokes.",
+   "tr": "Tam kulaçları zorlayarak atmak."
+  }
+ },
+ {
+  "id": "fly-three-kicks-one-pull",
+  "stroke": "butterfly",
+  "focus": "timing",
+  "level": 2,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "3 kicks, 1 pull",
+   "tr": "3 dolfin 1 kol"
+  },
+  "aim": {
+   "en": "Time to find the line before each stroke.",
+   "tr": "Her kulaçtan önce çizgiyi bulmaya zaman."
+  },
+  "steps": {
+   "en": [
+    "Kick three times with the arms ahead.",
+    "Take one full stroke with its two kicks.",
+    "Land softly, stretch, and go again."
+   ],
+   "tr": [
+    "Kollar öndeyken üç kez vur.",
+    "İki vuruşuyla bir tam kulaç at.",
+    "Yumuşak in, uzan, tekrar et."
+   ]
+  },
+  "watch": {
+   "en": "Stopping dead after the stroke.",
+   "tr": "Kulaçtan sonra tamamen durmak."
+  }
+ },
+ {
+  "id": "fly-underwater-recovery",
+  "stroke": "butterfly",
+  "focus": "catch",
+  "level": 1,
+  "equipment": [
+   "fins"
+  ],
+  "name": {
+   "en": "Fly with underwater recovery",
+   "tr": "Su içi kelebek kol"
+  },
+  "aim": {
+   "en": "The pull and the wave without the hard part.",
+   "tr": "Zor kısmı olmadan çekiş ve dalga."
+  },
+  "steps": {
+   "en": [
+    "Press the chest down with the arms ahead.",
+    "Pull both hands back to the hips with a kick.",
+    "Slide them forward under the body and stretch."
+   ],
+   "tr": [
+    "Kollar öndeyken göğsünü bastır.",
+    "Bir vuruşla iki eli kalçaya çek.",
+    "Gövdenin altından öne kaydır ve uzan."
+   ]
+  },
+  "watch": {
+   "en": "Pulling before the chest has gone down.",
+   "tr": "Göğüs inmeden çekişe başlamak."
+  }
+ },
+ {
+  "id": "mid-pool-flip",
+  "stroke": "any",
+  "focus": "turns",
+  "level": 2,
+  "equipment": [],
+  "name": {
+   "en": "Flip in the middle of the pool",
+   "tr": "Havuz ortasında takla"
+  },
+  "aim": {
+   "en": "A tight, fast somersault without the wall.",
+   "tr": "Duvar olmadan sıkı ve hızlı takla."
+  },
+  "steps": {
+   "en": [
+    "Swim five strokes of freestyle.",
+    "Leave both hands at the hips, tuck the chin and roll over.",
+    "Open up on your back, turn, and go on swimming."
+   ],
+   "tr": [
+    "Beş kulaç serbest yüz.",
+    "İki el kalçada kalsın, çeneni topla ve yuvarlan.",
+    "Sırtüstü açıl, dön ve yüzmeye devam et."
+   ]
+  },
+  "watch": {
+   "en": "Lifting the head before the turn.",
+   "tr": "Takladan önce başı kaldırmak."
+  }
+ },
+ {
+  "id": "flip-and-push",
+  "stroke": "any",
+  "focus": "turns",
+  "level": 2,
+  "equipment": [],
+  "name": {
+   "en": "Flip and push off",
+   "tr": "Takla ve itiş"
+  },
+  "aim": {
+   "en": "Find the wall with both feet.",
+   "tr": "Duvarı iki ayakla bulmak."
+  },
+  "steps": {
+   "en": [
+    "Swim in from about five metres without looking up.",
+    "Turn an arm length from the wall and plant both feet.",
+    "Push off on your back in streamline, then roll over."
+   ],
+   "tr": [
+    "Yaklaşık beş metreden, başını kaldırmadan yüz.",
+    "Duvara bir kol boyu kala dön, iki ayağını yerleştir.",
+    "Sırtüstü streamline ile it, sonra yüzüstü dön."
+   ]
+  },
+  "watch": {
+   "en": "Breathing on the last stroke before the wall.",
+   "tr": "Duvardan önceki son kulaçta nefes almak."
+  }
+ },
+ {
+  "id": "open-turn",
+  "stroke": "any",
+  "focus": "turns",
+  "level": 2,
+  "equipment": [],
+  "name": {
+   "en": "Two-hand open turn",
+   "tr": "Çift el dönüş"
+  },
+  "aim": {
+   "en": "A quick turn for breaststroke and butterfly.",
+   "tr": "Kurbağalama ve kelebek için hızlı dönüş."
+  },
+  "steps": {
+   "en": [
+    "Touch with both hands at the same time.",
+    "Pull the knees up; one elbow goes back, the other hand passes the ear.",
+    "Feet on the wall, drop under, and push off in streamline."
+   ],
+   "tr": [
+    "İki elle aynı anda dokun.",
+    "Dizleri çek; bir dirsek geriye, diğer el kulağın yanından geçsin.",
+    "Ayaklar duvarda, suyun altına in ve streamline ile it."
+   ]
+  },
+  "watch": {
+   "en": "Pulling yourself up onto the wall.",
+   "tr": "Kendini duvarın üstüne çekmek."
+  }
+ }
+]
