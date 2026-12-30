@@ -11,6 +11,8 @@ struct WorkoutDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var edited: Workout?
     @State private var played: Workout?
+    @State private var sent: Workout?
+    @State private var editsNumbers = false
     @State private var asksToDelete = false
 
     var body: some View {
@@ -19,9 +21,14 @@ struct WorkoutDetailView: View {
             if let workout {
                 VStack(alignment: .leading, spacing: Theme.spacing) {
                     heading(workout)
+                    if model.workouts.failedToSave {
+                        Label("Your last change could not be saved. Is the disk full?", systemImage: "exclamationmark.triangle").foregroundStyle(Theme.heart)
+                    }
+                    if let route = workout.route { RouteSections(workout: workout, route: route) }
                     if !workout.blocks.isEmpty {
                         Card { WorkoutChart(workout: workout, athlete: model.workouts.athlete).frame(height: isWide ? 170 : 120) }
                         ForEach(workout.blocks) { BlockCard(block: $0, sport: workout.sport, athlete: model.workouts.athlete) }
+                        numbers(workout)
                     }
                     if !workout.exercises.isEmpty { exercises(workout) }
                     if !workout.note.isEmpty {
@@ -38,6 +45,9 @@ struct WorkoutDetailView: View {
         .navigationTitle(Text(verbatim: workout?.title ?? ""))
         .modifier(InlineTitle())
         .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button("Send", systemImage: "square.and.arrow.up") { sent = workout }.accessibilityIdentifier("send-workout")
+            }
             ToolbarItem(placement: .primaryAction) {
                 Menu("More", systemImage: "ellipsis") {
                     Button("Duplicate", systemImage: "plus.square.on.square") {
@@ -57,7 +67,9 @@ struct WorkoutDetailView: View {
         .confirmationDialog("Delete this workout?", isPresented: $asksToDelete, titleVisibility: .visible) {
             Button("Delete workout", role: .destructive) { model.workouts.remove(id) }.accessibilityIdentifier("confirm-delete")
         }
-        .sheet(item: $edited) { WorkoutEditor(workout: $0) }
+        .modifier(EditorCover(workout: $edited))
+        .sheet(item: $sent) { SendView(workout: $0) }
+        .sheet(isPresented: $editsNumbers) { AthleteView() }
         .modifier(PlayerCover(workout: $played))
         .onChange(of: workout == nil, initial: true) { _, isGone in if isGone { dismiss() } }
         .accessibilityIdentifier("screen-workout")
@@ -67,7 +79,7 @@ struct WorkoutDetailView: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
                 Label { Text(workout.sport.title) } icon: {
-                    Image(systemName: workout.sport.symbol).foregroundStyle(Theme.color(workout.sport))
+                    Image(systemName: workout.symbol).foregroundStyle(Theme.color(workout.sport))
                 }
                 .font(.subheadline.weight(.semibold))
                 Text(workout.title).font(.system(isWide ? .largeTitle : .title, weight: .bold)).tracking(-0.8)
@@ -82,6 +94,30 @@ struct WorkoutDetailView: View {
                 .accessibilityIdentifier("play-workout")
             }
         }
+    }
+
+    /// The thresholds the steps are worked out from.
+    private func numbers(_ workout: Workout) -> some View {
+        let athlete = model.workouts.athlete
+        let text =
+            switch workout.sport {
+            case .ride: athlete.ftp.map { "FTP \(Format.whole($0)) W" } ?? String(localized: "Set your FTP")
+            case .swim: String(localized: "Threshold \(Format.effort(athlete.swimThreshold, sport: .swim) ?? "–")")
+            default: String(localized: "Threshold \(Format.effort(athlete.runThreshold, sport: .run) ?? "–")")
+            }
+        return Button { editsNumbers = true } label: {
+            HStack {
+                Label("Worked out for you", systemImage: "gauge.with.needle")
+                Spacer()
+                Text(text).foregroundStyle(Theme.secondary)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.secondary)
+            }
+            .padding(16)
+            .cardSurface()
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("athlete")
     }
 
     private func exercises(_ workout: Workout) -> some View {

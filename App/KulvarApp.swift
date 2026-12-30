@@ -91,7 +91,9 @@ private struct RootView: View {
             #endif
         }
         .onOpenURL { url in
-            if url.scheme == WidgetFile.scheme { model.requestedScreen = url.host().flatMap(Destination.init) }
+            if url.isFileURL {
+                model.receivedFile = url
+            } else if url.scheme == WidgetFile.scheme { model.requestedScreen = url.host().flatMap(Destination.init) }
         }
         // A widget opens its screen in the window that is there, not in a new one.
         .handlesExternalEvents(preferring: ["*"], allowing: ["*"])

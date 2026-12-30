@@ -131,3 +131,66 @@ final class LibraryTests: WorkoutTestCase {
         kulvar.attachScreenshot("drill", to: self)
     }
 }
+
+/// Routes on the map, and sending workouts elsewhere.
+final class RouteTests: WorkoutTestCase {
+    func testALoopIsFoundAndSaved() {
+        let kulvar = openWorkouts()
+        kulvar.pick("Route", from: "add-workout")
+        kulvar.waitFor("planner-map")
+        kulvar.tap("loops")
+        kulvar.tap("find-loops")
+        XCTAssertTrue(kulvar.app.descendants(matching: .any).matching(identifier: "loop").element(boundBy: 2).waitForExistence(timeout: 20))
+        kulvar.attachScreenshot("loops", to: self)
+        kulvar.tap("use-loop")
+        kulvar.waitFor("planner-numbers")
+        kulvar.attachScreenshot("planner", to: self)
+        kulvar.tap("save-route")
+        press(last: "Save", kulvar)
+        let made = kulvar.text(containing: "km route")
+        XCTAssertTrue(made.waitForExistence(timeout: 5))
+        kulvar.press(made)
+        kulvar.waitFor("route-numbers")
+    }
+
+    func testARouteIsDrawnAndUndone() {
+        let kulvar = openWorkouts()
+        kulvar.pick("Route", from: "add-workout")
+        let map = kulvar.waitFor("planner-map")
+        for y in [0.55, 0.35] { kulvar.press(map, at: CGVector(dx: 0.5, dy: y)) }
+        let numbers = kulvar.waitFor("planner-numbers")
+        kulvar.tap("undo")
+        XCTAssertTrue(numbers.waitForNonExistence(timeout: 5))
+        kulvar.tap("cancel-route")
+        press(last: "Discard changes", kulvar)
+        kulvar.waitFor("screen-workouts")
+    }
+
+    func testARouteIsReadAndSent() {
+        let kulvar = openWorkouts()
+        kulvar.scrollTo(kulvar.text(containing: "Park loop"))
+        kulvar.press(kulvar.text(containing: "Park loop"))
+        kulvar.waitFor("route-numbers")
+        kulvar.attachScreenshot("route", to: self)
+        kulvar.tap("send-workout")
+        kulvar.waitFor("send-polar")
+        kulvar.attachScreenshot("send", to: self)
+        kulvar.tap("send-garmin")
+        kulvar.waitFor("send-action")
+        kulvar.attachScreenshot("send-garmin", to: self)
+    }
+
+    func testThresholdsAreSet() {
+        let kulvar = openWorkouts()
+        kulvar.scrollTo(kulvar.text(containing: "Threshold intervals"))
+        kulvar.press(kulvar.text(containing: "Threshold intervals"))
+        kulvar.scrollTo("athlete")
+        kulvar.tap("athlete")
+        kulvar.waitFor("ftp")
+        kulvar.attachScreenshot("athlete", to: self)
+        kulvar.tap("athlete-done")
+        kulvar.tap("send-workout")
+        kulvar.tap("send-trainingPeaks")
+        kulvar.waitFor("send-action")
+    }
+}

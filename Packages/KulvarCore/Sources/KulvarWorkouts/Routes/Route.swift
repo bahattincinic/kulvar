@@ -6,11 +6,14 @@ public struct Route: Codable, Equatable, Hashable, Sendable {
     public var notes: [Note]
     /// Missing in files from elsewhere.
     public var terrain: Terrain?
+    /// Metres per second on the flat, for the time it takes. Without one it is what the athlete usually does.
+    public var speed: Double?
 
-    public init(points: [Point], notes: [Note] = [], terrain: Terrain? = nil) {
+    public init(points: [Point], notes: [Note] = [], terrain: Terrain? = nil, speed: Double? = nil) {
         self.points = points
         self.notes = notes
         self.terrain = terrain
+        self.speed = speed
     }
 
     /// What the way is looked for, which decides between a road and a path.

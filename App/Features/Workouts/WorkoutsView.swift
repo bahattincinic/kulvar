@@ -55,7 +55,7 @@ struct WorkoutsView: View {
         } controls: {
             NewWorkoutMenu { edited = $0 }
         }
-        .sheet(item: $edited) { WorkoutEditor(workout: $0) }
+        .modifier(EditorCover(workout: $edited))
         .modifier(PlayerCover(workout: $played))
         .modifier(InlineTitle())
         .accessibilityIdentifier("screen-workouts")
@@ -64,6 +64,8 @@ struct WorkoutsView: View {
 
 struct NewWorkoutMenu: View {
     var create: (Workout) -> Void
+    @Environment(AppModel.self) private var model
+    @State private var isImporting = false
 
     var body: some View {
         Menu {
@@ -71,6 +73,9 @@ struct NewWorkoutMenu: View {
                 Button { create(.starting(sport)) } label: { Label { Text(sport.title) } icon: { Image(systemName: sport.symbol) } }
                     .accessibilityIdentifier("new-\(sport.rawValue)")
             }
+            Divider()
+            Button("Route", systemImage: "map") { create(Workout(title: "", sport: .run, route: Route(points: []))) }.accessibilityIdentifier("new-route")
+            Button("From a file…", systemImage: "square.and.arrow.down") { isImporting = true }.accessibilityIdentifier("import-workout")
         } label: {
             Label("Add workout", systemImage: "plus")
         }
@@ -78,6 +83,10 @@ struct NewWorkoutMenu: View {
         .buttonStyle(.bordered)
         .fixedSize()
         .accessibilityIdentifier("add-workout")
+        // Files from a chat often arrive without a known type. What is inside decides.
+        .fileImporter(isPresented: $isImporting, allowedContentTypes: [.kulvarWorkout, .gpx, .fit, .zwo, .xml, .data]) { result in
+            if case .success(let url) = result { model.receivedFile = url }
+        }
     }
 }
 
@@ -155,14 +164,16 @@ private struct WorkoutRow: View {
         NavigationLink(value: WorkoutLink(id: workout.id)) {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 12) {
-                    IconCircle(symbol: workout.sport.symbol, color: Theme.color(workout.sport))
+                    IconCircle(symbol: workout.symbol, color: Theme.color(workout.sport))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(workout.title).font(.headline).lineLimit(1)
                         Text(workout.summary(for: model.workouts.athlete)).font(.subheadline).foregroundStyle(Theme.secondary).lineLimit(1)
                     }
                     Spacer(minLength: workout.canPlay ? 48 : 0)
                 }
-                if !workout.blocks.isEmpty {
+                if let route = workout.route {
+                    RouteThumbnail(route: route)
+                } else if !workout.blocks.isEmpty {
                     WorkoutChart(workout: workout, athlete: model.workouts.athlete).frame(height: 44)
                 } else if workout.sport == .strength {
                     ExerciseStrip(exercises: workout.exercises)

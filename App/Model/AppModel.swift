@@ -8,6 +8,7 @@ import KulvarPolar
 import KulvarStats
 import KulvarStorage
 import KulvarSync
+import KulvarWorkouts
 import Observation
 import WidgetKit
 
@@ -38,6 +39,10 @@ final class AppModel {
     var requestedFilter: ActivityFilter?
     /// The race a reminder was about, until its page is open.
     var requestedRace: Race.ID?
+
+    /// A workout to open, and a file that was sent to Kulvar and has to be read first.
+    var requestedWorkout: Workout.ID?
+    var receivedFile: URL?
 
     let goals = SavedList<Goal>()
     let races = SavedList<Race>()

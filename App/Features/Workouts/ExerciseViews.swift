@@ -26,7 +26,9 @@ struct ExerciseLibraryView: View {
     @State private var gear: Gear?
 
     var body: some View {
-        let found = ExerciseLibrary.search(search, muscle: muscle, gear: gear)
+        let all = ExerciseLibrary.search(search, muscle: muscle, gear: gear)
+        // Those that can be seen moving come first.
+        let found = all.filter { $0.movement != nil } + all.filter { $0.movement == nil }
         Page(title: "Exercises") {
             SearchField(text: $search, prompt: "Name, muscle or equipment").frame(maxWidth: isWide ? 360 : .infinity)
             ScrollView(.horizontal, showsIndicators: false) {

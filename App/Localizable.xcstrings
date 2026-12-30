@@ -69,6 +69,22 @@
         }
       }
     },
+    "%@ at %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ at %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, eğim %@"
+          }
+        }
+      }
+    },
     "%@ behind %@": {
       "localizations": {
         "en": {
@@ -111,6 +127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ daha hızlı"
+          }
+        }
+      }
+    },
+    "%@ km": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ km"
           }
         }
       }
@@ -188,6 +214,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "en iyinin %@ kadarı"
+          }
+        }
+      }
+    },
+    "%@ route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ rota"
           }
         }
       }
@@ -446,6 +482,34 @@
         }
       }
     },
+    "%lld sets": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld set"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sets"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld set"
+          }
+        }
+      }
+    },
     "%lld strokes": {
       "localizations": {
         "tr": {
@@ -479,6 +543,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld sa %2$@ dk"
+          }
+        }
+      }
+    },
+    "↑ %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "↑ %@"
           }
         }
       }
@@ -923,6 +997,16 @@
         }
       }
     },
+    "Along the way": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yol üzerinde"
+          }
+        }
+      }
+    },
     "Altitude": {
       "localizations": {
         "tr": {
@@ -1073,6 +1157,16 @@
         }
       }
     },
+    "Apple Watch": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch"
+          }
+        }
+      }
+    },
     "Aquathlon": {
       "localizations": {
         "tr": {
@@ -1089,6 +1183,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ itibarıyla"
+          }
+        }
+      }
+    },
+    "As text": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin olarak"
           }
         }
       }
@@ -1119,6 +1223,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arka bacak"
+          }
+        }
+      }
+    },
+    "Back to the start": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıca dön"
           }
         }
       }
@@ -1229,6 +1343,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Biseps"
+          }
+        }
+      }
+    },
+    "Bike": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bisiklet"
           }
         }
       }
@@ -1563,6 +1687,26 @@
         }
       }
     },
+    "Choose Import and pick the file.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçe Aktar'a basıp dosyayı seç."
+          }
+        }
+      }
+    },
+    "Choose Import route and pick the file.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotayı içe aktar'a basıp dosyayı seç."
+          }
+        }
+      }
+    },
     "Choose what the overview shows": {
       "localizations": {
         "tr": {
@@ -1579,6 +1723,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Temizle"
+          }
+        }
+      }
+    },
+    "Clear the map": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haritayı temizle"
+          }
+        }
+      }
+    },
+    "Click the three dots next to a folder, choose Import Workout and pick the file.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir klasörün yanındaki üç noktaya tıkla, Import Workout'u seç ve dosyayı göster."
           }
         }
       }
@@ -1619,6 +1783,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "tırmanış"
+          }
+        }
+      }
+    },
+    "Climbs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tırmanışlar"
           }
         }
       }
@@ -1703,6 +1877,16 @@
         }
       }
     },
+    "Connect your watch or bike computer to a computer with its cable.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saatini ya da bisiklet bilgisayarını kablosuyla bilgisayara bağla."
+          }
+        }
+      }
+    },
     "Connected": {
       "localizations": {
         "tr": {
@@ -1749,6 +1933,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopyala"
+          }
+        }
+      }
+    },
+    "Copy it, then paste it where your coach or your calendar takes text.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyala, sonra antrenörüne ya da takvimine yapıştır."
+          }
+        }
+      }
+    },
+    "Copy the file into the folder GARMIN/NewFiles.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyayı GARMIN/NewFiles klasörüne kopyala."
           }
         }
       }
@@ -2159,6 +2363,16 @@
         }
       }
     },
+    "Drag it onto a day. From there it goes to your Garmin or Polar if they are connected.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir güne sürükle. Garmin ya da Polar hesabın bağlıysa oradan saatine geçer."
+          }
+        }
+      }
+    },
     "Drag to change the order. Where there is room, small cards share a row with the one before or after them.": {
       "localizations": {
         "tr": {
@@ -2275,6 +2489,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yarışı düzenle"
+          }
+        }
+      }
+    },
+    "Edit route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotayı düzenle"
           }
         }
       }
@@ -2489,6 +2713,26 @@
         }
       }
     },
+    "Find a place": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yer ara"
+          }
+        }
+      }
+    },
+    "Find loops": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tur bul"
+          }
+        }
+      }
+    },
     "Fins": {
       "localizations": {
         "tr": {
@@ -2545,6 +2789,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Klasör"
+          }
+        }
+      }
+    },
+    "Follow roads and paths": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yolları takip et"
           }
         }
       }
@@ -2645,12 +2899,48 @@
         }
       }
     },
+    "From %@ · %@ up": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "From %1$@ · %2$@ up"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ noktasından · %@ tırmanış"
+          }
+        }
+      }
+    },
+    "From a file…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyadan…"
+          }
+        }
+      }
+    },
     "Front thighs": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Ön bacak"
+          }
+        }
+      }
+    },
+    "FTP": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FTP"
           }
         }
       }
@@ -2701,6 +2991,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Garmin ara vermemizi istedi. Biraz sonra tekrar dene; Kulvar kaldığı yerden devam eder."
+          }
+        }
+      }
+    },
+    "Garmin by cable": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabloyla Garmin"
+          }
+        }
+      }
+    },
+    "Garmin Connect": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garmin Connect"
           }
         }
       }
@@ -2837,6 +3147,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gravel"
+          }
+        }
+      }
+    },
+    "Gravel bike": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravel bisiklet"
           }
         }
       }
@@ -3091,6 +3411,36 @@
         }
       }
     },
+    "It has no route and no steps.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçinde rota ya da adım yok."
+          }
+        }
+      }
+    },
+    "It starts at your first point.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk noktandan başlar."
+          }
+        }
+      }
+    },
+    "It starts in the middle of the map.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haritanın ortasından başlar."
+          }
+        }
+      }
+    },
     "Kettlebell": {
       "localizations": {
         "tr": {
@@ -3141,12 +3491,32 @@
         }
       }
     },
+    "Kind of route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rota türü"
+          }
+        }
+      }
+    },
     "km": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "km"
+          }
+        }
+      }
+    },
+    "Komoot, Strava, Wahoo, COROS and Suunto take GPX files as well.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komoot, Strava, Wahoo, COROS ve Suunto da GPX dosyası alır."
           }
         }
       }
@@ -3167,6 +3537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kulvar Apple Sağlık'tan yalnızca okur, oraya hiçbir şey yazmaz. Bölgeler, doğum tarihinden tahmin edilen en yüksek nabzına göre hesaplanır. Kulvar'ın neleri okuyabileceğini değiştirmek için Sağlık uygulamasını aç, resmine dokun, Uygulamalar'dan Kulvar'ı seç."
+          }
+        }
+      }
+    },
+    "Kulvar opens its own workouts and GPX, FIT and ZWO files.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar kendi antrenmanlarını ve GPX, FIT, ZWO dosyalarını açar."
           }
         }
       }
@@ -3431,12 +3811,52 @@
         }
       }
     },
+    "Look at the preview and tap Add to Watch.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önizlemeye bak ve saate ekleme düğmesine dokun."
+          }
+        }
+      }
+    },
     "Look for new workouts while Kulvar is open": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Kulvar açıkken yeni antrenmanlara bak"
+          }
+        }
+      }
+    },
+    "Looking for quiet ways…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygun yollar aranıyor…"
+          }
+        }
+      }
+    },
+    "Loop": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tur"
+          }
+        }
+      }
+    },
+    "Loop of": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tur uzunluğu"
           }
         }
       }
@@ -3637,6 +4057,16 @@
         }
       }
     },
+    "Name of the route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotanın adı"
+          }
+        }
+      }
+    },
     "Name or aim": {
       "localizations": {
         "tr": {
@@ -3683,6 +4113,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni yarış"
+          }
+        }
+      }
+    },
+    "New route": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni rota"
           }
         }
       }
@@ -3797,6 +4237,26 @@
         }
       }
     },
+    "No loop was found here. Try another length or place.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burada tur bulunamadı. Başka bir uzunluk ya da yer dene."
+          }
+        }
+      }
+    },
+    "No place with this name": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu adda bir yer yok"
+          }
+        }
+      }
+    },
     "No race ahead.": {
       "localizations": {
         "tr": {
@@ -3843,6 +4303,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu sporda henüz antrenman yok."
+          }
+        }
+      }
+    },
+    "No way was found for a part of the route.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotanın bir bölümü için yol bulunamadı."
           }
         }
       }
@@ -3903,6 +4373,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not"
+          }
+        }
+      }
+    },
+    "Note, such as water or a gel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not; örneğin su ya da jel"
           }
         }
       }
@@ -3997,6 +4477,16 @@
         }
       }
     },
+    "On the computer you ride with, put it into Documents/Zwift/Workouts and the folder with your number.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwift'i kullandığın bilgisayarda Belgeler/Zwift/Workouts içindeki numaralı klasörüne koy."
+          }
+        }
+      }
+    },
     "On the overview": {
       "localizations": {
         "tr": {
@@ -4033,6 +4523,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "admin.polaraccesslink.com adresini aç"
+          }
+        }
+      }
+    },
+    "Open connect.garmin.com in a browser and go to Training & Planning, then Courses.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarayıcıda connect.garmin.com'u aç; Antrenman ve Planlama'dan Parkurlar'a git."
+          }
+        }
+      }
+    },
+    "Open flow.polar.com in a browser and click Favourites at the top right.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarayıcıda flow.polar.com'u aç ve sağ üstteki Favoriler'e tıkla."
           }
         }
       }
@@ -4087,6 +4597,36 @@
         }
       }
     },
+    "Open preview": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önizlemeyi aç"
+          }
+        }
+      }
+    },
+    "Open the Workout app on your watch. It is with the sport it belongs to.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saatinde Antrenman uygulamasını aç. Ait olduğu sporun altında bulursun."
+          }
+        }
+      }
+    },
+    "Open TrainingPeaks in a browser and go to your workout library.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarayıcıda TrainingPeaks'i aç ve antrenman kitaplığına git."
+          }
+        }
+      }
+    },
     "Open water": {
       "localizations": {
         "tr": {
@@ -4137,6 +4677,16 @@
         }
       }
     },
+    "Other apps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer uygulamalar"
+          }
+        }
+      }
+    },
     "Other multisport": {
       "localizations": {
         "tr": {
@@ -4163,6 +4713,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diğer koşu"
+          }
+        }
+      }
+    },
+    "Others": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka turlar"
           }
         }
       }
@@ -4203,6 +4763,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tempo"
+          }
+        }
+      }
+    },
+    "Park loop": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Park turu"
           }
         }
       }
@@ -4347,6 +4917,16 @@
         }
       }
     },
+    "Point %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nokta %lld"
+          }
+        }
+      }
+    },
     "Polar asked for a break. Try again in a while; Kulvar continues where it stopped.": {
       "localizations": {
         "tr": {
@@ -4393,6 +4973,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Polar bunları kabul etmedi. Client ID ile secret bilgisini ve redirect URL adresinin yukarıdakiyle birebir aynı olduğunu kontrol et."
+          }
+        }
+      }
+    },
+    "Polar Flow": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar Flow"
           }
         }
       }
@@ -4673,6 +5263,16 @@
         }
       }
     },
+    "Redo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yinele"
+          }
+        }
+      }
+    },
     "Registration": {
       "localizations": {
         "tr": {
@@ -4749,6 +5349,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fotoğrafı kaldır"
+          }
+        }
+      }
+    },
+    "Remove point": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noktayı sil"
           }
         }
       }
@@ -4863,6 +5473,16 @@
         }
       }
     },
+    "Road bike": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yol bisikleti"
+          }
+        }
+      }
+    },
     "Road race": {
       "localizations": {
         "tr": {
@@ -4923,6 +5543,16 @@
         }
       }
     },
+    "Running": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koşu"
+          }
+        }
+      }
+    },
     "Same as the system": {
       "localizations": {
         "tr": {
@@ -4953,6 +5583,16 @@
         }
       }
     },
+    "Same way back": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı yoldan dön"
+          }
+        }
+      }
+    },
     "Satellite": {
       "localizations": {
         "tr": {
@@ -4969,6 +5609,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaydet"
+          }
+        }
+      }
+    },
+    "Save file…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyayı kaydet…"
+          }
+        }
+      }
+    },
+    "Save the file.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyayı kaydet."
           }
         }
       }
@@ -4999,6 +5659,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saniye"
+          }
+        }
+      }
+    },
+    "Send": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönder"
+          }
+        }
+      }
+    },
+    "Send the course to your device from its page.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkurun sayfasından cihazına gönder."
+          }
+        }
+      }
+    },
+    "Send the file. It opens in Kulvar on an iPhone, an iPad or a Mac.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyayı gönder. iPhone, iPad ya da Mac'te Kulvar ile açılır."
           }
         }
       }
@@ -5109,6 +5799,16 @@
         }
       }
     },
+    "Set your FTP": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FTP'ni gir"
+          }
+        }
+      }
+    },
     "Sets": {
       "localizations": {
         "tr": {
@@ -5205,6 +5905,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Görsel paylaş…"
+          }
+        }
+      }
+    },
+    "Share…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaş…"
           }
         }
       }
@@ -5379,6 +6089,16 @@
         }
       }
     },
+    "Someone with Kulvar": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar kullanan biri"
+          }
+        }
+      }
+    },
     "Something went wrong during the sync. What was already synced is safe.": {
       "localizations": {
         "tr": {
@@ -5449,6 +6169,16 @@
         }
       }
     },
+    "Start Zwift again. It is with your custom workouts.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwift'i yeniden başlat. Özel antrenmanlarının arasında bulursun."
+          }
+        }
+      }
+    },
     "Still to come": {
       "localizations": {
         "tr": {
@@ -5475,6 +6205,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hikâye"
+          }
+        }
+      }
+    },
+    "Straight line": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düz çizgi"
           }
         }
       }
@@ -5599,12 +6339,42 @@
         }
       }
     },
+    "Sync your watch.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saatini senkronize et."
+          }
+        }
+      }
+    },
     "Synced %@": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Son senkronizasyon: %@"
+          }
+        }
+      }
+    },
+    "Tap the map where you want to start, or let Kulvar find a loop.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haritada başlamak istediğin yere dokun ya da Kulvar sana bir tur bulsun."
+          }
+        }
+      }
+    },
+    "Tap where you want to go next.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonra gitmek istediğin yere dokun."
           }
         }
       }
@@ -5809,6 +6579,36 @@
         }
       }
     },
+    "The pace you can hold for about an hour. It shows how hard a step is and how long a workout takes.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşık bir saat koruyabildiğin tempo. Bir adımın ne kadar zor olduğunu ve antrenmanın ne kadar süreceğini gösterir."
+          }
+        }
+      }
+    },
+    "The power you can hold for about an hour. Kulvar suggests it once you have rides with power.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşık bir saat koruyabildiğin güç. Güç ölçerli sürüşlerin olunca Kulvar bir değer önerir."
+          }
+        }
+      }
+    },
+    "The power you can hold for about an hour. The suggestion is 95% of your best 20 minutes in the last 90 days.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşık bir saat koruyabildiğin güç. Öneri, son 90 gündeki en iyi 20 dakikanın %95'i."
+          }
+        }
+      }
+    },
     "The reminder comes at nine in the morning.": {
       "localizations": {
         "tr": {
@@ -5919,6 +6719,16 @@
         }
       }
     },
+    "This file could not be opened": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya açılamadı"
+          }
+        }
+      }
+    },
     "This folder cannot be used": {
       "localizations": {
         "tr": {
@@ -5989,12 +6799,32 @@
         }
       }
     },
+    "Threshold %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşik %@"
+          }
+        }
+      }
+    },
     "Threshold intervals": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Eşik tekrarları"
+          }
+        }
+      }
+    },
+    "Threshold pace": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşik temposu"
           }
         }
       }
@@ -6179,6 +7009,16 @@
         }
       }
     },
+    "Trail running": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patika koşusu"
+          }
+        }
+      }
+    },
     "Training": {
       "localizations": {
         "tr": {
@@ -6215,6 +7055,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antrenman kaynağı"
+          }
+        }
+      }
+    },
+    "TrainingPeaks": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrainingPeaks"
           }
         }
       }
@@ -6275,6 +7125,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Demo veriyle dene"
+          }
+        }
+      }
+    },
+    "Turn around": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yönü çevir"
           }
         }
       }
@@ -6359,6 +7219,26 @@
         }
       }
     },
+    "Undo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri al"
+          }
+        }
+      }
+    },
+    "Unplug it. The workout is with your other workouts. On a Mac, newer watches need an app that can open their storage.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabloyu çıkar. Antrenman diğer antrenmanlarının yanında görünür. Mac'te yeni saatlerin belleğini açmak için ek bir uygulama gerekir."
+          }
+        }
+      }
+    },
     "Until you press lap": {
       "localizations": {
         "tr": {
@@ -6409,6 +7289,16 @@
         }
       }
     },
+    "Use %@ W": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ W kullan"
+          }
+        }
+      }
+    },
     "Use Apple Health": {
       "localizations": {
         "tr": {
@@ -6435,6 +7325,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Polar kullan"
+          }
+        }
+      }
+    },
+    "Use this loop": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu turu kullan"
           }
         }
       }
@@ -6569,6 +7469,16 @@
         }
       }
     },
+    "Water and a gel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su ve jel"
+          }
+        }
+      }
+    },
     "Week": {
       "localizations": {
         "tr": {
@@ -6629,6 +7539,16 @@
         }
       }
     },
+    "Where should it go?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nereye gönderilsin?"
+          }
+        }
+      }
+    },
     "Whether to go hard or rest today.": {
       "localizations": {
         "tr": {
@@ -6645,6 +7565,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Asıl bölüm"
+          }
+        }
+      }
+    },
+    "Worked out for you": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sana göre hesaplandı"
           }
         }
       }
@@ -6699,12 +7629,52 @@
         }
       }
     },
+    "Your last change could not be saved. Is the disk full?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son değişikliğin kaydedilemedi. Disk dolu mu?"
+          }
+        }
+      }
+    },
+    "Your numbers": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşik değerlerin"
+          }
+        }
+      }
+    },
+    "Your pace on the flat": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düz yoldaki tempon"
+          }
+        }
+      }
+    },
     "Your Polar client is in this device's Keychain. Activities stay on this device. Training data comes from Polar Flow.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Polar client bilgin bu cihazın Anahtar Zinciri'nde. Aktiviteler bu cihazda kalır. Antrenman verisi Polar Flow'dan gelir."
+          }
+        }
+      }
+    },
+    "Your speed on the flat": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düz yoldaki hızın"
           }
         }
       }
@@ -6749,30 +7719,42 @@
         }
       }
     },
-    "%lld sets": {
+    "Zwift": {
       "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld set"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld sets"
-                }
-              }
-            }
-          }
-        },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld set"
+            "value": "Zwift"
+          }
+        }
+      }
+    },
+    "Where I am": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulunduğum yer"
+          }
+        }
+      }
+    },
+    "Kulvar may not see where you are": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar konumunu göremiyor"
+          }
+        }
+      }
+    },
+    "You can allow it in the Settings app, or search for a place.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar uygulamasından izin verebilir ya da bir yer arayabilirsin."
           }
         }
       }

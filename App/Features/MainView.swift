@@ -77,8 +77,15 @@ struct MainView: View {
                     paths[.plan] = path
                     model.requestedRace = nil
                 }
+                if screen == .plan, let workout = model.requestedWorkout {
+                    var path = NavigationPath([PlanPage.workouts])
+                    path.append(WorkoutLink(id: workout))
+                    paths[.plan] = path
+                    model.requestedWorkout = nil
+                }
                 model.requestedScreen = nil
             }
+            .modifier(FileReceiver())
     }
 
     /// Goes to a section's first screen. An activity left open would cover what was asked for.

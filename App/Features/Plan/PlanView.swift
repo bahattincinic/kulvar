@@ -55,7 +55,7 @@ private struct WorkoutsSummary: View {
                 }
             }
         }
-        .sheet(item: $edited) { WorkoutEditor(workout: $0) }
+        .modifier(EditorCover(workout: $edited))
         .modifier(PlayerCover(workout: $played))
         .accessibilityRegion("workouts-card")
     }
@@ -64,7 +64,7 @@ private struct WorkoutsSummary: View {
         HStack(spacing: 12) {
             NavigationLink(value: WorkoutLink(id: workout.id)) {
                 HStack(spacing: 12) {
-                    Image(systemName: workout.sport.symbol).foregroundStyle(Theme.color(workout.sport)).frame(width: 26)
+                    Image(systemName: workout.symbol).foregroundStyle(Theme.color(workout.sport)).frame(width: 26)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(workout.title).fontWeight(.medium).lineLimit(1)
                         Text(workout.summary(for: model.workouts.athlete)).font(.subheadline).foregroundStyle(Theme.secondary).lineLimit(1)

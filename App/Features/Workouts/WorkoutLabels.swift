@@ -120,6 +120,8 @@ extension Drill.Lists { var local: [String] { text(turkish: readsTurkish) } }
 extension Workout {
     static let sports: [Sport] = [.strength, .swim, .ride, .run]
 
+    var symbol: String { route == nil ? sport.symbol : "map" }
+
     /// Kulvar goes along with what is done beside a phone. A watch leads the rest.
     var canPlay: Bool { sport == .strength && !exercises.isEmpty || sport == .swim && !blocks.isEmpty }
 

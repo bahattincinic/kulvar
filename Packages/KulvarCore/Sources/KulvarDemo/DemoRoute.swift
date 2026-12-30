@@ -1,5 +1,12 @@
 import Foundation
 
+/// A loop for the workouts of the demo: latitude, longitude and metres of height.
+public enum DemoLoop {
+    public static var points: [(latitude: Double, longitude: Double, altitude: Double)] {
+        DemoRoute.centralPark.points.map { ($0.latitude, $0.longitude, $0.altitude) }
+    }
+}
+
 /// A real loop, repeated for as long as an activity needs. Shapes come from BRouter,
 /// © OpenStreetMap contributors (ODbL).
 struct DemoRoute: Sendable {
@@ -12,7 +19,7 @@ struct DemoRoute: Sendable {
     static let centralPark = DemoRoute(resource: "central-park")
     static let sellaRonda = DemoRoute(resource: "sella-ronda")
 
-    private let points: [Point]
+    fileprivate let points: [Point]
     private let distances: [Double]
     let climbPerMetre: Double
 

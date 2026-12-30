@@ -1,4 +1,5 @@
 import Foundation
+import KulvarDemo
 import KulvarModel
 import KulvarWorkouts
 import Observation
@@ -22,6 +23,8 @@ final class WorkoutStore {
 
     private var contents = Contents()
     private var isDemo = false
+    /// Finds the way for routes. The demo has roads of its own and asks no server.
+    private(set) var finder = RouteFinder()
     /// Set when the file could not be written, until the next time it can.
     private(set) var failedToSave = false
 
@@ -42,6 +45,9 @@ final class WorkoutStore {
 
     func load(demo: Bool) {
         isDemo = demo
+        // Pictures for the website show real roads.
+        let isInvented = demo && !ProcessInfo.processInfo.arguments.contains("-real-roads")
+        finder = isInvented ? RouteFinder(transport: DemoRoads(), isPaced: false) : RouteFinder()
         if demo {
             contents = Contents(workouts: Workout.demo, used: Self.demoUsed, athlete: Athlete(ftp: 240))
         } else if let data = try? Data(contentsOf: Self.file) {
@@ -140,6 +146,11 @@ extension Workout {
                         steps: [Step(.work, .distance(1000), .speed(1000.0 / 265, 1000.0 / 255)), Step(.recovery, .time(120))]),
                     Block(steps: [Step(.coolDown, .distance(1500))]),
                 ], changed: ago(4)),
+            Workout(
+                title: String(localized: "Park loop"), sport: .run,
+                route: Route(
+                    points: DemoLoop.points.map { Route.Point(latitude: $0.latitude, longitude: $0.longitude, altitude: $0.altitude) },
+                    notes: [Route.Note(distance: 5200, text: String(localized: "Water and a gel"))], terrain: .run), changed: ago(5)),
         ]
     }
 }

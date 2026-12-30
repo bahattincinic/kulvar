@@ -38,6 +38,30 @@ targets:
         KulvarAppGroup: group.$(KULVAR_BUNDLE_ID)
         # Widgets open screens with kulvar://form and the like.
         CFBundleURLTypes: [{ CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER), CFBundleURLSchemes: [kulvar] }]
+        # Workouts and routes that others send.
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: app.kulvar.workout
+            UTTypeDescription: Kulvar workout
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification: { public.filename-extension: [kulvarworkout] }
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: com.topografix.gpx
+            UTTypeDescription: GPS route
+            UTTypeConformsTo: [public.xml]
+            UTTypeTagSpecification: { public.filename-extension: [gpx] }
+          - UTTypeIdentifier: com.zwift.zwo
+            UTTypeDescription: Zwift workout
+            UTTypeConformsTo: [public.xml]
+            UTTypeTagSpecification: { public.filename-extension: [zwo] }
+          - UTTypeIdentifier: com.garmin.fit
+            UTTypeDescription: FIT file
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification: { public.filename-extension: [fit] }
+        CFBundleDocumentTypes:
+          - { CFBundleTypeName: Kulvar workout, CFBundleTypeRole: Viewer, LSHandlerRank: Owner, LSItemContentTypes: [app.kulvar.workout] }
+          - { CFBundleTypeName: Route or workout, CFBundleTypeRole: Viewer, LSHandlerRank: Alternate, LSItemContentTypes: [com.topografix.gpx, com.zwift.zwo, com.garmin.fit] }
+        LSSupportsOpeningDocumentsInPlace: true
+        NSLocationWhenInUseUsageDescription: Shows where you are when you plan a route. Kulvar does not record it.
         NSHealthShareUsageDescription: Kulvar shows your workouts with their heart rate, distance, power and routes. Your date of birth sets the heart rate zones. Everything stays on this device.
         NSPhotoLibraryAddUsageDescription: Saves the picture you made of an activity.
         UIBackgroundModes: [fetch]
@@ -213,4 +237,4 @@ schemes:
     test:
       targets:
         - name: KulvarUITests
-          skippedTests: [ActivityTests, FilterTests, ConnectionTests, ProgressTests, ReportTests, WidgetTests, PlayTests, WorkoutTests, LibraryTests]
+          skippedTests: [ActivityTests, FilterTests, ConnectionTests, ProgressTests, ReportTests, WidgetTests, PlayTests, WorkoutTests, LibraryTests, RouteTests]

@@ -4,6 +4,10 @@ extension Route.Terrain {
     public var isRide: Bool { self != .run && self != .trail }
 }
 
+extension Route {
+    public func point(at distance: Double) -> Point? { points.isEmpty ? nil : points.point(at: distance, distances) }
+}
+
 extension Route.Point {
     /// The point `metres` away in a direction, in degrees from north.
     func moved(_ metres: Double, bearing: Double) -> Route.Point {
@@ -34,7 +38,7 @@ struct NearestPlace {
 }
 
 extension [Route.Point] {
-    var length: Double { zip(self, dropFirst()).reduce(0) { $0 + $1.0.distance(to: $1.1) } }
+    public var length: Double { zip(self, dropFirst()).reduce(0) { $0 + $1.0.distance(to: $1.1) } }
 
     func nearest(to place: Route.Point) -> NearestPlace? {
         guard count > 1 else { return nil }

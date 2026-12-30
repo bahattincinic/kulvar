@@ -1,4 +1,5 @@
 import KulvarStats
+import KulvarWorkouts
 import MapKit
 import SwiftUI
 
@@ -8,6 +9,8 @@ struct RouteMap: View {
     private let start: CLLocationCoordinate2D?
     var cursor: TrackCursor
     @Binding var isLarge: Bool
+    /// Spots someone wrote something about.
+    private var notes: [Route.Point]
 
     /// A stretch of route in one colour.
     private struct Segment: Identifiable {
@@ -16,8 +19,9 @@ struct RouteMap: View {
         var coordinates: [CLLocationCoordinate2D]
     }
 
-    init(profile: TrackProfile, cursor: TrackCursor, isLarge: Binding<Bool>) {
+    init(profile: TrackProfile, cursor: TrackCursor, isLarge: Binding<Bool>, notes: [Route.Point] = []) {
         _isLarge = isLarge
+        self.notes = notes
         self.cursor = cursor
         var segments: [Segment] = []
         for point in profile.points {
@@ -77,6 +81,9 @@ struct RouteMap: View {
                     .stroke(Theme.text, style: StrokeStyle(lineWidth: 9, lineCap: .round, lineJoin: .round))
             }
             if let start { Annotation("Start", coordinate: start) { marker(Theme.good) }.annotationTitles(.hidden) }
+            ForEach(Array(notes.enumerated()), id: \.offset) { _, place in
+                Annotation("Note", coordinate: place.coordinate) { marker(Theme.speed) }.annotationTitles(.hidden)
+            }
             if let coordinate = cursor.point?.coordinate {
                 Annotation("Position", coordinate: coordinate) { marker(Theme.accent) }
                     .annotationTitles(.hidden)

@@ -3,6 +3,62 @@ import XCTest
 /// Not a check: takes the README pictures from demo data. Run it with Scripts/screenshots.sh.
 @MainActor
 final class Screenshots: XCTestCase {
+    /// Uses the real route servers, because invented roads cross rivers.
+    func testTakeWorkoutScreenshots() {
+        let isTurkish = ProcessInfo.processInfo.environment["KULVAR_LANGUAGE"] == "tr"
+        let kulvar = KulvarApp(.demo, language: isTurkish ? "tr" : "en", locale: isTurkish ? "tr_TR" : "en_GB", more: ["-real-roads", "YES"])
+        func back() { kulvar.press(kulvar.app.navigationBars.buttons.firstMatch) }
+        kulvar.waitFor("week-card")
+        kulvar.open(.plan)
+        kulvar.tap("plan-workouts")
+        kulvar.waitFor("screen-workouts")
+        kulvar.attachScreenshot("workouts", to: self)
+        kulvar.tap("play-row")
+        kulvar.waitFor("session-name")
+        Thread.sleep(forTimeInterval: 1.4)
+        kulvar.attachScreenshot("play", to: self)
+        kulvar.tap("session-done")
+        kulvar.waitFor("more-rest")
+        kulvar.attachScreenshot("rest", to: self)
+        kulvar.tap("end-session")
+        kulvar.press(kulvar.app.buttons.matching(NSPredicate(format: "label == %@", isTurkish ? "Bitir" : "End session")).allElementsBoundByIndex.last!)
+        kulvar.tap("library-exercises")
+        kulvar.tap("muscle-quads")
+        kulvar.waitFor("exercise")
+        kulvar.attachScreenshot("exercises", to: self)
+        #if os(iOS)
+            back()
+            kulvar.tap("library-drills")
+            kulvar.waitFor("drill")
+            kulvar.tap("stroke-freestyle")
+            kulvar.attachScreenshot("drills", to: self)
+            kulvar.press(kulvar.app.descendants(matching: .any).matching(identifier: "drill").element(boundBy: 1))
+            kulvar.waitFor("screen-drill")
+            Thread.sleep(forTimeInterval: 0.6)
+            kulvar.attachScreenshot("drill", to: self)
+            back()
+            back()
+            kulvar.tap("add-workout")
+            kulvar.tap("new-route")
+            kulvar.waitFor("planner-map")
+            Thread.sleep(forTimeInterval: 2)
+            kulvar.tap("loops")
+            kulvar.tap("find-loops")
+            let button = kulvar.element("find-loops")
+            let isDone = expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: button)
+            wait(for: [isDone], timeout: 90)
+            Thread.sleep(forTimeInterval: 2)
+            kulvar.attachScreenshot("loops", to: self)
+            kulvar.tap("cancel-route")
+            let route = kulvar.text(containing: isTurkish ? "Park turu" : "Park loop")
+            kulvar.scrollTo(route)
+            kulvar.press(route)
+            kulvar.waitFor("route-numbers")
+            Thread.sleep(forTimeInterval: 3)
+            kulvar.attachScreenshot("route", to: self)
+        #endif
+    }
+
     func testTakeScreenshots() {
         let isTurkish = ProcessInfo.processInfo.environment["KULVAR_LANGUAGE"] == "tr"
         let kulvar = isTurkish

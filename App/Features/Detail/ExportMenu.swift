@@ -53,9 +53,9 @@ struct ExportMenu: View {
     }
 }
 
-private struct ExportedFile: FileDocument {
+struct ExportedFile: FileDocument {
     static let readableContentTypes: [UTType] = []
-    static let writableContentTypes: [UTType] = [.gpx, .fit]
+    static let writableContentTypes: [UTType] = [.gpx, .fit, .zwo, .kulvarWorkout]
 
     var data: Data
     var type: UTType
@@ -71,6 +71,8 @@ private struct ExportedFile: FileDocument {
 }
 
 extension UTType {
-    fileprivate static let gpx = UTType(filenameExtension: "gpx", conformingTo: .data) ?? .data
-    fileprivate static let fit = UTType(filenameExtension: "fit", conformingTo: .data) ?? .data
+    static let gpx = UTType(filenameExtension: "gpx", conformingTo: .data) ?? .data
+    static let zwo = UTType(filenameExtension: "zwo", conformingTo: .data) ?? .data
+    static let kulvarWorkout = UTType(exportedAs: "app.kulvar.workout")
+    static let fit = UTType(filenameExtension: "fit", conformingTo: .data) ?? .data
 }
