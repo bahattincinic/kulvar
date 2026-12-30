@@ -59,7 +59,7 @@ final class ActivityTests: XCTestCase {
             // On a map, both ends of the route stay hidden until somebody wants them seen.
             kulvar.press(kulvar.app.buttons["Map"].firstMatch)
             XCTAssertEqual(kulvar.waitFor("share-hide-ends").value as? String, "1")
-            XCTAssertTrue(kulvar.text(containing: "300 metres").exists)
+            XCTAssertTrue(kulvar.text(containing: "300 metres").waitForExistence(timeout: 5))
             let send = kulvar.element("share-send")
             let ready = expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: send)
             wait(for: [ready], timeout: 30)
