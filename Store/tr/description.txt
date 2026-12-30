@@ -31,6 +31,7 @@ iPad'de iki sütun, ana ekranda ve kilit ekranında widget'lar, Apple Watch'ta h
 KAYNAĞINI SEÇ
 - Apple Sağlık: Apple Watch'undaki ve oraya kaydeden her uygulamadaki antrenmanlar. Kulvar yalnızca okur.
 - Garmin Connect: kendi Garmin hesabında oluşturduğun kişisel anahtarla.
+- Polar Flow: kendi Polar hesabında oluşturduğun ücretsiz bir client ile.
 Aynı anda tek kaynak. Cihazın yok mu? Demo veriyle gez.
 
 VERİLERİN SENDE KALIR
@@ -38,4 +39,4 @@ Hesap yok, sunucu yok, reklam yok, takip yok. Her şey cihazında durur.
 
 Kulvar ticari olmayan, açık kaynak bir projedir ve içinde satın alma yoktur. Kodu herkese açık: github.com/bahattincinic/kulvar
 
-Kulvar tıbbi tavsiye vermez. Garmin veya Apple ile bir bağı yoktur.
+Kulvar tıbbi tavsiye vermez. Garmin, Polar veya Apple ile bir bağı yoktur.

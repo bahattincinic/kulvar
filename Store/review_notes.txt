@@ -8,6 +8,9 @@ On the first screen, "Connect Apple Health" asks to read workouts, routes, heart
 GARMIN
 Garmin is optional. People use a personal key that they create in their own Garmin Connect account (Garmin Connect Personal API). The app contains no key of ours. Requests go straight from the device to Garmin; we run no server and never see the key or the data. The key is stored in the Keychain.
 
+POLAR
+Polar is optional too. People create a free client in their own Polar account (Polar AccessLink API v4), paste its ID and secret, and allow access on Polar's own page. The app contains no client of ours. The ID, secret and tokens are stored in the Keychain and sent only to Polar.
+
 NON-COMMERCIAL
 Kulvar is free, with no ads, no in-app purchases, no subscription and no analytics. It is a non-commercial open source project under the MIT license: https://github.com/bahattincinic/kulvar
 

@@ -31,6 +31,7 @@ Two columns on the iPad, widgets on the Home Screen and Lock Screen, and your we
 CHOOSE YOUR SOURCE
 - Apple Health: workouts from your Apple Watch and every app that saves there. Kulvar only reads.
 - Garmin Connect: with a personal key you create in your own Garmin account.
+- Polar Flow: with a free client you create in your own Polar account.
 One source at a time. No device? Look around with demo data.
 
 YOUR DATA STAYS WITH YOU
@@ -38,4 +39,4 @@ No account, no server, no ads and no tracking. Everything is kept on your device
 
 Kulvar is a non-commercial, open source project without purchases. Its code is public at github.com/bahattincinic/kulvar.
 
-Kulvar gives no medical advice. It is not affiliated with Garmin or Apple.
+Kulvar gives no medical advice. It is not affiliated with Garmin, Polar or Apple.
