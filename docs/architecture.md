@@ -6,13 +6,15 @@ A SwiftUI app over a package with no interface code. Inside the package, depende
 | --------------- | ------------------------------------------------------------ | --------------------------- |
 | `KulvarModel`   | `Activity`, `Sport`, `Track`                                 | nothing                     |
 | `KulvarFIT`     | reads and writes FIT files, opens Garmin's ZIPs, writes GPX  | Model                       |
-| `KulvarGarmin`  | API client, token, pacing, Keychain                          | Model, FIT                  |
+| `KulvarConnect` | the door to the network, pacing and retries, Keychain        | nothing                     |
+| `KulvarGarmin`  | API client and token                                         | Model, Connect, FIT         |
 | `KulvarHealth`  | reads Apple Health on iPhone and iPad, builds tracks, zones, bests | Model, Stats                |
+| `KulvarPolar`   | API client, sign-in, turns sessions into activities and tracks | Model, Connect, Health    |
 | `KulvarStorage` | SQLite through GRDB, folder of FIT files, backup folder      | Model                       |
-| `KulvarSync`    | decides what to fetch, save and delete                       | FIT, Garmin, Health, Storage |
+| `KulvarSync`    | decides what to fetch, save and delete                       | FIT, Garmin, Health, Polar, Storage |
 | `KulvarStats`   | totals, comparisons, track profiles, power; pure functions   | Model                       |
 | `KulvarMCP`     | tools and chat views for AI assistants, Mac only             | Stats, Storage, MCP SDK     |
-| `KulvarDemo`    | an invented athlete behind a stand-in Garmin and Apple Health | Model, FIT, Garmin, Health |
+| `KulvarDemo`    | an invented athlete behind a stand-in Garmin, Polar and Apple Health | Model, FIT, Garmin, Health, Polar |
 
 In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, and `Features/` one folder per screen. `isWideLayout` decides between one column and two: always two on a Mac, and on an iPad unless its window is narrow. `Watch/` is an app of its own that shares `App/Shared`, the look and the widget views.
 
@@ -20,7 +22,7 @@ In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, an
 
 **Each device syncs from Garmin.** The SQLite file is never put in iCloud: two devices writing to one synced file can corrupt it.
 
-**One source at a time.** `TrainingSync` has two implementations, `SyncEngine` for Garmin and `HealthSync` for Apple Health. Garmin Connect also writes its workouts to Apple Health, with less in them, so both at once would need every session matched. Disconnecting empties the database before the other source can fill it.
+**One source at a time.** `TrainingSync` has three implementations, `SyncEngine` for Garmin, `HealthSync` for Apple Health and `PolarSync` for Polar. Garmin Connect also writes its workouts to Apple Health, with less in them, so both at once would need every session matched. Disconnecting empties the database before the other source can fill it.
 
 **Apple Health says less than Garmin, so Kulvar works out the rest.** After the list, the readings of each workout are read once for zones, fastest splits and best power, and stored under Garmin's field names, where records and the power curve look. A workout from the last day is read again at each sync, since a watch can deliver readings late. Tracks are never copied: they are read from Health when shown.
 
@@ -31,6 +33,10 @@ In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, an
 **A shared picture has no map.** The route is scaled to fill its space, so it shows a shape and not an address.
 
 **Wall-clock time is stored as UTC.** `Activity.localStart` keeps a run on the day it was run, wherever it is viewed. Read it only with `Calendar.training`, whose weeks start on Monday.
+
+**Polar lists 90 days at once and details one day at once.** So the list comes first and each training day is then asked for once. What comes back is written as a FIT file, and maps, exports and backups need not know where a session came from. An edit shows in the session's `modified` time and has the day read again.
+
+**Polar signs in through a page of the website.** Polar documents only web addresses to return to, so `docs/polar.html` hands its answer to the app. The code in it works once and only with the client secret, which never leaves the app. Every refresh replaces the refresh token, so only one runs at a time and the new token is saved before it is used.
 
 **Garmin's original JSON is kept**, without the owner's profile fields, so a new feature can use old activities without another download. FIT files are kept for the same reason and parsed when an activity is opened.
 

@@ -9,7 +9,7 @@
 
 <p align="center">
   <b>Every sport, one lane.</b><br>
-  A free, open source app for Mac, iPhone, iPad and Apple Watch for your runs, rides, swims and strength sessions, from Garmin or Apple Health, that shows what they add up to.
+  A free, open source app for Mac, iPhone, iPad and Apple Watch for your runs, rides, swims and strength sessions, from Garmin, Polar or Apple Health, that shows what they add up to.
 </p>
 
 <p align="center">
@@ -32,12 +32,12 @@
 </p>
 
 *Kulvar* is Turkish for a lane, in the pool and on the track. There is no Kulvar server and no Kulvar account:
-the app talks to Garmin with your own key, or reads Apple Health on your iPhone or iPad, and keeps everything on your device.
+the app talks to Garmin or Polar with your own key, or reads Apple Health on your iPhone or iPad, and keeps everything on your device.
 
 |              |                                                                                      |
 | ------------ | ------------------------------------------------------------------------------------ |
 | Sports       | Run · Ride · Swim · Strength · Multisport · Walk · everything else as "Other"        |
-| Source       | [Garmin Connect Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api) on Mac, iPhone and iPad, or Apple Health on iPhone and iPad |
+| Source       | [Garmin Connect Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api) or [Polar AccessLink v4](https://www.polar.com/polar-api-v4/) on Mac, iPhone and iPad, or Apple Health on iPhone and iPad |
 | Architecture | [docs/architecture.md](docs/architecture.md)                                         |
 
 ---
@@ -85,7 +85,7 @@ the scale of your own data, and the page says how many.
 ### Records, goals and races
 
 The best time over each distance, the best power for each duration, the longest and the hilliest, next to this year and last
-year. Goals for the week, month or year sit under **Plan**, with a mark where an even pace would be.
+year. Or pick a year and see how much faster, longer or stronger it was than another. Goals for the week, month or year sit under **Plan**, with a mark where an even pace would be.
 
 Add the races you are training for, from a 5K to a full-distance triathlon, with what you want from the day, a checklist for
 registration, hotel and travel, and reminders for each. The next one
@@ -142,7 +142,13 @@ The share button in **Analysis** does the same for a week, a month or a year, wi
 On iPhone or iPad, choose Apple Health on the first screen and Kulvar shows the workouts of your Apple Watch and of every app that
 saves there. It only reads. Zones, records, climbs and kilometre laps are worked out on the device; heart rate zones come from your
 date of birth. Kulvar uses one source at a time, because Garmin Connect also writes to Apple Health and everything would be there
-twice. A Mac has no Apple Health data for apps, so there the source is always Garmin.
+twice. A Mac has no Apple Health data for apps, so there the source is Garmin or Polar.
+
+### Polar
+
+**Set up Polar** on the first screen walks through it: create a free client of your own on
+[Polar's page](https://admin.polaraccesslink.com), paste its ID and secret, and allow access. Polar sends routes, heart rate, power,
+laps, pool lengths and its Cardio Load. Kulvar works out records and best power itself.
 
 ### A backup that only grows
 
@@ -220,7 +226,7 @@ docs/                  website, sitemap and llms.txt (built by Scripts/build-sit
 
 ## Your data
 
-- The key is kept in the Keychain and sent only to Garmin.
+- The Garmin key, or the Polar client, is kept in the Keychain and sent only to Garmin or Polar.
 - Activities are kept in a SQLite file and a folder of FIT files on the device. Nothing goes to iCloud,
   unless you put the backup folder there.
 - From Apple Health, Kulvar keeps totals, zones and records. Routes and heart rate curves stay in Health and are read when a workout
@@ -230,7 +236,7 @@ docs/                  website, sitemap and llms.txt (built by Scripts/build-sit
 - Maps come from Apple, so Apple sees which area a map shows.
 - Garmin allows a key to be used only by its owner, and only for non-commercial purposes. Do not share yours.
 
-Kulvar is not affiliated with Garmin or Apple. Demo routes © OpenStreetMap contributors.
+Kulvar is not affiliated with Garmin, Polar or Apple. Demo routes © OpenStreetMap contributors.
 
 ## License
 
