@@ -38,6 +38,29 @@ import Testing
         #expect(race(0, .other).result(in: activities)?.id == 3)
     }
 
+    @Test func countsTheFourWeeksBeforeIt() {
+        func activity(_ id: Int64, _ type: String, _ days: Double, _ duration: Double, _ distance: Double) -> Activity {
+            let date = now.addingTimeInterval(days * 86_400)
+            var activity = Activity(id: id, name: "", typeKey: type, start: date, localStart: date, duration: duration)
+            activity.distance = distance
+            return activity
+        }
+        let activities = [
+            activity(1, "running", -1, 3600, 10_000), activity(2, "running", -20, 7200, 20_000),
+            activity(3, "cycling", -2, 9000, 60_000), activity(4, "running", -40, 9000, 30_000),
+        ]
+        let run = race(30).buildUp(activities, now: now)
+        #expect(run?.perWeek == 7500)
+        #expect(run?.longest.id == 2)
+        // Every sport counts for a triathlon, in time.
+        let triathlon = race(30, .olympicTriathlon).buildUp(activities, now: now)
+        #expect(triathlon?.perWeek == 4950)
+        #expect(triathlon?.longest.id == 3)
+        // Once it is over, the weeks before the race and not before today.
+        #expect(race(-15).buildUp(activities, now: now)?.perWeek == 12_500)
+        #expect(race(30, .poolSwim).buildUp(activities, now: now) == nil)
+    }
+
     @Test func racesSavedBeforeTheChecklistStillOpen() throws {
         let old = """
             [{"id":"6F9619FF-8B86-D011-B42D-00C04FC964FF","title":"Old","day":812000000,"kind":"marathon","note":"n","goals":["g"]}]

@@ -20,28 +20,6 @@
         }
     }
 
-    enum RecapLook: String, CaseIterable, Identifiable {
-        case night, orange, light, photo
-
-        var id: String { rawValue }
-        var title: LocalizedStringResource {
-            switch self {
-            case .night: "Night"
-            case .orange: "Orange"
-            case .light: "Light"
-            case .photo: "Photo"
-            }
-        }
-        /// The ground the picture stands on.
-        var color: Color {
-            switch self {
-            case .night, .photo: Color(hex: 0x18191D)
-            case .orange: Color(hex: 0xD63F08)
-            case .light: Color(hex: 0xF5F5F2)
-            }
-        }
-    }
-
     /// The picture of a week, month or year. Whatever is chosen for it fits: the more there is, the smaller it gets.
     struct RecapPicture: View {
         var recap: Recap
@@ -49,38 +27,16 @@
         var sport: Sport?
         var metric: Metric
         var blocks: Set<RecapBlock>
-        var look: RecapLook
+        var look: PictureLook
         var format: PictureFormat
         var photo: UIImage?
 
-        private var ink: Color { look == .light ? Color(hex: 0x191A1D) : .white }
-        private var faint: Color { ink.opacity(look == .orange ? 0.9 : 0.7) }
-        /// Orange on orange would not be seen.
-        private var highlight: Color { look == .orange ? .white : Theme.brand }
+        private var ink: Color { look.ink }
+        private var faint: Color { look.faint }
+        private var highlight: Color { look.highlight }
 
         var body: some View {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(spacing: 7) {
-                    KMark().fill(highlight).frame(width: 27, height: 24)
-                    Text(verbatim: "Kulvar").font(.system(size: 19, weight: .bold)).tracking(-0.5)
-                }
-                ViewThatFits(in: .vertical) {
-                    content(1)
-                    content(0.9)
-                    content(0.8)
-                    content(0.7)
-                    content(0.6)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
-            }
-            .foregroundStyle(ink)
-            .padding(format.insets)
-            .frame(width: format.size.width, height: format.size.height)
-            .background { background }
-            .clipped()
-            .environment(\.colorScheme, look == .light ? .light : .dark)
-            // A picture looks the same whatever text size its maker reads.
-            .environment(\.dynamicTypeSize, .large)
+            PictureFrame(look: look, format: format, photo: photo) { content($0) }
         }
 
         /// `u` is the size everything is drawn at.
@@ -221,27 +177,6 @@
             }
         }
 
-        @ViewBuilder private var background: some View {
-            switch look {
-            case .photo where photo != nil: PhotoBackground(photo: photo!, size: format.size, middle: 0.42)
-            case .night, .photo: NightBackground(size: format.size)
-            case .orange: look.color.overlay { LaneLines().stroke(.white.opacity(0.13), lineWidth: 2) }
-            case .light: look.color.overlay { LaneLines().stroke(.black.opacity(0.06), lineWidth: 2) }
-            }
-        }
-    }
-
-    /// Lanes that cross the picture at the slant of the mark.
-    private struct LaneLines: Shape {
-        func path(in rect: CGRect) -> Path {
-            Path { path in
-                let slant = rect.height * 0.35
-                for x in stride(from: -slant, through: rect.width, by: 46) {
-                    path.move(to: CGPoint(x: x, y: rect.maxY))
-                    path.addLine(to: CGPoint(x: x + slant, y: rect.minY))
-                }
-            }
-        }
     }
 
     extension Metric {

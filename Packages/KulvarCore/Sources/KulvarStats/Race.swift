@@ -99,6 +99,29 @@ public struct Race: Identifiable, Hashable, Codable, Sendable {
     }
 }
 
+/// The training in a race's sport over four weeks.
+public struct BuildUp: Equatable, Sendable {
+    public var totals: Totals
+    public var longest: Activity
+    /// What the weeks are measured in: distance, or time where the sports differ.
+    public var metric: Metric
+
+    public var perWeek: Double { totals[metric] / 4 }
+}
+
+extension Race {
+    /// The last four weeks, or the four before the race once it is over. A triathlon counts every sport.
+    public func buildUp(_ activities: [Activity], now: Date) -> BuildUp? {
+        let countsAll = sport == .multisport || sport == .other
+        let end = daysLeft(now: now) < 0 ? day : now
+        let recent = activities.filter {
+            (countsAll || $0.sport == sport) && $0.localStart > end.addingTimeInterval(-28 * 86_400) && $0.localStart <= end
+        }
+        let longest = recent.max { countsAll ? $0.duration < $1.duration : $0.distance < $1.distance }
+        return longest.map { BuildUp(totals: Totals(recent), longest: $0, metric: countsAll ? .duration : .distance) }
+    }
+}
+
 extension [Race] {
     /// Today's and later, the nearest first.
     public func upcoming(now: Date) -> [Race] { filter { $0.daysLeft(now: now) >= 0 }.sorted { $0.day < $1.day } }

@@ -46,6 +46,11 @@ struct RaceDetailView: View {
             .navigationBarTitleDisplayMode(.inline)
         #endif
         .toolbar {
+            #if os(iOS)
+                ToolbarItem(placement: .primaryAction) {
+                    PictureButton(title: "Share a picture of this race", identifier: "share-race") { RacePictureSheet(subject: .race(id)) }
+                }
+            #endif
             ToolbarItem(placement: .primaryAction) {
                 Button("Edit") { isEditing = true }.accessibilityIdentifier("edit-race")
             }
@@ -132,26 +137,23 @@ private struct ResultCard: View {
     }
 }
 
-/// The training in the race's sport over the last weeks. A triathlon counts everything.
+extension BuildUp {
+    var longestText: String { metric == .duration ? Format.hours(longest.duration) : Format.distance(longest) }
+}
+
+/// The training in the race's sport over the last weeks.
 private struct BuildUpCard: View {
     var race: Race
     var activities: [Activity]
     var now: Date
 
     var body: some View {
-        let countsAll = race.sport == .multisport || race.sport == .other
-        let recent = activities.filter {
-            (countsAll || $0.sport == race.sport) && $0.localStart > now.addingTimeInterval(-28 * 86_400) && $0.localStart <= now
-        }
-        let totals = Totals(recent)
-        let metric: Metric = countsAll ? .duration : .distance
-        let longest = recent.max { countsAll ? $0.duration < $1.duration : $0.distance < $1.distance }
         Card("The last four weeks", symbol: "chart.bar") {
-            if let longest {
+            if let buildUp = race.buildUp(activities, now: now) {
                 HStack(alignment: .top) {
-                    StatTile(title: "Per week", value: metric.format(totals[metric] / 4))
-                    StatTile(title: "Sessions", value: Metric.count.format(totals[.count]))
-                    StatTile(title: "Longest", value: countsAll ? Format.hours(longest.duration) : Format.distance(longest))
+                    StatTile(title: "Per week", value: buildUp.metric.format(buildUp.perWeek))
+                    StatTile(title: "Sessions", value: Metric.count.format(buildUp.totals[.count]))
+                    StatTile(title: "Longest", value: buildUp.longestText)
                 }
             } else {
                 Text("No training in this sport yet.").foregroundStyle(Theme.secondary)

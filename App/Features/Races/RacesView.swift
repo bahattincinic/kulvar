@@ -49,6 +49,13 @@ struct RacesView: View {
                 }
             }
         } controls: {
+            #if os(iOS)
+                if !model.races.all.isEmpty {
+                    PictureButton(title: "Share a picture of the races", identifier: "share-races") {
+                        RacePictureSheet(subject: upcoming.isEmpty || shown == .past ? .past : .ahead)
+                    }
+                }
+            #endif
             AddButton(title: "Add race", identifier: "add-race") { edited = .new(for: model.activities, now: now) }
         }
         .sheet(item: $edited) { RaceEditor(race: $0) }

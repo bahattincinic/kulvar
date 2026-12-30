@@ -6,16 +6,9 @@
     /// Opens the recap from the analysis.
     struct RecapButton: View {
         @Environment(AppModel.self) private var model
-        @State private var isShown = false
-
         var body: some View {
             if !model.activities.isEmpty {
-                Button("Share a recap", systemImage: "square.and.arrow.up") { isShown = true }
-                    .labelStyle(.iconOnly)
-                    .frame(width: 44, height: 44)
-                    .contentShape(.rect)
-                    .accessibilityIdentifier("share-recap")
-                    .sheet(isPresented: $isShown) { RecapSheet() }
+                PictureButton(title: "Share a recap", identifier: "share-recap") { RecapSheet() }
             }
         }
     }
@@ -24,7 +17,7 @@
     struct RecapSheet: View {
         @Environment(AppModel.self) private var model
         @AppStorage("recapBlocks") private var chosenBlocks = "change,chart,sports,longest"
-        @AppStorage("recapLook") private var look = RecapLook.night
+        @AppStorage("recapLook") private var look = PictureLook.night
         @AppStorage("recapMetric") private var metric = Metric.duration
         @AppStorage("recapFormat") private var format = PictureFormat.story
         @State private var period = Period(.month, containing: Calendar.trainingNow())
@@ -40,7 +33,7 @@
             let recap = Recap(activities, in: period, records: records, now: now)
             PictureEditor(title: "Share a recap", name: period.title, format: format) {
                 RecapPicture(
-                    recap: recap, sport: sport, metric: metric, blocks: blocks, look: photo == nil ? shownLook : .photo, format: format,
+                    recap: recap, sport: sport, metric: metric, blocks: blocks, look: photo == nil ? look : .photo, format: format,
                     photo: photo)
             } controls: {
                 Segments(
@@ -53,18 +46,11 @@
                     sportMenu
                 }
                 Segments(selection: $metric, options: Metric.allCases, identifier: "recap-metric") { $0.title }
-                ScrollView(.horizontal, showsIndicators: false) { HStack(spacing: 8) { ForEach(RecapBlock.allCases) { chip($0) } } }
-                    .scrollClipDisabled()
-                HStack(spacing: 14) {
-                    Segments(selection: $format, options: PictureFormat.allCases, identifier: "share-format") { $0.title }
-                    HStack(spacing: 6) { ForEach([RecapLook.night, .orange, .light]) { swatch($0) } }
-                    PhotoChoice(photo: $photo, isCompact: true)
-                }
+                ChipRow { ForEach(RecapBlock.allCases) { chip($0) } }
+                LookChoice(format: $format, look: $look, photo: $photo)
             }
             .task(id: model.activities) { records = await model.records() }
         }
-
-        private var shownLook: RecapLook { look == .photo ? .night : look }
 
         private func stepper(now: Date) -> some View {
             HStack(spacing: 0) {
@@ -100,38 +86,11 @@
             .accessibilityIdentifier("recap-sport")
         }
 
-        private func swatch(_ choice: RecapLook) -> some View {
-            let isOn = photo == nil && shownLook == choice
-            return Button { (look, photo) = (choice, nil) } label: {
-                Circle().fill(choice.color).stroke(Theme.secondary.opacity(0.5), lineWidth: 1).frame(width: 26, height: 26)
-                    .padding(4)
-                    .overlay { if isOn { Circle().strokeBorder(Theme.accent, lineWidth: 2) } }
-                    .contentShape(.circle)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(Text(choice.title))
-            .accessibilityAddTraits(isOn ? .isSelected : [])
-        }
-
         private func chip(_ block: RecapBlock) -> some View {
-            let isOn = blocks.contains(block)
-            return Button {
+            PictureChip(title: String(localized: block.title), isOn: blocks.contains(block), identifier: "recap-\(block.rawValue)") {
                 let next = blocks.symmetricDifference([block])
                 chosenBlocks = RecapBlock.allCases.filter(next.contains).map(\.rawValue).joined(separator: ",")
-            } label: {
-                Label { Text(block.title) } icon: { Image(systemName: isOn ? "checkmark" : "plus") }
-                    .labelStyle(TightLabelStyle())
-                    .font(.subheadline.weight(.medium))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 7)
-                    .foregroundStyle(isOn ? Theme.background : Theme.text)
-                    .background(isOn ? Theme.text : Theme.card, in: .capsule)
-                    .overlay { if !isOn { Capsule().strokeBorder(Theme.line) } }
-                    .contentShape(.capsule)
             }
-            .buttonStyle(.plain)
-            .accessibilityAddTraits(isOn ? .isSelected : [])
-            .accessibilityIdentifier("recap-\(block.rawValue)")
         }
     }
 #endif

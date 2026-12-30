@@ -33,6 +33,11 @@ struct GoalsView: View {
                 }
             }
         } controls: {
+            #if os(iOS)
+                if !model.goals.all.isEmpty {
+                    PictureButton(title: "Share a picture of the goals", identifier: "share-goals") { GoalPictureSheet() }
+                }
+            #endif
             AddButton(title: "Add goal", identifier: "add-goal") {
                 edited = Goal(granularity: .year, metric: .distance, target: 0)
             }

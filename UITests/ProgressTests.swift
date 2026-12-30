@@ -145,4 +145,54 @@ final class ProgressTests: XCTestCase {
         XCTAssertTrue(kulvar.element("delete-goal").waitForNonExistence(timeout: 5))
         XCTAssertFalse(goals.matching(NSPredicate(format: "label CONTAINS '9,000 km'")).firstMatch.exists)
     }
+
+    #if os(iOS)
+        func testARaceAndTheSeasonAreSharedAsPictures() {
+            let kulvar = KulvarApp(.demo)
+            kulvar.waitFor("week-card")
+            kulvar.open(.plan)
+            kulvar.tap("plan-races")
+            kulvar.tap("share-races")
+            let picture = kulvar.waitFor("share-card")
+            XCTAssertTrue(picture.label.contains("Next"), picture.label)
+            kulvar.attachScreenshot("picture-season", to: self)
+            kulvar.pick("All past races", from: "picture-race")
+            XCTAssertTrue(picture.label.contains("Past races"), picture.label)
+            kulvar.attachScreenshot("picture-past", to: self)
+            kulvar.choose("Cancel")
+            XCTAssertTrue(picture.waitForNonExistence(timeout: 5))
+
+            kulvar.tap("race")
+            kulvar.tap("share-race")
+            kulvar.waitFor("share-card")
+            XCTAssertTrue(picture.label.contains("days to go"), picture.label)
+            kulvar.attachScreenshot("picture-race", to: self)
+            let hadTraining = picture.label.contains("The last four weeks")
+            kulvar.tap("picture-training")
+            XCTAssertNotEqual(picture.label.contains("The last four weeks"), hadTraining)
+            kulvar.tap("picture-training")
+            kulvar.tap("share-send")
+            XCTAssertTrue(kulvar.app.otherElements["ActivityListView"].waitForExistence(timeout: 15), "no share sheet")
+        }
+
+        func testGoalsAreSharedAsAPicture() {
+            let kulvar = KulvarApp(.demo)
+            kulvar.waitFor("week-card")
+            kulvar.open(.plan)
+            kulvar.tap("plan-goals")
+            kulvar.tap("share-goals")
+            let picture = kulvar.waitFor("share-card")
+            let all = picture.label
+            kulvar.attachScreenshot("picture-goals", to: self)
+            let chips = kulvar.app.buttons.matching(identifier: "picture-goal")
+            for index in (1..<chips.count).reversed() where chips.element(boundBy: index).isSelected {
+                chips.element(boundBy: index).tap()
+            }
+            XCTAssertNotEqual(picture.label, all)
+            XCTAssertFalse(chips.firstMatch.isEnabled, "the last goal can be taken out")
+            kulvar.attachScreenshot("picture-goal", to: self)
+            kulvar.tap("share-send")
+            XCTAssertTrue(kulvar.app.otherElements["ActivityListView"].waitForExistence(timeout: 15), "no share sheet")
+        }
+    #endif
 }

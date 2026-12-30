@@ -625,6 +625,26 @@
         }
       }
     },
+    "All past races": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş tüm yarışlar"
+          }
+        }
+      }
+    },
+    "All races ahead": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yaklaşan tüm yarışlar"
+          }
+        }
+      }
+    },
     "All sports": {
       "localizations": {
         "tr": {
@@ -721,6 +741,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Analiz"
+          }
+        }
+      }
+    },
+    "and %lld more": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ve %lld tane daha"
           }
         }
       }
@@ -1677,6 +1707,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eliptik"
+          }
+        }
+      }
+    },
+    "Even pace": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşit tempo"
           }
         }
       }
@@ -2785,6 +2825,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sıradaki yarış"
+          }
+        }
+      }
+    },
+    "Next: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradaki: %@"
           }
         }
       }
@@ -3945,6 +3995,36 @@
         }
       }
     },
+    "Share a picture of the goals": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedeflerin resmini paylaş"
+          }
+        }
+      }
+    },
+    "Share a picture of the races": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarışların resmini paylaş"
+          }
+        }
+      }
+    },
+    "Share a picture of this race": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yarışın resmini paylaş"
+          }
+        }
+      }
+    },
     "Share a recap": {
       "localizations": {
         "tr": {
@@ -4395,6 +4475,16 @@
         }
       }
     },
+    "The four weeks before": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öncesindeki dört hafta"
+          }
+        }
+      }
+    },
     "The key and all activities on this device are deleted, then your workouts are read from Apple Health. Goals and races stay. Your Garmin account is not touched.": {
       "localizations": {
         "tr": {
@@ -4811,6 +4901,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Patika koşusu"
+          }
+        }
+      }
+    },
+    "Training": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenman"
           }
         }
       }
