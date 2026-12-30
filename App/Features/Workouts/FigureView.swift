@@ -1,6 +1,51 @@
 import KulvarWorkouts
 import SwiftUI
 
+/// A movement that plays until it is paused. It stands still for people who asked for less motion.
+struct MotionView: View {
+    var motion: Motion
+    var working: Set<Muscle> = []
+    var isPlaying = true
+    var speed = 1.0
+    @Environment(\.accessibilityReduceMotion) private var reducesMotion
+    /// Where the round stood when playing last began, so that a pause or a new speed does not jump.
+    @State private var origin = 0.0
+    @State private var began = Date.now
+
+    var body: some View {
+        let runs = isPlaying && !reducesMotion
+        TimelineView(.animation(paused: !runs)) { timeline in
+            let moment = reducesMotion ? 0.3 : moment(at: runs ? timeline.date : began)
+            Canvas { context, size in
+                var painter = FigurePainter()
+                painter.scene = .init(isInWater: motion.isInWater, working: working, props: motion.props)
+                if motion.isInWater { (painter.yaw, painter.pitch) = (-0.3, 0.12) }
+                if !motion.isLoop { context.opacity = min(1, moment * 12, (1 - moment) * 12) }
+                // A wide place shows more room at the sides, not a larger figure that is cut off.
+                let metres = max(motion.width, motion.width * size.width / size.height * (motion.isInWater ? 0.55 : 0.86))
+                painter.draw(motion.skeleton(at: moment), in: &context, size: size, center: motion.center, metres: metres)
+            }
+        }
+        .onChange(of: isPlaying) { old, _ in settle(wasPlaying: old, speed: speed) }
+        .onChange(of: speed) { old, _ in settle(wasPlaying: isPlaying, speed: old) }
+        .accessibilityHidden(true)
+    }
+
+    private func moment(at date: Date) -> Double {
+        let moment = origin + max(0, date.timeIntervalSince(began)) * speed / motion.seconds
+        return moment - moment.rounded(.down)
+    }
+
+    private func settle(wasPlaying: Bool, speed: Double) {
+        let now = Date.now
+        if wasPlaying {
+            let moment = origin + now.timeIntervalSince(began) * speed / motion.seconds
+            origin = moment - moment.rounded(.down)
+        }
+        began = now
+    }
+}
+
 /// Draws a skeleton as a body: rounded limbs that overlap by depth, lit from above.
 struct FigurePainter {
     struct Look {
@@ -15,11 +60,8 @@ struct FigurePainter {
         var isInWater = false
         /// Muscles that are lit up.
         var working: Set<Muscle> = []
-        var hasBar = false
-        var hasDumbbells = false
+        var props: Set<Motion.Prop> = []
     }
-
-    enum Muscle { case quads, hamstrings, glutes, calves, chest, back, shoulders, biceps, triceps, forearms, abs }
 
     var look = Look()
     var scene = Scene()
@@ -96,10 +138,10 @@ struct FigurePainter {
                 (side.shoulder.mix(side.elbow, 0.9).moved(side.elbowBack, 0.01), 0.022)])
             add([(side.elbow, 0.041), (side.elbow.mix(side.wrist, 0.3), 0.044), (side.wrist, 0.027)], skin, shade)
             muscle(.forearms, [(side.elbow.mix(side.wrist, 0.15), 0.036), (side.elbow.mix(side.wrist, 0.6), 0.028)])
-            let grips = scene.hasBar || scene.hasDumbbells
+            let grips = side.isHolding && !scene.isInWater && scene.props.contains { [.bar, .dumbbells, .kettlebell].contains($0) }
             add([(side.wrist, 0.027), (side.wrist.mix(side.fingers, 0.4), grips ? 0.042 : 0.034), (side.wrist.mix(side.fingers, grips ? 0.5 : 1), grips ? 0.04 : 0.014)], skin, shade)
 
-            if scene.hasDumbbells {
+            if side.isHolding, scene.props.contains(.dumbbells) {
                 let grip = side.wrist.mix(side.fingers, 0.45)
                 let across = Vector(0, 0, 1)
                 for end in [-1.0, 1.0] {
@@ -141,7 +183,7 @@ struct FigurePainter {
             if faces(body.face) { add([(body.head.moved(body.crown, 0.02).moved(body.face, 0.085), 0.018)], suit, suitShade) }
         }
 
-        if scene.hasBar {
+        if scene.props.contains(.bar) {
             let across = body.right.wrist.minus(body.left.wrist)
             let middle = body.left.wrist.mix(body.left.fingers, 0.4).mix(body.right.wrist.mix(body.right.fingers, 0.4), 0.5)
             let unit = across.moved(across, 1 / max(0.01, across.size) - 1)
@@ -164,6 +206,77 @@ struct FigurePainter {
             }
             add(rim, suit, suitShade)
             add([(center.moved(axis, 0.02), 0.03)], steel, steelShade)
+        }
+
+        let foam = (Color(light: 0xF7B32B, dark: 0xF0AE2C), Color(light: 0xC98608, dark: 0xB97A06))
+        for prop in scene.props {
+            switch prop {
+            case .board:
+                let grip = body.left.fingers.mix(body.right.fingers, 0.5)
+                group(at: grip, lift: -0.02)
+                add([(-0.16, -0.13), (-0.16, 0.13), (0.2, -0.13), (0.2, 0.13)].map { (Vector(grip.x + $0.0, 0.0, $0.1), 0.028) }, foam.0, foam.1)
+            case .buoy:
+                let legs = body.left.hip.mix(body.left.knee, 0.6).mix(body.right.hip.mix(body.right.knee, 0.6), 0.5)
+                group(at: legs.moved(Vector(0, 0, 1), -0.02))
+                add([-0.075, 0.075].map { (legs.moved(Vector(0, 1, 0), $0), 0.07) }, foam.0, foam.1)
+            case .cup:
+                let brow = body.head.moved(body.crown, 0.03).moved(body.face, 0.1)
+                group(at: brow, lift: 0.05)
+                add([(brow, 0.026), (brow.moved(Vector(0, 1, 0), 0.075), 0.034)], .white, foam.0)
+            case .laneLine:
+                group(at: Vector(0, 0, -0.4), lift: -0.3)
+                for step in -9...9 {
+                    let x = Double(step) * 0.17
+                    add([(Vector(x - 0.055, 0, -0.4), 0.034), (Vector(x + 0.055, 0, -0.4), 0.034)], step.isMultiple(of: 2) ? look.working : .white, foam.1)
+                }
+            case .wall(let x):
+                group(at: Vector(0, 0, -1), lift: -1)
+                add([(x + 0.05, 0.12), (x + 0.6, 0.12), (x + 0.05, -1.6), (x + 0.6, -1.6)].map { (Vector($0.0, $0.1), 0.02) }, suit.opacity(0.35), suit.opacity(0.5))
+            case .floor:
+                group(at: Vector(0, 0, -2), lift: -3)
+                add([(-1.4, -0.45), (1.4, -0.45), (-1.4, 0.45), (1.4, 0.45)].map { (Vector($0.0, -0.03, $0.1), 0.01) }, Theme.raised, Theme.raised)
+            case .bench(let from, let to):
+                group(at: from.mix(to, 0.5), lift: -0.3)
+                for foot in [from.mix(to, 0.12), from.mix(to, 0.88)] {
+                    add([(foot, 0.022), (Vector(foot.x, 0, 0), 0.022)], steel, steelShade)
+                }
+                add([(from, -0.13), (from, 0.13), (to, -0.13), (to, 0.13)].map { (Vector($0.0.x, $0.0.y - 0.035, $0.1), 0.035) }, suit, suitShade)
+            case .box(let top, let width):
+                group(at: top, lift: -0.4)
+                add(
+                    [(-0.5, 0), (0.5, 0)].flatMap { x, _ in
+                        [-0.24, 0.24].flatMap { z in [0.02, top.y - 0.02].map { (Vector(top.x + x * width, $0, z), 0.02) } }
+                    }, Theme.raised, Color(hex: 0x9298A4))
+            case .highBar(let height):
+                group(at: Vector(0, height, 0), lift: 0.02)
+                add([(Vector(0, height, -0.6), 0.016), (Vector(0, height, 0.6), 0.016)], steel, steelShade)
+            case .parallelBars(let height):
+                for z in [-0.27, 0.27] {
+                    group(at: Vector(0, height, z), lift: z > 0 ? 0.03 : -0.1)
+                    add([(Vector(-0.4, height, z), 0.016), (Vector(0.4, height, z), 0.016)], steel, steelShade)
+                    add([(Vector(-0.4, height, z), 0.016), (Vector(-0.4, 0, z), 0.016)], steel, steelShade)
+                }
+            case .footplate:
+                let feet = body.left.ankle.mix(body.right.ankle, 0.5)
+                let away = Vector(0.8, 0.6), along = Vector(-0.6, 0.8)
+                group(at: feet, lift: -0.2)
+                add([(-0.16, -0.26), (-0.16, 0.26), (0.3, -0.26), (0.3, 0.26)].map {
+                    (feet.moved(away, 0.09).moved(along, $0.0).moved(Vector(0, 0, 1), $0.1), 0.025)
+                }, steel, steelShade)
+            case .cable(let anchor):
+                for side in [body.left, body.right] where side.isHolding {
+                    group(at: anchor.mix(side.wrist, 0.5), lift: 0.05)
+                    add([(anchor, 0.008), (side.wrist.mix(side.fingers, 0.45), 0.008)], steel, steelShade)
+                }
+            case .kettlebell:
+                let grip = body.left.fingers.mix(body.right.fingers, 0.5)
+                let below = grip.minus(body.left.elbow.mix(body.right.elbow, 0.5))
+                let unit = below.moved(below, 1 / max(0.01, below.size) - 1)
+                group(at: grip, lift: 0.02)
+                add([(grip.moved(unit, 0.02), 0.045)], steel, steelShade)
+                add([(grip.moved(unit, 0.12), 0.09)], suit, suitShade)
+            case .bar, .dumbbells: break
+            }
         }
 
         if scene.isInWater { water(&context, size: size, surface: flat(Vector(0, 0)).0.y, behind: true) }
