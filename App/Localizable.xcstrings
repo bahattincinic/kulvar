@@ -385,6 +385,16 @@
         }
       }
     },
+    "About Kulvar": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar hakkında"
+          }
+        }
+      }
+    },
     "Activities": {
       "localizations": {
         "tr": {
@@ -1713,6 +1723,16 @@
         }
       }
     },
+    "Help and contact": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardım ve iletişim"
+          }
+        }
+      }
+    },
     "Hike": {
       "localizations": {
         "tr": {
@@ -2665,6 +2685,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Önceki tur"
+          }
+        }
+      }
+    },
+    "Privacy policy": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik politikası"
           }
         }
       }

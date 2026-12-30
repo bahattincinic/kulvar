@@ -44,6 +44,7 @@ final class ConnectionTests: XCTestCase {
             kulvar.open(.settings)
             kulvar.scrollTo("disconnect", above: 0.9)
             XCTAssertTrue(kulvar.app.staticTexts["Apple Health"].firstMatch.exists)
+            kulvar.scrollTo("privacy-policy", above: 0.95)
             kulvar.tap("disconnect")
             kulvar.press(kulvar.app.buttons["Disconnect and delete"].firstMatch)
             kulvar.waitFor("connect-health")

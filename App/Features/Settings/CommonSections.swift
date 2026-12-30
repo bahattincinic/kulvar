@@ -124,6 +124,24 @@ struct SourceSection: View {
     }
 }
 
+/// What the App Store wants to be found inside the app too: the privacy policy, and a way to ask.
+struct AboutSection: View {
+    var body: some View {
+        Section("About Kulvar") {
+            Link("Privacy policy", destination: page("privacy")).accessibilityIdentifier("privacy-policy")
+            Link("Help and contact", destination: page("support"))
+            LabeledContent("Version") {
+                Text(verbatim: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
+            }
+        }
+    }
+
+    private func page(_ name: String) -> URL {
+        let folder = Bundle.main.preferredLocalizations.first == "tr" ? "tr/" : ""
+        return URL(string: "https://bahattincinic.github.io/kulvar/\(folder)\(name).html")!
+    }
+}
+
 struct LanguageSection: View {
     @State private var language = AppLanguage.chosen
     @State private var hasChanged = false

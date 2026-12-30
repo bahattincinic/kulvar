@@ -63,6 +63,7 @@ import SwiftUI
             case .general:
                 LanguageSection()
                 AppearanceSection()
+                AboutSection()
             case .training:
                 SourceSection()
                 SyncSection()
@@ -80,6 +81,7 @@ import SwiftUI
                 AppearanceSection()
                 SyncSection()
                 SourceSection()
+                AboutSection()
             }
             .formStyle(.grouped)
         }
