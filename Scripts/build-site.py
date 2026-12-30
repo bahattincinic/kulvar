@@ -27,7 +27,11 @@ PAGES = {
     "ai": "[[AI assistant|Yapay zekâ]]",
     "data": "[[Your data|Verilerin]]",
     "download": "[[Download|İndir]]",
+    "support": "[[Help|Yardım]]",
+    "privacy": "[[Privacy policy|Gizlilik politikası]]",
 }
+# Linked from the foot of every page, not from the menu.
+QUIET = ("support", "privacy")
 LANGUAGES = {
     "en": {"folder": "", "root": "", "other_lang": "tr", "other_short": "TR", "other_name": "Türkçe", "other_root": "tr/"},
     "tr": {"folder": "tr/", "root": "../", "other_lang": "en", "other_short": "EN", "other_name": "English", "other_root": "../"},
@@ -165,14 +169,15 @@ for lang, words in LANGUAGES.items():
         title, description = title.strip(), description.strip()
         nav = "".join(
             f'<a href="{other}.html"{" aria-current=page" if other == page else ""}>{label}</a>'
-            for other, label in PAGES.items() if label
+            for other, label in PAGES.items() if label and other not in QUIET
         )
+        quiet = "".join(f'<a href="{other}.html">{PAGES[other]}</a>' for other in QUIET)
         alternates = "\n".join(
             f'<link rel="alternate" hreflang="{code}" href="{address(page, other)}">'
             for code, other in (("en", "en"), ("tr", "tr"), ("x-default", "en"))
         )
         values = words | {
-            "lang": lang, "page": page, "title": title, "description": description, "hero": hero, "main": main, "nav": nav,
+            "lang": lang, "page": page, "title": title, "description": description, "hero": hero, "main": main, "nav": nav, "quiet": quiet,
             "footer": FOOTER, "url": address(page, lang), "base": BASE, "alternates": alternates, "arrow": ARROW,
             "other_href": words["other_root"] + ("" if page == "index" else f"{page}.html"),
             "data": structured_data(page, lang, title, description, hero + main),

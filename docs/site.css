@@ -256,6 +256,7 @@ main p:not(.contents) a:not(.cta,.secondary),main dd a{text-decoration:underline
 .facts dt{font-weight:660;font-size:19px;letter-spacing:-.02em}
 .facts dd{margin:0;color:var(--muted);max-width:62ch;font-size:17px}
 .facts+.facts,.questions-list{padding-top:0!important}
+.page-support .questions-list{padding-top:clamp(44px,5.6vw,92px)!important}
 details p{color:var(--muted)}
 .plain p{max-width:64ch}
 pre{margin:26px 0 0;overflow-x:auto;background:#191b1f;color:#f4f4f2;border-radius:18px;padding:26px;font:15px/1.8 ui-monospace,Menlo,monospace}
