@@ -1,12 +1,15 @@
 <p align="center">
-  <img alt="Kulvar on the Mac: this week by sport, the year so far and a two-week calendar" src="docs/images/overview-mac-en.webp" width="900">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-mac-dark-en.webp">
+    <img alt="Kulvar on the Mac: the week in total and by sport, its days, and the distance this year" src="docs/images/overview-mac-en.webp" width="900">
+  </picture>
 </p>
 
 <h1 align="center">Kulvar</h1>
 
 <p align="center">
-  <b>Your training, lane by lane.</b><br>
-  Sync your Garmin activities to your own Mac and iPhone, and see what they add up to.
+  <b>Every sport, one lane.</b><br>
+  A free, open source app for Mac and iPhone that syncs your Garmin runs, rides, swims and strength sessions, and shows what they add up to.
 </p>
 
 <p align="center">
@@ -44,12 +47,18 @@ the app talks to Garmin with your own key and keeps everything on your device.
 ### This week, fairly compared
 
 Every sport has its own lane. A mark shows where you were on the same day last week, so a Tuesday is never
-compared with a whole week.
+compared with a whole week. Step back to any earlier week, choose a day to see its sessions, or a sport to open its activities.
+
+### An overview of your own
+
+The week, your sports, the days and the year are there from the start. **Customize overview** adds form, goals, races, a two-week
+calendar, the last 12 months, weekly volume and your newest records, in any order. Kulvar follows the light or dark look of the
+system, unless you choose one in Settings.
 
 ### A training calendar
 
-Weeks as rows, days as columns, every session in its place and the week's totals beside it. The overview shows this
-week above last week; **Activities → Calendar** goes back to the beginning.
+Weeks as rows, days as columns, every session in its place and the week's totals beside it. **Activities → Calendar** goes back
+to the beginning. The list and the calendar can be limited to a sport, a period and a name or place.
 
 ### Volume
 
@@ -76,10 +85,10 @@ the scale of your own data, and the page says how many.
 ### Records, goals and races
 
 The best time over each distance, the best power for each duration, the longest and the hilliest, next to this year and last
-year. Goals for the week, month or year sit on the overview, with a mark where an even pace would be.
+year. Goals for the week, month or year sit under **Plan**, with a mark where an even pace would be.
 
 Add the races you are training for, from a 5K to a full-distance triathlon, with what you want from the day. The next one
-counts down on the overview, and once it is over it links to its recording.
+counts down there too, and once it is over it links to its recording.
 
 ### Widgets
 
@@ -110,7 +119,8 @@ On the Mac, choose a folder in **Settings → Backup**, in iCloud Drive if you l
 ### Sync that picks up where it stopped
 
 The first sync reads your whole history; later ones take seconds. Edits and deletions from the last 30 days are
-noticed too. While Kulvar is open it also syncs every hour.
+noticed too. While Kulvar is open it also syncs every hour. If the connection drops, it goes on by itself a minute later, from the file
+it had reached.
 
 ---
 
@@ -170,7 +180,7 @@ App/                   SwiftUI for Mac and iPhone
 UITests/               end-to-end tests and README screenshots
 Config/                signing and build settings
 Scripts/               icon, screenshots, website, release, translation check
-docs/                  website (built by Scripts/build-site.py) and architecture
+docs/                  website, sitemap and llms.txt (built by Scripts/build-site.py), and architecture
 ```
 
 ## Your data
