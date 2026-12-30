@@ -52,6 +52,7 @@ public actor DemoPolar: HTTPTransport {
 
     private static let sports = [
         1: "RUNNING", 2: "CYCLING", 15: "STRENGTH_TRAINING", 103: "POOL_SWIMMING", 3: "WALKING", 83: "OTHER_INDOOR",
+        71: "YOGA", 72: "PILATES", 73: "DANCING",
     ]
 
     private static func sport(_ activity: Activity) -> [String: Any] {
@@ -61,6 +62,9 @@ public actor DemoPolar: HTTPTransport {
         case .swim: ["id": "103"]
         case .strength: ["id": "15"]
         case .walk: ["id": "3"]
+        case .yoga: ["id": "71"]
+        case .pilates: ["id": "72"]
+        case .dance: ["id": "73"]
         case .multisport, .other: ["id": "83"]
         }
     }

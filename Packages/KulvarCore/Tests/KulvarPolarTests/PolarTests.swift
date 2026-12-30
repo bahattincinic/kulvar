@@ -163,7 +163,7 @@ private func makeClient(_ transport: StubTransport, refreshToken: String? = "old
     @Test(arguments: [
         ("ROAD_RUNNING", Sport.run), ("ULTRARUNNING_RUNNING", .run), ("MOUNTAIN_BIKING", .ride), ("GRAVEL_CYCLING", .ride),
         ("MOTORCYCLING", .other), ("POOL_SWIMMING", .swim), ("TRIATHLON_SWIMMING", .swim), ("TRIATHLON", .multisport),
-        ("NORDIC_WALKING", .walk), ("STRENGTH_TRAINING", .strength), ("LES_MILLS_GRIT_STRENGTH", .other),
+        ("NORDIC_WALKING", .walk), ("YOGA", .yoga), ("PILATES", .pilates), ("LATIN_DANCING", .dance), ("STRENGTH_TRAINING", .strength), ("LES_MILLS_GRIT_STRENGTH", .other),
     ])
     func polarSportsFindTheirFamily(name: String, sport: Sport) {
         #expect(Sport(garminTypeKey: PolarSport.typeKey(name)) == sport)

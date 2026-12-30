@@ -39,7 +39,7 @@ struct VolumeView: View {
         } description: {
             Text("The latest was \(latest.name) on \(Format.day(latest.localStart)).")
         } actions: {
-            NavigationLink("Open it", value: latest).buttonStyle(.borderedProminent)
+            NavigationLink(value: latest) { Text("Open it").foregroundStyle(.white) }.buttonStyle(.borderedProminent)
             if granularity != .year { Button("Show all years") { granularity = .year } }
         }
         .frame(maxWidth: .infinity, minHeight: 320)

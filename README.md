@@ -36,7 +36,7 @@ the app talks to Garmin or Polar with your own key, or reads Apple Health on you
 
 |              |                                                                                      |
 | ------------ | ------------------------------------------------------------------------------------ |
-| Sports       | Run · Ride · Swim · Strength · Multisport · Walk · everything else as "Other"        |
+| Sports       | Run · Ride · Swim · Strength · Multisport · Walk · Yoga · Pilates · Dance · everything else as "Other"        |
 | Source       | [Garmin Connect Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api) or [Polar AccessLink v4](https://www.polar.com/polar-api-v4/) on Mac, iPhone and iPad, or Apple Health on iPhone and iPad |
 | Architecture | [docs/architecture.md](docs/architecture.md)                                         |
 

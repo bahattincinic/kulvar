@@ -11,6 +11,9 @@ extension Sport {
         case .strength: "Strength"
         case .multisport: "Multisport"
         case .walk: "Walk"
+        case .yoga: "Yoga"
+        case .pilates: "Pilates"
+        case .dance: "Dance"
         case .other: "Other"
         }
     }
@@ -23,6 +26,9 @@ extension Sport {
         case .strength: "figure.strengthtraining.traditional"
         case .multisport: "figure.mixed.cardio"
         case .walk: "figure.walk"
+        case .yoga: "figure.yoga"
+        case .pilates: "figure.pilates"
+        case .dance: "figure.dance"
         case .other: "figure.flexibility"
         }
     }

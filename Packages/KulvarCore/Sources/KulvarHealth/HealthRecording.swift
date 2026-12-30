@@ -91,7 +91,7 @@ public struct HealthRecording: Equatable, Sendable {
         switch sport {
         case .run, .walk: length = 1000
         case .ride: length = 5000
-        case .swim, .strength, .multisport, .other: return []
+        case .swim, .strength, .multisport, .yoga, .pilates, .dance, .other: return []
         }
         guard let first = line.points.first, let last = line.points.last, last.distance > length else { return [] }
         var laps: [Track.Lap] = []

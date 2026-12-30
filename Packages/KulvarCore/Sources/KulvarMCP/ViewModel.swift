@@ -69,6 +69,9 @@ enum Palette {
         case .strength: "#CF9026"
         case .multisport: "#A274EE"
         case .walk: "#62AD3C"
+        case .yoga: "#F224AE"
+        case .pilates: "#BF5E1D"
+        case .dance: "#AE24F2"
         case .other: "#C46FA8"
         }
     }

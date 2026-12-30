@@ -55,4 +55,21 @@ import Testing
         let activity = try database.read { try Activity.fetchOne($0) }
         #expect(activity?.powerZoneSeconds == [10, 0, 5, 0, 0, 0, 0])
     }
+
+    @Test func yogaLeavesOtherWhenTheDatabaseIsOpenedAgain() throws {
+        let database = try DatabaseQueue()
+        try Schema.migrator.migrate(database, upTo: "v2: power zones")
+        try database.write { db in
+            for (id, key) in [(1, "yoga"), (2, "pilates"), (3, "dance"), (4, "rowing")] {
+                try db.execute(
+                    sql: """
+                        INSERT INTO activity (id, name, typeKey, sport, start, localStart, duration, distance, elevationGain,
+                          heartRateZoneSeconds, isManual) VALUES (?, '', ?, 'other', '2026-01-01', '2026-01-01', 1, 0, 0, '[]', 0)
+                        """, arguments: [id, key])
+            }
+        }
+        try Schema.migrator.migrate(database)
+        let sports = try database.read { try Activity.fetchAll($0) }.sorted { $0.id < $1.id }.map(\.sport)
+        #expect(sports == [.yoga, .pilates, .dance, .other])
+    }
 }

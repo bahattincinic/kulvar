@@ -56,6 +56,15 @@ enum Schema {
                     sql: "UPDATE activity SET powerZoneSeconds = ? WHERE id = ?", arguments: [text, row["id"] as Int64])
             }
         }
+        migrator.registerMigration("v3: yoga, pilates and dance") { db in
+            // They were stored as "other" before they became sports of their own.
+            for key in try String.fetchAll(db, sql: "SELECT DISTINCT typeKey FROM activity WHERE sport = 'other'") {
+                let sport = Sport(garminTypeKey: key)
+                guard sport != .other else { continue }
+                try db.execute(
+                    sql: "UPDATE activity SET sport = ? WHERE sport = 'other' AND typeKey = ?", arguments: [sport.rawValue, key])
+            }
+        }
         return migrator
     }
 }

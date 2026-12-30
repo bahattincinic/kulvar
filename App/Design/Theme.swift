@@ -33,6 +33,9 @@ enum Theme {
         case .strength: Color(light: 0xC97A00, dark: 0xCF9026)
         case .multisport: Color(light: 0x8A4FD0, dark: 0xA274EE)
         case .walk: Color(light: 0x4F9A2B, dark: 0x62AD3C)
+        case .yoga: Color(light: 0xD94CBD, dark: 0xF224AE)
+        case .pilates: Color(light: 0x8C6515, dark: 0xBF5E1D)
+        case .dance: Color(light: 0x8C4D80, dark: 0xAE24F2)
         case .other: Color(light: 0x7A86C9, dark: 0xC46FA8)
         }
     }

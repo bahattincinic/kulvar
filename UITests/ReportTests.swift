@@ -25,6 +25,26 @@ final class ReportTests: XCTestCase {
         kulvar.waitFor("activity-row")
     }
 
+    /// Garmin, Health and Polar all know yoga, but most people have none, and so see no filter for it.
+    func testASportGivenUpLongAgoSaysWhenItWasLast() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("week-card")
+        kulvar.open(.volume)
+        kulvar.waitFor("volume-chart")
+        XCTAssertFalse(kulvar.element("sport-pilates").exists)
+        let yoga = kulvar.waitFor("sport-yoga")
+        #if os(iOS)
+            for _ in 0..<4 where yoga.frame.maxX > kulvar.app.windows.firstMatch.frame.maxX - 8 {
+                kulvar.element("sport-ride").swipeLeft()
+            }
+        #endif
+        kulvar.press(yoga)
+        kulvar.waitFor("volume-empty")
+        kulvar.attachScreenshot("volume-empty", to: self)
+        kulvar.press(kulvar.app.buttons["Open it"].firstMatch)
+        kulvar.waitFor("summary")
+    }
+
     func testComparingMonthsAndYears() {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")

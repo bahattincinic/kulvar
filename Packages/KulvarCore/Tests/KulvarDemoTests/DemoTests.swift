@@ -20,7 +20,7 @@ import Testing
 
         #expect(try await engine.syncActivities(now: now).added > 600)
         let activities = try await store.activities()
-        #expect(Set(activities.map(\.sport)) == [.run, .ride, .swim, .strength])
+        #expect(Set(activities.map(\.sport)) == [.run, .ride, .swim, .strength, .yoga])
 
         for typeKey in ["running", "cycling"] {
             let activity = try #require(activities.first { $0.typeKey == typeKey })

@@ -27,7 +27,15 @@ struct DemoAthlete: Sendable {
             let start = day.addingTimeInterval((daysAgo == 0 ? min(plan.hour, latest) : plan.hour) * 3600)
             activities.append(plan.activity(id: Int64(number) * 10, start: start, scale: scale, using: &random))
         }
-        self.activities = activities
+        // A yoga course that ended long ago: a sport to look back on, with nothing in the last months.
+        for week in 30..<40 {
+            let day = calendar.date(byAdding: .day, value: -7 * week, to: today)!
+            var random = SplitMix64(seed: UInt64(week))
+            let plan = Plan(name: "Yoga", typeKey: "yoga", hour: 20, distance: 0, speed: 0)
+            let id = Int64(day.timeIntervalSince1970 / 86_400) * 10 + 5
+            activities.append(plan.activity(id: id, start: day.addingTimeInterval(20 * 3600), scale: 1, using: &random))
+        }
+        self.activities = activities.sorted { $0.localStart > $1.localStart }
     }
 
     /// Monday first.

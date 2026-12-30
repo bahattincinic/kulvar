@@ -80,6 +80,9 @@ struct Words: Sendable {
         case .strength: self("Strength", "Kuvvet")
         case .multisport: self("Multisport", "Çoklu spor")
         case .walk: self("Walk", "Yürüyüş")
+        case .yoga: self("Yoga", "Yoga")
+        case .pilates: self("Pilates", "Pilates")
+        case .dance: self("Dance", "Dans")
         case .other: self("Other", "Diğer")
         }
     }
