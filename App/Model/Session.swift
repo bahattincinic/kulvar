@@ -1,5 +1,6 @@
 import Foundation
 import KulvarDemo
+import KulvarConnect
 import KulvarGarmin
 import KulvarHealth
 import KulvarStorage

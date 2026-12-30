@@ -1,7 +1,7 @@
 import Foundation
 import Security
 
-/// Where the Garmin key lives between launches.
+/// Where a key lives between launches.
 public protocol KeyStore: Sendable {
     func load() throws -> String?
     func save(_ key: String) throws
@@ -14,11 +14,15 @@ public struct KeychainError: Error, Equatable {
 
 public struct KeychainKeyStore: KeyStore {
     private let service: String
+    private let account: String
 
-    public init(service: String = "app.kulvar.garmin-key") { self.service = service }
+    public init(service: String = "app.kulvar.garmin-key", account: String = "garmin") {
+        self.service = service
+        self.account = account
+    }
 
     private var query: [CFString: Any] {
-        [kSecClass: kSecClassGenericPassword, kSecAttrService: service, kSecAttrAccount: "garmin"]
+        [kSecClass: kSecClassGenericPassword, kSecAttrService: service, kSecAttrAccount: account]
     }
 
     public func load() throws -> String? {

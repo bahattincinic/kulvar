@@ -1,5 +1,6 @@
 import Foundation
 import KulvarFIT
+import KulvarConnect
 import KulvarGarmin
 import KulvarModel
 import KulvarStorage

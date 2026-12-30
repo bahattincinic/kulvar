@@ -1,38 +1,23 @@
 import Foundation
+import KulvarConnect
 import KulvarFIT
 import KulvarModel
 
-/// Reads one person's data from the Garmin Connect Personal API. Being an actor, it sends one request at
-/// a time and keeps a pause between them, because Garmin does not publish its rate limit.
+/// Reads one person's data from the Garmin Connect Personal API. Requests go out one at
+/// a time with a pause between them, because Garmin does not publish its rate limit.
 public actor GarminClient {
     public static let maximumPageSize = 100
 
     private let baseURL = URL(string: "https://personal.connectapi.garmin.com")!
     private let apiKey: String
-    private let transport: any HTTPTransport
-    private let pacing: Pacing
+    private let transport: PacedTransport
     private var token: AccessToken?
-    private var nextRequest = ContinuousClock.now
 
-    public struct Pacing: Sendable {
-        public var interval: Duration
-        public var firstRetry: Duration
-        public var retries: Int
-
-        public init(interval: Duration, firstRetry: Duration, retries: Int) {
-            self.interval = interval
-            self.firstRetry = firstRetry
-            self.retries = retries
-        }
-
-        public static let polite = Pacing(interval: .seconds(1), firstRetry: .seconds(5), retries: 5)
-        public static let immediate = Pacing(interval: .zero, firstRetry: .zero, retries: 2)
-    }
+    public typealias Pacing = PacedTransport.Pacing
 
     public init(apiKey: String, transport: any HTTPTransport, pacing: Pacing = .polite) {
         self.apiKey = apiKey
-        self.transport = transport
-        self.pacing = pacing
+        self.transport = PacedTransport(transport, pacing: pacing)
     }
 
     /// Throws `GarminError.invalidKey` when Garmin does not accept the key.
@@ -104,41 +89,15 @@ public actor GarminClient {
         }
     }
 
-    /// Sends with pacing, and retries throttling, server trouble and dropped connections with growing pauses.
     private func send(_ request: URLRequest) async throws -> Data {
-        var wait = pacing.firstRetry
-        for attempt in 0...pacing.retries {
-            try await takeTurn()
-            let (data, response): (Data, HTTPURLResponse)
-            do {
-                (data, response) = try await transport.send(request)
-            } catch let error as URLError where error.code == .networkConnectionLost && attempt < pacing.retries {
-                // What a computer that slept in the middle of a request wakes up to.
-                try await Task.sleep(for: wait)
-                wait *= 2
-                continue
-            }
-            switch response.statusCode {
-            case 200..<300: return data
-            case 404: throw GarminError.notFound
-            case 429, 500...599:
-                guard attempt < pacing.retries else {
-                    throw response.statusCode == 429
-                        ? GarminError.rateLimited : GarminError.http(status: response.statusCode)
-                }
-                let asked = response.value(forHTTPHeaderField: "Retry-After").flatMap(Double.init)
-                try await Task.sleep(for: asked.map { .seconds(min($0, 600)) } ?? wait)
-                wait *= 2
-            default: throw GarminError.http(status: response.statusCode)
+        do {
+            return try await transport.send(request)
+        } catch let failure as HTTPFailure {
+            throw switch failure {
+            case .notFound: GarminError.notFound
+            case .rateLimited: GarminError.rateLimited
+            case .status(let status): GarminError.http(status: status)
             }
         }
-        throw GarminError.rateLimited
-    }
-
-    /// Reserves the next slot before sleeping, so overlapping callers line up behind each other.
-    private func takeTurn() async throws {
-        let slot = max(nextRequest, .now)
-        nextRequest = slot + pacing.interval
-        try await Task.sleep(until: slot, clock: .continuous)
     }
 }

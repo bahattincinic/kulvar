@@ -9,7 +9,7 @@ let package = Package(
         .library(
             name: "KulvarCore",
             targets: [
-                "KulvarModel", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarStorage",
+                "KulvarModel", "KulvarConnect", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarStorage",
                 "KulvarSync", "KulvarStats", "KulvarDemo",
             ]),
         // All a watch needs.
@@ -24,7 +24,8 @@ let package = Package(
     targets: [
         .target(name: "KulvarModel"),
         .target(name: "KulvarFIT", dependencies: ["KulvarModel"]),
-        .target(name: "KulvarGarmin", dependencies: ["KulvarModel", "KulvarFIT"]),
+        .target(name: "KulvarConnect"),
+        .target(name: "KulvarGarmin", dependencies: ["KulvarModel", "KulvarConnect", "KulvarFIT"]),
         .target(name: "KulvarHealth", dependencies: ["KulvarModel", "KulvarStats"]),
         .target(
             name: "KulvarStorage",
@@ -37,7 +38,7 @@ let package = Package(
         .target(name: "KulvarStats", dependencies: ["KulvarModel"]),
         .target(
             name: "KulvarDemo",
-            dependencies: ["KulvarModel", "KulvarFIT", "KulvarGarmin", "KulvarHealth"],
+            dependencies: ["KulvarModel", "KulvarConnect", "KulvarFIT", "KulvarGarmin", "KulvarHealth"],
             resources: [.process("Resources")]),
         .target(
             name: "KulvarMCP",

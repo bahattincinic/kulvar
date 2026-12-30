@@ -1,4 +1,5 @@
 import Foundation
+import KulvarConnect
 import KulvarGarmin
 import KulvarModel
 import Testing
