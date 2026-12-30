@@ -33,17 +33,17 @@ LANGUAGES = {
     "tr": {"folder": "tr/", "root": "../", "other_lang": "en", "other_short": "EN", "other_name": "English", "other_root": "../"},
 }
 FOOTER = (
-    "[[Kulvar is not affiliated with Garmin. Screens show demo data; demo routes © OpenStreetMap contributors."
-    "|Kulvar’ın Garmin ile bir bağı yoktur. Görseller demo veri gösterir; demo rotalar © OpenStreetMap katkıcıları.]]"
+    "[[Kulvar is not affiliated with Garmin or Apple. Screens show demo data; demo routes © OpenStreetMap contributors."
+    "|Kulvar’ın Garmin veya Apple ile bir bağı yoktur. Görseller demo veri gösterir; demo rotalar © OpenStreetMap katkıcıları.]]"
 )
 # In the words people search with, unlike the headings on the pages.
 FEATURES = (
-    "[[Garmin Connect sync, Weekly training summary by sport, Training calendar, Year over year comparison, Fitness and fatigue, "
+    "[[Garmin Connect sync, Apple Health workouts on iPhone and iPad, Weekly training summary by sport, Training calendar, Year over year comparison, Fitness and fatigue, "
     "Personal records, Training goals, Race countdown, Route map coloured by gradient, Heart rate and power charts, Power curve, "
-    "Heart rate and power zones, Swim lengths, GPX and FIT export, FIT backup, Home Screen widgets, MCP server for AI assistants"
-    "|Garmin Connect senkronizasyonu, Spora göre haftalık antrenman özeti, Antrenman takvimi, Yıl karşılaştırması, Kondisyon ve "
+    "Heart rate and power zones, Swim lengths, GPX and FIT export, FIT backup, Share pictures for stories and posts, Home Screen widgets, Apple Watch app and complications, MCP server for AI assistants"
+    "|Garmin Connect senkronizasyonu, iPhone ve iPad'de Apple Sağlık antrenmanları, Spora göre haftalık antrenman özeti, Antrenman takvimi, Yıl karşılaştırması, Kondisyon ve "
     "yorgunluk, Kişisel rekorlar, Antrenman hedefleri, Yarış geri sayımı, Eğime göre renkli rota haritası, Nabız ve güç grafikleri, "
-    "Güç eğrisi, Nabız ve güç bölgeleri, Havuz boyları, GPX ve FIT dışa aktarma, FIT yedeği, Ana ekran widget'ları, AI asistanları "
+    "Güç eğrisi, Nabız ve güç bölgeleri, Havuz boyları, GPX ve FIT dışa aktarma, FIT yedeği, Hikâye ve gönderi görselleri, Ana ekran widget'ları, Apple Watch uygulaması ve komplikasyonları, AI asistanları "
     "için MCP sunucusu]]"
 )
 ARROW = (
@@ -69,7 +69,7 @@ def pictures(text: str, lang: str, prefix: str) -> str:
         file = f"images/{name}-{lang}.webp"
         if not (root / "docs" / file).exists():
             raise SystemExit(f"docs/{file} is missing")
-        kind = "phone" if int(height) > int(width) else "mac"
+        kind = "watch" if name.startswith("watch-") else "phone" if int(height) > int(width) else "mac"
         # The first pictures are on screen at once; the rest can wait until they are near.
         loading = 'fetchpriority="high"' if zoom else 'loading="lazy"' if seen else ""
         seen += 1
@@ -102,13 +102,13 @@ def structured_data(page: str, lang: str, title: str, description: str, body: st
         graph.append({
             "@type": "SoftwareApplication", "@id": f"{BASE}#app", "name": "Kulvar", "url": address("index", lang),
             "description": translate((source / "pages/index.html").read_text().split("\n---\n")[1], lang).strip(),
-            "applicationCategory": "SportsApplication", "operatingSystem": "macOS 15, iOS 18", "softwareVersion": version,
+            "applicationCategory": "SportsApplication", "operatingSystem": "macOS 15, iOS 18, iPadOS 18, watchOS 11", "softwareVersion": version,
             "downloadUrl": f"{REPOSITORY}/releases/latest/download/Kulvar.dmg", "installUrl": address("download", lang),
             "releaseNotes": f"{REPOSITORY}/releases", "license": f"{REPOSITORY}/blob/main/LICENSE",
             "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
             "inLanguage": ["en", "tr"], "author": author, "sameAs": REPOSITORY,
             "image": f"{BASE}images/icon.png", "featureList": translate(FEATURES, lang).split(", "),
-            "screenshot": [f"{BASE}images/{name}-{lang}.webp" for name in ("overview-mac-dark", "overview-dark", "activity")],
+            "screenshot": [f"{BASE}images/{name}-{lang}.webp" for name in ("overview-mac-dark", "overview-dark", "activity", "activity-ipad", "watch-week")],
         })
         graph.append({
             "@type": "SoftwareSourceCode", "name": "Kulvar", "codeRepository": REPOSITORY, "programmingLanguage": "Swift",
@@ -204,16 +204,17 @@ urls = "".join(
 
 intro = f"""# Kulvar
 
-> Kulvar is a free, open source app for Mac and iPhone that syncs activities from Garmin with the owner's own Garmin Connect Personal API key and shows what they add up to: weekly summaries, comparisons, training calendar, form, records, goals, races, maps and charts.
+> Kulvar is a free, open source app for Mac, iPhone, iPad and Apple Watch that reads activities from Garmin with the owner's own Garmin Connect Personal API key, or from Apple Health on iPhone and iPad, and shows what they add up to: weekly summaries, comparisons, training calendar, form, records, goals, races, maps and charts.
 
-- Platforms: macOS 15 or later (Apple silicon and Intel), iOS 18 or later
+- Platforms: macOS 15 or later (Apple silicon and Intel), iOS 18, iPadOS 18, watchOS 11 or later. The watch app shows the week, form, goals and next race and records nothing
 - Languages: English and Turkish
 - Price: free, MIT license, no account, no subscription
 - Current version: {version}
+- Sources: Garmin Connect on Mac, iPhone and iPad; Apple Health (Apple Watch and other apps) on iPhone and iPad only; one at a time
 - Data: kept on the device in SQLite and FIT files; there is no Kulvar server
 - AI assistants: the Mac app is a read-only MCP server for Claude, Claude Code, Codex, GitHub Copilot and Cursor
-- Install: DMG for the Mac; the iPhone app is built from source with Xcode and is not on the App Store
-- Kulvar is not affiliated with Garmin. "Kulvar" is Turkish for a lane, in the pool and on the track.
+- Install: DMG for the Mac; the app for iPhone, iPad and Apple Watch is built from source with Xcode and is not on the App Store
+- Kulvar is not affiliated with Garmin or Apple. "Kulvar" is Turkish for a lane, in the pool and on the track.
 """
 (root / "docs/llms.txt").write_text(
     intro + "\n## Pages\n\n" + "\n".join(summaries) + f"""

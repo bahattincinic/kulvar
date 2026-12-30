@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Garmin verilerin nerede duruyor · Kulvar</title>
-<meta name="description" content="Hesap yok, sunucu yok: Kulvar'ın Mac'inde ve iPhone'unda neyi, nerede sakladığı ve bunları başka kimin gördüğü.">
+<title>Antrenman verilerin nerede duruyor · Kulvar</title>
+<meta name="description" content="Hesap yok, sunucu yok: Kulvar'ın cihazlarında neyi, nerede sakladığı ve bunları başka kimin gördüğü.">
 <link rel="canonical" href="https://bahattincinic.github.io/kulvar/tr/data.html">
 <link rel="alternate" hreflang="en" href="https://bahattincinic.github.io/kulvar/data.html">
 <link rel="alternate" hreflang="tr" href="https://bahattincinic.github.io/kulvar/tr/data.html">
@@ -14,8 +14,8 @@
 <meta property="og:url" content="https://bahattincinic.github.io/kulvar/tr/data.html">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="Garmin verilerin nerede duruyor · Kulvar">
-<meta property="og:description" content="Hesap yok, sunucu yok: Kulvar'ın Mac'inde ve iPhone'unda neyi, nerede sakladığı ve bunları başka kimin gördüğü.">
+<meta property="og:title" content="Antrenman verilerin nerede duruyor · Kulvar">
+<meta property="og:description" content="Hesap yok, sunucu yok: Kulvar'ın cihazlarında neyi, nerede sakladığı ve bunları başka kimin gördüğü.">
 <meta property="og:image" content="https://bahattincinic.github.io/kulvar/images/social-tr.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -45,8 +45,8 @@
    "@type": "WebPage",
    "@id": "https://bahattincinic.github.io/kulvar/tr/data.html",
    "url": "https://bahattincinic.github.io/kulvar/tr/data.html",
-   "name": "Garmin verilerin nerede duruyor · Kulvar",
-   "description": "Hesap yok, sunucu yok: Kulvar'ın Mac'inde ve iPhone'unda neyi, nerede sakladığı ve bunları başka kimin gördüğü.",
+   "name": "Antrenman verilerin nerede duruyor · Kulvar",
+   "description": "Hesap yok, sunucu yok: Kulvar'ın cihazlarında neyi, nerede sakladığı ve bunları başka kimin gördüğü.",
    "inLanguage": "tr",
    "isPartOf": {
     "@id": "https://bahattincinic.github.io/kulvar/#website"
@@ -81,7 +81,7 @@
      "name": "Bağlantıyı kesersem ne olur?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Anahtar ve o cihazdaki aktiviteler silinir. Garmin hesabına ve yedek klasörüne dokunulmaz."
+      "text": "Anahtar ve o cihazda Kulvar'daki aktiviteler silinir. Garmin hesabına, Apple Sağlık'a ve yedek klasörüne dokunulmaz."
      }
     },
     {
@@ -90,6 +90,22 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Evet. Son 30 gündense bir sonraki senkronizasyonda, daha eskiyse tüm geçmişi yeniden aldığında. Yedek klasöründeki kopya kalır."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kulvar Apple Sağlık'ta bir şey değiştirir mi?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hayır. Yalnızca okuma izni ister: antrenmanlar, rotalar, nabız, mesafe, güç, enerji, kulaçlar ve nabız bölgelerini belirleyen doğum tarihin. İstediğine izin vermeyebilirsin."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Paylaştığım görsel neyi ele verir?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Üzerinde ne görüyorsan onu: ad, tarih, rakamlar ve açık bıraktıysan haritasız bir çizgi olarak rota. İçinde konum bilgisi yoktur."
      }
     },
     {
@@ -130,16 +146,17 @@
 <section class="facts">
   <h2>Ne nerede duruyor</h2>
   <dl>
-    <div><dt>Garmin anahtarın</dt><dd>Mac'inin veya iPhone'unun Anahtar Zinciri'nde. Yalnızca Garmin'e gönderilir.</dd></div>
+    <div><dt>Garmin anahtarın</dt><dd>Mac'inin, iPhone'unun veya iPad'inin Anahtar Zinciri'nde. Yalnızca Garmin'e gönderilir.</dd></div>
     <div><dt>Aktivitelerin</dt><dd>Kendin de açabileceğin bir SQLite dosyasında, Garmin'in orijinal FIT dosyalarının yanında. Her cihaz kendi kopyasını alır.</dd></div>
+    <div><dt>Apple Sağlık antrenmanların</dt><dd>Toplamlar, bölgeler ve rekorlar cihazdaki aynı SQLite dosyasına yazılır. Rotalar ve nabız eğrileri Apple Sağlık'ta kalır, antrenmanı açtığında okunur. Dosya iCloud yedeğine girmez.</dd></div>
     <div><dt>Hedeflerin ve yarışların</dt><dd>Uygulamanın ayarlarında, koyduğun cihazda.</dd></div>
-    <div><dt>Widget'ların gösterdiği</dt><dd>Aynı cihazda ayrı, küçük bir dosyada; aktivitelerinin adı ve yeri olmadan.</dd></div>
+    <div><dt>Widget'ların gösterdiği</dt><dd>Aynı cihazda ayrı, küçük bir dosyada; aktivitelerinin adı ve yeri olmadan. iPhone bir kopyasını Apple Watch'una gönderir.</dd></div>
   </dl>
 </section>
 <section class="facts">
   <h2>Başka kim var</h2>
   <dl>
-    <div><dt>Garmin</dt><dd>Senkronizasyonda aktivitelerini gönderir.</dd></div>
+    <div><dt>Garmin</dt><dd>Bağladıysan senkronizasyonda aktivitelerini gönderir.</dd></div>
     <div><dt>Apple</dt><dd>Haritaları çizer, bu yüzden haritanın hangi bölgeyi gösterdiğini görür.</dd></div>
     <div><dt>AI asistanın</dt><dd>Yalnızca bağlarsan. O zaman okuduklarını kendi servisine gönderir. <a href="ai.html">Ne görebilir</a></dd></div>
     <div><dt>GitHub</dt><dd>Mac uygulaması yeni sürüm olup olmadığını ona sorar. Kapatabilirsin.</dd></div>
@@ -153,14 +170,16 @@
 </section>
 <section class="questions-list">
   <h2>Bilmekte fayda var</h2>
-  <details><summary>Bağlantıyı kesersem ne olur?</summary><p>Anahtar ve o cihazdaki aktiviteler silinir. Garmin hesabına ve yedek klasörüne dokunulmaz.</p></details>
+  <details><summary>Bağlantıyı kesersem ne olur?</summary><p>Anahtar ve o cihazda Kulvar'daki aktiviteler silinir. Garmin hesabına, Apple Sağlık'a ve yedek klasörüne dokunulmaz.</p></details>
   <details><summary>Garmin'de bir aktiviteyi silersem burada da silinir mi?</summary><p>Evet. Son 30 gündense bir sonraki senkronizasyonda, daha eskiyse tüm geçmişi yeniden aldığında. Yedek klasöründeki kopya kalır.</p></details>
+  <details><summary>Kulvar Apple Sağlık'ta bir şey değiştirir mi?</summary><p>Hayır. Yalnızca okuma izni ister: antrenmanlar, rotalar, nabız, mesafe, güç, enerji, kulaçlar ve nabız bölgelerini belirleyen doğum tarihin. İstediğine izin vermeyebilirsin.</p></details>
+  <details><summary>Paylaştığım görsel neyi ele verir?</summary><p>Üzerinde ne görüyorsan onu: ad, tarih, rakamlar ve açık bıraktıysan haritasız bir çizgi olarak rota. İçinde konum bilgisi yoktur.</p></details>
   <details><summary>Garmin anahtarımı paylaşabilir miyim?</summary><p>Hayır. Garmin, anahtarın yalnızca sahibi tarafından ve ticari olmayan amaçla kullanılmasına izin verir.</p></details>
   <details><summary>Bunları kontrol edebilir miyim?</summary><p>Evet, <a href="https://github.com/bahattincinic/kulvar">kaynak kod</a> açık.</p></details>
 </section>
 
 </main>
-<footer class="wrap"><a href="./" class="brand"><img width="29" height="26" src="../images/kulvar.svg" alt="">Kulvar</a><p>Kulvar’ın Garmin ile bir bağı yoktur. Görseller demo veri gösterir; demo rotalar © OpenStreetMap katkıcıları.</p><a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a><a href="https://github.com/bahattincinic/kulvar">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<footer class="wrap"><a href="./" class="brand"><img width="29" height="26" src="../images/kulvar.svg" alt="">Kulvar</a><p>Kulvar’ın Garmin veya Apple ile bir bağı yoktur. Görseller demo veri gösterir; demo rotalar © OpenStreetMap katkıcıları.</p><a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a><a href="https://github.com/bahattincinic/kulvar">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
 <dialog aria-label="Ekran önizlemesi"><form method="dialog"><button aria-label="Kapat"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151618" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form><img alt=""></dialog>
 </body>
 </html>

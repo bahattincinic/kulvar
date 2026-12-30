@@ -234,6 +234,18 @@ main p:not(.contents) a:not(.cta,.secondary),main dd a{text-decoration:underline
 .cards p{order:-1;color:var(--muted);margin:10px 0 28px;flex:1}
 .cards .shot{width:78%;margin:0 auto;height:auto;aspect-ratio:78/104;object-fit:cover;object-position:top;border-bottom:0;border-radius:clamp(20px,2.4vw,36px) clamp(20px,2.4vw,36px) 0 0;box-shadow:none}
 .more{border-top:1px solid var(--edge)}
+.platforms{padding-block:var(--spacing);background:var(--paper);border-block:1px solid var(--edge)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,2.4vw,38px);margin-top:44px}
+.platform{grid-column:span 7;height:clamp(420px,42vw,600px);background:#fff;border:1px solid var(--edge);border-radius:24px;padding:clamp(22px,2.4vw,38px);padding-bottom:0;overflow:hidden;display:flex;flex-direction:column}
+.platform:nth-child(2n){grid-column:span 5}
+.platform h3{font-size:clamp(26px,2.2vw,36px)}
+.platform p{color:var(--muted);font-size:17px;margin:12px 0 30px;max-width:46ch;text-wrap:pretty}
+.platform>.shot{box-shadow:none;border-bottom:0;border-radius:14px 14px 0 0}
+.platform>.shot.phone{width:62%;max-width:300px;margin-inline:auto;border-bottom:0;border-radius:clamp(26px,2.8vw,42px) clamp(26px,2.8vw,42px) 0 0}
+.watches>div{margin:auto;padding-bottom:clamp(22px,2.4vw,38px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px)}
+.shot.watch{border:clamp(7px,.8vw,12px) solid #0c0d0f;border-radius:27%/23%;background:#000}
+.pair.watches{max-height:none;padding:8% 14%;gap:clamp(16px,2.4vw,36px)}
+.pair.watches img{margin:0}
 .install p{color:var(--muted);font-size:clamp(17px,1.36vw,22px);max-width:46ch}
 .steps ol{list-style:none;counter-reset:step;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px)}
 .steps li{counter-increment:step;border-top:3px solid var(--orange);padding-top:20px}
@@ -253,4 +265,6 @@ pre{margin:26px 0 0;overflow-x:auto;background:#191b1f;color:#f4f4f2;border-radi
  .cards .shot{width:62%}
  body:not(.page-index) .split{max-width:none}
  .cards{max-width:520px}
+ .platform,.platform:nth-child(n){grid-column:span 12;height:auto}
+ .platform>.shot.phone{aspect-ratio:78/110;object-fit:cover;object-position:top}
 }

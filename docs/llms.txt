@@ -1,23 +1,24 @@
 # Kulvar
 
-> Kulvar is a free, open source app for Mac and iPhone that syncs activities from Garmin with the owner's own Garmin Connect Personal API key and shows what they add up to: weekly summaries, comparisons, training calendar, form, records, goals, races, maps and charts.
+> Kulvar is a free, open source app for Mac, iPhone, iPad and Apple Watch that reads activities from Garmin with the owner's own Garmin Connect Personal API key, or from Apple Health on iPhone and iPad, and shows what they add up to: weekly summaries, comparisons, training calendar, form, records, goals, races, maps and charts.
 
-- Platforms: macOS 15 or later (Apple silicon and Intel), iOS 18 or later
+- Platforms: macOS 15 or later (Apple silicon and Intel), iOS 18, iPadOS 18, watchOS 11 or later. The watch app shows the week, form, goals and next race and records nothing
 - Languages: English and Turkish
 - Price: free, MIT license, no account, no subscription
-- Current version: 0.5.0
+- Current version: 0.6.0
+- Sources: Garmin Connect on Mac, iPhone and iPad; Apple Health (Apple Watch and other apps) on iPhone and iPad only; one at a time
 - Data: kept on the device in SQLite and FIT files; there is no Kulvar server
 - AI assistants: the Mac app is a read-only MCP server for Claude, Claude Code, Codex, GitHub Copilot and Cursor
-- Install: DMG for the Mac; the iPhone app is built from source with Xcode and is not on the App Store
-- Kulvar is not affiliated with Garmin. "Kulvar" is Turkish for a lane, in the pool and on the track.
+- Install: DMG for the Mac; the app for iPhone, iPad and Apple Watch is built from source with Xcode and is not on the App Store
+- Kulvar is not affiliated with Garmin or Apple. "Kulvar" is Turkish for a lane, in the pool and on the track.
 
 ## Pages
 
-- [Kulvar: Garmin training on Mac and iPhone](https://bahattincinic.github.io/kulvar/): Free, open source app for Garmin runs, rides, swims and strength sessions on Mac and iPhone. Compare weeks and years, follow your form, own your data.
-- [Features: weekly summary, form, records and maps · Kulvar](https://bahattincinic.github.io/kulvar/features.html): Everything Kulvar does with your Garmin activities: weekly summary, training calendar, year comparison, form, records, goals, races, power curves and maps.
+- [Kulvar: Garmin and Apple Health training on Mac, iPhone, iPad](https://bahattincinic.github.io/kulvar/): Free, open source training app for Mac, iPhone, iPad and Apple Watch. Reads Garmin or Apple Health. Compare weeks and years, follow your form.
+- [Features: weekly summary, form, records and maps · Kulvar](https://bahattincinic.github.io/kulvar/features.html): Everything Kulvar does with your Garmin or Apple Health workouts: weekly summary, calendar, year comparison, form, records, races, maps and share pictures.
 - [Ask Claude, Codex or Copilot about your Garmin training · Kulvar](https://bahattincinic.github.io/kulvar/ai.html): Ask your own AI assistant about your training. Kulvar gives it the data, read only, through the Model Context Protocol.
-- [Where your Garmin data is kept · Kulvar](https://bahattincinic.github.io/kulvar/data.html): No account and no server: what Kulvar stores on your Mac and iPhone, where it stores it, and who else sees any of it.
-- [Download Kulvar for Mac and iPhone](https://bahattincinic.github.io/kulvar/download.html): Install Kulvar free on macOS 15 or iOS 18, allow it to open, and connect it to Garmin with your own key.
+- [Where your training data is kept · Kulvar](https://bahattincinic.github.io/kulvar/data.html): No account and no server: what Kulvar stores on your devices, where it stores it, and who else sees any of it.
+- [Download Kulvar for Mac, iPhone, iPad and Apple Watch](https://bahattincinic.github.io/kulvar/download.html): Install Kulvar free on macOS 15 or iOS 18, allow it to open, and connect it to Garmin, or to Apple Health on iPhone and iPad.
 
 ## Source and documentation
 

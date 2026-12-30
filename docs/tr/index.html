@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kulvar: Mac ve iPhone için Garmin antrenman takibi</title>
-<meta name="description" content="Garmin koşu, bisiklet, yüzme ve kuvvet antrenmanların için ücretsiz, açık kaynak Mac ve iPhone uygulaması. Haftaları ve yılları karşılaştır, formunu izle.">
+<title>Kulvar: Garmin ve Apple Sağlık antrenman takibi</title>
+<meta name="description" content="Mac, iPhone, iPad ve Apple Watch için ücretsiz, açık kaynak antrenman uygulaması. Garmin’den veya Apple Sağlık’tan okur. Haftaları ve yılları karşılaştır.">
 <link rel="canonical" href="https://bahattincinic.github.io/kulvar/tr/">
 <link rel="alternate" hreflang="en" href="https://bahattincinic.github.io/kulvar/">
 <link rel="alternate" hreflang="tr" href="https://bahattincinic.github.io/kulvar/tr/">
@@ -14,8 +14,8 @@
 <meta property="og:url" content="https://bahattincinic.github.io/kulvar/tr/">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="Kulvar: Mac ve iPhone için Garmin antrenman takibi">
-<meta property="og:description" content="Garmin koşu, bisiklet, yüzme ve kuvvet antrenmanların için ücretsiz, açık kaynak Mac ve iPhone uygulaması. Haftaları ve yılları karşılaştır, formunu izle.">
+<meta property="og:title" content="Kulvar: Garmin ve Apple Sağlık antrenman takibi">
+<meta property="og:description" content="Mac, iPhone, iPad ve Apple Watch için ücretsiz, açık kaynak antrenman uygulaması. Garmin’den veya Apple Sağlık’tan okur. Haftaları ve yılları karşılaştır.">
 <meta property="og:image" content="https://bahattincinic.github.io/kulvar/images/social-tr.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -45,8 +45,8 @@
    "@type": "WebPage",
    "@id": "https://bahattincinic.github.io/kulvar/tr/",
    "url": "https://bahattincinic.github.io/kulvar/tr/",
-   "name": "Kulvar: Mac ve iPhone için Garmin antrenman takibi",
-   "description": "Garmin koşu, bisiklet, yüzme ve kuvvet antrenmanların için ücretsiz, açık kaynak Mac ve iPhone uygulaması. Haftaları ve yılları karşılaştır, formunu izle.",
+   "name": "Kulvar: Garmin ve Apple Sağlık antrenman takibi",
+   "description": "Mac, iPhone, iPad ve Apple Watch için ücretsiz, açık kaynak antrenman uygulaması. Garmin’den veya Apple Sağlık’tan okur. Haftaları ve yılları karşılaştır.",
    "inLanguage": "tr",
    "isPartOf": {
     "@id": "https://bahattincinic.github.io/kulvar/#website"
@@ -61,10 +61,10 @@
    "@id": "https://bahattincinic.github.io/kulvar/#app",
    "name": "Kulvar",
    "url": "https://bahattincinic.github.io/kulvar/tr/",
-   "description": "Garmin koşu, bisiklet, yüzme ve kuvvet antrenmanların için ücretsiz, açık kaynak Mac ve iPhone uygulaması. Haftaları ve yılları karşılaştır, formunu izle.",
+   "description": "Mac, iPhone, iPad ve Apple Watch için ücretsiz, açık kaynak antrenman uygulaması. Garmin’den veya Apple Sağlık’tan okur. Haftaları ve yılları karşılaştır.",
    "applicationCategory": "SportsApplication",
-   "operatingSystem": "macOS 15, iOS 18",
-   "softwareVersion": "0.5.0",
+   "operatingSystem": "macOS 15, iOS 18, iPadOS 18, watchOS 11",
+   "softwareVersion": "0.6.0",
    "downloadUrl": "https://github.com/bahattincinic/kulvar/releases/latest/download/Kulvar.dmg",
    "installUrl": "https://bahattincinic.github.io/kulvar/tr/download.html",
    "releaseNotes": "https://github.com/bahattincinic/kulvar/releases",
@@ -88,6 +88,7 @@
    "image": "https://bahattincinic.github.io/kulvar/images/icon.png",
    "featureList": [
     "Garmin Connect senkronizasyonu",
+    "iPhone ve iPad'de Apple Sağlık antrenmanları",
     "Spora göre haftalık antrenman özeti",
     "Antrenman takvimi",
     "Yıl karşılaştırması",
@@ -102,13 +103,17 @@
     "Havuz boyları",
     "GPX ve FIT dışa aktarma",
     "FIT yedeği",
+    "Hikâye ve gönderi görselleri",
     "Ana ekran widget'ları",
+    "Apple Watch uygulaması ve komplikasyonları",
     "AI asistanları için MCP sunucusu"
    ],
    "screenshot": [
     "https://bahattincinic.github.io/kulvar/images/overview-mac-dark-tr.webp",
     "https://bahattincinic.github.io/kulvar/images/overview-dark-tr.webp",
-    "https://bahattincinic.github.io/kulvar/images/activity-tr.webp"
+    "https://bahattincinic.github.io/kulvar/images/activity-tr.webp",
+    "https://bahattincinic.github.io/kulvar/images/activity-ipad-tr.webp",
+    "https://bahattincinic.github.io/kulvar/images/watch-week-tr.webp"
    ]
   },
   {
@@ -134,7 +139,15 @@
      "name": "Kulvar nedir?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Aktivitelerini Garmin’den alıp haftalık özet, karşılaştırma, form, rekor, hedef ve harita gösteren, ücretsiz ve açık kaynak bir Mac ve iPhone uygulaması."
+      "text": "Aktivitelerini Garmin’den, iPhone ve iPad’de istersen Apple Sağlık’tan alıp haftalık özet, karşılaştırma, form, rekor, hedef ve harita gösteren, Mac, iPhone, iPad ve Apple Watch için ücretsiz ve açık kaynak bir uygulama."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Apple Watch ile çalışır mı?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Evet, iki yoldan. iPhone’da Apple Sağlık’ı seç; Kulvar saatindeki ve oraya kaydeden her uygulamadaki antrenmanları gösterir. Saatteki Kulvar da haftanı, formunu, hedeflerini ve sıradaki yarışını gösterir; antrenman kaydetmez. Mac’te yalnızca Garmin’den okur."
      }
     },
     {
@@ -150,7 +163,7 @@
      "name": "Hangi servislerle veri paylaşılıyor?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Kulvar, aktivitelerini Garmin’den alır. Apple Haritalar görüntülediğin bölgeyi, GitHub güncelleme isteklerini görebilir. Yapay zekâ bağlantısı isteğe bağlıdır."
+      "text": "Garmin’i bağlarsan aktivitelerini oradan alır. Apple Sağlık’taki antrenmanların iPhone’dan çıkmaz. Apple Haritalar görüntülediğin bölgeyi, GitHub güncelleme isteklerini görebilir. Yapay zekâ bağlantısı isteğe bağlıdır."
      }
     },
     {
@@ -181,7 +194,7 @@
   <div class="copy">
    <div class="eyebrow"><span></span>Ücretsiz ve açık kaynak</div>
    <h1>Her branş,<br><em>tek kulvar.</em></h1>
-   <p>Garmin’deki koşu, bisiklet, yüzme ve kuvvet antrenmanlarını Mac ve iPhone’da takip et. Haftanı geçen haftayla karşılaştır.</p>
+   <p>Koşu, bisiklet, yüzme ve kuvvet antrenmanların, Garmin’den veya Apple Sağlık’tan. Haftanı geçen haftayla karşılaştır.</p>
    <div class="actions"><a class="cta" href="download.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" width="23" height="23"><path d="M17.4 1c.1 1.5-.6 2.8-1.5 3.8-.9 1-2.3 1.7-3.7 1.6-.2-1.3.5-2.8 1.4-3.8C14.5 1.6 16 .9 17.4 1ZM20.9 8.1c-3.4 2.1-3 7 1 8.4-.5 1.4-1.1 2.7-2 3.9-1.1 1.5-2 2.6-3.5 2.6-1.4 0-2.4-.9-4.1-.9-1.8 0-2.6.9-4 .9-1.5.1-2.6-1.2-3.7-2.8C2.2 16.8.5 10.8 3.5 7.6 5.1 6 7 5.6 8.8 6c1.1.2 2.5 1 3.4 1 1 0 2.7-1.2 4.6-1.1 1.6 0 3.1.7 4.1 2.2Z"/></svg> Mac için indir</a><a class="secondary" href="features.html">Neler yaptığını gör <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </div>
   <div class="devices"><button class="mac" type="button" data-zoom aria-label="Mac’te haftalık özet ve yıllık mesafe"><img src="../images/overview-mac-dark-tr.webp" alt="Mac’te haftalık özet ve yıllık mesafe" width="2000" height="1333" fetchpriority="high"></button><button class="phone" type="button" data-zoom aria-label="iPhone’da branşlar ve antrenman günleri"><img src="../images/overview-dark-tr.webp" alt="iPhone’da branşlar ve antrenman günleri" width="780" height="1696" fetchpriority="high"></button></div>
@@ -211,6 +224,15 @@
  </div>
  <p class="actions"><a class="secondary" href="features.html">Bütün özellikler <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
 </div></section>
+<section class="platforms" id="platforms"><div class="wrap">
+ <h2>Masada, koltukta, bileğinde</h2>
+ <div class="grid">
+  <div class="platform"><h3>Mac</h3><p>Bütün resim tek pencerede; yanında FIT yedeği ve yapay zekâ asistanın.</p><img src="../images/overview-mac-tr.webp" alt="Mac’te hafta ve yıl" width="2000" height="1333" loading="lazy" class="shot mac"></div>
+  <div class="platform"><h3>iPhone</h3><p>Antrenmandan hemen sonra: harita, turların ve hikâyen için bir görsel.</p><img src="../images/activity-tr.webp" alt="iPhone’da bir dağ sürüşü" width="780" height="1696" loading="lazy" class="shot phone"></div>
+  <div class="platform"><h3>iPad</h3><p>Harita ve bütün grafikler yan yana; dikey de tutsan yatay da.</p><img src="../images/activity-ipad-tr.webp" alt="Aynı sürüş, grafikleri ve bölgeleriyle iPad’de" width="1600" height="1118" loading="lazy" class="shot mac"></div>
+  <div class="platform watches"><h3>Apple Watch</h3><p>Haftan, formun, hedeflerin ve sıradaki yarışın bir bakışta; saat kadranında da.</p><div><img src="../images/watch-week-tr.webp" alt="Apple Watch’ta bu hafta" width="416" height="496" loading="lazy" class="shot watch"><img src="../images/watch-race-tr.webp" alt="Apple Watch’ta sıradaki yarışa kalan gün" width="416" height="496" loading="lazy" class="shot watch"></div></div>
+ </div>
+</div></section>
 <section class="ai"><div class="wrap split">
  <div class="chat">
   <p>Geçen haftaya göre ne kadar yüzdüm?</p>
@@ -224,18 +246,18 @@
  <p class="actions"><a class="secondary" href="ai.html">Nasıl çalışır <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
  </div></div></section>
 <section class="privacy"><div class="wrap split">
- <div><div class="eyebrow">Gizlilik</div><h2>Verilerin sende kalır.</h2><p>Kulvar’ın kendi sunucusu yok. Garmin’den aldığın kayıtlar cihazında saklanır.</p>
+ <div><div class="eyebrow">Gizlilik</div><h2>Verilerin sende kalır.</h2><p>Kulvar’ın kendi sunucusu yok. Garmin’den veya Apple Sağlık’tan okuduğu her şey cihazında kalır.</p>
  <p class="actions"><a class="secondary" href="data.html">Ne nerede duruyor <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p></div>
- <div><details><summary>Kulvar nedir?</summary><p>Aktivitelerini Garmin’den alıp haftalık özet, karşılaştırma, form, rekor, hedef ve harita gösteren, ücretsiz ve açık kaynak bir Mac ve iPhone uygulaması.</p></details><details><summary>Aktivitelerim nerede saklanıyor?</summary><p>Her cihaz aktivitelerinin kendi kopyasını saklar. Garmin anahtarın Apple Anahtar Zinciri’nde durur. Kulvar hesabı açman gerekmez.</p></details><details><summary>Hangi servislerle veri paylaşılıyor?</summary><p>Kulvar, aktivitelerini Garmin’den alır. Apple Haritalar görüntülediğin bölgeyi, GitHub güncelleme isteklerini görebilir. Yapay zekâ bağlantısı isteğe bağlıdır.</p></details><details><summary>Yedek alabilir miyim?</summary><p>Mac’te Ayarlar → Yedek bölümünden bir klasör seç. Kulvar, orijinal FIT dosyalarını bu klasöre kopyalar. Garmin’den bir aktiviteyi silsen bile yedek kopyası kalır.</p></details></div>
+ <div><details><summary>Kulvar nedir?</summary><p>Aktivitelerini Garmin’den, iPhone ve iPad’de istersen Apple Sağlık’tan alıp haftalık özet, karşılaştırma, form, rekor, hedef ve harita gösteren, Mac, iPhone, iPad ve Apple Watch için ücretsiz ve açık kaynak bir uygulama.</p></details><details><summary>Apple Watch ile çalışır mı?</summary><p>Evet, iki yoldan. iPhone’da Apple Sağlık’ı seç; Kulvar saatindeki ve oraya kaydeden her uygulamadaki antrenmanları gösterir. Saatteki Kulvar da haftanı, formunu, hedeflerini ve sıradaki yarışını gösterir; antrenman kaydetmez. Mac’te yalnızca Garmin’den okur.</p></details><details><summary>Aktivitelerim nerede saklanıyor?</summary><p>Her cihaz aktivitelerinin kendi kopyasını saklar. Garmin anahtarın Apple Anahtar Zinciri’nde durur. Kulvar hesabı açman gerekmez.</p></details><details><summary>Hangi servislerle veri paylaşılıyor?</summary><p>Garmin’i bağlarsan aktivitelerini oradan alır. Apple Sağlık’taki antrenmanların iPhone’dan çıkmaz. Apple Haritalar görüntülediğin bölgeyi, GitHub güncelleme isteklerini görebilir. Yapay zekâ bağlantısı isteğe bağlıdır.</p></details><details><summary>Yedek alabilir miyim?</summary><p>Mac’te Ayarlar → Yedek bölümünden bir klasör seç. Kulvar, orijinal FIT dosyalarını bu klasöre kopyalar. Garmin’den bir aktiviteyi silsen bile yedek kopyası kalır.</p></details></div>
 </div></section>
 <section class="install"><div class="wrap">
  <h2>Kulvar’ı kur.</h2>
- <p>macOS 15 ve iOS 18 için ücretsiz. Örnek veriyle gez veya kendi Garmin anahtarınla bağlan.</p>
- <p class="actions"><a class="cta" href="download.html">Mac’e veya iPhone’a kur</a></p>
+ <p>Mac, iPhone, iPad ve Apple Watch için ücretsiz. Örnek veriyle gez, kendi Garmin anahtarınla bağlan veya iPhone ve iPad’de Apple Sağlık’ı kullan.</p>
+ <p class="actions"><a class="cta" href="download.html">Nasıl kurulur</a></p>
 </div></section>
 
 </main>
-<footer class="wrap"><a href="./" class="brand"><img width="29" height="26" src="../images/kulvar.svg" alt="">Kulvar</a><p>Kulvar’ın Garmin ile bir bağı yoktur. Görseller demo veri gösterir; demo rotalar © OpenStreetMap katkıcıları.</p><a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a><a href="https://github.com/bahattincinic/kulvar">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<footer class="wrap"><a href="./" class="brand"><img width="29" height="26" src="../images/kulvar.svg" alt="">Kulvar</a><p>Kulvar’ın Garmin veya Apple ile bir bağı yoktur. Görseller demo veri gösterir; demo rotalar © OpenStreetMap katkıcıları.</p><a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a><a href="https://github.com/bahattincinic/kulvar">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
 <dialog aria-label="Ekran önizlemesi"><form method="dialog"><button aria-label="Kapat"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151618" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form><img alt=""></dialog>
 </body>
 </html>

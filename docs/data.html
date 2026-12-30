@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Where your Garmin data is kept · Kulvar</title>
-<meta name="description" content="No account and no server: what Kulvar stores on your Mac and iPhone, where it stores it, and who else sees any of it.">
+<title>Where your training data is kept · Kulvar</title>
+<meta name="description" content="No account and no server: what Kulvar stores on your devices, where it stores it, and who else sees any of it.">
 <link rel="canonical" href="https://bahattincinic.github.io/kulvar/data.html">
 <link rel="alternate" hreflang="en" href="https://bahattincinic.github.io/kulvar/data.html">
 <link rel="alternate" hreflang="tr" href="https://bahattincinic.github.io/kulvar/tr/data.html">
@@ -14,8 +14,8 @@
 <meta property="og:url" content="https://bahattincinic.github.io/kulvar/data.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="tr_TR">
-<meta property="og:title" content="Where your Garmin data is kept · Kulvar">
-<meta property="og:description" content="No account and no server: what Kulvar stores on your Mac and iPhone, where it stores it, and who else sees any of it.">
+<meta property="og:title" content="Where your training data is kept · Kulvar">
+<meta property="og:description" content="No account and no server: what Kulvar stores on your devices, where it stores it, and who else sees any of it.">
 <meta property="og:image" content="https://bahattincinic.github.io/kulvar/images/social-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -45,8 +45,8 @@
    "@type": "WebPage",
    "@id": "https://bahattincinic.github.io/kulvar/data.html",
    "url": "https://bahattincinic.github.io/kulvar/data.html",
-   "name": "Where your Garmin data is kept · Kulvar",
-   "description": "No account and no server: what Kulvar stores on your Mac and iPhone, where it stores it, and who else sees any of it.",
+   "name": "Where your training data is kept · Kulvar",
+   "description": "No account and no server: what Kulvar stores on your devices, where it stores it, and who else sees any of it.",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://bahattincinic.github.io/kulvar/#website"
@@ -81,7 +81,7 @@
      "name": "What happens when I disconnect?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The key and the activities on that device are deleted. Your Garmin account and your backup folder are not touched."
+      "text": "The key and the activities in Kulvar on that device are deleted. Your Garmin account, Apple Health and your backup folder are not touched."
      }
     },
     {
@@ -90,6 +90,22 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Yes, at the next sync if it is from the last 30 days, or when you sync all history again. The copy in your backup folder stays."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Kulvar change anything in Apple Health?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It asks only to read workouts, routes, heart rate, distance, power, energy, swimming strokes and your date of birth, which sets the heart rate zones. You can refuse any of them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does a shared picture give away?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "What you see on it: name, date, figures and, if you leave it on, the route as a line without a map. It carries no positions."
      }
     },
     {
@@ -130,16 +146,17 @@
 <section class="facts">
   <h2>What is kept where</h2>
   <dl>
-    <div><dt>Your Garmin key</dt><dd>In the Keychain of your Mac or iPhone. It is sent only to Garmin.</dd></div>
+    <div><dt>Your Garmin key</dt><dd>In the Keychain of your Mac, iPhone or iPad. It is sent only to Garmin.</dd></div>
     <div><dt>Your activities</dt><dd>In a SQLite file you can open yourself, next to Garmin's original FIT files. Each device fetches its own copy.</dd></div>
+    <div><dt>Apple Health workouts</dt><dd>Totals, zones and records go into the same SQLite file on the device. Routes and heart rate curves stay in Apple Health and are read when you open a workout. The file is left out of iCloud backups.</dd></div>
     <div><dt>Your goals and races</dt><dd>In the app's settings, on the device where you set them.</dd></div>
-    <div><dt>What widgets show</dt><dd>In a small file of its own on the same device, without the names and places of your activities.</dd></div>
+    <div><dt>What widgets show</dt><dd>In a small file of its own on the same device, without the names and places of your activities. The iPhone sends a copy to your Apple Watch.</dd></div>
   </dl>
 </section>
 <section class="facts">
   <h2>Who else is involved</h2>
   <dl>
-    <div><dt>Garmin</dt><dd>Sends your activities when you sync.</dd></div>
+    <div><dt>Garmin</dt><dd>Sends your activities when you sync, if you connected it.</dd></div>
     <div><dt>Apple</dt><dd>Draws the maps, and so sees which area a map shows.</dd></div>
     <div><dt>Your AI assistant</dt><dd>Only if you connect one. It then sends what it reads to its own service. <a href="ai.html">What it can see</a></dd></div>
     <div><dt>GitHub</dt><dd>Is asked for new versions by the Mac app. You can turn that off.</dd></div>
@@ -153,14 +170,16 @@
 </section>
 <section class="questions-list">
   <h2>Good to know</h2>
-  <details><summary>What happens when I disconnect?</summary><p>The key and the activities on that device are deleted. Your Garmin account and your backup folder are not touched.</p></details>
+  <details><summary>What happens when I disconnect?</summary><p>The key and the activities in Kulvar on that device are deleted. Your Garmin account, Apple Health and your backup folder are not touched.</p></details>
   <details><summary>If I delete an activity in Garmin, is it deleted here too?</summary><p>Yes, at the next sync if it is from the last 30 days, or when you sync all history again. The copy in your backup folder stays.</p></details>
+  <details><summary>Does Kulvar change anything in Apple Health?</summary><p>No. It asks only to read workouts, routes, heart rate, distance, power, energy, swimming strokes and your date of birth, which sets the heart rate zones. You can refuse any of them.</p></details>
+  <details><summary>What does a shared picture give away?</summary><p>What you see on it: name, date, figures and, if you leave it on, the route as a line without a map. It carries no positions.</p></details>
   <details><summary>May I share my Garmin key?</summary><p>No. Garmin allows a key to be used only by its owner, and only for non-commercial purposes.</p></details>
   <details><summary>Can I check all this?</summary><p>Yes, the <a href="https://github.com/bahattincinic/kulvar">source code</a> is open.</p></details>
 </section>
 
 </main>
-<footer class="wrap"><a href="./" class="brand"><img width="29" height="26" src="images/kulvar.svg" alt="">Kulvar</a><p>Kulvar is not affiliated with Garmin. Screens show demo data; demo routes © OpenStreetMap contributors.</p><a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a><a href="https://github.com/bahattincinic/kulvar">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<footer class="wrap"><a href="./" class="brand"><img width="29" height="26" src="images/kulvar.svg" alt="">Kulvar</a><p>Kulvar is not affiliated with Garmin or Apple. Screens show demo data; demo routes © OpenStreetMap contributors.</p><a href="https://github.com/bahattincinic/kulvar/blob/main/LICENSE">MIT</a><a href="https://github.com/bahattincinic/kulvar">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
 <dialog aria-label="Screen preview"><form method="dialog"><button aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151618" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form><img alt=""></dialog>
 </body>
 </html>
