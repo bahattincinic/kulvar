@@ -27,6 +27,21 @@ final class ProgressTests: XCTestCase {
         kulvar.waitFor("summary")
     }
 
+    func testRecordsOfOneYearAreComparedWithAnother() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("week-card")
+        kulvar.open(.records)
+        kulvar.waitFor("records-run")
+        XCTAssertFalse(kulvar.element("records-summary").exists)
+        let year = Calendar(identifier: .gregorian).component(.year, from: .now)
+        kulvar.pick("\(year)", from: "records-year")
+        kulvar.waitFor("records-summary")
+        XCTAssertTrue(kulvar.text(containing: "\(year - 1)").exists, "the year before is not compared with")
+        kulvar.attachScreenshot("records-years", to: self)
+        kulvar.pick("Nothing", from: "records-other")
+        XCTAssertTrue(kulvar.element("records-summary").waitForNonExistence(timeout: 5))
+    }
+
     func testARaceIsAddedAndDeleted() {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")

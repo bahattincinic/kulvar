@@ -54,3 +54,18 @@ public struct Records: Sendable {
         }
     }
 }
+
+extension Records.Record {
+    /// The best of one year against that of another.
+    public struct Change: Equatable, Sendable {
+        public var isBetter: Bool
+        /// How far apart the two are, never negative. Zero when they are the same.
+        public var difference: Double
+    }
+
+    /// Nil unless there is something from both years.
+    public func change(in year: Int, since other: Int) -> Change? {
+        guard let new = byYear[year]?.value, let old = byYear[other]?.value else { return nil }
+        return Change(isBetter: kind.isLowerBetter ? new < old : new > old, difference: abs(new - old))
+    }
+}
