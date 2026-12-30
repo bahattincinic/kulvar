@@ -7,20 +7,21 @@ typealias Volume = (periods: [Period], buckets: [TrainingStats.Bucket])
 
 struct VolumeChartCard: View {
     var volume: Volume
-    var metric: Metric
+    @Binding var metric: Metric
     var now: Date
     @State private var cursor: String?
 
     var body: some View {
         // The running period would drag the average down, so it is left out.
         let finished = volume.periods.filter { !$0.contains(now) }
-        let sum = volume.buckets.filter { !$0.period.contains(now) }.reduce(0) { $0 + $1.totals[metric] }
-        let average = finished.isEmpty ? 0 : sum / Double(finished.count)
+        let totals = volume.buckets.filter { !$0.period.contains(now) }.reduce(into: Totals()) { $0.merge($1.totals) }
+        let average = { (metric: Metric) in finished.isEmpty ? 0 : totals[metric] / Double(finished.count) }
         let sports = Sport.allCases.filter { sport in volume.buckets.contains { $0.sport == sport } }
 
         Card {
-            Headline(figure: metric.format(average), sentence: sentence)
-            chart(average: average)
+            Text(sentence).font(.system(.title3, weight: .semibold)).tracking(-0.3).accessibilityAddTraits(.isHeader)
+            MetricTabs(selection: $metric) { $0.format(average($0)) }
+            chart(average: average(metric))
                 .frame(height: 320)
             if sports.count > 1 { SportLegend(sports: sports) }
         }
@@ -29,9 +30,9 @@ struct VolumeChartCard: View {
 
     private var sentence: String {
         switch volume.periods.first?.granularity {
-        case .year: String(localized: "in an average year")
-        case .month: String(localized: "in an average month")
-        default: String(localized: "in an average week")
+        case .year: String(localized: "An average year")
+        case .month: String(localized: "An average month")
+        default: String(localized: "An average week")
         }
     }
 
@@ -120,41 +121,68 @@ struct SportLegend: View {
     }
 }
 
-/// The same numbers as text, newest first.
+/// The same numbers as text, newest first. Each row opens what was done in that time.
 struct VolumeTable: View {
     var volume: Volume
+    var sport: Sport?
     var now: Date
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         Card("By period") {
-            Grid(alignment: .trailing, horizontalSpacing: 12, verticalSpacing: 10) {
-                GridRow {
-                    Text("Period").gridColumnAlignment(.leading)
-                    ForEach(Metric.allCases) { Text($0.title).frame(maxWidth: .infinity, alignment: .trailing) }
+            VStack(spacing: 0) {
+                line {
+                    Text("Period")
+                } cell: {
+                    Text($0.title)
+                } end: {
+                    Color.clear.frame(height: 1)
                 }
                 .font(.caption)
                 .foregroundStyle(Theme.secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                .padding(.bottom, 8)
                 ForEach(volume.periods.reversed()) { period in
-                    Divider().overlay(Theme.line)
                     let totals = sum(period)
-                    GridRow {
-                        Text(period.shortTitle).foregroundStyle(period.contains(now) ? Theme.accent : Theme.text)
-                        ForEach(Metric.allCases) { Text($0.format(totals[$0])).monospacedDigit() }
+                    // Time without training is left out: a long list of zeros says nothing.
+                    if totals[.count] > 0 {
+                        Divider().overlay(Theme.line)
+                        Button {
+                            model.showActivities(ActivityFilter(sport: sport, dates: period.interval))
+                        } label: {
+                            line {
+                                Text(period.shortTitle).foregroundStyle(period.contains(now) ? Theme.accent : Theme.text)
+                            } cell: {
+                                Text($0.format(totals[$0])).monospacedDigit()
+                            } end: {
+                                Image(systemName: "chevron.right").font(.caption2.weight(.semibold)).foregroundStyle(Theme.secondary)
+                            }
+                            .font(.callout)
+                            .frame(minHeight: 42)
+                            .contentShape(.rect)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("volume-row")
                     }
-                    .font(.callout)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
                 }
             }
         }
         .accessibilityRegion("volume-table")
     }
 
+    private func line(
+        @ViewBuilder name: () -> some View, @ViewBuilder cell: @escaping (Metric) -> some View, @ViewBuilder end: () -> some View
+    ) -> some View {
+        HStack(spacing: 10) {
+            name().frame(maxWidth: .infinity, alignment: .leading)
+            ForEach(Metric.allCases) { cell($0).frame(maxWidth: .infinity, alignment: .trailing) }
+            end().frame(width: 8)
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+    }
+
     private func sum(_ period: Period) -> Totals {
-        var totals = Totals()
-        for bucket in volume.buckets where bucket.period == period { totals.merge(bucket.totals) }
-        return totals
+        volume.buckets.filter { $0.period == period }.reduce(into: Totals()) { $0.merge($1.totals) }
     }
 }

@@ -20,16 +20,30 @@ struct VolumeView: View {
             if model.activities.isEmpty {
                 NoActivitiesView()
             } else {
-                ControlRow {
-                    Segments(selection: $granularity, options: Granularity.allCases, identifier: "granularity") { $0.title }
-                    Segments(selection: $metric, options: Metric.allCases, identifier: "metric") { $0.title }
+                SportFilter(selection: $sport, sports: sports) { GranularityPill(selection: $granularity) }
+                if volume.buckets.isEmpty, let latest = filtered.first {
+                    nothingLately(latest)
+                } else {
+                    VolumeChartCard(volume: volume, metric: $metric, now: now)
+                    VolumeTable(volume: volume, sport: sport, now: now)
                 }
-                SportFilter(selection: $sport, sports: sports)
-                VolumeChartCard(volume: volume, metric: metric, now: now)
-                VolumeTable(volume: volume, now: now)
             }
         }
         .accessibilityIdentifier("screen-volume")
+    }
+
+    /// Rows of zeros would look like a mistake.
+    private func nothingLately(_ latest: Activity) -> some View {
+        ContentUnavailableView {
+            Label("Nothing in this time", systemImage: latest.sport.symbol)
+        } description: {
+            Text("The latest was \(latest.name) on \(Format.day(latest.localStart)).")
+        } actions: {
+            NavigationLink("Open it", value: latest).buttonStyle(.borderedProminent)
+            if granularity != .year { Button("Show all years") { granularity = .year } }
+        }
+        .frame(maxWidth: .infinity, minHeight: 320)
+        .accessibilityRegion("volume-empty")
     }
 
     private var periodCount: Int {
@@ -52,6 +66,16 @@ extension Sport {
     static func present(in activities: [Activity]) -> [Sport] {
         let found = Set(activities.map(\.sport))
         return allCases.filter(found.contains)
+    }
+}
+
+struct GranularityPill: View {
+    @Binding var selection: Granularity
+
+    var body: some View {
+        MenuPill(label: "Period", selection: $selection, options: Granularity.allCases, identifier: "granularity") {
+            String(localized: $0.title)
+        }
     }
 }
 

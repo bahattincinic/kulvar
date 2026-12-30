@@ -98,6 +98,16 @@ struct KulvarApp {
         waitFor("overview-done", file: file, line: line)
     }
 
+    /// Opens a menu and takes one of its choices.
+    func pick(_ choice: String, from menu: String) {
+        tap(menu)
+        #if os(macOS)
+            press(app.menuItems[choice].firstMatch)
+        #else
+            press(app.buttons[choice].firstMatch)
+        #endif
+    }
+
     func text(containing part: String) -> XCUIElement {
         let match = NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", part, part)
         return app.staticTexts.matching(match).firstMatch

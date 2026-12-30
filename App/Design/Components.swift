@@ -185,13 +185,22 @@ struct TightLabelStyle: LabelStyle {
 }
 
 /// One row of sport chips; nil means every sport.
-struct SportFilter: View {
+struct SportFilter<Leading: View>: View {
     @Binding var selection: Sport?
     var sports: [Sport]
+    /// Another choice at the start of the same row.
+    @ViewBuilder var leading: Leading
+
+    init(selection: Binding<Sport?>, sports: [Sport], @ViewBuilder leading: () -> Leading = { EmptyView() }) {
+        _selection = selection
+        self.sports = sports
+        self.leading = leading()
+    }
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
+                leading
                 chip(nil, title: "All sports")
                 ForEach(sports) { chip($0, title: $0.title) }
             }
@@ -311,6 +320,8 @@ struct Segments<Value: Hashable>: View {
     @Binding var selection: Value
     var options: [Value]
     var identifier: String
+    /// Shown in place of the titles where room is short. They are still read aloud.
+    var symbol: ((Value) -> String)?
     var title: (Value) -> LocalizedStringResource
 
     var body: some View {
@@ -318,20 +329,24 @@ struct Segments<Value: Hashable>: View {
             ForEach(options, id: \.self) { option in
                 let isSelected = option == selection
                 Button { selection = option } label: {
-                    Text(title(option))
-                        .font(.subheadline.weight(isSelected ? .semibold : .medium))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.75)
-                        .padding(.horizontal, 12)
-                        .frame(maxWidth: .infinity, minHeight: 32)
-                        .foregroundStyle(isSelected ? Theme.text : Theme.secondary)
-                        .background {
-                            if isSelected {
-                                RoundedRectangle(cornerRadius: 8).fill(Theme.segment)
-                                    .shadow(color: .black.opacity(0.12), radius: 2, y: 1)
-                            }
+                    Group {
+                        if let symbol {
+                            Image(systemName: symbol(option)).accessibilityLabel(Text(title(option)))
+                        } else {
+                            Text(title(option)).lineLimit(1).minimumScaleFactor(0.75)
                         }
-                        .contentShape(.rect)
+                    }
+                    .font(.subheadline.weight(isSelected ? .semibold : .medium))
+                    .padding(.horizontal, 12)
+                    .frame(maxWidth: .infinity, minHeight: 32)
+                    .foregroundStyle(isSelected ? Theme.text : Theme.secondary)
+                    .background {
+                        if isSelected {
+                            RoundedRectangle(cornerRadius: 8).fill(Theme.segment)
+                                .shadow(color: .black.opacity(0.12), radius: 2, y: 1)
+                        }
+                    }
+                    .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(isSelected ? .isSelected : [])

@@ -5,7 +5,7 @@ import SwiftUI
 
 /// Two running totals from day one. The steeper line is the busier stretch.
 struct CumulativeCard: View {
-    private let metric: Metric
+    @Binding private var metric: Metric
     private let current: Period
     private let previous: Period
     private let currentPoints: [TrainingStats.CumulativePoint]
@@ -13,8 +13,9 @@ struct CumulativeCard: View {
     private let previousPoints: [TrainingStats.CumulativePoint]
     @State private var cursor: Int?
 
-    init(activities: [Activity], metric: Metric, current: Period, previous: Period, now: Date) {
-        self.metric = metric
+    init(activities: [Activity], metric: Binding<Metric>, current: Period, previous: Period, now: Date) {
+        _metric = metric
+        let metric = metric.wrappedValue
         self.current = current
         self.previous = previous
         comparison = TrainingStats.compare(activities, current, with: previous, now: now)
@@ -27,9 +28,9 @@ struct CumulativeCard: View {
 
     var body: some View {
         Card {
-            Headline(
-                figure: metric.format(comparison.current[metric]),
-                sentence: Compared.sentence(comparison, metric: metric, with: previous))
+            MetricTabs(selection: $metric) { $0.format(comparison.current[$0]) }
+            Text(Compared.sentence(comparison, metric: metric, with: previous))
+                .font(.callout).foregroundStyle(Theme.secondary).fixedSize(horizontal: false, vertical: true)
             chart.frame(height: 320)
             HStack(spacing: 16) {
                 legend(current.title, currentColor)

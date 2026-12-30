@@ -4,6 +4,7 @@ import SwiftUI
 
 struct OverviewView: View {
     @Environment(AppModel.self) private var model
+    @State private var comparedMetric = Metric.duration
     @Environment(\.isWideLayout) private var isWide
     @State private var isEditing = false
     @State private var week = Period(.week, containing: Calendar.trainingNow())
@@ -68,7 +69,7 @@ struct OverviewView: View {
         case .form: FormCard(activities: activities)
         case .volume:
             VolumeChartCard(
-                volume: TrainingStats.volume(activities, by: .week, last: 26, now: now), metric: .duration, now: now)
+                volume: TrainingStats.volume(activities, by: .week, last: 26, now: now), metric: $comparedMetric, now: now)
         case .records: NewestRecordsCard(activities: activities)
         }
     }
@@ -101,6 +102,8 @@ struct NoActivitiesView: View {
             } else if model.source == .health {
                 // iOS never tells an app that it was refused.
                 Text("If there are workouts in Apple Health, open the Health app, tap your picture, then Apps, Kulvar, and turn everything on.")
+            } else if model.source == .polar {
+                Text("Sync to fetch your history from Polar Flow.")
             } else {
                 Text("Sync to fetch your history from Garmin.")
             }

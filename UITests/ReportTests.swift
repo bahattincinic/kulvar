@@ -10,12 +10,19 @@ final class ReportTests: XCTestCase {
         kulvar.waitFor("week-card")
         kulvar.open(.volume)
         kulvar.waitFor("volume-chart")
-        kulvar.choose("Month")
-        kulvar.choose("Distance")
+        kulvar.pick("Month", from: "granularity")
+        kulvar.tap("metric-distance")
+        XCTAssertTrue(kulvar.element("metric-distance").isSelected)
         kulvar.tap("sport-run")
         XCTAssertTrue(kulvar.element("sport-run").isSelected)
-        XCTAssertTrue(kulvar.text(containing: "in an average month").waitForExistence(timeout: 5))
-        kulvar.scrollTo("volume-table")
+        XCTAssertTrue(kulvar.text(containing: "An average month").waitForExistence(timeout: 5))
+        kulvar.attachScreenshot("volume", to: self)
+        kulvar.scrollTo("volume-table", above: 0.6)
+        kulvar.attachScreenshot("volume-table", to: self)
+        // A month opens what was done in it.
+        kulvar.press(kulvar.element("volume-row"))
+        kulvar.choose("List")  // the last choice is remembered between launches
+        kulvar.waitFor("activity-row")
     }
 
     func testComparingMonthsAndYears() {
@@ -24,8 +31,9 @@ final class ReportTests: XCTestCase {
         kulvar.open(.compare)
         kulvar.waitFor("compare-chart")
         XCTAssertTrue(kulvar.text(containing: "Same number of days").exists || kulvar.element("compare-table").exists)
-        kulvar.choose("Month")
-        kulvar.choose("Climb")
+        kulvar.pick("Month", from: "granularity")
+        kulvar.tap("metric-elevation")
+        kulvar.attachScreenshot("compare", to: self)
         kulvar.waitFor("compare-chart")
         kulvar.scrollTo("compare-table")
     }

@@ -20,19 +20,17 @@ struct CompareView: View {
             if model.activities.isEmpty {
                 NoActivitiesView()
             } else {
-                ControlRow {
-                    Segments(selection: $granularity, options: Granularity.allCases, identifier: "granularity") { $0.title }
-                    Segments(selection: $metric, options: Metric.allCases, identifier: "metric") { $0.title }
+                SportFilter(selection: $sport, sports: Sport.present(in: model.activities)) {
+                    GranularityPill(selection: $granularity)
                 }
-                SportFilter(selection: $sport, sports: Sport.present(in: model.activities))
-                HStack(spacing: 12) {
+                HStack(spacing: 10) {
                     periodMenu("First period", selection: $current, identifier: "period-a")
-                    Text("vs").foregroundStyle(Theme.secondary)
+                    Text("vs").font(.subheadline).foregroundStyle(Theme.secondary)
                     periodMenu("Second period", selection: $previous, identifier: "period-b")
                     Spacer(minLength: 0)
                 }
                 CumulativeCard(
-                    activities: filtered, metric: metric, current: current, previous: previous, now: now)
+                    activities: filtered, metric: $metric, current: current, previous: previous, now: now)
                 ComparisonTable(
                     comparison: TrainingStats.compare(filtered, current, with: previous, now: now),
                     current: current, previous: previous, isPartial: current.contains(now) || previous.contains(now))
@@ -48,15 +46,7 @@ struct CompareView: View {
     private func periodMenu(
         _ label: LocalizedStringResource, selection: Binding<Period>, identifier: String
     ) -> some View {
-        Picker(selection: selection) {
-            ForEach(periods) { Text($0.title).tag($0) }
-        } label: {
-            Text(label)
-        }
-        .pickerStyle(.menu)
-        .labelsHidden()
-        .fixedSize()
-        .accessibilityIdentifier(identifier)
+        MenuPill(label: label, selection: selection, options: periods, identifier: identifier) { $0.title }
     }
 
     /// Every period since the first activity, newest first.
