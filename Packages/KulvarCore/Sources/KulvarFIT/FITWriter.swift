@@ -37,6 +37,11 @@ public enum FITWriter {
             body.put(UInt8(1), .max)
         }
 
+        return file(around: body)
+    }
+
+    /// Puts the header and checksums around a file's messages.
+    package static func file(around body: Data) -> Data {
         var file = Data([14, 0x20])
         file.put(UInt16(2132), .max)
         file.put(UInt32(body.count), .max)
@@ -76,23 +81,23 @@ public enum FITWriter {
 
 extension FixedWidthInteger {
     /// Nil for what a field cannot hold, such as a heart rate of 300. It is then written as "no reading".
-    fileprivate init?(fitting value: Double) { self.init(exactly: value.rounded()) }
+    package init?(fitting value: Double) { self.init(exactly: value.rounded()) }
 }
 
 extension Data {
-    fileprivate mutating func define(_ local: UInt8, _ number: UInt16, _ fields: [(UInt8, UInt8, UInt8)]) {
+    package mutating func define(_ local: UInt8, _ number: UInt16, _ fields: [(UInt8, UInt8, UInt8)]) {
         append(contentsOf: [0x40 | local, 0, 0])
         put(number, nil)
         append(UInt8(fields.count))
         for field in fields { append(contentsOf: [field.0, field.1, field.2]) }
     }
 
-    fileprivate mutating func put(_ date: Date) {
+    package mutating func put(_ date: Date) {
         put(UInt32(exactly: (date.timeIntervalSince1970 - FITProfile.epoch).rounded(.down)), .max)
     }
 
     /// Appends a little-endian integer, or FIT's "no reading" value when it is nil.
-    fileprivate mutating func put<Value: FixedWidthInteger>(_ value: Value?, _ invalid: Value?) {
+    package mutating func put<Value: FixedWidthInteger>(_ value: Value?, _ invalid: Value?) {
         guard let value = value ?? invalid else { return }
         Swift.withUnsafeBytes(of: value.littleEndian) { append(contentsOf: $0) }
     }

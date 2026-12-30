@@ -6,18 +6,21 @@ public enum FITError: Error, Equatable {
 }
 
 /// One decoded data message: a global message number and its raw numeric fields.
-struct FITMessage {
-    var number: UInt16
-    var fields: [UInt8: Double]
+package struct FITMessage {
+    package var number: UInt16
+    package var fields: [UInt8: Double]
+    /// Names and notes.
+    package var texts: [UInt8: String] = [:]
 }
 
 /// Reads the FIT container: headers, definitions and data messages. It knows nothing about what a
-/// message means; see `Track.init(fit:)` for that. String, array and developer fields are skipped.
-struct FITReader {
+/// message means; see `Track.init(fit:)` for that. Array and developer fields are skipped.
+package struct FITReader {
     private struct Field {
         var number: UInt8
         var size: Int
         var type: BaseType?
+        var isText: Bool
     }
 
     private struct Definition {
@@ -33,11 +36,11 @@ struct FITReader {
 
     static let timestampField: UInt8 = 253
 
-    init(_ data: Data) { bytes = [UInt8](data) }
+    package init(_ data: Data) { bytes = [UInt8](data) }
 
     /// Decodes every message. A file cut off mid-record yields what came before the cut, because watches
     /// that run out of battery leave such files behind.
-    mutating func messages() throws -> [FITMessage] {
+    package mutating func messages() throws -> [FITMessage] {
         var result: [FITMessage] = []
         var offset = 0
         // A FIT file may hold several files back to back.
@@ -95,7 +98,8 @@ struct FITReader {
         let fields = (0..<count).map { index in
             let at = cursor + index * 3
             return Field(
-                number: bytes[at], size: Int(bytes[at + 1]), type: BaseType(rawValue: bytes[at + 2] & 0x1F))
+                number: bytes[at], size: Int(bytes[at + 1]), type: BaseType(rawValue: bytes[at + 2] & 0x1F),
+                isText: bytes[at + 2] & 0x1F == 7)
         }
         cursor += count * 3
 
@@ -118,17 +122,21 @@ struct FITReader {
         let size = definition.fields.reduce(definition.developerBytes) { $0 + $1.size }
         guard cursor + size <= end else { return nil }
         var fields: [UInt8: Double] = [:]
+        var texts: [UInt8: String] = [:]
         var at = cursor
         for field in definition.fields {
             if let type = field.type, type.size == field.size,
                 let value = value(at: at, type: type, bigEndian: definition.bigEndian)
             {
                 fields[field.number] = value
+            } else if field.isText {
+                let text = String(decoding: bytes[at..<at + field.size].prefix { $0 != 0 }, as: UTF8.self)
+                if !text.isEmpty { texts[field.number] = text }
             }
             at += field.size
         }
         cursor += size
-        return FITMessage(number: definition.number, fields: fields)
+        return FITMessage(number: definition.number, fields: fields, texts: texts)
     }
 
     private func value(at offset: Int, type: BaseType, bigEndian: Bool) -> Double? {
