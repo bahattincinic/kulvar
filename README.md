@@ -83,6 +83,15 @@ Fitness is your training load averaged over six weeks, fatigue over one. Form is
 what it means today. Garmin sends a load only for newer activities, and Apple Health none; the rest is estimated from heart rate zones or time, on
 the scale of your own data, and the page says how many.
 
+### Recovery and weight
+
+Both are off until you turn them on in **Settings**, and nothing about them is read before that. **Recovery** shows sleep, heart rate
+variability, resting heart rate and steps beside your training, each against your own four weeks before. There is no score. Polar tells
+no resting heart rate, and sleep needs a watch worn at night.
+
+**Weight** adds a goal under **Plan → Goals**. It is read from Garmin, Polar or Apple Health, or typed in, and judged by the average of
+seven days. Garmin and Polar take no weight from other apps; on iPhone and iPad, what you enter can be added to Apple Health.
+
 ### Records, goals and races
 
 The best time over each distance, the best power for each duration, the longest and the hilliest, next to this year and last
@@ -183,7 +192,7 @@ What comes from each source is on [one page](https://bahattincinic.github.io/kul
 ### Apple Health instead of Garmin
 
 On iPhone or iPad, choose Apple Health on the first screen and Kulvar shows the workouts of your Apple Watch and of every app that
-saves there. It only reads. Zones, records, climbs and kilometre laps are worked out on the device; heart rate zones come from your
+saves there. Your training there is never changed. Zones, records, climbs and kilometre laps are worked out on the device; heart rate zones come from your
 date of birth. Kulvar uses one source at a time, because Garmin Connect also writes to Apple Health and everything would be there
 twice. A Mac has no Apple Health data for apps, so there the source is Garmin or Polar.
 Settings switches from one source to another; goals, races and workouts stay.
@@ -286,6 +295,7 @@ docs/                  website, sitemap and llms.txt (built by Scripts/build-sit
   weights. It is off at first, and Settings can delete it from there again.
 - From Apple Health, Kulvar keeps totals, zones and records. Routes and heart rate curves stay in Health and are read when a workout
   is opened. On iPhone and iPad all of Kulvar's files are left out of iCloud backups.
+- Sleep, steps and weight are read only once you turn them on, and never go to iCloud. What you type in is in the export file.
 - Widgets read a small file with your numbers, coming races and goals. It holds no names or places of activities. The iPhone sends a copy to your watch.
 - The Mac app asks GitHub for new versions. Turn that off in Settings.
 - Workouts and routes you make stay in a file on the device. When you plan a route, its points go to the public servers of

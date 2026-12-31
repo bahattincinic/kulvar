@@ -154,6 +154,10 @@ Any two weeks, months or years. If one is still running, both are cut to the sam
 
 Fitness is six weeks of training load, fatigue is one. Form is the gap between them. Where Garmin or Polar sends no training load, Kulvar estimates it from your heart rate zones and says so.
 
+Is your body keeping up?
+
+Turn on Recovery in Settings and see sleep, heart rate variability, resting heart rate and steps beside your training, against your own last four weeks. No score, just what changed.
+
 ### Your best, by year
 
 From the fastest kilometre to the biggest climb, next to this year and last year. Each one opens the day you did it. Or put two years against each other and see how much faster, longer or stronger you got.
@@ -161,6 +165,8 @@ From the fastest kilometre to the biggest climb, next to this year and last year
 #### And what comes next
 
 Set a goal for the week, month or year. A mark shows where an even pace would have you, and Kulvar says where you are heading and how often you got there before.
+
+There is one for your weight too, if you want it. It goes by the average of a week, so one heavy morning does not count.
 
 ### Know what you are training for
 
@@ -321,7 +327,7 @@ iPhone, iPad
 
 For Apple Watch, and for every app that saves its workouts to Apple Health.
 
-You need only your permission. No key and no account. Kulvar reads and never writes.
+You need only your permission. No key and no account.
 
 ### What comes from each
 
@@ -334,10 +340,14 @@ You need only your permission. No key and no account. Kulvar reads and never wri
 - **Pool lengths:** Garmin: Yes; Polar: Yes; Apple Health: Yes
 - **Training load, for form:** Garmin: Garmin's training load; Polar: Polar's Cardio Load; Apple Health: Estimated by Kulvar from heart rate
 - **Records and best power:** Garmin: Garmin's own values; Polar: Worked out by Kulvar; Apple Health: Worked out by Kulvar
+- **Sleep and heart rate variability:** Garmin: Yes, if you wear it at night; Polar: Yes, if you wear it at night; Apple Health: Yes, if you wear it at night
+- **Resting heart rate:** Garmin: Yes; Polar: No; Apple Health: Yes
+- **Daily steps:** Garmin: Yes; Polar: Yes; Apple Health: Yes
+- **Weight:** Garmin: Yes; Polar: Yes; Apple Health: Yes, and what you enter can be added there
 - **Files to take with you:** Garmin: GPX and the original FIT; Polar: GPX; Apple Health: GPX
 - **Looks for new training:** Garmin: Every hour while Kulvar is open; Polar: Every hour while Kulvar is open; Apple Health: Every five minutes while Kulvar is open
 
-Kulvar shows what was recorded. Without a heart rate strap or a power meter there is no heart rate or power to show. It reads training only: no sleep, weight or daily steps from any of the three.
+Kulvar shows what was recorded. Without a heart rate strap or a power meter there is no heart rate or power to show. Sleep, steps and weight are off until you turn them on in Settings.
 
 ### Good to know
 
@@ -423,6 +433,8 @@ There is no Kulvar account and no Kulvar server, so there is nowhere else for it
 
 - **Your notes and gear:** In another file of their own on the device where you wrote them, together with the activities you marked as races.
 
+- **Your weight, sleep and steps:** Only if you turn them on. What is read goes into the SQLite file, what you enter into a file of its own. Neither goes to iCloud; the export takes the weights you entered along.
+
 - **What widgets show:** In a small file of its own on the same device, without the names and places of your activities. The iPhone sends a copy to your Apple Watch.
 
 ### Who else is involved
@@ -464,7 +476,7 @@ Yes, at the next sync if it is from the last 30 days, or when you sync all histo
 
 ### Does Kulvar change anything in Apple Health?
 
-No. It asks only to read workouts, routes, heart rate, distance, power, energy, swimming strokes and your date of birth, which sets the heart rate zones. You can refuse any of them.
+It changes nothing that is there. It asks to read workouts, routes, heart rate, distance, power, energy, swimming strokes and your date of birth, which sets the heart rate zones, and asks for sleep, steps and weight only once you turn those on. If you want, it also adds the weights you enter. You can refuse any of them.
 
 ### What does a shared picture give away?
 
@@ -587,17 +599,19 @@ Kulvar has no server, no account, no ads and no analytics. Its developer never r
 
 - **From Polar:** If you choose it: your training sessions with their recordings, through a client you create in your own Polar account. Its ID and secret, and the access Polar grants, are kept in the device's Keychain and sent only to Polar.
 
-- **From Apple Health:** If you choose it: workouts, routes, heart rate, distance, power, energy, swimming strokes and your date of birth, which sets the heart rate zones. Kulvar only reads and never writes to Apple Health.
+- **From Apple Health:** If you choose it: workouts, routes, heart rate, distance, power, energy, swimming strokes and your date of birth, which sets the heart rate zones. Kulvar changes nothing there; it only adds the weights you enter, if you turn that on.
 
-- **From you:** Goals, races and their checklists, notes, gear, workouts and routes you put together, and a photo if you pick one for a picture to share. Reminders are planned on the device itself.
+- **Sleep, steps and weight:** Off until you turn them on in Settings. Then Kulvar also reads sleep, heart rate variability, resting heart rate, daily steps and weight from the source you chose, and weight from Apple Health if you want. Turning them off deletes what was read from the device.
+
+- **From you:** Goals, races and their checklists, notes, your weight and a goal for it, gear, workouts and routes you put together, and a photo if you pick one for a picture to share. Reminders are planned on the device itself.
 
 - **Your location:** Only on iPhone and iPad, and only when you tap the location button while planning a route, to move the map there. It is not stored.
 
 ### What happens with it
 
-- **Use:** Only to show you your training. It is never used for advertising, marketing or data mining, and never sold.
+- **Use:** Only to show you your training and how you recover from it. It is never used for advertising, marketing or data mining, and never sold.
 
-- **Place:** On your device. An iPhone sends a small summary to your own Apple Watch. On iPhone and iPad, Kulvar's activity files are left out of iCloud backups; your goals, races, notes, gear, workouts and routes are part of the device's normal backup. If you turn on Sync through iCloud, those and your last used weights are also kept in your own iCloud, which the developer cannot see. Activities and anything from Apple Health are never put there.
+- **Place:** On your device. An iPhone sends a small summary to your own Apple Watch. On iPhone and iPad, your activities, notes, gear, workouts, routes and body weight are left out of iCloud backups; your goals and races are part of the device's normal backup. If you turn on Sync through iCloud, your goals, races, notes, gear, workouts, routes and last lifted weights are also kept in your own iCloud, which the developer cannot see. Activities, your body weight, sleep, steps and anything from Apple Health are never put there.
 
 - **Sharing:** Kulvar passes your data to nobody. It leaves the device only when you do it yourself: by exporting a file, turning on iCloud, sharing a picture, choosing a backup folder in a cloud, or connecting an AI assistant on the Mac.
 
@@ -617,7 +631,7 @@ Kulvar has no server, no account, no ads and no analytics. Its developer never r
 
 - **Keeping:** Until you delete it. Nobody else holds a copy made by Kulvar.
 
-- **Deleting:** Settings, Disconnect deletes the key or client and all activities on that device. Deleting the app from an iPhone or iPad also removes your goals, races, notes, gear, workouts and routes. What is in iCloud is deleted with Delete from iCloud in Settings. Files you exported or backed up stay where you put them.
+- **Deleting:** Settings, Disconnect deletes the key or client and all activities on that device. Deleting the app from an iPhone or iPad also removes your goals, races, notes, weights, gear, workouts and routes. What is in iCloud is deleted with Delete from iCloud in Settings. Files you exported or backed up stay where you put them.
 
 - **Taking back permission:** For Apple Health, in the Health app under your picture, Apps, Kulvar. For Garmin, delete the key in Garmin Connect. For Polar, delete the client on its page.
 
