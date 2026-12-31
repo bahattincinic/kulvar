@@ -446,6 +446,12 @@ On the Mac, choose a folder in Settings, in iCloud Drive if you like. Every reco
 2026-12-27 Long run 20814.fit
 ```
 
+### The same plan on every device
+
+Turn on Sync through iCloud in Settings, and your goals, races, notes, gear, workouts and last used weights are the same on all your devices. It is off at first. They are kept in your own iCloud, where only you can reach them. Activities never go there: every device reads them from their source.
+
+Or export everything as one file, with your activities and their recordings if you like, and open it on another device. Keep that file safe, it is not encrypted.
+
 ### Good to know
 
 ### What happens when I disconnect?
@@ -573,7 +579,7 @@ Settings, Disconnect. The [privacy policy](https://bahattincinic.github.io/kulva
 <!-- https://bahattincinic.github.io/kulvar/privacy.html -->
 ## Privacy policy
 
-Kulvar has no server, no account, no ads and no analytics. Its developer never receives your data. In force since 30 December 2026.
+Kulvar has no server, no account, no ads and no analytics. Its developer never receives your data. In force since 31 December 2026.
 
 ### What the app reads
 
@@ -591,9 +597,9 @@ Kulvar has no server, no account, no ads and no analytics. Its developer never r
 
 - **Use:** Only to show you your training. It is never used for advertising, marketing or data mining, and never sold.
 
-- **Place:** On your device. An iPhone sends a small summary to your own Apple Watch. On iPhone and iPad, Kulvar's activity files are left out of iCloud backups; your goals, races, notes, gear, workouts and routes are part of the device's normal backup.
+- **Place:** On your device. An iPhone sends a small summary to your own Apple Watch. On iPhone and iPad, Kulvar's activity files are left out of iCloud backups; your goals, races, notes, gear, workouts and routes are part of the device's normal backup. If you turn on Sync through iCloud, those and your last used weights are also kept in your own iCloud, which the developer cannot see. Activities and anything from Apple Health are never put there.
 
-- **Sharing:** Kulvar passes your data to nobody. It leaves the device only when you do it yourself: by exporting a file, sharing a picture, choosing a backup folder in a cloud, or connecting an AI assistant on the Mac.
+- **Sharing:** Kulvar passes your data to nobody. It leaves the device only when you do it yourself: by exporting a file, turning on iCloud, sharing a picture, choosing a backup folder in a cloud, or connecting an AI assistant on the Mac.
 
 ### Other services
 
@@ -611,7 +617,7 @@ Kulvar has no server, no account, no ads and no analytics. Its developer never r
 
 - **Keeping:** Until you delete it. Nobody else holds a copy made by Kulvar.
 
-- **Deleting:** Settings, Disconnect deletes the key or client and all activities on that device. Deleting the app from an iPhone or iPad also removes your goals, races, notes, gear, workouts and routes. Files you exported or backed up stay where you put them.
+- **Deleting:** Settings, Disconnect deletes the key or client and all activities on that device. Deleting the app from an iPhone or iPad also removes your goals, races, notes, gear, workouts and routes. What is in iCloud is deleted with Delete from iCloud in Settings. Files you exported or backed up stay where you put them.
 
 - **Taking back permission:** For Apple Health, in the Health app under your picture, Apps, Kulvar. For Garmin, delete the key in Garmin Connect. For Polar, delete the client on its page.
 

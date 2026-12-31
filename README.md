@@ -194,9 +194,18 @@ Settings switches from one source to another; goals, races and workouts stay.
 [Polar's page](https://admin.polaraccesslink.com), paste its ID and secret, and allow access. Polar sends routes, heart rate, power,
 laps, pool lengths and its Cardio Load. Kulvar works out records and best power itself.
 
+### The same plan on every device
+
+Turn on **Sync through iCloud** in Settings, and your goals, races, notes, gear and workouts are the same on iPhone, iPad and Mac. When both
+devices changed something, the later change wins. Activities never go to iCloud: every device reads them from their source.
+A build of your own needs a paid Apple account for this.
+
+**Settings → Export…** puts all of it in one file, with your activities and their recordings if you like. Open the file on another
+device and everything is there, without another long download. It is a ZIP inside, with readable JSON and FIT files.
+
 ### A backup that only grows
 
-On the Mac, choose a folder in **Settings → Backup**, in iCloud Drive if you like. Every original file is copied there as
+On the Mac, choose a folder in **Settings → Backup and iCloud**, in iCloud Drive if you like. Every original file is copied there as
 `2026-12-26 Sella Ronda 123.fit`. Kulvar never deletes from it, even when an activity disappears from Garmin.
 
 ### Garmin sync that picks up where it stopped
@@ -271,8 +280,10 @@ docs/                  website, sitemap and llms.txt (built by Scripts/build-sit
 ## Your data
 
 - The Garmin key, or the Polar client, is kept in the Keychain and sent only to Garmin or Polar.
-- Activities are kept in a SQLite file and a folder of FIT files on the device. Nothing goes to iCloud,
+- Activities are kept in a SQLite file and a folder of FIT files on the device. They never go to iCloud,
   unless you put the backup folder there.
+- With **Sync through iCloud** on, what you made by hand is kept in your own iCloud: goals, races, notes, gear, workouts and last used
+  weights. It is off at first, and Settings can delete it from there again.
 - From Apple Health, Kulvar keeps totals, zones and records. Routes and heart rate curves stay in Health and are read when a workout
   is opened. On iPhone and iPad all of Kulvar's files are left out of iCloud backups.
 - Widgets read a small file with your numbers, coming races and goals. It holds no names or places of activities. The iPhone sends a copy to your watch.

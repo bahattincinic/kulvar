@@ -23,6 +23,8 @@ In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, an
 
 **Each device syncs from Garmin.** The SQLite file is never put in iCloud: two devices writing to one synced file can corrupt it.
 
+**iCloud carries what was made by hand, item by item.** `PersonalData` turns goals, races, notes, gear and workouts into named JSON texts. A `Ledger` holds them with the time each last changed, which it finds out by comparing, so the models know nothing of syncing. Every device writes one file with its ledger to the iCloud container and reads those of the others; no file has two writers, so there are no conflicts to solve. The later change of an item wins, and deletions are kept as changes. An item written by a newer version is passed on untouched. An export carries the same items.
+
 **One source at a time.** `TrainingSync` has three implementations, `SyncEngine` for Garmin, `HealthSync` for Apple Health and `PolarSync` for Polar. Garmin Connect also writes its workouts to Apple Health, with less in them, so both at once would need every session matched. Disconnecting empties the database before the other source can fill it.
 
 **Apple Health says less than Garmin, so Kulvar works out the rest.** After the list, the readings of each workout are read once for zones, fastest splits and best power, and stored under Garmin's field names, where records and the power curve look. A workout from the last day is read again at each sync, since a watch can deliver readings late. Tracks are never copied: they are read from Health when shown.
