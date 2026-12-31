@@ -50,6 +50,32 @@ public struct DemoGarmin: HTTPTransport {
         (body, HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil)!)
     }
 
+    /// What only some watches and sensors measure. Lengths are in centimetres.
+    private static func technique(_ activity: Activity) -> [String: Any] {
+        guard let speed = activity.averageSpeed else { return ["totalSets": 18, "totalReps": 164] }
+        switch activity.sport {
+        case .run:
+            return [
+                "averageRunningCadenceInStepsPerMinute": 168 + (speed - 3) * 10, "maxRunningCadenceInStepsPerMinute": 186,
+                "avgStrideLength": speed / 2.82 * 100, "avgGroundContactTime": 250 - (speed - 3) * 30,
+                "avgGroundContactBalance": 49.6, "avgVerticalOscillation": 8.9, "avgVerticalRatio": 8.9 / (speed / 2.82),
+                "avgGradeAdjustedSpeed": speed * 1.02, "avgRespirationRate": 34,
+            ]
+        case .ride:
+            return [
+                "averageBikingCadenceInRevPerMinute": 84, "maxBikingCadenceInRevPerMinute": 112,
+                "trainingStressScore": activity.duration / 60, "intensityFactor": 0.81,
+                "maxPower": (activity.averagePower ?? 0) * 4.1, "minTemperature": 11, "maxTemperature": 24,
+            ]
+        case .swim:
+            return [
+                "averageSwolf": 42, "averageSwimCadenceInStrokesPerMinute": 27, "avgStrokes": 15.4, "avgStrokeDistance": 162,
+                "poolLength": 2500,
+            ]
+        default: return [:]
+        }
+    }
+
     private static func json(_ activity: Activity) -> [String: Any] {
         let style = Date.ISO8601FormatStyle(timeZone: .gmt).year().month().day()
             .dateTimeSeparator(.space).time(includingFractionalSeconds: false)
@@ -85,6 +111,10 @@ public struct DemoGarmin: HTTPTransport {
                 json["maxAvgPower_\(duration)"] = (power * factor).rounded()
             }
         }
+        json["aerobicTrainingEffect"] = min(activity.duration / 1500, 4.6)
+        json["anaerobicTrainingEffect"] = activity.sport == .ride ? 1.8 : 0.4
+        json["trainingEffectLabel"] = activity.name.contains("tempo") ? "TEMPO" : "AEROBIC_BASE"
+        json.merge(technique(activity)) { $1 }
         if let speed = activity.averageSpeed {
             let splits: [Int: Double] =
                 switch activity.sport {

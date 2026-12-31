@@ -15,8 +15,14 @@ public enum FITWriter {
             body.put(sample.distance.flatMap { UInt32(fitting: $0 * 100) }, .max)
             body.put(sample.speed.flatMap { UInt16(fitting: $0 * 1000) }, .max)
             body.put(sample.heartRate.flatMap { UInt8(fitting: $0) }, .max)
-            body.put(sample.cadence.flatMap { UInt8(fitting: $0) }, .max)
+            body.put(sample.cadence.flatMap { UInt8(fitting: $0.rounded(.down)) }, .max)
             body.put(sample.power.flatMap { UInt16(fitting: $0) }, .max)
+            body.put(sample.cadence.flatMap { UInt8(fitting: ($0 - $0.rounded(.down)) * 128) }, .max)
+            body.put(sample.verticalOscillation.flatMap { UInt16(fitting: $0 * 100) }, .max)
+            body.put(sample.groundContact.flatMap { UInt16(fitting: $0 * 10) }, .max)
+            body.put(sample.verticalRatio.flatMap { UInt16(fitting: $0 * 10_000) }, .max)
+            body.put(sample.contactBalance.flatMap { UInt16(fitting: $0 * 10_000) }, .max)
+            body.put(sample.strideLength.flatMap { UInt16(fitting: $0 * 10_000) }, .max)
         }
         body.define(1, FITProfile.lap, lapFields)
         for lap in track.laps {
@@ -55,7 +61,8 @@ public enum FITWriter {
     /// (field number, size, base type byte), in the order the values are written.
     private static let recordFields: [(UInt8, UInt8, UInt8)] = [
         (253, 4, 0x86), (0, 4, 0x85), (1, 4, 0x85), (2, 2, 0x84), (5, 4, 0x86), (6, 2, 0x84),
-        (3, 1, 0x02), (4, 1, 0x02), (7, 2, 0x84),
+        (3, 1, 0x02), (4, 1, 0x02), (7, 2, 0x84), (53, 1, 0x02), (39, 2, 0x84), (41, 2, 0x84), (83, 2, 0x84), (84, 2, 0x84),
+        (85, 2, 0x84),
     ]
     private static let lapFields: [(UInt8, UInt8, UInt8)] = [
         (2, 4, 0x86), (8, 4, 0x86), (9, 4, 0x86), (15, 1, 0x02), (19, 2, 0x84), (21, 2, 0x84),

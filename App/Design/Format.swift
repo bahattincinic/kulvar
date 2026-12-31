@@ -82,6 +82,14 @@ enum Format {
         abs(value).formatted(.percent.precision(.fractionLength(0)))
     }
 
+    static func tenths(_ value: Double) -> String { value.formatted(.number.precision(.fractionLength(1))) }
+
+    /// "19–24 °C", or one number when they are the same.
+    static func degrees(_ range: ClosedRange<Double>) -> String {
+        let (low, high) = (whole(range.lowerBound), whole(range.upperBound))
+        return low == high ? "\(low) °C" : "\(low)–\(high) °C"
+    }
+
     static func whole(_ value: Double) -> String { value.formatted(.number.precision(.fractionLength(0))) }
 
     /// Formats a `localStart`, which carries wall-clock time as UTC.

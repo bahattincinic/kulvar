@@ -127,9 +127,25 @@ final class ActivityTests: XCTestCase {
         XCTAssertTrue(rows.firstMatch.label.contains("Race"), rows.firstMatch.label)
     }
 
+    func testARunShowsHowItWasRun() {
+        let kulvar = openFirst(sport: "run", named: "Long run")
+        kulvar.waitFor("route-map")
+        kulvar.scrollTo("running-form", above: 0.3)
+        XCTAssertTrue(kulvar.waitFor("form-cadence").isSelected)
+        kulvar.waitFor("chart-cadence")
+        kulvar.attachScreenshot("running-form", to: self)
+        kulvar.tap("form-contact")
+        kulvar.waitFor("chart-ground-contact")
+        XCTAssertTrue(kulvar.element("form-contact").label.contains("ms"))
+        kulvar.scrollTo("summary", above: 0.3)
+        kulvar.attachScreenshot("run-details", to: self)
+    }
+
     func testASwimShowsPoolLengthsAndNoMap() {
         let kulvar = openFirst(sport: "swim", named: "Pool intervals")
         kulvar.scrollTo("pool-lengths")
+        kulvar.scrollTo("stroke")
+        kulvar.attachScreenshot("swim", to: self)
         XCTAssertFalse(kulvar.element("route-map").exists)
     }
 

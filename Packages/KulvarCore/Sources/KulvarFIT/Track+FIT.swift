@@ -42,7 +42,10 @@ extension Track.Sample {
             altitude: (field[78] ?? field[2]).map { $0 / 5 - 500 },
             distance: field[5].map { $0 / 100 },
             speed: (field[73] ?? field[6]).map { $0 / 1000 },
-            heartRate: field[3], cadence: field[4], power: field[7])
+            heartRate: field[3], cadence: field[4].map { $0 + (field[53] ?? 0) / 128 }, power: field[7],
+            strideLength: field[85].map { $0 / 10_000 }, groundContact: field[41].map { $0 / 10 },
+            contactBalance: field[84].map { $0 / 10_000 }, verticalOscillation: field[39].map { $0 / 100 },
+            verticalRatio: field[83].map { $0 / 10_000 })
     }
 }
 

@@ -16,6 +16,13 @@ public struct TrackProfile: Sendable {
         public var speed: Double?
         public var heartRate: Double?
         public var power: Double?
+        /// Turns a minute: of the crank, or of one leg.
+        public var cadence: Double?
+        public var strideLength: Double?
+        public var groundContact: Double?
+        public var contactBalance: Double?
+        public var verticalOscillation: Double?
+        public var verticalRatio: Double?
     }
 
     public var points: [Point]
@@ -53,6 +60,12 @@ public struct TrackProfile: Sendable {
             point.speed = Self.mean(slice.map(\.speed))
             point.heartRate = Self.mean(slice.map(\.heartRate))
             point.power = Self.mean(slice.map(\.power))
+            point.cadence = Self.mean(slice.map(\.cadence))
+            point.strideLength = Self.mean(slice.map(\.strideLength))
+            point.groundContact = Self.mean(slice.map(\.groundContact))
+            point.contactBalance = Self.mean(slice.map(\.contactBalance))
+            point.verticalOscillation = Self.mean(slice.map(\.verticalOscillation))
+            point.verticalRatio = Self.mean(slice.map(\.verticalRatio))
             points.append(point)
         }
         Self.addGradients(to: &points)

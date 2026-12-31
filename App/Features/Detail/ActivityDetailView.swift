@@ -8,6 +8,7 @@ struct ActivityDetailView: View {
     @Environment(AppModel.self) private var model
     @State private var content = Content.loading
     @State private var cursor = TrackCursor()
+    @State private var readings = Readings()
 
     private enum Content {
         case loading
@@ -78,7 +79,7 @@ struct ActivityDetailView: View {
             Columns {
                 Card { ProgressView("Loading map and charts").frame(maxWidth: .infinity, minHeight: 220) }
             } side: {
-                SummaryTiles(activity: activity)
+                SummaryTiles(activity: activity, readings: readings)
             }
         case .loaded(let loaded):
             let (track, profile) = (loaded.track, loaded.profile)
@@ -93,10 +94,12 @@ struct ActivityDetailView: View {
                         TrackCharts(profile: profile, sport: activity.sport, cursor: cursor)
                     }
                     .background(alignment: .top) { Color.clear.frame(height: 1).id("charts") }
+                    if isOnFoot { RunningFormCard(readings: readings, profile: profile, cursor: cursor) }
                     PowerCurveCard(bests: loaded.powerBests, before: loaded.powerBestsBefore)
                     if !track.lengths.isEmpty { PoolLengthsCard(lengths: track.lengths) }
                 } side: {
-                    SummaryTiles(activity: activity, drift: loaded.drift)
+                    SummaryTiles(activity: activity, readings: readings, drift: loaded.drift)
+                    if activity.sport == .swim { StrokeCard(readings: readings) }
                     ZonesCard(kind: .heartRate, seconds: activity.heartRateZoneSeconds)
                     ZonesCard(kind: .power, seconds: activity.powerZoneSeconds)
                 }
@@ -109,13 +112,15 @@ struct ActivityDetailView: View {
                 }
             }
         case .noFile:
-            SummaryTiles(activity: activity)
+            SummaryTiles(activity: activity, readings: readings)
+            if isOnFoot { RunningFormCard(readings: readings, cursor: cursor) }
+            if activity.sport == .swim { StrokeCard(readings: readings) }
             Card {
                 Text("This activity has no recording, so there is no map or chart.")
                     .foregroundStyle(Theme.secondary)
             }
         case .failed(let failure):
-            SummaryTiles(activity: activity)
+            SummaryTiles(activity: activity, readings: readings)
             Card {
                 Text(failure.message(for: model.source)).fixedSize(horizontal: false, vertical: true)
                 Button("Try again") { Task { await load() } }
@@ -123,8 +128,11 @@ struct ActivityDetailView: View {
         }
     }
 
+    private var isOnFoot: Bool { activity.sport == .run || activity.sport == .walk }
+
     private func load() async {
         content = .loading
+        readings = await model.readings(of: activity)
         do {
             guard let track = try await model.track(for: activity) else { return content = .noFile }
             let sport = activity.sport
@@ -133,6 +141,7 @@ struct ActivityDetailView: View {
                     track: track, profile: TrackProfile(track), powerBests: PowerCurve.bests(of: track),
                     drift: AerobicDrift.value(of: track, sport: sport))
             }.value
+            readings.fill(from: loaded.track, sport: sport)
             if !loaded.powerBests.isEmpty { loaded.powerBestsBefore = await model.powerBests(before: activity) }
             content = .loaded(loaded)
         } catch where SyncFailure.isCancellation(error) {
@@ -154,10 +163,11 @@ final class TrackCursor {
 /// What did not make it into the hero.
 private struct SummaryTiles: View {
     var activity: Activity
+    var readings: Readings
     var drift: Double?
 
     var body: some View {
-        Card("Details") {
+        Card("Details", subtitle: readings.benefitTitle) {
             LazyVGrid(
                 columns: [GridItem(.adaptive(minimum: 128), spacing: 16, alignment: .leading)],
                 alignment: .leading, spacing: 18
@@ -168,14 +178,37 @@ private struct SummaryTiles: View {
                 if let value = activity.averageHeartRate {
                     StatTile(title: "Heart rate", value: "\(Format.whole(value)) bpm")
                 }
+                if let value = activity.maxHeartRate {
+                    StatTile(title: "Highest heart rate", value: "\(Format.whole(value)) bpm")
+                }
                 if let value = activity.averagePower { StatTile(title: "Power", value: "\(Format.whole(value)) W") }
                 if let value = activity.normalizedPower {
                     StatTile(title: "Normalized power", value: "\(Format.whole(value)) W")
                 }
+                if let value = readings.maxPower { StatTile(title: "Highest power", value: "\(Format.whole(value)) W") }
+                if activity.sport == .ride, let value = readings.cadence {
+                    StatTile(title: "Cadence", value: "\(Format.whole(value)) rpm")
+                }
+                if let value = readings.intensity {
+                    StatTile(title: "Intensity", value: value.formatted(.number.precision(.fractionLength(2))))
+                }
+                if let value = readings.stressScore { StatTile(title: "Stress score", value: Format.whole(value)) }
+                if activity.elevationGain > 0, let value = Format.effort(readings.flatSpeed, sport: activity.sport) {
+                    StatTile(title: "Pace on the flat", value: value)
+                }
+                if let value = readings.sets { StatTile(title: "Sets", value: "\(value)") }
+                if let value = readings.repetitions { StatTile(title: "Repetitions", value: "\(value)") }
                 if let value = activity.calories, value > 0 {
                     StatTile(title: "Calories", value: "\(Format.whole(value)) kcal")
                 }
                 if let value = activity.trainingLoad { StatTile(title: "Training load", value: Format.whole(value)) }
+                if let value = readings.aerobicEffect { StatTile(title: "Aerobic effect", value: Format.tenths(value)) }
+                if let value = readings.anaerobicEffect { StatTile(title: "Anaerobic effect", value: Format.tenths(value)) }
+                if let value = activity.vo2Max { StatTile(title: "VO₂ max", value: Format.whole(value)) }
+                if let value = readings.respiration {
+                    StatTile(title: "Breaths a minute", value: Format.whole(value))
+                }
+                if let value = readings.temperature { StatTile(title: "Temperature", value: Format.degrees(value)) }
                 if let drift { StatTile(title: "Heart rate drift", value: Format.percent(drift)) }
             }
             if drift != nil {

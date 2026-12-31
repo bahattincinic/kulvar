@@ -125,13 +125,24 @@ struct DemoAthlete: Sendable {
             let warmUp = min(1, 0.72 + Double(index) * step / 1500)
             let place = route?.point(at: distance)
             defer { distance += speed * step }
+            // A little livelier uphill, a little more tired towards the end.
+            let isRun = activity.sport == .run
+            let tired = Double(index) / Double(max(count, 1))
+            let stride = isRun ? speed / 2.82 : nil
+            let bounce = 8.6 + wave * 0.12 + tired * 0.7
+            let cadence: Double? = isRun ? 84 + (speed - 3) * 5 + wave * 0.3 : activity.sport == .ride ? 86 - (weight < 0.6 ? 14 : 0) + wave : nil
             return Track.Sample(
                 time: activity.start + Double(index) * step, latitude: place?.latitude,
                 longitude: place?.longitude, altitude: place?.altitude,
                 distance: activity.distance > 0 ? distance : nil,
                 speed: activity.distance > 0 ? speed : nil,
                 heartRate: activity.averageHeartRate.map { ($0 * effort * warmUp + wave).rounded() },
-                power: activity.averagePower.map { max(0, $0 * effort * Self.surge(at: index) + wave * 6).rounded() })
+                cadence: cadence.map { max(0, $0) },
+                power: activity.averagePower.map { max(0, $0 * effort * Self.surge(at: index) + wave * 6).rounded() },
+                strideLength: stride,
+                groundContact: isRun ? 246 - (speed - 3) * 30 + tired * 9 + wave : nil,
+                contactBalance: isRun ? 0.496 + wave * 0.0012 : nil, verticalOscillation: isRun ? bounce : nil,
+                verticalRatio: stride.map { bounce / 100 / max($0, 0.4) })
         }
     }
 

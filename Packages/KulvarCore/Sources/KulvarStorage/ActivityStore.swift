@@ -67,6 +67,11 @@ public final class ActivityStore: Sendable {
         }
     }
 
+    /// What the source sent about one activity.
+    public func source(of id: Int64) async throws -> Data? {
+        try await database.read { try Data.fetchOne($0, sql: "SELECT json FROM activitySource WHERE id = ?", arguments: [id]) }
+    }
+
     /// One text value of what the source sent, for every activity that has it.
     public func sourceValues(_ field: String) async throws -> [Int64: String] {
         try await database.read { db in

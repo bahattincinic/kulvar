@@ -919,6 +919,16 @@
         }
       }
     },
+    "Aerobic effect": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aerobik etki"
+          }
+        }
+      }
+    },
     "Ahead": {
       "localizations": {
         "tr": {
@@ -1145,6 +1155,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ortalama bir yıl"
+          }
+        }
+      }
+    },
+    "Anaerobic effect": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anaerobik etki"
           }
         }
       }
@@ -1519,6 +1539,16 @@
         }
       }
     },
+    "Breaths a minute": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dakikada nefes"
+          }
+        }
+      }
+    },
     "Building fitness": {
       "localizations": {
         "tr": {
@@ -1575,6 +1605,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kablo"
+          }
+        }
+      }
+    },
+    "Cadence": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadans"
           }
         }
       }
@@ -3137,6 +3177,16 @@
         }
       }
     },
+    "From one step to the next. Together with cadence it makes your speed.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir adımdan ötekine olan mesafe. Kadansla birlikte hızını belirler."
+          }
+        }
+      }
+    },
     "Front thighs": {
       "localizations": {
         "tr": {
@@ -3393,6 +3443,16 @@
         }
       }
     },
+    "Ground contact": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yere temas"
+          }
+        }
+      }
+    },
     "Half marathon": {
       "localizations": {
         "tr": {
@@ -3483,6 +3543,26 @@
         }
       }
     },
+    "Highest heart rate": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En yüksek nabız"
+          }
+        }
+      }
+    },
+    "Highest power": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En yüksek güç"
+          }
+        }
+      }
+    },
     "Hike": {
       "localizations": {
         "tr": {
@@ -3523,12 +3603,42 @@
         }
       }
     },
+    "How far your body moves up and down with each step.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her adımda vücudunun ne kadar yükselip alçaldığı."
+          }
+        }
+      }
+    },
     "How hard": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Ne kadar zor"
+          }
+        }
+      }
+    },
+    "How long a foot stays on the ground. It gets shorter as you run faster, and often longer as you tire.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayağının yerde kaldığı süre. Hızlandıkça kısalır, yoruldukça çoğu zaman uzar."
+          }
+        }
+      }
+    },
+    "How the time on the ground is shared between the left foot and the right. Close to even is usual.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerde geçen sürenin sol ve sağ ayak arasındaki paylaşımı. Eşite yakın olması olağandır."
           }
         }
       }
@@ -3639,6 +3749,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kapalı alan koşusu"
+          }
+        }
+      }
+    },
+    "Intensity": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yoğunluk"
           }
         }
       }
@@ -3963,6 +4083,16 @@
         }
       }
     },
+    "Left and right": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol ve sağ"
+          }
+        }
+      }
+    },
     "Length": {
       "localizations": {
         "tr": {
@@ -4265,6 +4395,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ölçü"
+          }
+        }
+      }
+    },
+    "Metres a stroke": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulaç mesafesi"
           }
         }
       }
@@ -5189,6 +5329,16 @@
         }
       }
     },
+    "Pace on the flat": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düz yol temposu"
+          }
+        }
+      }
+    },
     "Park loop": {
       "localizations": {
         "tr": {
@@ -5415,6 +5565,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Polar'dan anlaşılmayan bir yanıt geldi. Yeniden dene."
+          }
+        }
+      }
+    },
+    "Pool": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Havuz"
           }
         }
       }
@@ -6031,6 +6191,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Koşu"
+          }
+        }
+      }
+    },
+    "Running form": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koşu dinamikleri"
           }
         }
       }
@@ -6701,6 +6871,16 @@
         }
       }
     },
+    "Steps a minute, both feet together. It rises with speed.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki ayağın birlikte dakikada attığı adım. Hızla birlikte artar."
+          }
+        }
+      }
+    },
     "Still to come": {
       "localizations": {
         "tr": {
@@ -6751,6 +6931,56 @@
         }
       }
     },
+    "Stress score": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stres puanı"
+          }
+        }
+      }
+    },
+    "Stride length": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adım uzunluğu"
+          }
+        }
+      }
+    },
+    "Stroke": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulaç"
+          }
+        }
+      }
+    },
+    "Strokes a length": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boy başına kulaç"
+          }
+        }
+      }
+    },
+    "Strokes a minute": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dakikada kulaç"
+          }
+        }
+      }
+    },
     "Swim": {
       "localizations": {
         "tr": {
@@ -6797,6 +7027,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple Sağlık'a geçilsin mi?"
+          }
+        }
+      }
+    },
+    "SWOLF": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SWOLF"
+          }
+        }
+      }
+    },
+    "SWOLF is the seconds and the strokes of one length added up. Compare it only in pools of the same length.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SWOLF, bir boydaki saniye ile kulaç sayısının toplamıdır. Yalnızca aynı uzunluktaki havuzlarda karşılaştır."
           }
         }
       }
@@ -6917,6 +7167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Teknik ve hız"
+          }
+        }
+      }
+    },
+    "Temperature": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıcaklık"
           }
         }
       }
@@ -7801,6 +8061,26 @@
         }
       }
     },
+    "Up and down": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikey salınım"
+          }
+        }
+      }
+    },
+    "Up and down compared with the length of a step. A lower figure means more of the effort goes forward.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikey salınımın adım uzunluğuna oranı. Düşük olması, eforun daha çok ileriye gittiğini gösterir."
+          }
+        }
+      }
+    },
     "Up next": {
       "localizations": {
         "tr": {
@@ -7941,12 +8221,32 @@
         }
       }
     },
+    "Vertical ratio": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikey oran"
+          }
+        }
+      }
+    },
     "Very rested. Fitness fades if this goes on.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Çok dinlenmiş. Böyle sürerse kondisyon düşer."
+          }
+        }
+      }
+    },
+    "VO₂ max": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VO₂ maks."
           }
         }
       }

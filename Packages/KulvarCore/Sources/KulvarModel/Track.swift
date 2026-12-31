@@ -20,13 +20,25 @@ public struct Track: Equatable, Sendable {
         public var distance: Double?
         public var speed: Double?
         public var heartRate: Double?
+        /// Turns a minute: of the crank, or of one leg.
         public var cadence: Double?
         public var power: Double?
+        /// Metres from one step to the next.
+        public var strideLength: Double?
+        /// Milliseconds a foot is on the ground.
+        public var groundContact: Double?
+        /// The left foot's share of that time.
+        public var contactBalance: Double?
+        /// Centimetres up and down.
+        public var verticalOscillation: Double?
+        /// Up and down over forward.
+        public var verticalRatio: Double?
 
         public init(
             time: Date, latitude: Double? = nil, longitude: Double? = nil, altitude: Double? = nil,
             distance: Double? = nil, speed: Double? = nil, heartRate: Double? = nil,
-            cadence: Double? = nil, power: Double? = nil
+            cadence: Double? = nil, power: Double? = nil, strideLength: Double? = nil, groundContact: Double? = nil,
+            contactBalance: Double? = nil, verticalOscillation: Double? = nil, verticalRatio: Double? = nil
         ) {
             self.time = time
             self.latitude = latitude
@@ -37,6 +49,11 @@ public struct Track: Equatable, Sendable {
             self.heartRate = heartRate
             self.cadence = cadence
             self.power = power
+            self.strideLength = strideLength
+            self.groundContact = groundContact
+            self.contactBalance = contactBalance
+            self.verticalOscillation = verticalOscillation
+            self.verticalRatio = verticalRatio
         }
     }
 

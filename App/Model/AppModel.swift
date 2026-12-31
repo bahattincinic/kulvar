@@ -401,6 +401,12 @@ final class AppModel {
         return try await Task.detached { try await engine.track(for: activity) }.value
     }
 
+    /// What the source said about an activity besides the numbers of the lists.
+    func readings(of activity: Activity) async -> Readings {
+        guard let json = try? await session?.store.source(of: activity.id) else { return Readings() }
+        return Readings(garmin: json, sport: activity.sport)
+    }
+
     /// The original FIT file, once it has been downloaded.
     func file(for activity: Activity) -> Data? { session?.files.read(activity.id) }
 

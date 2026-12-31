@@ -12,7 +12,7 @@ struct TrackCharts: View {
     var body: some View {
         // A barometer also runs during strength work, where a profile over distance means nothing.
         let hasProfile = profile.hasAltitude && profile.distance > 0
-        if hasProfile || has(\.speed) || has(\.heartRate) || has(\.power) {
+        if hasProfile || has(\.speed) || has(\.heartRate) || has(\.power) || hasCrank {
             Card {
                 VStack(alignment: .leading, spacing: 26) {
                     if hasProfile {
@@ -39,10 +39,18 @@ struct TrackCharts: View {
                             title: "Power", profile: profile, cursor: cursor, style: .line(Theme.power),
                             value: \.power, format: { "\(Format.whole($0)) W" })
                     }
+                    if hasCrank {
+                        TrackChart(
+                            title: "Cadence", profile: profile, cursor: cursor, style: .line(Theme.good),
+                            value: \.cadence, format: { "\(Format.whole($0)) rpm" })
+                    }
                 }
             }
         }
     }
+
+    /// Steps have a card of their own.
+    private var hasCrank: Bool { sport == .ride && has(\.cadence) }
 
     private func has(_ value: KeyPath<TrackProfile.Point, Double?>) -> Bool {
         profile.points.count { $0[keyPath: value] != nil } > 1
