@@ -3,7 +3,8 @@ import SwiftUI
 
 extension View {
     /// Reports the x value under the pointer or finger, and nil when it leaves.
-    func chartCursor<Value: Plottable>(_ value: Binding<Value?>) -> some View {
+    /// With `takesTaps` a tap is enough. Leave it out where nothing would take the choice back.
+    func chartCursor<Value: Plottable>(_ value: Binding<Value?>, takesTaps: Bool = false) -> some View {
         chartOverlay { proxy in
             GeometryReader { geometry in
                 let update = { (location: CGPoint) in
@@ -15,6 +16,7 @@ extension View {
                 Rectangle()
                     .fill(.clear)
                     .contentShape(.rect)
+                    .gesture(SpatialTapGesture().onEnded { update($0.location) }, isEnabled: takesTaps)
                     .onContinuousHover { phase in
                         switch phase {
                         case .active(let location): update(location)

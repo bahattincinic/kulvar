@@ -239,6 +239,23 @@ final class FilterTests: XCTestCase {
         XCTAssertTrue(kulvar.element("clear-dates").waitForNonExistence(timeout: 5))
     }
 
+    func testTheLastWeeksAreShownForASport() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("week-card")
+        XCTAssertFalse(kulvar.element("progress-card").exists, "it has to be chosen first")
+        kulvar.addCard("progress")
+        kulvar.scrollTo("customize", above: 0.88)
+        kulvar.pick("Run", from: "progress-sport")
+        let distance = kulvar.waitFor("progress-figures").staticTexts.firstMatch
+        XCTAssertTrue(distance.waitForExistence(timeout: 5))
+        kulvar.attachScreenshot("progress", to: self)
+        kulvar.press(kulvar.element("progress-chart"), at: CGVector(dx: 0.3, dy: 0.5))
+        XCTAssertFalse(kulvar.waitFor("progress-card").staticTexts["This week"].exists, "another week is chosen")
+        kulvar.attachScreenshot("progress-week", to: self)
+        kulvar.tap("progress-more")
+        kulvar.waitFor("volume-chart")
+    }
+
     func testTheListIsLimitedToDates() {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")

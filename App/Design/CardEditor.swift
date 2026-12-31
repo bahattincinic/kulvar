@@ -97,6 +97,7 @@ extension OverviewCard {
         case .form: "Form"
         case .volume: "Weekly volume"
         case .records: "Newest records"
+        case .progress: "Last 12 weeks"
         }
     }
 
@@ -114,6 +115,7 @@ extension OverviewCard {
         case .form: "waveform.path.ecg"
         case .volume: "chart.bar.fill"
         case .records: "trophy.fill"
+        case .progress: "point.topleft.down.to.point.bottomright.curvepath"
         }
     }
 }

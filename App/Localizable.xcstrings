@@ -131,6 +131,17 @@
         }
       }
     },
+    "%@ h": {
+      "comment": "Hours on an axis",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sa"
+          }
+        }
+      }
+    },
     "%@ km": {
       "localizations": {
         "tr": {
@@ -685,6 +696,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "10K"
+          }
+        }
+      }
+    },
+    "12 weeks up to this one": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu haftaya kadarki 12 hafta"
           }
         }
       }
@@ -4043,6 +4064,16 @@
         }
       }
     },
+    "Last 12 weeks": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 12 hafta"
+          }
+        }
+      }
+    },
     "Last month": {
       "localizations": {
         "tr": {
@@ -4445,6 +4476,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diğer sayılar"
+          }
+        }
+      }
+    },
+    "More in the analysis": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analizde daha fazlası"
           }
         }
       }

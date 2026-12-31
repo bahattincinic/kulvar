@@ -66,6 +66,7 @@ struct OverviewView: View {
             VolumeChartCard(
                 volume: TrainingStats.volume(activities, by: .week, last: 26, now: now), metric: $comparedMetric, now: now)
         case .records: NewestRecordsCard(activities: activities)
+        case .progress: ProgressCard(activities: activities, week: week, now: now)
         }
     }
 }
