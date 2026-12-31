@@ -55,6 +55,17 @@ private func client(_ transport: StubTransport) -> GarminClient {
         #expect(requests[2].url?.query() == "start=100&limit=100")
     }
 
+    @Test func readsWhatWasMarkedAsARace() async throws {
+        let list = ["race", "training"].enumerated().map { id, event in
+            """
+            {"activityId": \(id), "activityType": {"typeKey": "running"}, "startTimeGMT": "2026-12-29 08:12:13",
+             "startTimeLocal": "2026-12-29 11:12:13", "eventType": {"typeKey": "\(event)"}}
+            """
+        }
+        let client = client(StubTransport { request, _ in (200, isTokenRequest(request) ? jwt : "[\(list.joined(separator: ","))]") })
+        #expect(try await client.activities(start: 0).map(\.activity.isRace) == [true, nil])
+    }
+
     @Test func reportsARefusedKey() async {
         let client = client(StubTransport { _, _ in (401, "") })
         await #expect(throws: GarminError.invalidKey) { try await client.checkKey() }

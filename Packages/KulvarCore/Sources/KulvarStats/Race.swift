@@ -42,6 +42,14 @@ public struct Race: Identifiable, Hashable, Codable, Sendable {
         }
     }
 
+    /// Which activity is the recording of the race.
+    public enum Recording: Hashable, Codable, Sendable {
+        /// The one that fits the day and the sport.
+        case automatic
+        case none
+        case activity(Int64)
+    }
+
     public var id: UUID
     public var title: String
     /// The start of the day, in the `localStart` convention.
@@ -54,10 +62,12 @@ public struct Race: Identifiable, Hashable, Codable, Sendable {
     public var tasks: [Task]
     /// Whether to say so a week and a day before.
     public var isAnnounced: Bool
+    public var recording: Recording
 
     public init(
         id: UUID = UUID(), title: String, on date: Date, kind: Kind, note: String = "", goals: [String] = [],
-        place: String = "", tasks: [Task] = [], isAnnounced: Bool = false
+        place: String = "", tasks: [Task] = [], isAnnounced: Bool = false,
+        recording: Recording = .automatic
     ) {
         self.id = id
         self.title = title
@@ -67,10 +77,11 @@ public struct Race: Identifiable, Hashable, Codable, Sendable {
         self.place = place
         self.tasks = tasks
         self.isAnnounced = isAnnounced
+        self.recording = recording
         day = Calendar.training.startOfDay(for: date)
     }
 
-    /// Races saved before 0.7 have no place, tasks or announcement, and must still open.
+    /// Races saved before 0.7 have no place, tasks or announcement, and before 0.9.1 no recording. They must still open.
     public init(from decoder: any Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         id = try values.decode(UUID.self, forKey: .id)
@@ -82,6 +93,7 @@ public struct Race: Identifiable, Hashable, Codable, Sendable {
         place = try values.decodeIfPresent(String.self, forKey: .place) ?? ""
         tasks = try values.decodeIfPresent([Task].self, forKey: .tasks) ?? []
         isAnnounced = try values.decodeIfPresent(Bool.self, forKey: .isAnnounced) ?? false
+        recording = try values.decodeIfPresent(Recording.self, forKey: .recording) ?? .automatic
     }
 
     public var sport: Sport { kind.sport }
@@ -91,11 +103,26 @@ public struct Race: Identifiable, Hashable, Codable, Sendable {
         Calendar.training.dateComponents([.day], from: Calendar.training.startOfDay(for: now), to: day).day ?? 0
     }
 
-    /// The recording of the race: the longest activity in its sport that day, or in any sport for other events.
+    /// The recording of the race: the chosen one, or else the longest activity in its sport that day. Other events take
+    /// any sport. A chosen one that is gone, because the source changed, is looked for by its day again.
     public func result(in activities: [Activity]) -> Activity? {
-        activities
-            .filter { ($0.sport == sport || kind == .other) && Calendar.training.startOfDay(for: $0.localStart) == day }
-            .max { $0.duration < $1.duration }
+        switch recording {
+        case .none: return nil
+        case .activity(let id): if let chosen = activities.first(where: { $0.id == id }) { return chosen }
+        case .automatic: break
+        }
+        return activities.filter(fits).max { $0.duration < $1.duration }
+    }
+
+    private func fits(_ activity: Activity) -> Bool {
+        (activity.sport == sport || kind == .other) && activity.localStart >= day
+            && activity.localStart < day.addingTimeInterval(86_400)
+    }
+
+    /// Whether the activity is this race's recording. Cheap for the many that are not.
+    public func isRecorded(by activity: Activity, among activities: [Activity]) -> Bool {
+        if recording == .activity(activity.id) { return true }
+        return recording != .none && fits(activity) && result(in: activities)?.id == activity.id
     }
 }
 
@@ -191,5 +218,37 @@ extension [Race] {
         }
         .filter { $0.day.addingTimeInterval(Double(RaceReminder.hour) * 3600) > now }
         .sorted { $0.day < $1.day }
+    }
+}
+
+extension Race {
+    /// A race to go with an activity that turned out to be one.
+    public init(for activity: Activity) {
+        self.init(
+            title: activity.name, on: activity.localStart, kind: Kind(for: activity), place: activity.locationName ?? "",
+            recording: .activity(activity.id))
+    }
+}
+
+extension Race.Kind {
+    /// The usual race over an activity's distance. Watches measure a little more than the course.
+    public init(for activity: Activity) {
+        let kilometres = activity.distance / 1000
+        switch activity.sport {
+        case .run:
+            switch kilometres {
+            case 4.8...5.4: self = .fiveK
+            case 9.7...10.6: self = .tenK
+            case 20.6...22: self = .halfMarathon
+            case 41.5...43.5: self = .marathon
+            case 43.5...: self = .ultra
+            default: self = activity.typeKey.contains("trail") ? .trailRun : .otherRun
+            }
+        case .ride:
+            self = activity.typeKey.contains("gravel") ? .gravel : activity.typeKey.contains("mountain") ? .mountainBike : .otherRide
+        case .swim: self = activity.typeKey.contains("open_water") ? .openWater : .poolSwim
+        case .multisport: self = .otherMultisport
+        default: self = .other
+        }
     }
 }

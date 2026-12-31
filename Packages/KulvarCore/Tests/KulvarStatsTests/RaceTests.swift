@@ -19,6 +19,28 @@ import Testing
         #expect(race(-1).daysLeft(now: now) == -1)
     }
 
+    @Test func aChosenRecordingWins() throws {
+        func activity(_ id: Int64, day: Double, km: Double = 42.4) -> Activity {
+            let date = now.addingTimeInterval(day * 86_400)
+            return Activity(id: id, name: "Run", typeKey: "running", start: date, localStart: date, duration: 100, distance: km * 1000)
+        }
+        let (fitting, other) = (activity(1, day: -3), activity(2, day: -2))
+        var race = race(-3)
+        #expect(race.isRecorded(by: fitting, among: [fitting, other]))
+        race.recording = .activity(2)
+        #expect(race.result(in: [fitting, other]) == other)
+        #expect(!race.isRecorded(by: fitting, among: [fitting, other]))
+        #expect(race.result(in: [fitting]) == fitting, "looks by day when the chosen one is gone")
+        race.recording = .none
+        #expect(race.result(in: [fitting]) == nil)
+        #expect(try JSONDecoder().decode(Race.self, from: JSONEncoder().encode(race)) == race)
+
+        let made = Race(for: fitting)
+        #expect(made.kind == .marathon && made.recording == .activity(1) && made.daysLeft(now: now) == -3)
+        #expect(Race.Kind(for: activity(3, day: 0, km: 10.1)) == .tenK)
+        #expect(Race.Kind(for: activity(3, day: 0, km: 14)) == .otherRun)
+    }
+
     @Test func splitsAroundToday() {
         let races = [race(30), race(-20), race(0), race(-3), race(5)]
         #expect(races.upcoming(now: now).map(\.title) == ["0", "5", "30"])

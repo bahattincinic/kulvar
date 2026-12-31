@@ -9,3 +9,11 @@ public enum GarminZones {
         return values.contains { $0 != nil } ? values.map { $0 ?? 0 } : []
     }
 }
+
+/// Garmin has a kind of event for each activity, such as "training", "race" or "uncategorized".
+public enum GarminEvent {
+    /// Nil rather than false, since most people never fill it in.
+    public static func isRace(in item: [String: Any]) -> Bool? {
+        (item["eventType"] as? [String: Any])?["typeKey"] as? String == "race" ? true : nil
+    }
+}

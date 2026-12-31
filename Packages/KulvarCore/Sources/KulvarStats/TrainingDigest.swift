@@ -30,6 +30,7 @@ public struct TrainingDigest: Codable, Equatable, Sendable {
             var activity = activity
             activity.name = ""
             activity.locationName = nil
+            activity.isRace = nil
             activity.heartRateZoneSeconds = []
             activity.powerZoneSeconds = []
             return activity

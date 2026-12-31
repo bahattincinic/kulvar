@@ -26,6 +26,8 @@ public struct Activity: Identifiable, Hashable, Codable, Sendable {
     public var powerZoneSeconds: [Double]
     public var locationName: String?
     public var isManual: Bool
+    /// Whether it was marked as a race where it comes from. Nil when that says nothing.
+    public var isRace: Bool?
 
     public init(
         id: Int64, name: String, typeKey: String, start: Date, localStart: Date, duration: Double,
@@ -34,7 +36,7 @@ public struct Activity: Identifiable, Hashable, Codable, Sendable {
         averagePower: Double? = nil, normalizedPower: Double? = nil, calories: Double? = nil,
         trainingLoad: Double? = nil, vo2Max: Double? = nil, heartRateZoneSeconds: [Double] = [],
         powerZoneSeconds: [Double] = [],
-        locationName: String? = nil, isManual: Bool = false
+        locationName: String? = nil, isManual: Bool = false, isRace: Bool? = nil
     ) {
         self.id = id
         self.name = name
@@ -58,6 +60,7 @@ public struct Activity: Identifiable, Hashable, Codable, Sendable {
         self.powerZoneSeconds = powerZoneSeconds
         self.locationName = locationName
         self.isManual = isManual
+        self.isRace = isRace
     }
 }
 

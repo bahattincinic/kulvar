@@ -65,6 +65,17 @@ enum Schema {
                     sql: "UPDATE activity SET sport = ? WHERE sport = 'other' AND typeKey = ?", arguments: [sport.rawValue, key])
             }
         }
+        migrator.registerMigration("v4: races") { db in
+            try db.alter(table: "activity") { $0.add(column: "isRace", .boolean) }
+            let ids = try Int64.fetchAll(
+                db,
+                // Asked of valid JSON only: an error here would keep the app from opening.
+                sql: """
+                    SELECT id FROM activitySource WHERE CASE WHEN json_valid(CAST(json AS TEXT))
+                    THEN json_extract(CAST(json AS TEXT), '$.eventType.typeKey') END = 'race'
+                    """)
+            for id in ids { try db.execute(sql: "UPDATE activity SET isRace = 1 WHERE id = ?", arguments: [id]) }
+        }
         return migrator
     }
 }
