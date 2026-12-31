@@ -940,6 +940,16 @@
         }
       }
     },
+    "Aerobic base": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aerobik temel"
+          }
+        }
+      }
+    },
     "Aerobic effect": {
       "localizations": {
         "tr": {
@@ -1176,6 +1186,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ortalama bir yıl"
+          }
+        }
+      }
+    },
+    "Anaerobic capacity": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anaerobik kapasite"
           }
         }
       }
@@ -7222,6 +7242,16 @@
         }
       }
     },
+    "Tempo": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo"
+          }
+        }
+      }
+    },
     "Tennis": {
       "localizations": {
         "tr": {
@@ -7648,6 +7678,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu yıl"
+          }
+        }
+      }
+    },
+    "Threshold": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşik"
           }
         }
       }

@@ -144,17 +144,15 @@ struct StrokeCard: View {
 extension Readings {
     /// What Garmin says the session was mainly good for.
     var benefitTitle: String? {
-        let title: LocalizedStringResource? =
-            switch benefit {
-            case "RECOVERY": "Recovery"
-            case "AEROBIC_BASE": "Aerobic base"
-            case "TEMPO": "Tempo"
-            case "LACTATE_THRESHOLD": "Threshold"
-            case "VO2MAX": "VO₂ max"
-            case "ANAEROBIC_CAPACITY": "Anaerobic capacity"
-            case "SPEED": "Speed"
-            default: nil
-            }
-        return title.map { String(localized: $0) }
+        switch benefit {
+        case "RECOVERY": String(localized: "Recovery")
+        case "AEROBIC_BASE": String(localized: "Aerobic base")
+        case "TEMPO": String(localized: "Tempo")
+        case "LACTATE_THRESHOLD": String(localized: "Threshold")
+        case "VO2MAX": String(localized: "VO₂ max")
+        case "ANAEROBIC_CAPACITY": String(localized: "Anaerobic capacity")
+        case "SPEED": String(localized: "Speed")
+        default: nil
+        }
     }
 }
