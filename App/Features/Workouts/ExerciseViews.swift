@@ -103,11 +103,9 @@ struct ExerciseView: View {
     var body: some View {
         MoveSheet(
             title: exercise.name, tags: [exercise.gear.title] + exercise.muscles.map(\.title),
-            motion: exercise.movement?.motion, working: Set(exercise.muscles.prefix(2))
+            motion: exercise.movement?.motion, working: Set(exercise.muscles.prefix(2)),
+            caption: "The figure shows the basic movement. Grip and stance are in the text."
         ) {
-            if exercise.movement != nil {
-                Text("The figure shows the basic movement. Grip and stance are in the text.").font(.footnote).foregroundStyle(Theme.secondary)
-            }
             Card("How to do it", symbol: "list.number") { NumberedSteps(steps: exercise.steps.local) }
         }
         .toolbar {
@@ -141,6 +139,10 @@ struct MoveSheet<Content: View>: View {
     var tags: [LocalizedStringResource]
     var motion: Motion?
     var working: Set<Muscle> = []
+    /// What it is good for, below the tags.
+    var aim: String?
+    /// Said below the figure.
+    var caption: LocalizedStringResource?
     @ViewBuilder var content: Content
     @Environment(\.isWideLayout) private var isWide
     @State private var isPlaying = true
@@ -148,14 +150,17 @@ struct MoveSheet<Content: View>: View {
 
     var body: some View {
         ScrollView {
-            Group {
-                if isWide {
+            // The heading is above both columns, so that the figure and the first card begin on one line.
+            VStack(alignment: .leading, spacing: Theme.spacing) {
+                heading
+                if isWide, motion != nil {
                     HStack(alignment: .top, spacing: Theme.spacing) {
-                        VStack(alignment: .leading, spacing: Theme.spacing) { heading; figure }.frame(maxWidth: .infinity)
+                        VStack(alignment: .leading, spacing: 10) { figure }.frame(maxWidth: .infinity)
                         VStack(alignment: .leading, spacing: Theme.spacing) { content }.frame(maxWidth: .infinity)
                     }
                 } else {
-                    VStack(alignment: .leading, spacing: Theme.spacing) { heading; figure; content }
+                    figure
+                    content
                 }
             }
             .padding(.horizontal, isWide ? 28 : Theme.spacing)
@@ -177,6 +182,7 @@ struct MoveSheet<Content: View>: View {
                         .background(Theme.raised, in: .capsule)
                 }
             }
+            if let aim { Text(aim).font(.title3).fixedSize(horizontal: false, vertical: true).padding(.top, 2) }
         }
     }
 
@@ -203,6 +209,7 @@ struct MoveSheet<Content: View>: View {
                     .buttonStyle(.plain)
                     .padding(12)
                 }
+            if let caption { Text(caption).font(.footnote).foregroundStyle(Theme.secondary) }
         }
     }
 }

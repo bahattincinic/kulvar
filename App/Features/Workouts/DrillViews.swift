@@ -65,9 +65,8 @@ struct DrillView: View {
     var body: some View {
         MoveSheet(
             title: drill.name.local, tags: [drill.stroke.title, drill.focus.title, drill.levelTitle] + drill.equipment.map(\.title),
-            motion: SwimMotions[drill.id]
+            motion: SwimMotions[drill.id], aim: drill.aim.local
         ) {
-            Text(drill.aim.local).font(.title3).fixedSize(horizontal: false, vertical: true)
             Card("How to do it", symbol: "list.number") { NumberedSteps(steps: drill.steps.local) }
             Card("Watch out for", symbol: "exclamationmark.triangle") { Text(drill.watch.local).fixedSize(horizontal: false, vertical: true) }
         }
