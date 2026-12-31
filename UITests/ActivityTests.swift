@@ -137,7 +137,9 @@ final class ActivityTests: XCTestCase {
         kulvar.tap("form-contact")
         kulvar.waitFor("chart-ground-contact")
         XCTAssertTrue(kulvar.element("form-contact").label.contains("ms"))
-        kulvar.scrollTo("summary", above: 0.3)
+        // With two columns the details are beside the charts, and by now above the screen.
+        let details = kulvar.waitFor("summary")
+        if details.frame.minY > 0 { kulvar.scrollTo("summary", above: 0.3) }
         kulvar.attachScreenshot("run-details", to: self)
     }
 
