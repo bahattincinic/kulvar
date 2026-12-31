@@ -36,8 +36,11 @@ import Testing
         let client = PolarClient(
             PolarCredentials(clientID: "id", clientSecret: "secret"), keys: PolarKeys(InMemoryKeyStore()), transport: DemoPolar(),
             pacing: .immediate)
-        try await client.signIn(code: "demo-code")
+        try await client.signIn(code: DemoPolar.code)
         let sync = PolarSync(client: client, store: store, files: try files()) { $0 }
+        // Connected before anyone asked for more than the training.
+        await #expect(throws: PolarError.refused) { try await sync.syncDays(now: .now) }
+        try await client.signIn(code: DemoPolar.codeWithExtras)
         try await sync.syncDays(now: .now)
         try await sync.syncWeights(now: .now)
         var expected = Array(body.days.suffix(90))

@@ -38,6 +38,11 @@ public struct Recovery: Sendable {
         public var day: Date
         public var value: Double
         public var id: Date { day }
+
+        public init(day: Date, value: Double) {
+            self.day = day
+            self.value = value
+        }
     }
 
     /// Days that make up what is usual, and how many of them have to have a value.

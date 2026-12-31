@@ -7,9 +7,13 @@ import KulvarModel
 public actor DemoPolar: HTTPTransport {
     public static let refusedSecret = "wrong-key"
 
+    /// What the permission page would send back: for training only, and for sleep, steps and weight too.
+    public static let code = "demo-code", codeWithExtras = "demo-code-extras"
+
     private let athlete: DemoAthlete
     private let delay: Duration
     private var refreshes = 0
+    private var allowsExtras = false
 
     public init(now: Date = Calendar.trainingNow(), delay: Duration = .zero) {
         athlete = DemoAthlete(now: now)
@@ -25,7 +29,7 @@ public actor DemoPolar: HTTPTransport {
         if url.path().hasSuffix("/sports/list") {
             return try respond(url, 200, Self.sports.map { ["id": ["id": $0.key], "name": $0.value] })
         }
-        if let body = days(url) { return try respond(url, 200, body) }
+        if let body = days(url) { return try allowsExtras ? respond(url, 200, body) : respond(url, 403) }
         guard url.path().hasSuffix("/training-sessions/list") else { return try respond(url, 404) }
         let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
         func date(_ name: String) -> Date? {
@@ -94,9 +98,10 @@ public actor DemoPolar: HTTPTransport {
         let form = String(decoding: body, as: UTF8.self)
         let pair = Data(base64Encoded: authorization.replacingOccurrences(of: "Basic ", with: "")) ?? Data()
         let isRefused = String(decoding: pair, as: UTF8.self).hasSuffix(":\(Self.refusedSecret)")
-        let isKnown = form.contains("code=demo-code") || form.contains("refresh_token=demo-refresh-\(refreshes)")
+        let isKnown = form.contains("code=\(Self.code)") || form.contains("refresh_token=demo-refresh-\(refreshes)")
         guard !isRefused, isKnown else { return try respond(url, isRefused ? 401 : 400) }
         refreshes += 1
+        if form.contains("code=\(Self.code)") { allowsExtras = form.contains("code=\(Self.codeWithExtras)") }
         return try respond(url, 200, [
             "access_token": "demo-access", "refresh_token": "demo-refresh-\(refreshes)", "token_type": "bearer", "expires_in": 3599,
         ])
