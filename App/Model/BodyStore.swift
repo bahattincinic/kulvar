@@ -37,6 +37,8 @@ final class BodyStore {
     var problem: Problem?
     private var isDemo = false
     private static let file = SavedFile(name: "Weight.json")
+    /// Called when something was entered or read, for the watch.
+    @ObservationIgnored var onChange: () -> Void = {}
 
     var goal: WeightGoal? { contents.goal }
     var ownWeights: [BodyWeight] { contents.weights }
@@ -102,6 +104,7 @@ final class BodyStore {
     private func store() {
         updateTrend()
         if !isDemo { _ = Self.file.write(contents) }
+        onChange()
     }
 }
 
@@ -126,14 +129,22 @@ extension AppModel {
     /// Puts recovery on the overview and among the reports, or takes it from there with all that was read.
     func setRecovery(_ isOn: Bool) {
         body.setRecovery(isOn)
-        overview.hidden = isOn ? [] : [.recovery]
+        hideUnusedCards()
         if isOn { overview.add(.recovery) } else { overview.remove(.recovery) }
         refreshBody()
+    }
+
+    /// The overview offers no card for what is turned off.
+    func hideUnusedCards() {
+        overview.hidden = []
+        if !body.showsRecovery { overview.hidden.insert(.recovery) }
+        if !body.showsWeight { overview.hidden.insert(.weight) }
     }
 
     /// Weights entered by hand stay, in case this was a mistake.
     func setWeight(_ isOn: Bool) {
         body.setWeight(isOn)
+        hideUnusedCards()
         refreshBody()
     }
 
@@ -217,6 +228,7 @@ extension AppModel {
         guard !Task.isCancelled else { return }
         body.problem = problem
         await showBody(session)
+        body.onChange()
     }
 
     private func showBody(_ session: Session) async {

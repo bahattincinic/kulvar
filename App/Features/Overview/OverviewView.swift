@@ -68,6 +68,10 @@ struct OverviewView: View {
         case .records: NewestRecordsCard(activities: activities)
         case .progress: ProgressCard(activities: activities, week: week, now: now)
         case .recovery: RecoveryCard()
+        case .weight: WeightCard(now: now)
+        case .intensity: IntensityCard(activities: activities, now: now)
+        case .play: PlayCard()
+        case .rhythm: RhythmCard(activities: activities, now: now)
         }
     }
 }

@@ -109,6 +109,10 @@ extension OverviewCard {
         case .records: "Newest records"
         case .progress: "Last 12 weeks"
         case .recovery: .recovery
+        case .weight: .bodyWeight
+        case .intensity: "Easy and hard"
+        case .play: "Quick start"
+        case .rhythm: "Consistency"
         }
     }
 
@@ -128,6 +132,10 @@ extension OverviewCard {
         case .records: "trophy.fill"
         case .progress: "point.topleft.down.to.point.bottomright.curvepath"
         case .recovery: "moon.zzz.fill"
+        case .weight: "scalemass.fill"
+        case .intensity: "gauge.with.dots.needle.50percent"
+        case .play: "play.fill"
+        case .rhythm: "repeat"
         }
     }
 }

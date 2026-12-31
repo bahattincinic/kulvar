@@ -29,7 +29,7 @@ enum CardWidth {
 
 /// Everything the overview can show.
 enum OverviewCard: String, ScreenCard {
-    case week, sports, daily, year, goals, races, form, recentWeeks, calendar, volume, latest, records, progress, recovery
+    case week, sports, daily, year, goals, races, form, recentWeeks, calendar, volume, latest, records, progress, recovery, weight, intensity, play, rhythm
 
     static let standard: [OverviewCard] = [.week, .sports, .daily, .year]
     static let storageKey = "overviewCards"
@@ -37,7 +37,7 @@ enum OverviewCard: String, ScreenCard {
     var width: CardWidth {
         switch self {
         case .sports, .year, .form: .narrow
-        case .week, .daily, .latest, .records, .progress, .recovery: .medium
+        case .week, .daily, .latest, .records, .progress, .recovery, .weight, .intensity, .play, .rhythm: .medium
         case .goals, .races, .recentWeeks, .calendar, .volume: .full
         }
     }

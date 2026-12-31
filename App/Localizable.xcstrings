@@ -349,6 +349,16 @@
         }
       }
     },
+    "%@ vs last year": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçen yıla göre %@"
+          }
+        }
+      }
+    },
     "%@ W": {
       "localizations": {
         "tr": {
@@ -631,6 +641,90 @@
         }
       }
     },
+    "%lld training days": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld training day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld training days"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld antrenman günü"
+          }
+        }
+      }
+    },
+    "%lld weeks": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld week"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld weeks"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld hafta"
+          }
+        }
+      }
+    },
+    "%lld weeks in a row": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld hafta üst üste"
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld week in a row"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld weeks in a row"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lldh %@m": {
       "comment": "Duration in hours and minutes",
       "localizations": {
@@ -754,6 +848,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "10K"
+          }
+        }
+      }
+    },
+    "11 weeks ago": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11 hafta önce"
           }
         }
       }
@@ -909,6 +1013,16 @@
         }
       }
     },
+    "Add a race on your iPhone": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone'unda bir yarış ekle"
+          }
+        }
+      }
+    },
     "Add exercise": {
       "localizations": {
         "tr": {
@@ -1029,6 +1143,16 @@
         }
       }
     },
+    "Adds the page": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayfayı ekler"
+          }
+        }
+      }
+    },
     "Advanced": {
       "localizations": {
         "tr": {
@@ -1055,6 +1179,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aerobik etki"
+          }
+        }
+      }
+    },
+    "After 2 days of rest: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 gün dinlenirsen: %@"
           }
         }
       }
@@ -1679,6 +1813,24 @@
         }
       }
     },
+    "body.recovery": {
+      "comment": "Of the body after training",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Recovery"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toparlanma"
+          }
+        }
+      }
+    },
     "body.weight": {
       "comment": "What a person weighs, not what they lift",
       "extractionState": "extracted_with_value",
@@ -2107,6 +2259,16 @@
         }
       }
     },
+    "Choose what you see here, and in what order.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burada neyi, hangi sırayla göreceğini seç."
+          }
+        }
+      }
+    },
     "Clear": {
       "localizations": {
         "tr": {
@@ -2307,6 +2469,16 @@
         }
       }
     },
+    "Consistency": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzen"
+          }
+        }
+      }
+    },
     "Cool-down": {
       "localizations": {
         "tr": {
@@ -2467,6 +2639,16 @@
         }
       }
     },
+    "Customize": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenle"
+          }
+        }
+      }
+    },
     "Customize overview": {
       "localizations": {
         "tr": {
@@ -2543,6 +2725,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld. gün"
+          }
+        }
+      }
+    },
+    "Days a week": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftada gün"
           }
         }
       }
@@ -3003,6 +3195,36 @@
         }
       }
     },
+    "Easy and hard": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolay ve zor"
+          }
+        }
+      }
+    },
+    "Easy running, cycling and swimming in the last four weeks": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son dört haftada koşu, bisiklet ve yüzmenin kolay kısmı"
+          }
+        }
+      }
+    },
+    "Easy running, cycling and swimming in the last four weeks. In the four before it was %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son dört haftada koşu, bisiklet ve yüzmenin kolay kısmı. Önceki dört haftada %@ idi."
+          }
+        }
+      }
+    },
     "Edit": {
       "localizations": {
         "tr": {
@@ -3029,6 +3251,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hedefi düzenle"
+          }
+        }
+      }
+    },
+    "Edit pages": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayfaları düzenle"
           }
         }
       }
@@ -3575,6 +3807,22 @@
         }
       }
     },
+    "From %lld of %lld sessions. The others have no heart rate.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "From %1$lld of %2$lld sessions. The others have no heart rate."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld antrenmanın %1$lld tanesinden. Diğerlerinde nabız yok."
+          }
+        }
+      }
+    },
     "From a file…": {
       "localizations": {
         "tr": {
@@ -3901,6 +4149,16 @@
         }
       }
     },
+    "Hard": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zor"
+          }
+        }
+      }
+    },
     "Has a note": {
       "localizations": {
         "tr": {
@@ -4011,6 +4269,16 @@
         }
       }
     },
+    "Hold and drag to change the order.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sırayı değiştirmek için basılı tutup sürükle."
+          }
+        }
+      }
+    },
     "hours": {
       "localizations": {
         "tr": {
@@ -4067,6 +4335,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ayağının yerde kaldığı süre. Hızlandıkça kısalır, yoruldukça çoğu zaman uzar."
+          }
+        }
+      }
+    },
+    "How many weeks in a row you have trained.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaç haftadır üst üste antrenman yaptığın."
           }
         }
       }
@@ -4147,6 +4425,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "İçe aktar…"
+          }
+        }
+      }
+    },
+    "in a row with training. Days of rest do not break it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "üst üste antrenmanlı. Dinlenme günleri seriyi bozmaz."
+          }
+        }
+      }
+    },
+    "in a row with training. This week still needs its first session.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "üst üste antrenmanlı. Bu hafta ilk antrenmanını bekliyor."
           }
         }
       }
@@ -4848,6 +5146,16 @@
         }
       }
     },
+    "Longest streak": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En uzun seri"
+          }
+        }
+      }
+    },
     "Longest time": {
       "localizations": {
         "tr": {
@@ -5041,6 +5349,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Model"
+          }
+        }
+      }
+    },
+    "Moderate": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orta"
           }
         }
       }
@@ -5485,6 +5803,16 @@
         }
       }
     },
+    "No run, ride or swim of the last four weeks has a heart rate.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son dört haftanın koşu, sürüş ve yüzmelerinde nabız yok."
+          }
+        }
+      }
+    },
     "No training in these two weeks.": {
       "localizations": {
         "tr": {
@@ -5711,6 +6039,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ döneminde karşılaştıracak kayıt yok"
+          }
+        }
+      }
+    },
+    "Nothing to show yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz gösterecek bir şey yok"
           }
         }
       }
@@ -6081,6 +6419,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Düz yol temposu"
+          }
+        }
+      }
+    },
+    "Pages": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayfalar"
           }
         }
       }
@@ -6495,6 +6843,16 @@
         }
       }
     },
+    "Quick start": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hızlı başlat"
+          }
+        }
+      }
+    },
     "Race": {
       "localizations": {
         "tr": {
@@ -6827,6 +7185,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noktayı sil"
+          }
+        }
+      }
+    },
+    "Removes the page": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayfayı kaldırır"
           }
         }
       }
@@ -7287,6 +7655,16 @@
         }
       }
     },
+    "Set a goal on your iPhone": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone'unda bir hedef koy"
+          }
+        }
+      }
+    },
     "Set a weight goal": {
       "localizations": {
         "tr": {
@@ -7577,12 +7955,12 @@
         }
       }
     },
-    "Shows your weight and a goal for it in the plan. What you enter stays on this device; turning this off only hides it.": {
+    "Shows your weight and a goal for it in the plan, and offers a card for the overview. What you enter stays on this device; turning this off only hides it.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Planda kilonu ve kilo hedefini gösterir. Girdiklerin bu cihazda kalır; bunu kapatmak onları yalnızca gizler."
+            "value": "Planda kilonu ve kilo hedefini gösterir, özete de bir kart eklenebilir. Girdiklerin bu cihazda kalır; bunu kapatmak onları yalnızca gizler."
           }
         }
       }
@@ -7653,6 +8031,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uyku"
+          }
+        }
+      }
+    },
+    "Sleep, heart rate variability and resting heart rate, once turned on on the iPhone.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone'dan açınca uyku, nabız değişkenliği ve dinlenme nabzı."
           }
         }
       }
@@ -8447,6 +8835,16 @@
         }
       }
     },
+    "The next session starts a new streak.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradaki antrenman yeni bir seri başlatır."
+          }
+        }
+      }
+    },
     "The pace you can hold for about an hour. It shows how hard a step is and how long a workout takes.": {
       "localizations": {
         "tr": {
@@ -9067,6 +9465,16 @@
         }
       }
     },
+    "Turn it on in the settings on your iPhone": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone'unda ayarlardan aç"
+          }
+        }
+      }
+    },
     "Turn off": {
       "localizations": {
         "tr": {
@@ -9083,6 +9491,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kapat ve sil"
+          }
+        }
+      }
+    },
+    "Turn on Recovery on your iPhone.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone'unda Toparlanma'yı aç."
           }
         }
       }
@@ -9547,6 +9965,16 @@
         }
       }
     },
+    "weeks in a row": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hafta üst üste"
+          }
+        }
+      }
+    },
     "Weight": {
       "localizations": {
         "tr": {
@@ -9717,6 +10145,16 @@
         }
       }
     },
+    "Yesterday": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dün"
+          }
+        }
+      }
+    },
     "Yoga": {
       "localizations": {
         "tr": {
@@ -9763,6 +10201,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Son değişikliğin kaydedilemedi. Disk dolu mu?"
+          }
+        }
+      }
+    },
+    "Your last session at a glance.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son antrenmanın bir bakışta."
           }
         }
       }
@@ -9877,6 +10325,36 @@
         }
       }
     },
+    "Zone 3": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölge 3"
+          }
+        }
+      }
+    },
+    "Zones 1 and 2": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölge 1 ve 2"
+          }
+        }
+      }
+    },
+    "Zones 4 and 5": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölge 4 ve 5"
+          }
+        }
+      }
+    },
     "Zwift": {
       "localizations": {
         "tr": {
@@ -9887,12 +10365,32 @@
         }
       }
     },
-    "body.recovery": {
+    "Last session": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toparlanma"
+            "value": "Son antrenman"
+          }
+        }
+      }
+    },
+    "easy in the last 4 weeks": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "son 4 haftanın kolay kısmı"
+          }
+        }
+      }
+    },
+    "Usually %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genelde %@"
           }
         }
       }

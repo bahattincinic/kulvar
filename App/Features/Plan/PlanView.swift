@@ -60,7 +60,7 @@ private struct WorkoutsSummary: View {
                 NewWorkoutMenu { edited = $0 }
             } else {
                 LazyVGrid(columns: Array(repeating: GridItem(spacing: 28), count: isWide ? 2 : 1), spacing: 6) {
-                    ForEach(shown) { workout in line(workout) }
+                    ForEach(shown) { workout in WorkoutLine(workout: workout) { played = workout } }
                 }
             }
         }
@@ -68,8 +68,15 @@ private struct WorkoutsSummary: View {
         .modifier(PlayerCover(workout: $played))
         .accessibilityRegion("workouts-card")
     }
+}
 
-    private func line(_ workout: Workout) -> some View {
+/// A workout to open, with a button that plays it.
+struct WorkoutLine: View {
+    var workout: Workout
+    var play: () -> Void
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
         HStack(spacing: 12) {
             NavigationLink(value: WorkoutLink(id: workout.id)) {
                 HStack(spacing: 12) {
@@ -85,7 +92,7 @@ private struct WorkoutsSummary: View {
             .buttonStyle(.plain)
             .accessibilityElement(children: .combine)
             if workout.canPlay {
-                Button { played = workout } label: {
+                Button(action: play) {
                     Label("Play", systemImage: "play.fill").labelStyle(.iconOnly).foregroundStyle(Theme.accent)
                         .frame(width: 44, height: 44).background(Theme.accent.opacity(0.13), in: .circle)
                 }

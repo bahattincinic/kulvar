@@ -24,7 +24,7 @@ struct BodySection: View {
                         }
                     }
                 #endif
-                Text("Shows your weight and a goal for it in the plan. What you enter stays on this device; turning this off only hides it.")
+                Text("Shows your weight and a goal for it in the plan, and offers a card for the overview. What you enter stays on this device; turning this off only hides it.")
                     .settingsNote()
                 switch model.body.problem {
                 case .needsPermission:

@@ -84,6 +84,7 @@ final class AppModel {
             Task { await self?.updateWidgets() }
         }
         workouts.onChange = { [weak self] in self?.cloud.changed() }
+        body.onChange = { [weak self] in Task { await self?.updateWidgets() } }
         journal.onChange = { [weak self] in self?.cloud.changed() }
         races.onChange = { [weak self] in
             self?.goals.onChange()
@@ -273,7 +274,7 @@ final class AppModel {
         journal.load(demo: session.isDemo)
         updateReminders()
         body.load(demo: session.isDemo, isOn: launch.showsDemoBody)
-        overview.hidden = body.showsRecovery ? [] : [.recovery]
+        hideUnusedCards()
         overview.load(demo: session.isDemo)
         if session.isDemo, body.showsRecovery { overview.add(.recovery) }
         plan.load(demo: session.isDemo)
@@ -411,14 +412,21 @@ final class AppModel {
         #endif
     }
 
-    private func updateWidgets() async {
+    func updateWidgets() async {
         guard let session, showsInWidgets, let activities = try? await session.store.activities() else { return }
         let (goals, races, updated) = (goals.all, races.all, lastSync)
         let language = Bundle.main.preferredLocalizations.first ?? "en"
+        #if os(iOS)
+            // For the watch. On a Mac the widgets' file lies where other apps can read it.
+            let (days, weights, weightGoal) = (body.days, body.showsWeight ? body.trend : nil, body.goal)
+        #endif
         await Task.detached {
-            let digest = TrainingDigest(
+            var digest = TrainingDigest(
                 activities: activities, goals: goals, races: races, updated: updated, language: language,
                 now: Calendar.trainingNow())
+            #if os(iOS)
+                digest.add(days: days, weights: weights, goal: weightGoal, now: Calendar.trainingNow())
+            #endif
             try? WidgetFile.write(digest)
         }.value
         WidgetCenter.shared.reloadAllTimelines()
