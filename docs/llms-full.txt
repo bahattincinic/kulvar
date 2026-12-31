@@ -573,7 +573,7 @@ Settings, Disconnect. The [privacy policy](https://bahattincinic.github.io/kulva
 <!-- https://bahattincinic.github.io/kulvar/privacy.html -->
 ## Privacy policy
 
-Kulvar has no server, no account, no ads and no analytics. Its developer never receives your data. In force since 30 December 2026.
+Kulvar has no server, no account, no ads and no analytics. Its developer never receives your data. In force since 31 December 2026.
 
 ### What the app reads
 
@@ -591,7 +591,7 @@ Kulvar has no server, no account, no ads and no analytics. Its developer never r
 
 - **Use:** Only to show you your training. It is never used for advertising, marketing or data mining, and never sold.
 
-- **Place:** On your device. An iPhone sends a small summary to your own Apple Watch. On iPhone and iPad, Kulvar's activity files are left out of iCloud backups; your goals, races, notes, gear, workouts and routes are part of the device's normal backup.
+- **Place:** On your device. An iPhone sends a small summary to your own Apple Watch. On iPhone and iPad, your activities, notes, gear, workouts and routes are left out of iCloud backups; your goals and races are part of the device's normal backup.
 
 - **Sharing:** Kulvar passes your data to nobody. It leaves the device only when you do it yourself: by exporting a file, sharing a picture, choosing a backup folder in a cloud, or connecting an AI assistant on the Mac.
 
