@@ -20,6 +20,7 @@ What changed for the people who use Kulvar, newest first. Each version is on the
 ### Fixed
 
 - Cards can be dragged into another order again when you customize the plan or the overview.
+- Connecting Polar no longer makes iOS ask whether to save a password.
 - The privacy page said that notes, gear, workouts and routes are part of an iPhone's normal backup. They are not.
 
 ## 0.9.1 (2026-12-31)
