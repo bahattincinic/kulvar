@@ -17,6 +17,9 @@ struct WatchWidgets: WidgetBundle {
         WatchFormWidget()
         WatchRaceWidget()
         WatchGoalsWidget()
+        WatchLatestWidget()
+        WatchRhythmWidget()
+        WatchRecoveryWidget()
     }
 }
 
@@ -61,6 +64,123 @@ struct WatchGoalsWidget: Widget {
         .configurationDisplayName("Goals")
         .description("How far you are, and whether you are on pace.")
         .supportedFamilies([.accessoryCircular, .accessoryRectangular])
+    }
+}
+
+struct WatchLatestWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "latest", provider: DigestProvider()) { entry in
+            WidgetFrame(entry: entry, screen: "latest") { LatestComplication(digest: $0) }
+        }
+        .configurationDisplayName("Last session")
+        .description("Your last session at a glance.")
+        .supportedFamilies([.accessoryRectangular, .accessoryInline])
+    }
+}
+
+struct WatchRhythmWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "rhythm", provider: DigestProvider()) { entry in
+            WidgetFrame(entry: entry, screen: "rhythm") { RhythmComplication(digest: $0, now: entry.now) }
+        }
+        .configurationDisplayName("Consistency")
+        .description("How many weeks in a row you have trained.")
+        .supportedFamilies([.accessoryCircular, .accessoryRectangular, .accessoryInline, .accessoryCorner])
+    }
+}
+
+struct WatchRecoveryWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "recovery", provider: DigestProvider()) { entry in
+            WidgetFrame(entry: entry, screen: "recovery") { RecoveryComplication(readings: $0.recovery(now: entry.now)) }
+        }
+        .configurationDisplayName(LocalizedStringResource.recovery)
+        .description("Sleep, heart rate variability and resting heart rate, once turned on on the iPhone.")
+        .supportedFamilies([.accessoryRectangular])
+    }
+}
+
+private struct LatestComplication: View {
+    var digest: TrainingDigest
+    @Environment(\.widgetFamily) private var family
+
+    var body: some View {
+        if let activity = digest.latest {
+            let main = activity.distance > 0 ? Format.distance(activity) : Format.hours(activity.duration)
+            if family == .accessoryInline {
+                Label { Text(verbatim: main) } icon: { Image(systemName: activity.sport.symbol) }
+            } else {
+                VStack(alignment: .leading, spacing: 1) {
+                    HStack(spacing: 5) {
+                        Image(systemName: activity.sport.symbol)
+                        Text(activity.sport.title)
+                        Spacer(minLength: 2)
+                        Text(activity.localStart.formatted(Date.FormatStyle(timeZone: .gmt).weekday(.abbreviated)))
+                    }
+                    .font(.caption2.weight(.semibold))
+                    Text(verbatim: main).font(.title3.weight(.bold)).widgetAccentable()
+                    if activity.distance > 0 { Text(verbatim: Format.hours(activity.duration)).font(.caption2) }
+                }
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+}
+
+private struct RhythmComplication: View {
+    var digest: TrainingDigest
+    var now: Date
+    @Environment(\.widgetFamily) private var family
+
+    var body: some View {
+        let rhythm = digest.rhythm(now: now)
+        switch family {
+        case .accessoryInline: Text("\(rhythm.streak) weeks in a row")
+        case .accessoryRectangular:
+            VStack(alignment: .leading, spacing: 3) {
+                Text("\(rhythm.streak) weeks in a row").font(.headline).widgetAccentable().lineLimit(1).minimumScaleFactor(0.7)
+                WeekColumns(weeks: rhythm.weeks)
+            }
+        case .accessoryCorner:
+            Text(verbatim: "\(rhythm.streak)").font(.title2.weight(.bold)).widgetCurvesContent().widgetLabel { Text("weeks in a row") }
+        default:
+            VStack(spacing: -1) {
+                Image(systemName: "repeat").font(.caption2.weight(.bold))
+                Text(verbatim: "\(rhythm.streak)").font(.title3.weight(.bold)).minimumScaleFactor(0.6).widgetAccentable()
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background { AccessoryWidgetBackground().clipShape(.circle) }
+            .accessibilityElement()
+            .accessibilityLabel("\(rhythm.streak) weeks in a row")
+        }
+    }
+}
+
+private struct RecoveryComplication: View {
+    var readings: [TrainingDigest.Reading]
+
+    var body: some View {
+        if readings.isEmpty {
+            Text("Turn on Recovery on your iPhone.").font(.caption2)
+        } else {
+            VStack(alignment: .leading, spacing: 1) {
+                ForEach(readings.prefix(3)) { reading in
+                    HStack(spacing: 6) {
+                        Image(systemName: reading.measure.symbol).font(.system(size: 11, weight: .semibold)).frame(width: 15)
+                        Text(verbatim: reading.measure.format(reading.value)).font(.footnote.weight(.semibold)).widgetAccentable()
+                        Spacer(minLength: 2)
+                        if let standing = reading.standing, standing != .usual {
+                            Image(systemName: standing == .above ? "arrow.up" : "arrow.down").font(.system(size: 10, weight: .bold))
+                        }
+                    }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(reading.measure.title))
+                    .accessibilityValue(Text(verbatim: reading.measure.format(reading.value)))
+                }
+            }
+        }
     }
 }
 

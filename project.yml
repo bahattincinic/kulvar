@@ -155,7 +155,9 @@ targets:
       - App/Design/Brand.swift
       - App/Design/Format.swift
       - App/Design/Labels.swift
+      - App/Features/Body/RecoveryLabels.swift
       - Widgets/WidgetViews.swift
+      - Widgets/WeekColumns.swift
       - Widgets/DigestProvider.swift
       - Widgets/Sample.swift
       - App/Localizable.xcstrings
@@ -193,7 +195,9 @@ targets:
       - App/Design/Theme.swift
       - App/Design/Format.swift
       - App/Design/Labels.swift
+      - App/Features/Body/RecoveryLabels.swift
       - Widgets/WidgetViews.swift
+      - Widgets/WeekColumns.swift
       - Widgets/DigestProvider.swift
       - Widgets/Sample.swift
       - App/Localizable.xcstrings
