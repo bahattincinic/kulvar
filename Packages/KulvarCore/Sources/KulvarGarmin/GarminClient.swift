@@ -51,6 +51,54 @@ public actor GarminClient {
         }
     }
 
+    // MARK: - Days and weights
+
+    /// The longest range Garmin answers for nights, and one it answers for everything else.
+    static let longestSleepRange = 28
+    static let longestRange = 364
+
+    /// Steps, resting heart rate, sleep and its heart rate variability on the days from `first` to `last`.
+    public func days(from first: Date, to last: Date) async throws -> [DailyHealth] {
+        var days = GarminDays()
+        for (from, to) in Self.ranges(first, last, Self.longestRange) {
+            try days.addSummaries(
+                try await get(
+                    "usersummary-service/v2/dailysummaries",
+                    query: [.init(name: "startDate", value: from), .init(name: "endDate", value: to)]))
+            // An account that never had any gets an empty answer.
+            if let data = try await getIfThere("hrv-service/hrv/daily/\(from)/\(to)") { try days.addVariability(data) }
+        }
+        for (from, to) in Self.ranges(first, last, Self.longestSleepRange) {
+            try days.addSleep(
+                try await get(
+                    "sleep-service/sleep/dailySleepSummariesByDate",
+                    query: [.init(name: "startDate", value: from), .init(name: "endDate", value: to)]))
+        }
+        return days.all
+    }
+
+    public func weights(from first: Date, to last: Date) async throws -> [BodyWeight] {
+        var weights: [BodyWeight] = []
+        for (from, to) in Self.ranges(first, last, Self.longestRange) {
+            let data = try await getIfThere("weight-service/weight/range/\(from)/\(to)", query: [.init(name: "includeAll", value: "true")])
+            if let data { weights += try GarminDays.weights(data) }
+        }
+        return weights
+    }
+
+    private static func ranges(_ first: Date, _ last: Date, _ length: Int) -> [(String, String)] {
+        stride(from: first, through: last, by: Double(length) * 86_400).map { from in
+            (Calendar.trainingDay(from), Calendar.trainingDay(min(from.addingTimeInterval(Double(length - 1) * 86_400), last)))
+        }
+    }
+
+    private func getIfThere(_ path: String, query: [URLQueryItem] = []) async throws -> Data? {
+        do {
+            let data = try await get(path, query: query)
+            return data.isEmpty ? nil : data
+        } catch GarminError.notFound { return nil }
+    }
+
     // MARK: - Requests
 
     private func get(_ path: String, query: [URLQueryItem] = [], accept: String = "application/json")

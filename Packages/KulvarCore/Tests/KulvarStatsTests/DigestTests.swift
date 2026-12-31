@@ -40,6 +40,40 @@ import Testing
         let digest = digest()
         #expect(try JSONDecoder().decode(TrainingDigest.self, from: JSONEncoder().encode(digest)) == digest)
     }
+
+    /// The app may be older than the watch's file, or the other way round.
+    @Test func opensAFileFromBeforeThereWasMore() throws {
+        var json = try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(digest())) as? [String: Any])
+        for key in ["formHistory", "intensity", "streakStart", "longestStreak", "recovery", "weight"] { json[key] = nil }
+        let old = try JSONDecoder().decode(TrainingDigest.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(old.formHistory == nil && old.recovery(now: now).isEmpty)
+        #expect(old.rhythm(now: now).streak > 0)
+    }
+
+    /// The digest holds two years at most, a row of weeks can be longer.
+    @Test func aLongRowOfWeeksIsCountedInFull() {
+        let all = (0..<1200).map { day in
+            let date = now.addingTimeInterval(Double(-day) * 86_400)
+            return Activity(id: Int64(day), name: "", typeKey: "running", start: date, localStart: date, duration: 3600)
+        }
+        let digest = TrainingDigest(activities: all, goals: [], updated: now, language: "en", now: now)
+        #expect(digest.activities.count < all.count)
+        let expected = TrainingRhythm(all, now: now).streak
+        #expect(digest.rhythm(now: now).streak == expected)
+        #expect(digest.rhythm(now: now.addingTimeInterval(21 * 86_400)).streak == 0, "nothing for three weeks")
+    }
+
+    @Test func whatTheBodySaysIsAddedAndGrowsOld() throws {
+        var digest = digest()
+        #expect(digest.recovery == nil && digest.weight == nil)
+        let today = Calendar.training.startOfDay(for: now)
+        let days = (0..<20).map { DailyHealth(day: today.addingTimeInterval(Double(-$0) * 86_400), restingHeartRate: 50) }
+        let weights = WeightTrend([BodyWeight(day: today, kilograms: 75)])
+        digest.add(days: days, weights: weights, goal: WeightGoal(start: 77, startDay: today, target: 73), now: now)
+        #expect(digest.recovery(now: now).map(\.measure) == [.restingHeartRate])
+        #expect(digest.weight?.share == 0.5 && digest.weight?.left == 2)
+        #expect(digest.recovery(now: now.addingTimeInterval(5 * 86_400)).isEmpty)
+    }
 }
 
 @Test func aBusyAthletesDigestFitsOnTheWayToAWatch() throws {

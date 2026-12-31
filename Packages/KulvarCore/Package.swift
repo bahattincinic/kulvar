@@ -31,7 +31,7 @@ let package = Package(
         .target(name: "KulvarPolar", dependencies: ["KulvarModel", "KulvarConnect", "KulvarHealth"]),
         .target(
             name: "KulvarStorage",
-            dependencies: ["KulvarModel", .product(name: "GRDB", package: "GRDB.swift")]),
+            dependencies: ["KulvarModel", "KulvarFIT", .product(name: "GRDB", package: "GRDB.swift")]),
         .target(
             name: "KulvarSync",
             dependencies: [
@@ -59,7 +59,7 @@ let package = Package(
         .testTarget(name: "KulvarHealthTests", dependencies: ["KulvarHealth"]),
         .testTarget(
             name: "KulvarStorageTests",
-            dependencies: ["KulvarStorage", .product(name: "GRDB", package: "GRDB.swift")]),
+            dependencies: ["KulvarStorage", "KulvarFIT", .product(name: "GRDB", package: "GRDB.swift")]),
         .testTarget(name: "KulvarSyncTests", dependencies: ["KulvarSync"]),
         .testTarget(
             name: "KulvarDemoTests",

@@ -2,3 +2,6 @@
 DEVELOPMENT_TEAM = YOURTEAMID
 KULVAR_BUNDLE_ID = com.example.kulvar
 CODE_SIGN_IDENTITY[sdk=macosx*] = Apple Development
+// Only with a paid account: goals, races, notes, gear and workouts can then be synced through iCloud.
+// KULVAR_CLOUD_ID = iCloud.com.example.kulvar
+// KULVAR_PHONE_ENTITLEMENTS = Config/PhoneCloud.entitlements

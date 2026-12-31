@@ -20,8 +20,8 @@ public struct SyncEngine: Sendable {
     /// Edits and deletions made in Garmin Connect are noticed this far back. Older ones need a full sync.
     static let lookBack: TimeInterval = 30 * 24 * 3600
 
-    private let client: GarminClient
-    private let store: ActivityStore
+    let client: GarminClient
+    let store: ActivityStore
     private let files: FileArchive
 
     public init(client: GarminClient, store: ActivityStore, files: FileArchive) {

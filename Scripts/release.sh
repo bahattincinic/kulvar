@@ -16,6 +16,18 @@ name=Kulvar.dmg
 # load Sparkle, and only matters for notarization.
 rm -rf dist "$derived/Build/Products"
 mkdir -p dist/content
+
+# What changed, in the words of the changelog. A version that is not in it yet is not ready.
+python3 - "$version" <<'PY'
+import pathlib, re, sys
+text = pathlib.Path("CHANGELOG.md").read_text()
+found = re.search(rf"^## {re.escape(sys.argv[1])} \(\d{{4}}-\d\d-\d\d\)\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+if not found:
+    sys.exit(f"CHANGELOG.md has no dated section for {sys.argv[1]}")
+# One line for each paragraph, as GitHub breaks lines in release notes where the file does.
+pathlib.Path("dist/notes.md").write_text(re.sub(r"\n  (?=\S)", " ", found[1].strip()) + "\n")
+PY
+
 xcodebuild build -project Kulvar.xcodeproj -scheme Kulvar -configuration Release -destination 'generic/platform=macOS' \
     -derivedDataPath "$derived" -quiet ONLY_ACTIVE_ARCH=NO ARCHS='arm64 x86_64' \
     MARKETING_VERSION="$version" CURRENT_PROJECT_VERSION="$build" \
@@ -35,19 +47,18 @@ else
     signature=$("$sign" --account app.kulvar "dist/$name")
 fi
 
-# What changed: the commits since the last release.
-previous=$(git describe --tags --abbrev=0 --match 'v*' HEAD^ 2>/dev/null || true)
-if [ -n "$previous" ]; then
-    git log --reverse --format='- %s' "$previous..HEAD" >dist/notes.md
-else
-    echo "The first release." >dist/notes.md
-fi
-
 python3 - "$version" "$build" "$signature" "$repository" "$name" <<'PY'
-import email.utils, html, pathlib, sys
+import email.utils, html, pathlib, re, sys
 version, build, signature, repository, name = sys.argv[1:]
-lines = pathlib.Path("dist/notes.md").read_text().splitlines()
-notes = "".join(f"<li>{html.escape(line.removeprefix('- '))}</li>" for line in lines)
+
+
+def line(text):
+    if text.startswith("### "): return f"</ul><h4>{html.escape(text[4:])}</h4><ul>"
+    text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(text.removeprefix("- ")))
+    return f"<li>{text}</li>" if text else ""
+
+
+notes = "".join(map(line, pathlib.Path("dist/notes.md").read_text().splitlines()))
 pathlib.Path("dist/appcast.xml").write_text(f"""<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
@@ -58,7 +69,7 @@ pathlib.Path("dist/appcast.xml").write_text(f"""<?xml version="1.0" encoding="ut
       <sparkle:version>{build}</sparkle:version>
       <sparkle:shortVersionString>{version}</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<ul>{notes}</ul>]]></description>
+      <description><![CDATA[{('<ul>' + notes + '</ul>').replace('<ul></ul>', '')}]]></description>
       <enclosure url="{repository}/releases/download/v{version}/{name}" type="application/octet-stream" {signature}/>
     </item>
   </channel>

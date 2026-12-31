@@ -6,12 +6,15 @@ struct SavedFile: Sendable {
 
     private var url: URL { URL.applicationSupportDirectory.appending(path: "Kulvar/\(name)") }
 
-    /// Nil without a file. One that cannot be read is kept aside, so that the next change does not overwrite it.
-    func read<Value: Decodable>(_ type: Value.Type) -> Value? {
+    /// Nil without a file. One that cannot be read is kept aside, so that the next change does not overwrite it, and
+    /// `isBroken` says so.
+    func read<Value: Decodable>(_ type: Value.Type, isBroken: inout Bool) -> Value? {
+        isBroken = false
         guard let data = try? Data(contentsOf: url) else { return nil }
         do {
             return try JSONDecoder().decode(type, from: data)
         } catch {
+            isBroken = true
             try? FileManager.default.moveItem(
                 at: url, to: url.appendingPathExtension("unreadable-\(Int(Date.now.timeIntervalSince1970))"))
             return nil

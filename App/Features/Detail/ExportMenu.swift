@@ -73,6 +73,7 @@ struct ExportedFile: FileDocument {
 extension UTType {
     static let gpx = UTType(filenameExtension: "gpx", conformingTo: .data) ?? .data
     static let zwo = UTType(filenameExtension: "zwo", conformingTo: .data) ?? .data
+    static let kulvarBackup = UTType(exportedAs: "app.kulvar.backup")
     static let kulvarWorkout = UTType(exportedAs: "app.kulvar.workout")
     static let fit = UTType(filenameExtension: "fit", conformingTo: .data) ?? .data
 }

@@ -5,6 +5,9 @@ SWIFT_VERSION = 6.0
 SWIFT_STRICT_CONCURRENCY = complete
 CODE_SIGN_STYLE = Automatic
 KULVAR_BUNDLE_ID = app.kulvar.Kulvar
+// iCloud needs a paid account. Config/Local.xcconfig turns it on with a container and the other entitlements.
+KULVAR_CLOUD_ID =
+KULVAR_PHONE_ENTITLEMENTS = Config/Phone.entitlements
 
 // Without a team the Mac app is signed to run on this Mac only.
 CODE_SIGN_IDENTITY = Apple Development

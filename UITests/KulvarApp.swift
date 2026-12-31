@@ -10,9 +10,9 @@ struct KulvarApp {
         case demo = "-demo"
     }
 
-    /// The main sections. The three reports share one of them, and the settings are apart.
+    /// The main sections. The reports share one of them, and the settings are apart.
     enum Section: String {
-        case overview, activities, volume, compare, form, records, plan, settings
+        case overview, activities, volume, compare, form, recovery, records, plan, settings
     }
 
     let app = XCUIApplication()
@@ -66,7 +66,7 @@ struct KulvarApp {
 
     func open(_ section: Section, file: StaticString = #filePath, line: UInt = #line) {
         if section == .settings { return tap("settings", file: file, line: line) }
-        let reports: [Section] = [.volume, .compare, .form]
+        let reports: [Section] = [.volume, .compare, .form, .recovery]
         let report = reports.firstIndex(of: section)
         #if os(macOS)
             tap(report == nil ? "nav-\(section)" : "nav-analysis", file: file, line: line)
@@ -84,6 +84,13 @@ struct KulvarApp {
             XCTAssertTrue(segment.waitForExistence(timeout: 10), "no \(section) report", file: file, line: line)
             press(segment)
         }
+    }
+
+    /// On an iPhone and iPad the settings lie over everything else. A Mac has a window for them.
+    func closeSettings() {
+        #if os(iOS)
+            tap("settings-done")
+        #endif
     }
 
     /// Leaves a page for the one before it.
@@ -121,6 +128,20 @@ struct KulvarApp {
         scrollTo("customize", above: 0.88, file: file, line: line)
         tap("customize", file: file, line: line)
         waitFor("overview-done", file: file, line: line)
+    }
+
+    /// Takes a card of the editor by its handle and lets go of it over another one.
+    func dragCard(_ card: String, onto other: String, file: StaticString = #filePath, line: UInt = #line) {
+        #if os(iOS)
+            func handle(_ name: String) -> XCUIElement {
+                app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Reorder' AND label CONTAINS %@", name)).firstMatch
+            }
+            XCTAssertTrue(handle(card).waitForExistence(timeout: 5), "\(card) has no handle", file: file, line: line)
+            let end = handle(other).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1))
+            handle(card).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 0.6, thenDragTo: end)
+        #else
+            app.staticTexts[card].firstMatch.click(forDuration: 0.3, thenDragTo: app.staticTexts[other].firstMatch)
+        #endif
     }
 
     /// Opens a menu and takes one of its choices.

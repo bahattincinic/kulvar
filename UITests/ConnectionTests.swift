@@ -85,6 +85,30 @@ final class ConnectionTests: XCTestCase {
         assertSource("Garmin", offers: ["polar"], in: kulvar, not: "garmin")
     }
 
+    /// Polar was connected for the training only, so recovery has to be allowed there first.
+    func testPolarIsAskedAgainForRecovery() {
+        let kulvar = KulvarApp(.keyScreen)
+        kulvar.scrollTo("set-up-polar", above: 0.95)
+        kulvar.tap("set-up-polar")
+        type("my-client", into: kulvar.waitFor("polar-id"), kulvar)
+        type("right-key\n", into: kulvar.element("polar-secret"), kulvar)
+        kulvar.scrollTo("connect-polar", above: 0.95)
+        kulvar.tap("connect-polar")
+        kulvar.waitFor("week-card", timeout: 30)
+        openTrainingSettings(kulvar)
+        kulvar.scrollTo("shows-recovery", above: 0.8)
+        kulvar.flip("shows-recovery")
+        // Polar is asked first, so the button takes a moment. Scrolling before that would go past it.
+        kulvar.waitFor("allow-polar", timeout: 30)
+        kulvar.scrollTo("allow-polar", above: 0.8)
+        kulvar.attachScreenshot("polar-permission", to: self)
+        kulvar.tap("allow-polar")
+        XCTAssertTrue(kulvar.element("allow-polar").waitForNonExistence(timeout: 20))
+        kulvar.closeSettings()
+        kulvar.open(.recovery)
+        kulvar.waitFor("recovery-sleep", timeout: 20)
+    }
+
     private func connectedToGarmin() -> KulvarApp {
         let kulvar = KulvarApp(.keyScreen)
         type("right-key", into: kulvar.waitFor("key-field"), kulvar)
@@ -179,4 +203,25 @@ final class ConnectionTests: XCTestCase {
             kulvar.app.terminate()
         }
     #endif
+
+    func testSyncingIsTurnedOnAndEverythingIsExported() {
+        let kulvar = KulvarApp(.demo, more: ["-demo-cloud", "YES"])
+        kulvar.waitFor("week-card")
+        kulvar.open(.settings)
+        #if os(macOS)
+            kulvar.tap("settings-backup")
+        #endif
+        kulvar.scrollTo("cloud-sync", above: 0.8)
+        XCTAssertFalse(kulvar.element("cloud-status").exists, "it is off until someone wants it")
+        kulvar.flip("cloud-sync")
+        XCTAssertTrue(kulvar.text(containing: "Up to date").waitForExistence(timeout: 15))
+        kulvar.scrollTo("import-data", above: 0.9)
+        kulvar.attachScreenshot("cloud-and-export", to: self)
+        #if os(iOS)
+            kulvar.tap("export-data")
+            // The system's sheet, with the name of the file on it.
+            XCTAssertTrue(kulvar.app.otherElements["ActivityListView"].waitForExistence(timeout: 30))
+            kulvar.attachScreenshot("export", to: self)
+        #endif
+    }
 }

@@ -49,7 +49,8 @@ Kulvar'ın sunucusu da hesabı da yok. Uygulama Garmin'le senin anahtarınla kon
 - **Aktivite:** Rota ve yükselti aynı eğim renklerini kullanır. Grafikte gezindikçe haritadaki nokta da ilerler. Bir tur seçince bütün grafiklerde ve haritada öne çıkar.
 - **Efor analizi:** Önceki 90 günle karşılaştırmalı güç eğrisi, nabız ve güç bölgeleri, 40 dakikadan uzun antrenmanlarda nabız kayması. Yüzmede her havuz boyu, SWOLF ve kulaç sayısı.
 - **Koşu dinamikleri:** Garmin ile kaydedilen koşularda kadans, adım uzunluğu, yere temas, sol sağ dengesi ve dikey salınım; her biri grafiği ve ne anlama geldiğiyle. Saat ölçtüyse antrenman etkisi, nefes ve sıcaklık da.
-- **Dışa aktarma ve yedek:** Her aktivite GPX veya orijinal FIT olarak kaydedilir. Mac'te **Ayarlar → Yedek**'ten bir klasör seçersen (iCloud Drive da olur) her orijinal dosya oraya kopyalanır; Kulvar oradan hiçbir şey silmez.
+- **Dışa aktarma ve yedek:** Her aktivite GPX veya orijinal FIT olarak kaydedilir. Mac'te **Ayarlar → Yedek ve iCloud**'dan bir klasör seçersen (iCloud Drive da olur) her orijinal dosya oraya kopyalanır; Kulvar oradan hiçbir şey silmez.
+- **Her cihazda aynı plan:** Ayarlar'da **iCloud ile eşitle**'yi açarsan hedeflerin, yarışların, notların, ekipmanın ve antrenmanların iPhone, iPad ve Mac'te aynı olur. İki cihazda da değişen bir şeyde sonraki değişiklik geçerlidir. Aktiviteler iCloud'a hiç gitmez. **Dışa aktar…** ise hepsini, istersen aktivitelerinle birlikte tek dosyaya koyar; dosyayı diğer cihazında açman yeterli.
 - **Görsel paylaşma:** iPhone ve iPad'de **Dışa aktar → Görsel paylaş**, aktiviteyi Instagram hikâyesi veya gönderisi boyutunda bir görsele çevirir; arka planda Kulvar'ın pisti, harita, uydu görüntüsü ya da kendi fotoğrafın. Harita, sen istemedikçe ilk ve son 300 metreyi göstermez. **Analiz**'deki paylaş düğmesi aynısını haftan, ayın veya yılın için yapar; hangi sayıların, grafiğin ve rekorların görüneceğini sen seçersin.
 - **Garmin yerine Apple Sağlık:** iPhone veya iPad'de ilk ekranda Apple Sağlık'ı seçersen Kulvar, Apple Watch'undaki ve oraya kaydeden her uygulamadaki antrenmanları gösterir. Yalnızca okur. Bölgeleri, rekorları, tırmanışı ve kilometre turlarını cihazda kendisi hesaplar; nabız bölgeleri doğum tarihinden gelir. Aynı anda tek kaynak kullanılır, çünkü Garmin Connect de Apple Sağlık'a yazar ve her şey iki kez görünürdü. Mac'te uygulamaların okuyabileceği Apple Sağlık verisi yoktur, orada kaynak hep Garmin'dir.
 - **Garmin senkronizasyonu:** İlki tüm geçmişi alır, sonrakiler saniyeler sürer. Bağlantı koparsa bir dakika sonra kendiliğinden, kaldığı dosyadan devam eder. Kulvar açıkken saatte bir kendiliğinden de çalışır.
@@ -96,7 +97,9 @@ bundle ID yaz. Ücretsiz Apple hesabı yeter, ama uygulama 7 günde bir Xcode'da
 
 - Anahtar, Anahtar Zinciri'nde saklanır ve yalnızca Garmin'e gönderilir.
 - Aktiviteler cihazdaki bir SQLite dosyasında ve FIT klasöründe durur. Yedek klasörünü oraya koymadıkça iCloud'a
-  hiçbir şey gitmez.
+  gitmezler.
+- **iCloud ile eşitle** açıkken elle girdiklerin kendi iCloud'unda durur: hedefler, yarışlar, notlar, ekipman, antrenmanlar ve son
+  kullandığın ağırlıklar. Başta kapalıdır; Ayarlar'dan oradan silebilirsin.
 - Apple Sağlık'tan toplamlar, bölgeler ve rekorlar saklanır. Rotalar ve nabız eğrileri Sağlık'ta kalır, antrenman açılınca okunur.
   iPhone'da ve iPad'de Kulvar'ın hiçbir dosyası iCloud yedeğine girmez.
 - Widget'lar rakamlarını, gelecek yarışlarını ve hedeflerini içeren küçük bir dosyayı okur. İçinde aktivite adı veya yeri yoktur. iPhone bir kopyasını saatine gönderir.

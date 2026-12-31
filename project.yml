@@ -36,10 +36,16 @@ targets:
         SUEnableAutomaticChecks: true
         SUEnableInstallerLauncherService: true
         KulvarAppGroup: group.$(KULVAR_BUNDLE_ID)
+        # Empty in a build without iCloud, which then does not offer it.
+        KulvarCloud: $(KULVAR_CLOUD_ID)
         # Widgets open screens with kulvar://form and the like.
         CFBundleURLTypes: [{ CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER), CFBundleURLSchemes: [kulvar] }]
         # Workouts and routes that others send.
         UTExportedTypeDeclarations:
+          - UTTypeIdentifier: app.kulvar.backup
+            UTTypeDescription: Kulvar backup
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification: { public.filename-extension: [kulvarbackup] }
           - UTTypeIdentifier: app.kulvar.workout
             UTTypeDescription: Kulvar workout
             UTTypeConformsTo: [public.data]
@@ -58,13 +64,13 @@ targets:
             UTTypeConformsTo: [public.data]
             UTTypeTagSpecification: { public.filename-extension: [fit] }
         CFBundleDocumentTypes:
+          - { CFBundleTypeName: Kulvar backup, CFBundleTypeRole: Viewer, LSHandlerRank: Owner, LSItemContentTypes: [app.kulvar.backup] }
           - { CFBundleTypeName: Kulvar workout, CFBundleTypeRole: Viewer, LSHandlerRank: Owner, LSItemContentTypes: [app.kulvar.workout] }
           - { CFBundleTypeName: Route or workout, CFBundleTypeRole: Viewer, LSHandlerRank: Alternate, LSItemContentTypes: [com.topografix.gpx, com.zwift.zwo, com.garmin.fit] }
         LSSupportsOpeningDocumentsInPlace: true
         NSLocationWhenInUseUsageDescription: Shows where you are when you plan a route. Kulvar does not record it.
-        NSHealthShareUsageDescription: Kulvar shows your workouts with their heart rate, distance, power and routes. Your date of birth sets the heart rate zones. Everything stays on this device.
-        # Never shown. App Store Connect asks for it, because it comes with the entitlement for reading.
-        NSHealthUpdateUsageDescription: Kulvar only reads your workouts. It writes nothing to Apple Health and does not ask for permission to.
+        NSHealthShareUsageDescription: Kulvar shows your workouts with their heart rate, distance, power and routes. Your date of birth sets the heart rate zones. If you turn them on, it also shows your sleep, heart rate variability, resting heart rate, steps and weight. Everything stays on this device.
+        NSHealthUpdateUsageDescription: If you turn it on, the weights you enter in Kulvar are added to Apple Health. Kulvar writes nothing else there.
         NSPhotoLibraryAddUsageDescription: Saves the picture you made of an activity.
         UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: [app.kulvar.sync]
@@ -85,7 +91,7 @@ targets:
         # Where the widgets read from. App groups on the Mac need a paid account.
         com.apple.security.temporary-exception.files.home-relative-path.read-write: [/Library/Application Support/Kulvar Widgets/]
     settings:
-      CODE_SIGN_ENTITLEMENTS[sdk=iphone*]: Config/Phone.entitlements
+      CODE_SIGN_ENTITLEMENTS[sdk=iphone*]: $(KULVAR_PHONE_ENTITLEMENTS)
       PRODUCT_NAME: Kulvar
       LD_RUNPATH_SEARCH_PATHS: $(inherited) @executable_path/Frameworks @executable_path/../Frameworks
       PRODUCT_BUNDLE_IDENTIFIER: $(KULVAR_BUNDLE_ID)
@@ -149,7 +155,9 @@ targets:
       - App/Design/Brand.swift
       - App/Design/Format.swift
       - App/Design/Labels.swift
+      - App/Features/Body/RecoveryLabels.swift
       - Widgets/WidgetViews.swift
+      - Widgets/WeekColumns.swift
       - Widgets/DigestProvider.swift
       - Widgets/Sample.swift
       - App/Localizable.xcstrings
@@ -187,7 +195,9 @@ targets:
       - App/Design/Theme.swift
       - App/Design/Format.swift
       - App/Design/Labels.swift
+      - App/Features/Body/RecoveryLabels.swift
       - Widgets/WidgetViews.swift
+      - Widgets/WeekColumns.swift
       - Widgets/DigestProvider.swift
       - Widgets/Sample.swift
       - App/Localizable.xcstrings

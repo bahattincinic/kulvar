@@ -19,7 +19,7 @@ import SwiftUI
                 case .general: "General"
                 case .training: "Training data"
                 case .ai: "AI apps"
-                case .backup: "Backup"
+                case .backup: "Backup and iCloud"
                 case .updates: "Updates"
                 }
             }
@@ -68,14 +68,20 @@ import SwiftUI
                 SourceSection()
                 SwitchSourceSection()
                 SyncSection()
+                BodySection()
             case .ai: AISection(access: model.aiAccess)
-            case .backup: BackupSection(backup: model.backup)
+            case .backup:
+                CloudSection(cloud: model.cloud)
+                TransferSection()
+                BackupSection(backup: model.backup)
             case .updates: UpdateSection()
             }
         }
     }
 #else
     struct SettingsView: View {
+        @Environment(AppModel.self) private var model
+
         var body: some View {
             Form {
                 LanguageSection()
@@ -83,6 +89,9 @@ import SwiftUI
                 SyncSection()
                 SourceSection()
                 SwitchSourceSection()
+                BodySection()
+                CloudSection(cloud: model.cloud)
+                TransferSection()
                 AboutSection()
             }
             .formStyle(.grouped)

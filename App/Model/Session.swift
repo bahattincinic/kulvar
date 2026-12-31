@@ -72,6 +72,9 @@ struct Session: Sendable {
             isDemo: false, client: client, store: ActivityStore(at: databaseFile), files: FileArchive(folder: filesFolder))
     }
 
+    /// The same store and files with other access to Polar.
+    func with(_ client: PolarClient) -> Session { Session(isDemo: isDemo, client: client, store: store, files: files) }
+
     static func demoPolar(_ client: PolarClient) throws -> Session {
         try Session(isDemo: true, client: client, store: ActivityStore(), files: demoFiles())
     }
@@ -100,7 +103,7 @@ struct Session: Sendable {
         engine = SyncEngine(client: client, store: store, files: files)
     }
 
-    private init(isDemo: Bool, client: PolarClient, store: ActivityStore, files: FileArchive) throws {
+    private init(isDemo: Bool, client: PolarClient, store: ActivityStore, files: FileArchive) {
         self.isDemo = isDemo
         source = .polar
         self.store = store

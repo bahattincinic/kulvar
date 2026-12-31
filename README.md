@@ -52,7 +52,8 @@ compared with a whole week. Step back to any earlier week, choose a day to see i
 ### An overview of your own
 
 The week, your sports, the days and the year are there from the start. **Customize overview** adds form, goals, races, a two-week
-calendar, the last 12 weeks of a sport, the last 12 months, weekly volume and your newest records, in any order. The cards of **Plan** can be ordered
+calendar, the last 12 weeks of a sport, the last 12 months, weekly volume, your newest records, how much of your training was easy or hard, how many weeks in a row you trained, workouts to play, and
+your weight if it is turned on, in any order. The cards of **Plan** can be ordered
 the same way. Kulvar follows the light or dark look of the
 system, unless you choose one in Settings.
 
@@ -82,6 +83,15 @@ of days.
 Fitness is your training load averaged over six weeks, fatigue over one. Form is the gap between them, with a sentence on
 what it means today. Garmin sends a load only for newer activities, and Apple Health none; the rest is estimated from heart rate zones or time, on
 the scale of your own data, and the page says how many.
+
+### Recovery and weight
+
+Both are off until you turn them on in **Settings**, and nothing about them is read before that. **Recovery** shows sleep, heart rate
+variability, resting heart rate and steps beside your training, each against your own four weeks before. There is no score. Polar tells
+no resting heart rate, and sleep needs a watch worn at night.
+
+**Weight** adds a goal under **Plan → Goals**. It is read from Garmin, Polar or Apple Health, or typed in, and judged by the average of
+seven days. Garmin and Polar take no weight from other apps; on iPhone and iPad, what you enter can be added to Apple Health.
 
 ### Records, goals and races
 
@@ -136,8 +146,9 @@ without a paid Apple account, so macOS may not offer its widgets everywhere.
 
 The iPad has room for two columns: the map with every chart on one side, details and zones on the other, upright or on its side.
 
-On the watch, turn the crown for this week, your form, your goals and the next race. The same four can go on the watch face and in the
-Smart Stack. The iPhone sends the numbers after every sync, so the watch needs no key. It only shows and does not record workouts.
+On the watch, turn the crown for this week, your last session, form, goals, the next race and how many weeks in a row you trained. The
+last page lets you add, remove and order them, with more to choose from: the year, easy and hard, recovery and weight. Most can go on the
+watch face and in the Smart Stack too. The iPhone sends the numbers after every sync, so the watch needs no key. It only shows and does not record workouts.
 
 <p align="center">
   <img alt="A ride on the iPad: map, charts and zones" src="docs/images/activity-ipad-en.webp" width="430">
@@ -183,7 +194,7 @@ What comes from each source is on [one page](https://bahattincinic.github.io/kul
 ### Apple Health instead of Garmin
 
 On iPhone or iPad, choose Apple Health on the first screen and Kulvar shows the workouts of your Apple Watch and of every app that
-saves there. It only reads. Zones, records, climbs and kilometre laps are worked out on the device; heart rate zones come from your
+saves there. Your training there is never changed. Zones, records, climbs and kilometre laps are worked out on the device; heart rate zones come from your
 date of birth. Kulvar uses one source at a time, because Garmin Connect also writes to Apple Health and everything would be there
 twice. A Mac has no Apple Health data for apps, so there the source is Garmin or Polar.
 Settings switches from one source to another; goals, races and workouts stay.
@@ -194,9 +205,18 @@ Settings switches from one source to another; goals, races and workouts stay.
 [Polar's page](https://admin.polaraccesslink.com), paste its ID and secret, and allow access. Polar sends routes, heart rate, power,
 laps, pool lengths and its Cardio Load. Kulvar works out records and best power itself.
 
+### The same plan on every device
+
+Turn on **Sync through iCloud** in Settings, and your goals, races, notes, gear and workouts are the same on iPhone, iPad and Mac. When both
+devices changed something, the later change wins. Activities never go to iCloud: every device reads them from their source.
+A build of your own needs a paid Apple account for this.
+
+**Settings → Export…** puts all of it in one file, with your activities and their recordings if you like. Open the file on another
+device and everything is there, without another long download. It is a ZIP inside, with readable JSON and FIT files.
+
 ### A backup that only grows
 
-On the Mac, choose a folder in **Settings → Backup**, in iCloud Drive if you like. Every original file is copied there as
+On the Mac, choose a folder in **Settings → Backup and iCloud**, in iCloud Drive if you like. Every original file is copied there as
 `2026-12-26 Sella Ronda 123.fit`. Kulvar never deletes from it, even when an activity disappears from Garmin.
 
 ### Garmin sync that picks up where it stopped
@@ -248,6 +268,9 @@ permission first.
 
 ## Releasing
 
+Give the version's section in [CHANGELOG.md](CHANGELOG.md) its date first: it becomes the release notes and what the Mac app shows about
+the update.
+
 ```bash
 git tag v0.2.0 && git push origin v0.2.0
 ```
@@ -271,10 +294,13 @@ docs/                  website, sitemap and llms.txt (built by Scripts/build-sit
 ## Your data
 
 - The Garmin key, or the Polar client, is kept in the Keychain and sent only to Garmin or Polar.
-- Activities are kept in a SQLite file and a folder of FIT files on the device. Nothing goes to iCloud,
+- Activities are kept in a SQLite file and a folder of FIT files on the device. They never go to iCloud,
   unless you put the backup folder there.
+- With **Sync through iCloud** on, what you made by hand is kept in your own iCloud: goals, races, notes, gear, workouts and last used
+  weights. It is off at first, and Settings can delete it from there again.
 - From Apple Health, Kulvar keeps totals, zones and records. Routes and heart rate curves stay in Health and are read when a workout
   is opened. On iPhone and iPad all of Kulvar's files are left out of iCloud backups.
+- Sleep, steps and weight are read only once you turn them on, and never go to iCloud. What you type in is in the export file.
 - Widgets read a small file with your numbers, coming races and goals. It holds no names or places of activities. The iPhone sends a copy to your watch.
 - The Mac app asks GitHub for new versions. Turn that off in Settings.
 - Workouts and routes you make stay in a file on the device. When you plan a route, its points go to the public servers of

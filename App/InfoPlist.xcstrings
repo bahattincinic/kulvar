@@ -7,13 +7,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kulvar shows your workouts with their heart rate, distance, power and routes. Your date of birth sets the heart rate zones. Everything stays on this device."
+            "value": "Kulvar shows your workouts with their heart rate, distance, power and routes. Your date of birth sets the heart rate zones. If you turn them on, it also shows your sleep, heart rate variability, resting heart rate, steps and weight. Everything stays on this device."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kulvar antrenmanlarını nabız, mesafe, güç ve rotalarıyla gösterir. Doğum tarihin nabız bölgelerini belirler. Her şey bu cihazda kalır."
+            "value": "Kulvar antrenmanlarını nabız, mesafe, güç ve rotalarıyla gösterir. Doğum tarihin nabız bölgelerini belirler. Açarsan uykunu, nabız değişkenliğini, dinlenme nabzını, adımlarını ve kilonu da gösterir. Her şey bu cihazda kalır."
           }
         }
       }
@@ -24,13 +24,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kulvar only reads your workouts. It writes nothing to Apple Health and does not ask for permission to."
+            "value": "If you turn it on, the weights you enter in Kulvar are added to Apple Health. Kulvar writes nothing else there."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kulvar antrenmanlarını yalnızca okur. Apple Sağlık'a hiçbir şey yazmaz ve bunun için izin istemez."
+            "value": "Açarsan Kulvar'a girdiğin kilolar Apple Sağlık'a da eklenir. Kulvar oraya başka bir şey yazmaz."
           }
         }
       }

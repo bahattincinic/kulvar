@@ -67,6 +67,11 @@ struct OverviewView: View {
                 volume: TrainingStats.volume(activities, by: .week, last: 26, now: now), metric: $comparedMetric, now: now)
         case .records: NewestRecordsCard(activities: activities)
         case .progress: ProgressCard(activities: activities, week: week, now: now)
+        case .recovery: RecoveryCard()
+        case .weight: WeightCard(now: now)
+        case .intensity: IntensityCard(activities: activities, now: now)
+        case .play: PlayCard()
+        case .rhythm: RhythmCard(activities: activities, now: now)
         }
     }
 }

@@ -85,7 +85,10 @@ private struct RootView: View {
         .background(Theme.background)
         .foregroundStyle(Theme.text)
         .onChange(of: scenePhase) {
-            if scenePhase == .active { model.syncIfDue() }
+            if scenePhase == .active {
+                model.syncIfDue()
+                model.cloud.changed()
+            }
             #if os(iOS)
                 if scenePhase == .background { BackgroundSync.schedule() }
             #endif

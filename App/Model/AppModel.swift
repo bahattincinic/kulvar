@@ -50,7 +50,11 @@ final class AppModel {
     let journal = JournalStore()
     let overview = CardLayout<OverviewCard>()
     let plan = CardLayout<PlanCard>()
+    let body = BodyStore()
     let reminders = RaceReminders()
+    let cloud: CloudSync
+    /// How far an export or import is, while there is one.
+    var transferProgress: Double?
     #if os(macOS)
         let backup = Backup()
         @ObservationIgnored private(set) lazy var aiAccess = AIAccess { [weak self] in
@@ -65,13 +69,23 @@ final class AppModel {
     private var syncTask: Task<Void, Never>?
     private var lastAttempt: Date?
     private var observation: Task<Void, Never>?
+    @ObservationIgnored var bodyTask: Task<Void, Never>?
 
     init(launch: LaunchOptions) {
         self.launch = launch
         let isInvented = launch.usesDemoServer || launch.startsInDemo
         keys = isInvented ? InMemoryKeyStore() : KeychainKeyStore()
         polarKeys = isInvented ? PolarKeys(InMemoryKeyStore()) : PolarKeys()
-        goals.onChange = { [weak self] in Task { await self?.updateWidgets() } }
+        cloud = launch.usesDemoCloud
+            ? CloudSync(.folder(.temporaryDirectory.appending(path: "DemoCloud-\(UUID().uuidString)"))) : CloudSync(.container)
+        cloud.model = self
+        goals.onChange = { [weak self] in
+            self?.cloud.changed()
+            Task { await self?.updateWidgets() }
+        }
+        workouts.onChange = { [weak self] in self?.cloud.changed() }
+        body.onChange = { [weak self] in Task { await self?.updateWidgets() } }
+        journal.onChange = { [weak self] in self?.cloud.changed() }
         races.onChange = { [weak self] in
             self?.goals.onChange()
             self?.updateReminders()
@@ -157,12 +171,38 @@ final class AppModel {
             clientSecret: secret.trimmingCharacters(in: .whitespacesAndNewlines))
         let client = makePolarClient(credentials)
         if launch.usesDemoServer {
-            try await client.signIn(code: "demo-code")
+            try await client.signIn(code: demoPolarCode)
             return try await take(.polar) { try .demoPolar(client) }
         }
-        let page = PolarSignIn(clientID: credentials.clientID)
+        let page = PolarSignIn(clientID: credentials.clientID, extras: polarExtras)
         try await client.signIn(code: page.code(from: ask(page.url)))
         try await take(.polar) { try .polar(client) }
+    }
+
+    /// Asks Polar for what was turned on after it was connected. Nothing that is on this device is read again.
+    func allowMoreOfPolar(ask: (URL) async throws -> URL) async throws {
+        guard let session, session.source == .polar, let credentials = try polarKeys.load() else { throw SyncFailure.invalidKey }
+        let page = PolarSignIn(clientID: credentials.clientID, extras: polarExtras)
+        let client = makePolarClient(credentials)
+        let code = launch.usesDemoServer ? demoPolarCode : try page.code(from: await ask(page.url))
+        // The access there is now ends with the new one, so nothing may be using it.
+        await stopReading()
+        do { try await client.signIn(code: code) } catch {
+            sync()
+            throw error
+        }
+        // The same store, so everything on screen can stay.
+        self.session = session.with(client)
+        sync()
+    }
+
+    private var demoPolarCode: String { polarExtras.isEmpty ? DemoPolar.code : DemoPolar.codeWithExtras }
+
+    private func stopReading() async {
+        syncTask?.cancel()
+        bodyTask?.cancel()
+        await syncTask?.value
+        await bodyTask?.value
     }
 
     private func makePolarClient(_ credentials: PolarCredentials) -> PolarClient {
@@ -192,8 +232,7 @@ final class AppModel {
 
     /// Ends the session and deletes what it stored. The access of the source that comes next is kept.
     private func close(for next: Source? = nil) async throws {
-        syncTask?.cancel()
-        await syncTask?.value
+        await stopReading()
         observation?.cancel()
         if !isDemo || launch.usesDemoServer {
             if next != .garmin { try keys.delete() }
@@ -211,6 +250,8 @@ final class AppModel {
             updateWatch()
         }
         session = nil
+        body.show(days: [], source: [], health: [])
+        body.problem = nil
         activities = []
         lastSync = nil
         unfinishedFiles = nil
@@ -232,8 +273,12 @@ final class AppModel {
         workouts.load(demo: session.isDemo)
         journal.load(demo: session.isDemo)
         updateReminders()
+        body.load(demo: session.isDemo, isOn: launch.showsDemoBody)
+        hideUnusedCards()
         overview.load(demo: session.isDemo)
+        if session.isDemo, body.showsRecovery { overview.add(.recovery) }
         plan.load(demo: session.isDemo)
+        cloud.start()
         observation = Task { [weak self] in
             do {
                 self?.lastSync = try await session.store.date(for: .lastSync)
@@ -273,7 +318,10 @@ final class AppModel {
         sync()
     }
 
-    func stopSync() { syncTask?.cancel() }
+    func stopSync() {
+        syncTask?.cancel()
+        bodyTask?.cancel()
+    }
 
     /// A sync while the app is not on screen, for the widgets. The system ends it when it takes too long.
     func syncInBackground() async {
@@ -299,6 +347,9 @@ final class AppModel {
             lastSync = try await session.store.date(for: .lastSync)
             await updateWidgets()
             await backUp()
+            // Before the files, which can take an hour.
+            refreshBody()
+            await bodyTask?.value
             switch session.source {
             case .garmin where FilePolicy.current == .all && !session.isDemo:
                 try await session.engine.syncDetails { [weak self] done, total in
@@ -361,14 +412,21 @@ final class AppModel {
         #endif
     }
 
-    private func updateWidgets() async {
+    func updateWidgets() async {
         guard let session, showsInWidgets, let activities = try? await session.store.activities() else { return }
         let (goals, races, updated) = (goals.all, races.all, lastSync)
         let language = Bundle.main.preferredLocalizations.first ?? "en"
+        #if os(iOS)
+            // For the watch. On a Mac the widgets' file lies where other apps can read it.
+            let (days, weights, weightGoal) = (body.days, body.showsWeight ? body.trend : nil, body.goal)
+        #endif
         await Task.detached {
-            let digest = TrainingDigest(
+            var digest = TrainingDigest(
                 activities: activities, goals: goals, races: races, updated: updated, language: language,
                 now: Calendar.trainingNow())
+            #if os(iOS)
+                digest.add(days: days, weights: weights, goal: weightGoal, now: Calendar.trainingNow())
+            #endif
             try? WidgetFile.write(digest)
         }.value
         WidgetCenter.shared.reloadAllTimelines()

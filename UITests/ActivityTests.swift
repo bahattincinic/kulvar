@@ -258,6 +258,27 @@ final class FilterTests: XCTestCase {
         kulvar.waitFor("volume-chart")
     }
 
+    func testCardsForEffortRhythmWeightAndPlayingAreAdded() {
+        let kulvar = KulvarApp(.demo, more: ["-demo-body", "YES"])
+        kulvar.waitFor("week-card")
+        for card in ["intensity", "rhythm", "weight", "play"] { kulvar.addCard(card) }
+        for region in ["intensity-card", "rhythm-card", "overview-weight", "play-card"] {
+            // The last ones are short, so the page may end before they are any higher.
+            kulvar.scrollTo(region, above: 0.7)
+            kulvar.attachScreenshot(region, to: self)
+        }
+        kulvar.tap("play-summary")
+        kulvar.waitFor("player")
+    }
+
+    func testTheWeightCardIsOnlyOfferedOnceWeightIsOn() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("week-card")
+        kulvar.openCustomize()
+        kulvar.scrollTo("add-rhythm", above: 0.9)
+        XCTAssertFalse(kulvar.element("add-weight").exists)
+    }
+
     func testTheListIsLimitedToDates() {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")

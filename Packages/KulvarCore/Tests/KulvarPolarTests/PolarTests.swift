@@ -175,3 +175,47 @@ private func makeClient(_ transport: StubTransport, refreshToken: String? = "old
         #expect(try PolarSport.names(from: Data(#"{"sports":\#(list)}"#.utf8)) == ["1": "RUNNING"])
     }
 }
+
+@Suite struct PolarDayTests {
+    /// In the format of Polar's published schema.
+    @Test func daysArePutTogetherFromPolarsAnswers() async throws {
+        let first = Calendar.trainingDay("2026-09-01")!
+        let transport = StubTransport { request, _ in
+            if isToken(request) { return (200, #"{"access_token":"a","refresh_token":"b","expires_in":3600}"#) }
+            let (path, query) = (request.url!.path(), request.url!.query() ?? "")
+            let isDetailed = query.contains("features")
+            if path.hasSuffix("/activity/list") {
+                return isDetailed
+                    ? (200, #"{"activities":{"activityDays":[{"date":"2026-09-02","activitiesPerDevice":[{"activitySamples":[{"stepSamples":{"startTime":"00:00:00","interval":60000,"steps":[10,20]}},{"stepSamples":{"startTime":"12:00:00","interval":60000,"steps":[5]}}]},{"activitySamples":[{"stepSamples":{"startTime":"00:00:00","interval":60000,"steps":[12]}}]}]},{"date":"2026-09-03","activitiesPerDevice":[{"activitySamples":[{"stepSamples":{"startTime":"00:00:00","interval":60000,"steps":[999]}}]}]}]}}"#)
+                    : (200, #"{"activities":{"activityDays":[{"date":"2026-09-02"}]}}"#)
+            }
+            if path.hasSuffix("/sleeps") {
+                return isDetailed
+                    ? (200, #"{"nightSleeps":[{"sleepDate":"2026-09-02","sleepEvaluation":{"asleepDuration":"27000.5s","phaseDurations":{"wake":"60s","rem":"6000s","light":"15000s","deep":"6000s"}}}]}"#)
+                    : (200, #"{"nightSleeps":[{"sleepDate":"2026-09-02"}]}"#)
+            }
+            return (200, #"{"nightlyRechargeResults":{"nightlyRechargeResults":[{"sleepResultDate":"2026-09-02","ansStatus":-3.9,"meanNightlyRecoveryRmssd":41}]}}"#)
+        }
+        let days = try await makeClient(transport).0.days(from: first, to: first + 9 * 86_400)
+        #expect(days == [DailyHealth(day: first + 86_400, sleep: 27_000.5, deepSleep: 6000, lightSleep: 15_000, remSleep: 6000, variability: 41, steps: 35)])
+        let list = await transport.requests.compactMap(\.url).first { $0.path().hasSuffix("/activity/list") }
+        #expect(list?.query() == "from=2026-09-01&to=2026-09-11")
+    }
+
+    @Test func weightsAreEntriesOfTheCalendar() async throws {
+        let first = Calendar.trainingDay("2026-09-01")!
+        let transport = StubTransport { request, _ in
+            isToken(request)
+                ? (200, #"{"access_token":"a","refresh_token":"b","expires_in":3600}"#)
+                : (200, #"{"data":{"entries":[{"weight":{"dateTime":"2026-09-02T19:00:00","value":74.5}},{"weight":{"dateTime":"2026-09-02T07:00:00","value":75.5}},{"note":{"value":"x"}}]}}"#)
+        }
+        #expect(try await makeClient(transport).0.weights(from: first, to: first + 86_400) == [BodyWeight(day: first + 86_400, kilograms: 74.5)])
+        #expect(await transport.requests.last?.url?.query() == "from=2026-09-01T00:00:00&to=2026-09-03T00:00:00&features=weight")
+    }
+
+    @Test func onlyWhatIsTurnedOnIsAskedFor() {
+        #expect(PolarSignIn(clientID: "1").url.query()?.contains("sleep") == false)
+        #expect(PolarSignIn(clientID: "1", extras: .days).url.query()?.contains("sleep:read") == true)
+        #expect(PolarSignIn(clientID: "1", extras: .weight).url.query()?.contains("calendar:read") == true)
+    }
+}

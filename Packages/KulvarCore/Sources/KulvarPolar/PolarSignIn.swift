@@ -9,12 +9,24 @@ public struct PolarSignIn: Equatable, Sendable {
     public var url: URL
     private let state: String
 
-    public init(clientID: String, state: String = UUID().uuidString) {
+    /// What to ask for besides the training. Nothing is asked for before it is turned on.
+    public struct Extras: OptionSet, Sendable {
+        public let rawValue: Int
+        public init(rawValue: Int) { self.rawValue = rawValue }
+
+        public static let days = Extras(rawValue: 1)
+        public static let weight = Extras(rawValue: 2)
+    }
+
+    public init(clientID: String, extras: Extras = [], state: String = UUID().uuidString) {
+        var scopes = ["training_sessions:read", "sports:read"]
+        if extras.contains(.days) { scopes += ["activity:read", "sleep:read", "nightly_recharge:read"] }
+        if extras.contains(.weight) { scopes.append("calendar:read") }
         self.state = state
         url = URL(string: "https://auth.polar.com/oauth/authorize")!.appending(queryItems: [
             .init(name: "response_type", value: "code"), .init(name: "client_id", value: clientID),
             .init(name: "redirect_uri", value: Self.redirectURL.absoluteString),
-            .init(name: "scope", value: "training_sessions:read sports:read"), .init(name: "state", value: state),
+            .init(name: "scope", value: scopes.joined(separator: " ")), .init(name: "state", value: state),
         ])
     }
 

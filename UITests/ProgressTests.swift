@@ -126,6 +126,22 @@ final class ProgressTests: XCTestCase {
         XCTAssertGreaterThan(workouts.frame.minY, goals.frame.minY)
     }
 
+    func testACardOfThePlanIsDraggedToAnotherPlace() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("week-card")
+        kulvar.open(.plan)
+        kulvar.scrollTo("customize-plan", above: 0.88)
+        kulvar.tap("customize-plan")
+        let (first, last) = (kulvar.waitFor("remove-workouts"), kulvar.waitFor("remove-gear"))
+        kulvar.dragCard("Gear", onto: "Workouts")
+        kulvar.attachScreenshot("dragged-plan", to: self)
+        XCTAssertLessThan(last.frame.minY, first.frame.minY)
+        // And once more, in the order that came of it.
+        kulvar.dragCard("Goals", onto: "Gear")
+        XCTAssertLessThan(kulvar.element("remove-goals").frame.minY, last.frame.minY)
+        kulvar.tap("plan-done")
+    }
+
     func testGearIsAddedMadeTheDefaultAndRetired() {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")

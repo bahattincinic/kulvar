@@ -286,6 +286,7 @@ struct Page<Content: View, Controls: View>: View {
     @ViewBuilder var controls: Controls
     @ViewBuilder var content: Content
     @Environment(\.report) private var report
+    @Environment(\.reports) private var reports
     @Environment(\.isWideLayout) private var isWide
 
     init(
@@ -317,8 +318,8 @@ struct Page<Content: View, Controls: View>: View {
                 }
                 .frame(minHeight: 40)
                 if let report {
-                    Segments(selection: report, options: Destination.reports, identifier: "report") { $0.title }
-                        .frame(maxWidth: isWide ? 460 : .infinity)
+                    Segments(selection: report, options: reports, identifier: "report") { $0.title }
+                        .frame(maxWidth: isWide ? CGFloat(reports.count) * 154 : .infinity)
                 }
                 content
             }
@@ -355,7 +356,7 @@ struct Segments<Value: Hashable>: View {
                         }
                     }
                     .font(.subheadline.weight(isSelected ? .semibold : .medium))
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, options.count > 3 ? 4 : 12)
                     .frame(maxWidth: .infinity, minHeight: 32)
                     .foregroundStyle(isSelected ? Theme.text : Theme.secondary)
                     .background {
@@ -470,6 +471,8 @@ extension EnvironmentValues {
     @Entry var fillsRow = false
     /// The chosen report, while a page is shown as part of the analysis.
     @Entry var report: Binding<Destination>?
+    /// Those there are to choose from.
+    @Entry var reports = Destination.reports
     /// Room for two columns, or for seven session cards side by side.
     var isWideLayout: Bool {
         #if os(macOS)
