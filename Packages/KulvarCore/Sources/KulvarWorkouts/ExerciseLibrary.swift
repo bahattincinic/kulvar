@@ -12,7 +12,7 @@ public struct Exercise: Identifiable, Decodable, Equatable, Hashable, Sendable {
 }
 
 /// What an exercise needs, in the few kinds people choose by.
-public enum Gear: String, CaseIterable, Sendable {
+public enum Equipment: String, CaseIterable, Sendable {
     case body, dumbbell, barbell, kettlebell, cable, band, machine, other
 
     init(_ equipment: String) {
@@ -32,7 +32,7 @@ public enum Gear: String, CaseIterable, Sendable {
 }
 
 extension Exercise {
-    public var gear: Gear { Gear(equipment) }
+    public var gear: Equipment { Equipment(equipment) }
 }
 
 public enum ExerciseLibrary {
@@ -48,7 +48,7 @@ public enum ExerciseLibrary {
     public static subscript(id: String) -> Exercise? { byID[id] }
 
     /// Every word has to appear in the name, the muscle or the equipment.
-    public static func search(_ text: String, muscle: Muscle? = nil, gear: Gear? = nil) -> [Exercise] {
+    public static func search(_ text: String, muscle: Muscle? = nil, gear: Equipment? = nil) -> [Exercise] {
         let words = text.lowercased().split(separator: " ")
         return all.filter { exercise in
             guard gear == nil || exercise.gear == gear, muscle == nil || exercise.muscles.first == muscle else { return false }

@@ -23,7 +23,7 @@ struct ExerciseLibraryView: View {
     @Environment(\.isWideLayout) private var isWide
     @State private var search = ""
     @State private var muscle: Muscle?
-    @State private var gear: Gear?
+    @State private var gear: Equipment?
 
     var body: some View {
         let all = ExerciseLibrary.search(search, muscle: muscle, gear: gear)
@@ -33,7 +33,7 @@ struct ExerciseLibraryView: View {
             SearchField(text: $search, prompt: "Name, muscle or equipment").frame(maxWidth: isWide ? 360 : .infinity)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    MenuPill(label: "Equipment", selection: $gear, options: [nil] + Gear.allCases, identifier: "gear") {
+                    MenuPill(label: "Equipment", selection: $gear, options: [nil] + Equipment.allCases, identifier: "gear") {
                         $0.map { String(localized: $0.title) } ?? String(localized: "All equipment")
                     }
                     ForEach([nil] + Muscle.allCases, id: \.self) { option in

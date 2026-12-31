@@ -21,7 +21,7 @@ extension Muscle {
     }
 }
 
-extension Gear {
+extension Equipment {
     var title: LocalizedStringResource {
         switch self {
         case .body: "Body weight"
