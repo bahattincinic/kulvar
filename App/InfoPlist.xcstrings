@@ -18,6 +18,23 @@
         }
       }
     },
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar only reads your workouts. It writes nothing to Apple Health and does not ask for permission to."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar antrenmanlarını yalnızca okur. Apple Sağlık'a hiçbir şey yazmaz ve bunun için izin istemez."
+          }
+        }
+      }
+    },
     "NSPhotoLibraryAddUsageDescription": {
       "extractionState": "manual",
       "localizations": {
