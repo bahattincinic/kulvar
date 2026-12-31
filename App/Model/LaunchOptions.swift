@@ -10,10 +10,13 @@ struct LaunchOptions {
     /// Offer iCloud with a folder in its place, so that a test needs no account.
     var usesDemoCloud: Bool
 
+    /// Start the demo with recovery and weight turned on.
+    var showsDemoBody: Bool
+
     static var current: LaunchOptions {
         let arguments = ProcessInfo.processInfo.arguments
         return LaunchOptions(
             usesDemoServer: arguments.contains("-demo-server"), startsInDemo: arguments.contains("-demo"),
-            usesDemoCloud: arguments.contains("-demo-cloud"))
+            usesDemoCloud: arguments.contains("-demo-cloud"), showsDemoBody: arguments.contains("-demo-body"))
     }
 }

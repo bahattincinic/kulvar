@@ -4,7 +4,7 @@ import KulvarWorkouts
 import SwiftUI
 
 /// What lies behind the plan. The two libraries are reached from the workouts.
-enum PlanPage: Hashable { case races, goals, gear, workouts, drills, exercises }
+enum PlanPage: Hashable { case races, goals, weight, gear, workouts, drills, exercises }
 
 /// What the training is for, in short: the next race with what it still needs, and how the goals stand.
 struct PlanView: View {
@@ -197,6 +197,10 @@ private struct GoalsSummary: View {
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
+            }
+            if model.body.showsWeight {
+                Divider().overlay(Theme.line)
+                WeightLane(now: now)
             }
         }
         .sheet(item: $edited) { GoalEditor(goal: $0) }

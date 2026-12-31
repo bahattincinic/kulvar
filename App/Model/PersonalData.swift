@@ -9,9 +9,9 @@ import KulvarWorkouts
 struct PersonalData {
     enum Kind: String, CaseIterable {
         case goal, race, workout, weight, gear, gearDefault, note
-        // Only in an export: devices of different sizes want different cards, and the threshold values say something
-        // about a person's body, which has no business in iCloud.
-        case athlete, overview, plan
+        // Only in an export: devices of different sizes want different cards, and threshold values and body weight say
+        // something about a person's body, which has no business in iCloud.
+        case athlete, overview, plan, bodyWeight, weightGoal
 
         static let synced: Set<Kind> = [.goal, .race, .workout, .weight, .gear, .gearDefault, .note]
 
@@ -51,6 +51,8 @@ struct PersonalData {
                 items[match.key] = Self.encode(entry)
             }
         }
+        for weight in model.body.ownWeights { add(.bodyWeight, Calendar.trainingDay(weight.day), weight) }
+        if let goal = model.body.goal { add(.weightGoal, "", goal) }
         add(.athlete, "", model.workouts.athlete)
         add(.overview, "", model.overview.cards.map(\.rawValue))
         add(.plan, "", model.plan.cards.map(\.rawValue))
@@ -69,6 +71,8 @@ struct PersonalData {
         case .gearDefault: pass(GearDefault.self)
         case .note: pass(Journal.Entry.self)
         case .athlete: pass(Athlete.self)
+        case .bodyWeight: pass(BodyWeight.self)
+        case .weightGoal: pass(WeightGoal.self)
         case .overview, .plan: pass([String].self)
         case nil: nil
         }
@@ -81,7 +85,7 @@ struct PersonalData {
         case .race: !model.races.wasBroken
         case .workout, .weight, .athlete: !model.workouts.wasBroken
         case .gear, .gearDefault, .note: !model.journal.wasBroken
-        case .overview, .plan, nil: true
+        case .overview, .plan, .bodyWeight, .weightGoal, nil: true
         }
     }
 
@@ -153,6 +157,10 @@ struct PersonalData {
             }
         }
         if let athlete = saved(.athlete, Athlete.self).first { model.workouts.athlete = athlete }
+        let weights = saved(.bodyWeight, BodyWeight.self)
+        if !weights.isEmpty { model.body.save(weights) }
+        if let goal = saved(.weightGoal, WeightGoal.self).first { model.saveWeightGoal(goal) }
+        if !weights.isEmpty, !model.body.showsWeight { model.setWeight(true) }
         if let cards = saved(.overview, [String].self).first { model.overview.restore(cards) }
         if let cards = saved(.plan, [String].self).first { model.plan.restore(cards) }
     }

@@ -111,6 +111,17 @@
         }
       }
     },
+    "%@ bpm": {
+      "comment": "Beats per minute",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ atım/dk"
+          }
+        }
+      }
+    },
     "%@ copy": {
       "localizations": {
         "tr": {
@@ -219,6 +230,17 @@
         }
       }
     },
+    "%@ ms": {
+      "comment": "Milliseconds",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ms"
+          }
+        }
+      }
+    },
     "%@ of %@": {
       "localizations": {
         "en": {
@@ -297,6 +319,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ daha yavaş"
+          }
+        }
+      }
+    },
+    "%@ to go to %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ to go to %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ hedefine %1$@ kaldı"
           }
         }
       }
@@ -650,6 +688,16 @@
         }
       }
     },
+    "2 years": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 yıl"
+          }
+        }
+      }
+    },
     "2h+": {
       "localizations": {
         "tr": {
@@ -690,6 +738,16 @@
         }
       }
     },
+    "7-day average": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 günlük ortalama"
+          }
+        }
+      }
+    },
     "10K": {
       "localizations": {
         "tr": {
@@ -710,12 +768,33 @@
         }
       }
     },
+    "30 days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 gün"
+          }
+        }
+      }
+    },
     "90-day best": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "90 günün en iyisi"
+          }
+        }
+      }
+    },
+    "a higher resting heart rate": {
+      "comment": "Part of a list: 'with less sleep and …'",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "daha yüksek dinlenme nabzı"
           }
         }
       }
@@ -746,6 +825,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kulvar hakkında"
+          }
+        }
+      }
+    },
+    "Above your usual %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alışılmışın olan %@ değerinin üstünde"
           }
         }
       }
@@ -896,6 +985,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hazırlandığın yarışı ekle, kalan günleri burada gör."
+          }
+        }
+      }
+    },
+    "Add weight": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilo ekle"
           }
         }
       }
@@ -1116,6 +1215,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "İzin ver"
+          }
+        }
+      }
+    },
+    "Allow at Polar": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar'da izin ver"
           }
         }
       }
@@ -1350,12 +1459,32 @@
         }
       }
     },
+    "at this pace around %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bu gidişle %@ civarında"
+          }
+        }
+      }
+    },
     "Average": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Ortalama"
+          }
+        }
+      }
+    },
+    "Average of the last 7 days with an entry": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt olan son 7 günün ortalaması"
           }
         }
       }
@@ -1470,6 +1599,16 @@
         }
       }
     },
+    "Below your usual %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alışılmışın olan %@ değerinin altında"
+          }
+        }
+      }
+    },
     "Best %@ power": {
       "localizations": {
         "tr": {
@@ -1536,6 +1675,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vücut ağırlığı"
+          }
+        }
+      }
+    },
+    "body.weight": {
+      "comment": "What a person weighs, not what they lift",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Weight"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilo"
           }
         }
       }
@@ -2060,6 +2217,16 @@
         }
       }
     },
+    "Compared once there are 7 days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 gün birikince karşılaştırılır"
+          }
+        }
+      }
+    },
     "Comparison": {
       "localizations": {
         "tr": {
@@ -2206,6 +2373,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Merkez bölge antrenmanı"
+          }
+        }
+      }
+    },
+    "Could not be read. Open it to see why.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okunamadı. Nedenini görmek için aç."
           }
         }
       }
@@ -2380,6 +2557,16 @@
         }
       }
     },
+    "Deep sleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derin uyku"
+          }
+        }
+      }
+    },
     "Default": {
       "localizations": {
         "tr": {
@@ -2496,6 +2683,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu antrenman silinsin mi?"
+          }
+        }
+      }
+    },
+    "Delete weight": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiloyu sil"
           }
         }
       }
@@ -2866,6 +3063,16 @@
         }
       }
     },
+    "Edit weight": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiloyu düzenle"
+          }
+        }
+      }
+    },
     "Edit workout": {
       "localizations": {
         "tr": {
@@ -2912,6 +3119,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antrenman bitirilsin mi?"
+          }
+        }
+      }
+    },
+    "Enter what you weigh here or in Polar Flow. Kulvar reads it from there.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilonu buraya ya da Polar Flow'a gir. Kulvar oradan okur."
+          }
+        }
+      }
+    },
+    "Enter what you weigh, or let your scale send it to Garmin Connect. Kulvar reads it from there.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilonu gir ya da tartın Garmin Connect'e göndersin. Kulvar oradan okur."
+          }
+        }
+      }
+    },
+    "Enter what you weigh, or turn Apple Health on for weight in the settings.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilonu gir ya da ayarlardan kilo için Apple Sağlık'ı aç."
+          }
+        }
+      }
+    },
+    "Entered here": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buradan girildi"
+          }
+        }
+      }
+    },
+    "Entries": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlar"
           }
         }
       }
@@ -3328,6 +3585,16 @@
         }
       }
     },
+    "From one day to the next, weight changes mostly with water. The line is the average of 7 days, and that is what Kulvar compares with your goal.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilo bir günden ötekine çoğunlukla suyla değişir. Çizgi 7 günün ortalamasıdır; Kulvar hedefinle onu karşılaştırır."
+          }
+        }
+      }
+    },
     "From one step to the next. Together with cadence it makes your speed.": {
       "localizations": {
         "tr": {
@@ -3534,6 +3801,16 @@
         }
       }
     },
+    "Goal %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedef %@"
+          }
+        }
+      }
+    },
     "Goals": {
       "localizations": {
         "tr": {
@@ -3660,6 +3937,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nabız kayması"
+          }
+        }
+      }
+    },
+    "Heart rate variability": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nabız değişkenliği"
           }
         }
       }
@@ -3900,6 +4187,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cursor'da Settings, MCP'yi aç ve bunu açılan dosyaya ekle."
+          }
+        }
+      }
+    },
+    "In the last 7 days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 7 günde"
+          }
+        }
+      }
+    },
+    "In the last 7 days your training load was %@ above your four weeks before, with %@. An easy day may do more than a hard one.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "In the last 7 days your training load was %1$@ above your four weeks before, with %2$@. An easy day may do more than a hard one."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 7 günde antrenman yükün önceki dört haftanın %1$@ üstündeydi; aynı günlerde %2$@ var. Kolay bir gün, zor bir günden daha çok işe yarayabilir."
+          }
+        }
+      }
+    },
+    "In the last 7 days your training load was %@ above your four weeks before. Nothing measured says that it is too much.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 7 günde antrenman yükün önceki dört haftanın %@ üstündeydi. Ölçülenlerde fazla geldiğini gösteren bir şey yok."
           }
         }
       }
@@ -4174,6 +4497,16 @@
         }
       }
     },
+    "Kulvar may not add weights. To change that, open the Health app, tap your picture, then Apps, Kulvar.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar'ın kilo ekleme izni yok. Değiştirmek için Sağlık uygulamasını aç, resmine, ardından Uygulamalar ve Kulvar'a dokun."
+          }
+        }
+      }
+    },
     "Kulvar may not see where you are": {
       "localizations": {
         "tr": {
@@ -4184,22 +4517,22 @@
         }
       }
     },
-    "Kulvar only reads from Apple Health and never writes to it. Zones are counted from your maximum heart rate, estimated from your date of birth. To change what Kulvar may read, open the Health app, tap your picture, then Apps, Kulvar.": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kulvar Apple Sağlık'tan yalnızca okur, oraya hiçbir şey yazmaz. Bölgeler, doğum tarihinden tahmin edilen en yüksek nabzına göre hesaplanır. Kulvar'ın neleri okuyabileceğini değiştirmek için Sağlık uygulamasını aç, resmine dokun, Uygulamalar'dan Kulvar'ı seç."
-          }
-        }
-      }
-    },
     "Kulvar opens its own workouts and GPX, FIT and ZWO files.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Kulvar kendi antrenmanlarını ve GPX, FIT, ZWO dosyalarını açar."
+          }
+        }
+      }
+    },
+    "Kulvar reads your training from Apple Health and changes nothing there. Zones are counted from your maximum heart rate, estimated from your date of birth. To change what Kulvar may read, open the Health app, tap your picture, then Apps, Kulvar.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar antrenmanlarını Apple Sağlık'tan okur ve orada hiçbirini değiştirmez. Bölgeler, doğum tarihinden tahmin edilen en yüksek nabzına göre sayılır. Kulvar'ın neleri okuyabileceğini değiştirmek için Sağlık uygulamasını aç, resmine, ardından Uygulamalar ve Kulvar'a dokun."
           }
         }
       }
@@ -4304,6 +4637,16 @@
         }
       }
     },
+    "Last weighed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son tartı"
+          }
+        }
+      }
+    },
     "Last year": {
       "localizations": {
         "tr": {
@@ -4364,6 +4707,27 @@
         }
       }
     },
+    "Less recovery than usual": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her zamankinden az toparlanma"
+          }
+        }
+      }
+    },
+    "less sleep": {
+      "comment": "Part of a list: 'with less sleep and a higher resting heart rate'",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "daha az uyku"
+          }
+        }
+      }
+    },
     "Let AI apps read my training": {
       "localizations": {
         "tr": {
@@ -4390,6 +4754,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Açık"
+          }
+        }
+      }
+    },
+    "Light sleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hafif uyku"
           }
         }
       }
@@ -4530,6 +4904,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tur uzunluğu"
+          }
+        }
+      }
+    },
+    "lower heart rate variability": {
+      "comment": "Part of a list: 'with less sleep and …'",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "daha düşük nabız değişkenliği"
           }
         }
       }
@@ -4696,6 +5081,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Analizde daha fazlası"
+          }
+        }
+      }
+    },
+    "More training, and you are coping": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha çok antrenman, ama kaldırıyorsun"
+          }
+        }
+      }
+    },
+    "More training, less recovery": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha çok antrenman, daha az toparlanma"
           }
         }
       }
@@ -5110,6 +5515,16 @@
         }
       }
     },
+    "No weight yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz kilo yok"
+          }
+        }
+      }
+    },
     "No workouts yet": {
       "localizations": {
         "tr": {
@@ -5230,6 +5645,16 @@
         }
       }
     },
+    "Nothing has changed. Your training is still read as before.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbir şey değişmedi. Antrenmanların eskisi gibi okunuyor."
+          }
+        }
+      }
+    },
     "Nothing here is deleted. Where both have the same item, the one in the file is taken.": {
       "localizations": {
         "tr": {
@@ -5260,6 +5685,26 @@
         }
       }
     },
+    "Nothing measured in the last days.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son günlerde ölçüm yok."
+          }
+        }
+      }
+    },
+    "Nothing measured in the last four weeks": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son dört haftada ölçüm yok"
+          }
+        }
+      }
+    },
     "Nothing to compare with in %@": {
       "localizations": {
         "tr": {
@@ -5276,6 +5721,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bununla henüz bir şey yapılmadı."
+          }
+        }
+      }
+    },
+    "Nothing your watch measured is far from your four weeks before, and your training load has not risen much.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saatinin ölçtükleri önceki dört haftandan uzak değil, antrenman yükün de pek artmadı."
           }
         }
       }
@@ -5840,6 +6295,26 @@
         }
       }
     },
+    "Polar did not allow it": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar izin vermedi"
+          }
+        }
+      }
+    },
+    "Polar does not say what your resting heart rate was on a day.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar, günlük dinlenme nabzını paylaşmıyor."
+          }
+        }
+      }
+    },
     "Polar Flow": {
       "localizations": {
         "tr": {
@@ -5856,6 +6331,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Polar'dan anlaşılmayan bir yanıt geldi. Yeniden dene."
+          }
+        }
+      }
+    },
+    "Polar has not allowed this yet. Kulvar asked only for your training when you connected it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar buna henüz izin vermedi. Kulvar bağlanırken yalnızca antrenmanların için izin istemişti."
           }
         }
       }
@@ -5980,6 +6465,16 @@
         }
       }
     },
+    "Progress": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlerleme"
+          }
+        }
+      }
+    },
     "Pull buoy": {
       "localizations": {
         "tr": {
@@ -6060,6 +6555,26 @@
         }
       }
     },
+    "Read and add weight in Apple Health": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiloyu Apple Sağlık'tan oku ve oraya ekle"
+          }
+        }
+      }
+    },
+    "Read from a source": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynaktan okundu"
+          }
+        }
+      }
+    },
     "Reading activities: %lld": {
       "localizations": {
         "tr": {
@@ -6092,6 +6607,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aktivitelerin okunuyor"
+          }
+        }
+      }
+    },
+    "Reading your days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlerin okunuyor"
+          }
+        }
+      }
+    },
+    "Reads sleep, heart rate variability and steps from Polar, and shows them on the overview and in the analysis. Turning it off deletes them from this device.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uykuyu, nabız değişkenliğini ve adımları Polar'dan okur; özette ve analizde gösterir. Kapatırsan bu cihazdan silinirler."
+          }
+        }
+      }
+    },
+    "Reads sleep, heart rate variability, resting heart rate and steps from Apple Health, and shows them on the overview and in the analysis. Turning it off deletes them from Kulvar.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uykuyu, nabız değişkenliğini, dinlenme nabzını ve adımları Apple Sağlık'tan okur; özette ve analizde gösterir. Kapatırsan Kulvar'dan silinirler."
+          }
+        }
+      }
+    },
+    "Reads sleep, heart rate variability, resting heart rate and steps from Garmin, and shows them on the overview and in the analysis. Turning it off deletes them from this device.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uykuyu, nabız değişkenliğini, dinlenme nabzını ve adımları Garmin'den okur; özette ve analizde gösterir. Kapatırsan bu cihazdan silinirler."
           }
         }
       }
@@ -6156,6 +6711,16 @@
         }
       }
     },
+    "Recovery and weight": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toparlanma ve kilo"
+          }
+        }
+      }
+    },
     "Redo": {
       "localizations": {
         "tr": {
@@ -6172,6 +6737,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yarış kaydı"
+          }
+        }
+      }
+    },
+    "REM sleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "REM uykusu"
           }
         }
       }
@@ -6332,6 +6907,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dinlenmiş; zor bir güne veya yarışa hazır."
+          }
+        }
+      }
+    },
+    "Resting heart rate": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinlenme nabzı"
           }
         }
       }
@@ -6702,6 +7287,16 @@
         }
       }
     },
+    "Set a weight goal": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilo hedefi koy"
+          }
+        }
+      }
+    },
     "Set an amount for the week, month or year, and see whether you are on pace.": {
       "localizations": {
         "tr": {
@@ -6902,6 +7497,16 @@
         }
       }
     },
+    "Show all %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hepsini göster (%lld)"
+          }
+        }
+      }
+    },
     "Show all activities": {
       "localizations": {
         "tr": {
@@ -6972,6 +7577,16 @@
         }
       }
     },
+    "Shows your weight and a goal for it in the plan. What you enter stays on this device; turning this off only hides it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planda kilonu ve kilo hedefini gösterir. Girdiklerin bu cihazda kalır; bunu kapatmak onları yalnızca gizler."
+          }
+        }
+      }
+    },
     "Sign in to iCloud in the system settings, and turn iCloud Drive on.": {
       "localizations": {
         "tr": {
@@ -7028,6 +7643,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dinlenmeyi geç"
+          }
+        }
+      }
+    },
+    "Sleep": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyku"
+          }
+        }
+      }
+    },
+    "Sleep, heart rate variability, resting heart rate and steps appear here once your watch has measured them.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyku, nabız değişkenliği, dinlenme nabzı ve adımlar, saatin ölçünce burada görünür."
           }
         }
       }
@@ -7178,6 +7813,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Durum"
+          }
+        }
+      }
+    },
+    "Steps": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adım"
           }
         }
       }
@@ -7522,6 +8167,36 @@
         }
       }
     },
+    "That day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O gün"
+          }
+        }
+      }
+    },
+    "That is %@ a week, more than 1%% of your weight. A slower pace is easier to keep, and leaves you the strength to train.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu haftada %@ demek, kilonun %%1'inden fazla. Daha yavaş bir tempoyu sürdürmek kolaydır ve antrenmana güç bırakır."
+          }
+        }
+      }
+    },
+    "That is %@ a week.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu haftada %@ demek."
+          }
+        }
+      }
+    },
     "The activities are left out, because they come from another source than those on this device.": {
       "localizations": {
         "tr": {
@@ -7702,6 +8377,16 @@
         }
       }
     },
+    "The last 7 days came with %@ than in your four weeks before. Your training load rose little or not at all.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 7 günde önceki dört haftana göre %@ var. Antrenman yükün ise pek artmadı."
+          }
+        }
+      }
+    },
     "The last four weeks": {
       "localizations": {
         "tr": {
@@ -7862,6 +8547,16 @@
         }
       }
     },
+    "There is no sleep in the last four weeks. A watch only measures it when it is worn at night.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son dört haftada uyku yok. Saat uykuyu yalnızca gece takılınca ölçer."
+          }
+        }
+      }
+    },
     "There is nothing yet that both %@ and %@ have.": {
       "localizations": {
         "tr": {
@@ -7928,6 +8623,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu klasör kullanılamıyor"
+          }
+        }
+      }
+    },
+    "This is no medical advice.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunlar tıbbi tavsiye değildir."
           }
         }
       }
@@ -8038,6 +8743,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eşik temposu"
+          }
+        }
+      }
+    },
+    "Threshold power": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşik gücü"
           }
         }
       }
@@ -8462,6 +9177,16 @@
         }
       }
     },
+    "Until a date": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir tarihe kadar"
+          }
+        }
+      }
+    },
     "Until you press lap": {
       "localizations": {
         "tr": {
@@ -8832,12 +9557,52 @@
         }
       }
     },
+    "Weight at the start": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç kilosu"
+          }
+        }
+      }
+    },
+    "Weight goal": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilo hedefi"
+          }
+        }
+      }
+    },
+    "Weights": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilo kayıtları"
+          }
+        }
+      }
+    },
     "What does this race need? Tap what applies, or add your own.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bu yarış için ne gerekiyor? Gerekenlere dokun veya kendin ekle."
+          }
+        }
+      }
+    },
+    "What you enter here stays on this device and does not go to Garmin or Polar. To take it to another device, use the export in the settings.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buraya girdiklerin bu cihazda kalır, Garmin'e ya da Polar'a gitmez. Başka bir cihaza taşımak için ayarlardaki dışa aktarmayı kullan."
           }
         }
       }
@@ -8972,6 +9737,16 @@
         }
       }
     },
+    "You reached your goal of %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hedefine ulaştın."
+          }
+        }
+      }
+    },
     "Your key is in this device's Keychain. Activities stay on this device.": {
       "localizations": {
         "tr": {
@@ -9042,6 +9817,36 @@
         }
       }
     },
+    "Your usual is %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alışılmışın %@"
+          }
+        }
+      }
+    },
+    "Your usual is the average of the four weeks before a day. Kulvar makes no score of it: how you feel counts as much as these numbers.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alışılmışın, bir günden önceki dört haftanın ortalamasıdır. Kulvar bundan bir puan çıkarmaz: nasıl hissettiğin de bu rakamlar kadar önemli."
+          }
+        }
+      }
+    },
+    "Your week looks like your usual": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftan her zamanki gibi"
+          }
+        }
+      }
+    },
     "Your weights are kept for next time. The session itself comes from your watch.": {
       "localizations": {
         "tr": {
@@ -9078,6 +9883,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zwift"
+          }
+        }
+      }
+    },
+    "body.recovery": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toparlanma"
           }
         }
       }

@@ -108,6 +108,7 @@ extension OverviewCard {
         case .volume: "Weekly volume"
         case .records: "Newest records"
         case .progress: "Last 12 weeks"
+        case .recovery: .recovery
         }
     }
 
@@ -126,6 +127,7 @@ extension OverviewCard {
         case .volume: "chart.bar.fill"
         case .records: "trophy.fill"
         case .progress: "point.topleft.down.to.point.bottomright.curvepath"
+        case .recovery: "moon.zzz.fill"
         }
     }
 }

@@ -186,6 +186,7 @@ struct ImportQuestion: ViewModifier {
             contents.made.formatted(date: .long, time: .shortened),
             line("Goals", counts[.goal]), line("Races", counts[.race]), line("Workouts", counts[.workout]),
             line("Gear", counts[.gear]), line("Notes and choices for activities", counts[.note]),
+            line("Weights", counts[.bodyWeight]),
             line("Activities", contents.activityCount > 0 ? contents.activityCount : nil),
         ].compactMap(\.self)
         if contents.activityCount > 0, !model.canImportActivities(of: contents) {

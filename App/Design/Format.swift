@@ -90,6 +90,12 @@ enum Format {
         return low == high ? "\(low) °C" : "\(low)–\(high) °C"
     }
 
+    /// "9.5K" for an axis, where there is little room.
+    static func compact(_ value: Double) -> String { value.formatted(.number.notation(.compactName).precision(.fractionLength(0...1))) }
+
+    /// "74.6 kg", for a body. A scale is not more exact than that.
+    static func bodyWeight(_ kilograms: Double) -> String { "\(tenths(kilograms)) kg" }
+
     static func whole(_ value: Double) -> String { value.formatted(.number.precision(.fractionLength(0))) }
 
     /// Formats a `localStart`, which carries wall-clock time as UTC.

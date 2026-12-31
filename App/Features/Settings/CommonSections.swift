@@ -90,7 +90,7 @@ struct SourceSection: View {
             }
             switch model.source {
             case .health:
-                Text("Kulvar only reads from Apple Health and never writes to it. Zones are counted from your maximum heart rate, estimated from your date of birth. To change what Kulvar may read, open the Health app, tap your picture, then Apps, Kulvar.")
+                Text("Kulvar reads your training from Apple Health and changes nothing there. Zones are counted from your maximum heart rate, estimated from your date of birth. To change what Kulvar may read, open the Health app, tap your picture, then Apps, Kulvar.")
                     .settingsNote()
             case .garmin:
                 Text("Your key is in this device's Keychain. Activities stay on this device.").settingsNote()

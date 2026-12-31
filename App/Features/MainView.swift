@@ -4,9 +4,9 @@ import SwiftUI
 
 /// Every screen that can be asked for by name, from a widget or a card.
 enum Destination: String, Sendable {
-    case overview, activities, volume, compare, form, records, plan
+    case overview, activities, volume, compare, form, recovery, records, plan
 
-    static let reports: [Destination] = [.volume, .compare, .form]
+    static let reports: [Destination] = [.volume, .compare, .form, .recovery]
 
     var title: LocalizedStringResource {
         switch self {
@@ -15,6 +15,7 @@ enum Destination: String, Sendable {
         case .volume: "Volume"
         case .compare: "Compare"
         case .form: "Form"
+        case .recovery: .recovery
         case .records: "Records"
         case .plan: "Plan"
         }
@@ -31,7 +32,7 @@ enum MainTab: String, CaseIterable, Identifiable {
             switch destination {
             case .overview: .overview
             case .activities: .activities
-            case .volume, .compare, .form: .analysis
+            case .volume, .compare, .form, .recovery: .analysis
             case .records: .records
             case .plan: .plan
             }
@@ -107,10 +108,14 @@ struct MainView: View {
                 switch report {
                 case .compare: CompareView()
                 case .form: FormView()
+                case .recovery where model.body.showsRecovery: RecoveryView()
                 default: VolumeView()
                 }
             }
             .environment(\.report, $report)
+            .environment(\.reports, Destination.reports.filter { $0 != .recovery || model.body.showsRecovery })
+            // Turned off in the settings while it was open.
+            .onChange(of: model.body.showsRecovery) { if !model.body.showsRecovery, report == .recovery { report = .volume } }
         case .records: RecordsView()
         case .plan: PlanView()
         }
@@ -125,6 +130,7 @@ struct MainView: View {
                     case .races: RacesView()
                     case .goals: GoalsView()
                     case .gear: GearView()
+                    case .weight: WeightView()
                     case .workouts: WorkoutsView()
                     case .drills: DrillLibraryView()
                     case .exercises: ExerciseLibraryView()

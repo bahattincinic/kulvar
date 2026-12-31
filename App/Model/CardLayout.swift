@@ -29,7 +29,7 @@ enum CardWidth {
 
 /// Everything the overview can show.
 enum OverviewCard: String, ScreenCard {
-    case week, sports, daily, year, goals, races, form, recentWeeks, calendar, volume, latest, records, progress
+    case week, sports, daily, year, goals, races, form, recentWeeks, calendar, volume, latest, records, progress, recovery
 
     static let standard: [OverviewCard] = [.week, .sports, .daily, .year]
     static let storageKey = "overviewCards"
@@ -37,7 +37,7 @@ enum OverviewCard: String, ScreenCard {
     var width: CardWidth {
         switch self {
         case .sports, .year, .form: .narrow
-        case .week, .daily, .latest, .records, .progress: .medium
+        case .week, .daily, .latest, .records, .progress, .recovery: .medium
         case .goals, .races, .recentWeeks, .calendar, .volume: .full
         }
     }
@@ -56,10 +56,13 @@ enum PlanCard: String, ScreenCard {
 /// Which cards a screen shows, and in what order. The demo forgets changes.
 @MainActor @Observable
 final class CardLayout<Card: ScreenCard> {
-    private(set) var cards = Card.standard
+    /// Cards of something that is turned off. They are neither shown nor offered.
+    var hidden: Set<Card> = []
+    private var chosen = Card.standard
     private var isDemo = false
 
-    var available: [Card] { Card.allCases.filter { !cards.contains($0) } }
+    var cards: [Card] { chosen.filter { !hidden.contains($0) } }
+    var available: [Card] { Card.allCases.filter { !cards.contains($0) && !hidden.contains($0) } }
     var isStandard: Bool { cards == Card.standard }
 
     /// Cards from top to bottom, two to a row where they fit.
@@ -79,17 +82,17 @@ final class CardLayout<Card: ScreenCard> {
     func load(demo: Bool) {
         isDemo = demo
         let saved = demo ? nil : UserDefaults.standard.stringArray(forKey: Card.storageKey)
-        cards = saved?.compactMap(Card.init) ?? Card.standard
+        chosen = saved?.compactMap(Card.init) ?? Card.standard
     }
 
     func add(_ card: Card) {
-        guard !cards.contains(card) else { return }
-        cards.append(card)
+        guard !chosen.contains(card) else { return }
+        chosen.append(card)
         store()
     }
 
     func remove(_ card: Card) {
-        cards.removeAll { $0 == card }
+        chosen.removeAll { $0 == card }
         store()
     }
 
@@ -97,30 +100,32 @@ final class CardLayout<Card: ScreenCard> {
         let moved = offsets.map { cards[$0] }
         let before = cards[..<offset].filter { !moved.contains($0) }
         let after = cards[offset...].filter { !moved.contains($0) }
-        cards = before + moved + after
+        chosen = before + moved + after
         store()
     }
 
     /// One place up (-1) or down (1).
     func move(_ card: Card, by step: Int) {
         guard let index = cards.firstIndex(of: card), cards.indices.contains(index + step) else { return }
+        var cards = cards
         cards.swapAt(index, index + step)
+        chosen = cards
         store()
     }
 
     /// The order as it was saved elsewhere. Cards this version does not know are left out.
     func restore(_ names: [String]) {
-        cards = names.compactMap(Card.init)
+        chosen = names.compactMap(Card.init)
         store()
     }
 
     func reset() {
-        cards = Card.standard
+        chosen = Card.standard
         if !isDemo { UserDefaults.standard.removeObject(forKey: Card.storageKey) }
     }
 
     private func store() {
         guard !isDemo else { return }
-        UserDefaults.standard.set(cards.map(\.rawValue), forKey: Card.storageKey)
+        UserDefaults.standard.set(chosen.map(\.rawValue), forKey: Card.storageKey)
     }
 }

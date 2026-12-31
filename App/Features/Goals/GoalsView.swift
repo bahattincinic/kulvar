@@ -6,6 +6,7 @@ import SwiftUI
 struct GoalsView: View {
     @Environment(AppModel.self) private var model
     @State private var edited: Goal?
+    @State private var setsWeightGoal = false
 
     var body: some View {
         let now = Calendar.trainingNow()
@@ -32,6 +33,16 @@ struct GoalsView: View {
                     }
                 }
             }
+            if model.body.showsWeight {
+                Card(.bodyWeight, symbol: "scalemass.fill") { WeightLane(now: now) }.accessibilityRegion("weight-card")
+            } else {
+                Button { setsWeightGoal = true } label: {
+                    Label("Set a weight goal", systemImage: "scalemass").frame(minHeight: 44)
+                }
+                .buttonStyle(.borderless)
+                .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("set-weight-goal")
+            }
         } controls: {
             #if os(iOS)
                 if !model.goals.all.isEmpty {
@@ -43,6 +54,7 @@ struct GoalsView: View {
             }
         }
         .sheet(item: $edited) { GoalEditor(goal: $0) }
+        .sheet(isPresented: $setsWeightGoal) { WeightGoalEditor(goal: nil, current: nil) }
         .modifier(InlineTitle())
         .accessibilityIdentifier("screen-goals")
     }

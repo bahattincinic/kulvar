@@ -69,9 +69,8 @@ targets:
           - { CFBundleTypeName: Route or workout, CFBundleTypeRole: Viewer, LSHandlerRank: Alternate, LSItemContentTypes: [com.topografix.gpx, com.zwift.zwo, com.garmin.fit] }
         LSSupportsOpeningDocumentsInPlace: true
         NSLocationWhenInUseUsageDescription: Shows where you are when you plan a route. Kulvar does not record it.
-        NSHealthShareUsageDescription: Kulvar shows your workouts with their heart rate, distance, power and routes. Your date of birth sets the heart rate zones. Everything stays on this device.
-        # Never shown. App Store Connect asks for it, because it comes with the entitlement for reading.
-        NSHealthUpdateUsageDescription: Kulvar only reads your workouts. It writes nothing to Apple Health and does not ask for permission to.
+        NSHealthShareUsageDescription: Kulvar shows your workouts with their heart rate, distance, power and routes. Your date of birth sets the heart rate zones. If you turn them on, it also shows your sleep, heart rate variability, resting heart rate, steps and weight. Everything stays on this device.
+        NSHealthUpdateUsageDescription: If you turn it on, the weights you enter in Kulvar are added to Apple Health. Kulvar writes nothing else there.
         NSPhotoLibraryAddUsageDescription: Saves the picture you made of an activity.
         UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: [app.kulvar.sync]

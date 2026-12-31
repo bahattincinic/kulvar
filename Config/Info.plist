@@ -81,9 +81,9 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Kulvar shows your workouts with their heart rate, distance, power and routes. Your date of birth sets the heart rate zones. Everything stays on this device.</string>
+	<string>Kulvar shows your workouts with their heart rate, distance, power and routes. Your date of birth sets the heart rate zones. If you turn them on, it also shows your sleep, heart rate variability, resting heart rate, steps and weight. Everything stays on this device.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Kulvar only reads your workouts. It writes nothing to Apple Health and does not ask for permission to.</string>
+	<string>If you turn it on, the weights you enter in Kulvar are added to Apple Health. Kulvar writes nothing else there.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Shows where you are when you plan a route. Kulvar does not record it.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

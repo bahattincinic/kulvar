@@ -68,6 +68,7 @@ import SwiftUI
                 SourceSection()
                 SwitchSourceSection()
                 SyncSection()
+                BodySection()
             case .ai: AISection(access: model.aiAccess)
             case .backup:
                 CloudSection(cloud: model.cloud)
@@ -88,6 +89,7 @@ import SwiftUI
                 SyncSection()
                 SourceSection()
                 SwitchSourceSection()
+                BodySection()
                 CloudSection(cloud: model.cloud)
                 TransferSection()
                 AboutSection()
