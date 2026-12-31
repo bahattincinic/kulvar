@@ -89,6 +89,10 @@ enum Format {
         date.formatted(Date.FormatStyle(timeZone: .gmt).weekday(.abbreviated).day().month(.abbreviated).year())
     }
 
+    static func shortDay(_ date: Date) -> String {
+        date.formatted(Date.FormatStyle(timeZone: .gmt).day().month(.abbreviated).year())
+    }
+
     static func dayWithoutYear(_ date: Date) -> String {
         date.formatted(Date.FormatStyle(timeZone: .gmt).weekday(.abbreviated).day().month(.abbreviated))
     }

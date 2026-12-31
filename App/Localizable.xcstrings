@@ -141,6 +141,22 @@
         }
       }
     },
+    "%@ left until %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ left until %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ sınırına %1$@ kaldı"
+          }
+        }
+      }
+    },
     "%@ less": {
       "localizations": {
         "tr": {
@@ -214,6 +230,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "en iyinin %@ kadarı"
+          }
+        }
+      }
+    },
+    "%@ of it before Kulvar": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kadarı Kulvar’dan önce"
+          }
+        }
+      }
+    },
+    "%@ of its limit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınırının %@ kadarı"
+          }
+        }
+      }
+    },
+    "%@ past its limit of %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ past its limit of %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ sınırını %1$@ geçti"
           }
         }
       }
@@ -757,6 +809,16 @@
         }
       }
     },
+    "Add gear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekipman ekle"
+          }
+        }
+      }
+    },
     "Add goal": {
       "localizations": {
         "tr": {
@@ -823,6 +885,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kendin ekle"
+          }
+        }
+      }
+    },
+    "Add your shoes and bikes, and see how far each has taken you.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayakkabılarını ve bisikletlerini ekle, her birinin seni ne kadar götürdüğünü gör."
           }
         }
       }
@@ -1397,6 +1469,26 @@
         }
       }
     },
+    "Both distances are optional.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki mesafe de isteğe bağlı."
+          }
+        }
+      }
+    },
+    "Brand": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marka"
+          }
+        }
+      }
+    },
     "Breaststroke": {
       "localizations": {
         "tr": {
@@ -1693,6 +1785,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Başka drill seç"
+          }
+        }
+      }
+    },
+    "Choose gear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekipman seç"
           }
         }
       }
@@ -2157,6 +2259,46 @@
         }
       }
     },
+    "Default": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsayılan"
+          }
+        }
+      }
+    },
+    "Default for %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsayılan: %@"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sil"
+          }
+        }
+      }
+    },
+    "Delete gear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekipmanı sil"
+          }
+        }
+      }
+    },
     "Delete goal": {
       "localizations": {
         "tr": {
@@ -2193,6 +2335,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yapılacağı sil"
+          }
+        }
+      }
+    },
+    "Delete this gear?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ekipman silinsin mi?"
           }
         }
       }
@@ -2323,6 +2475,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mesafe"
+          }
+        }
+      }
+    },
+    "Distance before Kulvar": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar’dan önceki mesafe"
           }
         }
       }
@@ -2493,6 +2655,16 @@
         }
       }
     },
+    "Edit gear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekipmanı düzenle"
+          }
+        }
+      }
+    },
     "Edit goal": {
       "localizations": {
         "tr": {
@@ -2609,6 +2781,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Her"
+          }
+        }
+      }
+    },
+    "Every activity from that day on counts for this gear, unless you choose other gear for it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O günden sonraki her aktivite bu ekipmana yazılır; aktivitede başka bir ekipman seçersen o geçerli olur."
           }
         }
       }
@@ -3071,6 +3253,26 @@
         }
       }
     },
+    "Gear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekipman"
+          }
+        }
+      }
+    },
+    "Gear: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekipman: %@"
+          }
+        }
+      }
+    },
     "General": {
       "localizations": {
         "tr": {
@@ -3391,6 +3593,16 @@
         }
       }
     },
+    "In use": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanımda"
+          }
+        }
+      }
+    },
     "In VS Code, run “MCP: Open User Configuration” from the Command Palette and add this to the file.": {
       "localizations": {
         "tr": {
@@ -3461,6 +3673,26 @@
         }
       }
     },
+    "It is retired. What was done with it stays.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emekli. Onunla yaptıkların duruyor."
+          }
+        }
+      }
+    },
+    "It keeps its activities, and new ones no longer get it. You can use it again at any time.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviteleri kalır, yeni aktivitelere artık eklenmez. İstediğin zaman yeniden kullanabilirsin."
+          }
+        }
+      }
+    },
     "It starts at your first point.": {
       "localizations": {
         "tr": {
@@ -3477,6 +3709,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Haritanın ortasından başlar."
+          }
+        }
+      }
+    },
+    "Its activities stay, but no longer say what they were done with. To keep that, retire it instead.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviteler kalır ama neyle yapıldıkları silinir. Bunu korumak için silmek yerine emekli et."
           }
         }
       }
@@ -3931,6 +4173,16 @@
         }
       }
     },
+    "Make default": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsayılan yap"
+          }
+        }
+      }
+    },
     "Map": {
       "localizations": {
         "tr": {
@@ -3993,6 +4245,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ölçü"
+          }
+        }
+      }
+    },
+    "Model": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
           }
         }
       }
@@ -4147,6 +4409,26 @@
         }
       }
     },
+    "New activities get their gear from the default of their sport.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni aktiviteler, sporunun varsayılan ekipmanını alır."
+          }
+        }
+      }
+    },
+    "New gear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni ekipman"
+          }
+        }
+      }
+    },
     "New goal": {
       "localizations": {
         "tr": {
@@ -4247,6 +4529,16 @@
         }
       }
     },
+    "Nickname (optional)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takma ad (isteğe bağlı)"
+          }
+        }
+      }
+    },
     "Night": {
       "localizations": {
         "tr": {
@@ -4273,6 +4565,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz aktivite yok"
+          }
+        }
+      }
+    },
+    "No gear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekipman yok"
+          }
+        }
+      }
+    },
+    "No gear yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz ekipman yok"
           }
         }
       }
@@ -4493,6 +4805,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ döneminde karşılaştıracak kayıt yok"
+          }
+        }
+      }
+    },
+    "Nothing was done with it yet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bununla henüz bir şey yapılmadı."
           }
         }
       }
@@ -4733,6 +5055,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diğer uygulamalar"
+          }
+        }
+      }
+    },
+    "Other gear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer"
           }
         }
       }
@@ -5177,6 +5509,16 @@
         }
       }
     },
+    "Race day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarış günü"
+          }
+        }
+      }
+    },
     "Races": {
       "localizations": {
         "tr": {
@@ -5433,6 +5775,16 @@
         }
       }
     },
+    "Replace after": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu mesafede değiştir"
+          }
+        }
+      }
+    },
     "Reset": {
       "localizations": {
         "tr": {
@@ -5489,6 +5841,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sonuç"
+          }
+        }
+      }
+    },
+    "Retire": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emekli et"
+          }
+        }
+      }
+    },
+    "Retire this gear?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ekipman emekli edilsin mi?"
+          }
+        }
+      }
+    },
+    "Retired": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emekli"
           }
         }
       }
@@ -5989,6 +6371,16 @@
         }
       }
     },
+    "Shoes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayakkabı"
+          }
+        }
+      }
+    },
     "Shoulders": {
       "localizations": {
         "tr": {
@@ -6075,6 +6467,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Polar Flow'da kullandığın hesapla giriş yap. Polar, antrenmanlarını okuyabilen uygulamalara client diyor."
+          }
+        }
+      }
+    },
+    "Since": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç"
+          }
+        }
+      }
+    },
+    "since %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tarihinden beri"
           }
         }
       }
@@ -6635,6 +7047,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni dil, Kulvar yeniden açılınca geçerli olur."
+          }
+        }
+      }
+    },
+    "the newest 20": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en yeni 20"
           }
         }
       }
@@ -7369,12 +7791,32 @@
         }
       }
     },
+    "Use again": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden kullan"
+          }
+        }
+      }
+    },
     "Use Apple Health": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Apple Sağlık'ı kullan"
+          }
+        }
+      }
+    },
+    "Use by default for": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsayılan olduğu sporlar"
           }
         }
       }
@@ -7395,6 +7837,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Polar kullan"
+          }
+        }
+      }
+    },
+    "Use the default": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsayılana dön"
           }
         }
       }
@@ -7645,6 +8097,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dönüşte rüzgâr vardı. Bacaklar 15. km’ye kadar iyiydi, 9. km’deki jel işe yaradı."
+          }
+        }
+      }
+    },
+    "with this so far": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "şimdiye kadar bununla"
           }
         }
       }

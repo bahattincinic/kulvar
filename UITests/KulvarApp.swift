@@ -95,6 +95,12 @@ struct KulvarApp {
         #endif
     }
 
+    /// Turns a switch on or off. On a phone the row holds the switch itself.
+    func flip(_ identifier: String, file: StaticString = #filePath, line: UInt = #line) {
+        let row = waitFor(identifier, file: file, line: line)
+        press(row.switches.firstMatch.exists ? row.switches.firstMatch : row)
+    }
+
     /// Picks one of a few choices that stand next to each other.
     func choose(_ title: String, file: StaticString = #filePath, line: UInt = #line) {
         let choice = app.buttons[title].firstMatch

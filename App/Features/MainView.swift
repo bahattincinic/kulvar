@@ -124,12 +124,14 @@ struct MainView: View {
                     switch page {
                     case .races: RacesView()
                     case .goals: GoalsView()
+                    case .gear: GearView()
                     case .workouts: WorkoutsView()
                     case .drills: DrillLibraryView()
                     case .exercises: ExerciseLibraryView()
                     }
                 }
                 .navigationDestination(for: RaceLink.self) { RaceDetailView(id: $0.id) }
+                .navigationDestination(for: GearLink.self) { GearDetailView(id: $0.id) }
                 .navigationDestination(for: WorkoutLink.self) { WorkoutDetailView(id: $0.id) }
                 .navigationDestination(for: Drill.self) { DrillView(drill: $0) }
                 .navigationDestination(for: Exercise.self) { ExerciseView(exercise: $0) }

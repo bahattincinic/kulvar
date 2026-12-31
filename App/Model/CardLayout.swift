@@ -45,7 +45,7 @@ enum OverviewCard: String, ScreenCard {
 
 /// Everything the plan can show.
 enum PlanCard: String, ScreenCard {
-    case workouts, races, goals
+    case workouts, races, goals, gear
 
     static let standard = allCases
     static let storageKey = "planCards"

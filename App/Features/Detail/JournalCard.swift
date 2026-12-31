@@ -24,6 +24,8 @@ struct JournalCard: View {
             .buttonStyle(.plain)
             .accessibilityLabel(note.isEmpty ? Text("Add a note") : Text("Note: \(note)"))
             .accessibilityIdentifier("note")
+            Divider().overlay(Theme.line)
+            GearMenu(activity: activity)
             if model.journal.failedToSave {
                 Label("This could not be saved. Check the free space on this device.", systemImage: "exclamationmark.triangle")
                     .font(.subheadline).foregroundStyle(Theme.accent)

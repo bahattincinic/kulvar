@@ -92,6 +92,17 @@ final class ActivityTests: XCTestCase {
         XCTAssertTrue(rows.firstMatch.label.contains("Has a note"), rows.firstMatch.label)
     }
 
+    func testAnActivityGetsOtherGear() {
+        let kulvar = openFirst(sport: "ride", named: "Sella Ronda")
+        XCTAssertTrue(kulvar.waitFor("activity-gear").label.contains("Rüzgâr"), "the sport's default")
+        kulvar.scrollTo("activity-gear", above: 0.7)
+        kulvar.pick("Race day", from: "activity-gear")
+        XCTAssertTrue(kulvar.waitFor("activity-gear").label.contains("Race day"))
+        kulvar.attachScreenshot("journal", to: self)
+        kulvar.pick("Use the default", from: "activity-gear")
+        XCTAssertTrue(kulvar.waitFor("activity-gear").label.contains("Rüzgâr"))
+    }
+
     func testASwimShowsPoolLengthsAndNoMap() {
         let kulvar = openFirst(sport: "swim", named: "Pool intervals")
         kulvar.scrollTo("pool-lengths")

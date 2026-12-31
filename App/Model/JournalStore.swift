@@ -53,6 +53,16 @@ extension Journal {
                 localStart: start, duration: 0))
         entry.note = String(localized: "Windy on the way back. Legs were fine until 15 km, a gel at 9 km helped.")
         journal.save(entry)
+
+        func ago(_ days: Double) -> Date { Calendar.trainingNow().addingTimeInterval(-days * 86_400) }
+        let old = Gear(kind: .shoes, brand: "Fleet", model: "Daily 2", limit: 800_000, isRetired: true)
+        let daily = Gear(kind: .shoes, brand: "Fleet", model: "Daily 3", limit: 700_000)
+        let racing = Gear(kind: .shoes, name: String(localized: "Race day"), brand: "Fleet", model: "Carbon", startDistance: 42_000, limit: 400_000)
+        let bike = Gear(kind: .bike, name: "Rüzgâr", brand: "Vento", model: "Climb SL")
+        for gear in [old, daily, racing, bike] { journal.save(gear) }
+        journal.setDefault(old.id, for: .run, from: ago(260))
+        journal.setDefault(daily.id, for: .run, from: ago(100))
+        journal.setDefault(bike.id, for: .ride, from: ago(500))
         return journal
     }
 }

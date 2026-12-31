@@ -4,7 +4,7 @@ import KulvarWorkouts
 import SwiftUI
 
 /// What lies behind the plan. The two libraries are reached from the workouts.
-enum PlanPage: Hashable { case races, goals, workouts, drills, exercises }
+enum PlanPage: Hashable { case races, goals, gear, workouts, drills, exercises }
 
 /// What the training is for, in short: the next race with what it still needs, and how the goals stand.
 struct PlanView: View {
@@ -37,6 +37,7 @@ struct PlanView: View {
         case .workouts: WorkoutsSummary()
         case .races: RacesSummary(now: now)
         case .goals: GoalsSummary(now: now)
+        case .gear: GearSummary()
         }
     }
 }
@@ -204,7 +205,7 @@ private struct GoalsSummary: View {
 }
 
 /// A summary's name, which leads to everything behind it.
-private struct PlanHeader: View {
+struct PlanHeader: View {
     var title: LocalizedStringResource
     var symbol: String
     var color: Color

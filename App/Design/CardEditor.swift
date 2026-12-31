@@ -124,6 +124,7 @@ extension PlanCard {
         case .workouts: "Workouts"
         case .races: "Races"
         case .goals: "Goals"
+        case .gear: "Gear"
         }
     }
 
@@ -132,6 +133,7 @@ extension PlanCard {
         case .workouts: "figure.strengthtraining.traditional"
         case .races: "flag.checkered"
         case .goals: "target"
+        case .gear: "shoe.2.fill"
         }
     }
 }

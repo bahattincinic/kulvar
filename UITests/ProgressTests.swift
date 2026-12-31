@@ -126,6 +126,47 @@ final class ProgressTests: XCTestCase {
         XCTAssertGreaterThan(workouts.frame.minY, goals.frame.minY)
     }
 
+    func testGearIsAddedMadeTheDefaultAndRetired() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("week-card")
+        kulvar.open(.plan)
+        kulvar.scrollTo("plan-gear", above: 0.6)
+        kulvar.attachScreenshot("plan-gear", to: self)
+        kulvar.tap("plan-gear")
+        kulvar.waitFor("gear-in-use")
+        kulvar.waitFor("gear-retired")
+        kulvar.attachScreenshot("gear", to: self)
+        kulvar.tap("add-gear")
+        for (field, text) in [("gear-brand", "Acorn"), ("gear-model", "Glide")] {
+            let element = kulvar.waitFor(field)
+            kulvar.press(element)
+            element.typeText(text)
+        }
+        kulvar.scrollTo("default-run", above: 0.5)
+        kulvar.flip("default-run")
+        kulvar.waitFor("since-run")
+        kulvar.attachScreenshot("gear-editor", to: self)
+        kulvar.tap("save-gear")
+        XCTAssertTrue(kulvar.element("save-gear").waitForNonExistence(timeout: 5))
+        let gear = kulvar.app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier == 'gear' AND label CONTAINS 'Acorn Glide'")).firstMatch
+        XCTAssertTrue(gear.waitForExistence(timeout: 5))
+        XCTAssertTrue(gear.label.contains("Default for Run"), gear.label)
+        kulvar.press(gear)
+        kulvar.waitFor("gear-summary")
+        kulvar.attachScreenshot("gear-page", to: self)
+        kulvar.scrollTo("retire-gear")
+        kulvar.tap("retire-gear")
+        kulvar.press(kulvar.app.buttons.matching(NSPredicate(format: "label == 'Retire' AND identifier != 'retire-gear'")).firstMatch)
+        kulvar.waitFor("unretire-gear")
+        kulvar.tap("edit-gear")
+        kulvar.scrollTo("delete-gear", above: 0.9)
+        kulvar.tap("delete-gear")
+        kulvar.press(kulvar.app.buttons["Delete"].firstMatch)
+        XCTAssertTrue(kulvar.element("delete-gear").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(gear.waitForNonExistence(timeout: 5))
+    }
+
     func testAPastRaceOpensItsRecording() {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")
