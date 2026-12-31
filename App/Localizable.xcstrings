@@ -1410,6 +1410,16 @@
         }
       }
     },
+    "Backup and iCloud": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek ve iCloud"
+          }
+        }
+      }
+    },
     "Band": {
       "localizations": {
         "tr": {
@@ -1806,6 +1816,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şimdi denetle"
+          }
+        }
+      }
+    },
+    "Check that there is enough space on this device.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihazda yeterli yer olduğundan emin ol."
+          }
+        }
+      }
+    },
+    "Check that there is enough space, and import the file again. What is here already is not taken twice.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeterli yer olduğundan emin ol ve dosyayı yeniden içe aktar. Burada olanlar ikinci kez alınmaz."
           }
         }
       }
@@ -2380,6 +2410,16 @@
         }
       }
     },
+    "Delete from iCloud…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud'dan sil…"
+          }
+        }
+      }
+    },
     "Delete gear": {
       "localizations": {
         "tr": {
@@ -2396,6 +2436,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hedefi sil"
+          }
+        }
+      }
+    },
+    "Delete Kulvar's data from iCloud?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar'ın verileri iCloud'dan silinsin mi?"
           }
         }
       }
@@ -2486,6 +2536,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ayrıntılar"
+          }
+        }
+      }
+    },
+    "Did not work. Kulvar tries again with the next change.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olmadı. Kulvar bir sonraki değişiklikte yeniden dener."
           }
         }
       }
@@ -2642,6 +2702,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bir güne sürükle. Garmin ya da Polar hesabın bağlıysa oradan saatine geçer."
+          }
+        }
+      }
+    },
+    "Drag to change the order": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sırayı değiştirmek için sürükle"
           }
         }
       }
@@ -2946,6 +3016,26 @@
         }
       }
     },
+    "Everything stays on your devices. Turn iCloud off on the others too, or they put theirs back.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihazlarındaki her şey kalır. Diğer cihazlarında da iCloud'u kapat, yoksa onlar kendi verilerini yeniden yükler."
+          }
+        }
+      }
+    },
+    "Everything was imported": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her şey içe aktarıldı"
+          }
+        }
+      }
+    },
     "Exercises": {
       "localizations": {
         "tr": {
@@ -2962,6 +3052,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dışa aktar"
+          }
+        }
+      }
+    },
+    "Export and import": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışa ve içe aktarma"
+          }
+        }
+      }
+    },
+    "Export…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dışa aktar…"
           }
         }
       }
@@ -3704,12 +3814,52 @@
         }
       }
     },
+    "iCloud": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        }
+      }
+    },
     "If there are workouts in Apple Health, open the Health app, tap your picture, then Apps, Kulvar, and turn everything on.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Apple Sağlık'ta antrenmanların varsa Sağlık uygulamasını aç, resmine dokun, Uygulamalar'dan Kulvar'ı seç ve hepsini aç."
+          }
+        }
+      }
+    },
+    "Import": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçe aktar"
+          }
+        }
+      }
+    },
+    "Import this file?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya içe aktarılsın mı?"
+          }
+        }
+      }
+    },
+    "Import…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçe aktar…"
           }
         }
       }
@@ -3770,6 +3920,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "VS Code'da Komut Paleti'nden “MCP: Open User Configuration” komutunu çalıştır ve bunu dosyaya ekle."
+          }
+        }
+      }
+    },
+    "Include activities and their recordings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviteleri ve kayıtlarını da ekle"
           }
         }
       }
@@ -3844,6 +4004,16 @@
         }
       }
     },
+    "It is not an export of Kulvar, or it is damaged.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar'dan dışa aktarılmış bir dosya değil ya da bozulmuş."
+          }
+        }
+      }
+    },
     "It is retired. What was done with it stays.": {
       "localizations": {
         "tr": {
@@ -3884,12 +4054,32 @@
         }
       }
     },
+    "It was made by a newer version. Update Kulvar on this device first.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha yeni bir sürümle hazırlanmış. Önce bu cihazdaki Kulvar'ı güncelle."
+          }
+        }
+      }
+    },
     "Its activities stay, but no longer say what they were done with. To keep that, retire it instead.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Aktiviteler kalır ama neyle yapıldıkları silinir. Bunu korumak için silmek yerine emekli et."
+          }
+        }
+      }
+    },
+    "Keeps your goals, races, notes, gear, workouts and last used weights the same on your devices. Activities are never put in iCloud: every device reads them from their source.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedeflerini, yarışlarını, notlarını, ekipmanını, antrenmanlarını ve son kullandığın ağırlıkları cihazlarında aynı tutar. Aktiviteler iCloud'a hiç konmaz: her cihaz onları kaynağından okur."
           }
         }
       }
@@ -4640,6 +4830,16 @@
         }
       }
     },
+    "New activities: %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni aktivite: %lld"
+          }
+        }
+      }
+    },
     "New gear": {
       "localizations": {
         "tr": {
@@ -4786,6 +4986,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz aktivite yok"
+          }
+        }
+      }
+    },
+    "No activity was new.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni aktivite yoktu."
           }
         }
       }
@@ -4990,6 +5200,16 @@
         }
       }
     },
+    "Notes and choices for activities": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktivite notları ve seçimleri"
+          }
+        }
+      }
+    },
     "Nothing": {
       "localizations": {
         "tr": {
@@ -5006,6 +5226,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geçen hafta bugüne kadar antrenman yoktu, her dakika kâr."
+          }
+        }
+      }
+    },
+    "Nothing here is deleted. Where both have the same item, the one in the file is taken.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buradaki hiçbir şey silinmez. Aynı öğe ikisinde de varsa dosyadaki alınır."
           }
         }
       }
@@ -6742,6 +6972,16 @@
         }
       }
     },
+    "Sign in to iCloud in the system settings, and turn iCloud Drive on.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem ayarlarından iCloud'a giriş yap ve iCloud Drive'ı aç."
+          }
+        }
+      }
+    },
     "Sign in with the account you use in Polar Flow. A client is Polar's word for an app that may read your training.": {
       "localizations": {
         "tr": {
@@ -6928,6 +7168,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zwift'i yeniden başlat. Özel antrenmanlarının arasında bulursun."
+          }
+        }
+      }
+    },
+    "Status": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durum"
           }
         }
       }
@@ -7152,6 +7402,16 @@
         }
       }
     },
+    "Sync through iCloud": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud ile eşitle"
+          }
+        }
+      }
+    },
     "Sync to fetch your history from Garmin.": {
       "localizations": {
         "tr": {
@@ -7262,6 +7522,16 @@
         }
       }
     },
+    "The activities are left out, because they come from another source than those on this device.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviteler alınmaz, çünkü bu cihazdakilerden farklı bir kaynaktan geliyorlar."
+          }
+        }
+      }
+    },
     "The app you connect sends what it reads to its own AI service: activities with their names and places, heart rate, power, goals and races. Map positions are never shared, and nothing can be changed.": {
       "localizations": {
         "tr": {
@@ -7278,6 +7548,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Client bilgisi ve bu cihazdaki tüm aktiviteler silinir. Polar hesabına ve yedek klasörüne dokunulmaz."
+          }
+        }
+      }
+    },
+    "The data in iCloud could not be deleted": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud'daki veriler silinemedi"
           }
         }
       }
@@ -7322,12 +7602,42 @@
         }
       }
     },
+    "The file could not be made": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya hazırlanamadı"
+          }
+        }
+      }
+    },
     "The file could not be saved": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Dosya kaydedilemedi"
+          }
+        }
+      }
+    },
+    "The file has your goals, races, notes, gear, workouts and the order of your cards. Send it to your other device and open it there. Keep it in a safe place: it is not encrypted, and recordings show where you were.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyada hedeflerin, yarışların, notların, ekipmanın, antrenmanların ve kartlarının sırası var. Diğer cihazına gönder ve orada aç. Güvenli bir yerde sakla: şifreli değil ve kayıtlar nerede olduğunu gösterir."
+          }
+        }
+      }
+    },
+    "The file has your goals, races, notes, gear, workouts and the order of your cards. Your activities stay in Apple Health. Keep it in a safe place: it is not encrypted.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyada hedeflerin, yarışların, notların, ekipmanın, antrenmanların ve kartlarının sırası var. Aktivitelerin Apple Sağlık'ta kalır. Güvenli bir yerde sakla: şifreli değil."
           }
         }
       }
@@ -7358,6 +7668,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öncesindeki dört hafta"
+          }
+        }
+      }
+    },
+    "The import did not finish": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçe aktarma tamamlanamadı"
           }
         }
       }
@@ -8042,6 +8362,16 @@
         }
       }
     },
+    "Turn off and delete": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat ve sil"
+          }
+        }
+      }
+    },
     "Turns": {
       "localizations": {
         "tr": {
@@ -8168,6 +8498,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sırada"
+          }
+        }
+      }
+    },
+    "Up to date, %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncel, %@"
           }
         }
       }
@@ -8398,6 +8738,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "önceki yıla göre"
+          }
+        }
+      }
+    },
+    "Waiting for iCloud": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud bekleniyor"
           }
         }
       }

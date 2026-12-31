@@ -51,6 +51,9 @@ final class AppModel {
     let overview = CardLayout<OverviewCard>()
     let plan = CardLayout<PlanCard>()
     let reminders = RaceReminders()
+    let cloud: CloudSync
+    /// How far an export or import is, while there is one.
+    var transferProgress: Double?
     #if os(macOS)
         let backup = Backup()
         @ObservationIgnored private(set) lazy var aiAccess = AIAccess { [weak self] in
@@ -71,7 +74,15 @@ final class AppModel {
         let isInvented = launch.usesDemoServer || launch.startsInDemo
         keys = isInvented ? InMemoryKeyStore() : KeychainKeyStore()
         polarKeys = isInvented ? PolarKeys(InMemoryKeyStore()) : PolarKeys()
-        goals.onChange = { [weak self] in Task { await self?.updateWidgets() } }
+        cloud = launch.usesDemoCloud
+            ? CloudSync(.folder(.temporaryDirectory.appending(path: "DemoCloud-\(UUID().uuidString)"))) : CloudSync(.container)
+        cloud.model = self
+        goals.onChange = { [weak self] in
+            self?.cloud.changed()
+            Task { await self?.updateWidgets() }
+        }
+        workouts.onChange = { [weak self] in self?.cloud.changed() }
+        journal.onChange = { [weak self] in self?.cloud.changed() }
         races.onChange = { [weak self] in
             self?.goals.onChange()
             self?.updateReminders()
@@ -234,6 +245,7 @@ final class AppModel {
         updateReminders()
         overview.load(demo: session.isDemo)
         plan.load(demo: session.isDemo)
+        cloud.start()
         observation = Task { [weak self] in
             do {
                 self?.lastSync = try await session.store.date(for: .lastSync)

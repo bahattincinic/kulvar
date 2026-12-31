@@ -179,4 +179,25 @@ final class ConnectionTests: XCTestCase {
             kulvar.app.terminate()
         }
     #endif
+
+    func testSyncingIsTurnedOnAndEverythingIsExported() {
+        let kulvar = KulvarApp(.demo, more: ["-demo-cloud", "YES"])
+        kulvar.waitFor("week-card")
+        kulvar.open(.settings)
+        #if os(macOS)
+            kulvar.tap("settings-backup")
+        #endif
+        kulvar.scrollTo("cloud-sync", above: 0.8)
+        XCTAssertFalse(kulvar.element("cloud-status").exists, "it is off until someone wants it")
+        kulvar.flip("cloud-sync")
+        XCTAssertTrue(kulvar.text(containing: "Up to date").waitForExistence(timeout: 15))
+        kulvar.scrollTo("import-data", above: 0.9)
+        kulvar.attachScreenshot("cloud-and-export", to: self)
+        #if os(iOS)
+            kulvar.tap("export-data")
+            // The system's sheet, with the name of the file on it.
+            XCTAssertTrue(kulvar.app.otherElements["ActivityListView"].waitForExistence(timeout: 30))
+            kulvar.attachScreenshot("export", to: self)
+        #endif
+    }
 }

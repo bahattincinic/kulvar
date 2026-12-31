@@ -15,6 +15,8 @@ protocol SavedItem: Identifiable, Codable, Sendable {
 final class SavedList<Item: SavedItem> {
     private(set) var all: [Item] = []
     private var isDemo = false
+    /// What was saved could not be read, so an item that is missing was not deleted.
+    @ObservationIgnored var wasBroken = false
     @ObservationIgnored var onChange: () -> Void = {}
 
     nonisolated static var saved: [Item] {
@@ -25,6 +27,16 @@ final class SavedList<Item: SavedItem> {
     func load(demo: Bool) {
         isDemo = demo
         all = demo ? Item.demo : Self.saved
+        wasBroken = !demo && all.isEmpty && (UserDefaults.standard.data(forKey: Item.storageKey)?.count ?? 0) > 2
+    }
+
+    /// Takes over many changes at once.
+    func update(saving items: [Item], removing ids: Set<Item.ID>) {
+        all.removeAll { ids.contains($0.id) }
+        for item in items {
+            if let index = all.firstIndex(where: { $0.id == item.id }) { all[index] = item } else { all.append(item) }
+        }
+        store()
     }
 
     /// Adds an item, or replaces the one with the same ID.

@@ -12,6 +12,18 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
+			<string>Kulvar backup</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>app.kulvar.backup</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
 			<string>Kulvar workout</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
@@ -64,6 +76,8 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>KulvarAppGroup</key>
 	<string>group.$(KULVAR_BUNDLE_ID)</string>
+	<key>KulvarCloud</key>
+	<string>$(KULVAR_CLOUD_ID)</string>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 	<key>NSHealthShareUsageDescription</key>
@@ -88,6 +102,23 @@
 	</array>
 	<key>UTExportedTypeDeclarations</key>
 	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Kulvar backup</string>
+			<key>UTTypeIdentifier</key>
+			<string>app.kulvar.backup</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>kulvarbackup</string>
+				</array>
+			</dict>
+		</dict>
 		<dict>
 			<key>UTTypeConformsTo</key>
 			<array>

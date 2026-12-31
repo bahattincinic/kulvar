@@ -108,6 +108,12 @@ final class CardLayout<Card: ScreenCard> {
         store()
     }
 
+    /// The order as it was saved elsewhere. Cards this version does not know are left out.
+    func restore(_ names: [String]) {
+        cards = names.compactMap(Card.init)
+        store()
+    }
+
     func reset() {
         cards = Card.standard
         if !isDemo { UserDefaults.standard.removeObject(forKey: Card.storageKey) }

@@ -8,7 +8,7 @@ struct CardEditor<Card: ScreenCard>: View {
     var identifier: String
     @Environment(\.dismiss) private var dismiss
     #if os(macOS)
-        @State private var reordering = Reordering<Card.ID>()
+        @State private var reordering = Reordering<String>()
     #endif
 
     var body: some View {

@@ -27,6 +27,9 @@ final class WorkoutStore {
     private(set) var finder = RouteFinder()
     /// Set when the file could not be written, until the next time it can.
     private(set) var failedToSave = false
+    /// The file could not be read, so what is missing was not deleted.
+    @ObservationIgnored var wasBroken = false
+    @ObservationIgnored var onChange: () -> Void = {}
 
     /// Newest first.
     var all: [Workout] { contents.workouts.sorted { $0.changed > $1.changed } }
@@ -51,7 +54,7 @@ final class WorkoutStore {
         if demo {
             contents = Contents(workouts: Workout.demo, used: Self.demoUsed, athlete: Athlete(ftp: 240))
         } else {
-            contents = Self.file.read(Contents.self) ?? Contents()
+            contents = Self.file.read(Contents.self, isBroken: &wasBroken) ?? Contents()
         }
     }
 
@@ -71,12 +74,24 @@ final class WorkoutStore {
         store()
     }
 
+    var allUsed: [String: Used] { contents.used }
+
+    /// Takes over many changes at once, with the times they were made.
+    func update(saving workouts: [Workout], removing ids: Set<Workout.ID>, used: [String: Used], forgetting exercises: Set<String>) {
+        contents.workouts.removeAll { workout in ids.contains(workout.id) || workouts.contains { $0.id == workout.id } }
+        contents.workouts += workouts
+        for exercise in exercises { contents.used[exercise] = nil }
+        contents.used.merge(used) { $1 }
+        store()
+    }
+
     func use(_ exercise: String, weight: Double?, repetitions: Int?) {
         contents.used[exercise] = Used(weight: weight, repetitions: repetitions, day: .now)
         store()
     }
 
     private func store() {
+        defer { onChange() }
         if !isDemo { failedToSave = !Self.file.write(contents) }
     }
 }

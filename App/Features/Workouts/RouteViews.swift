@@ -1,5 +1,6 @@
 import KulvarModel
 import KulvarStats
+import KulvarStorage
 import KulvarWorkouts
 import SwiftUI
 
@@ -26,11 +27,17 @@ struct EditorCover: ViewModifier {
 struct FileReceiver: ViewModifier {
     @Environment(AppModel.self) private var model
     @State private var failure: LocalizedStringResource?
+    @State private var backup: URL?
 
     func body(content: Content) -> some View {
         content
+            .modifier(ImportQuestion(file: $backup))
             .task(id: model.receivedFile) {
                 guard let url = model.receivedFile else { return }
+                if url.pathExtension == TransferFile.fileExtension {
+                    (backup, model.receivedFile) = (url, nil)
+                    return
+                }
                 do {
                     try await model.receive(url)
                 } catch WorkoutFiles.Failure.empty {

@@ -26,6 +26,9 @@ public struct Journal: Equatable, Sendable {
             start = activity.start
         }
 
+        /// Watches and services round the start differently.
+        public func isNear(_ start: Date) -> Bool { abs(self.start.timeIntervalSince(start)) < 90 }
+
         fileprivate var isEmpty: Bool { note.isEmpty && gear == .automatic && isRace == nil }
     }
 
@@ -43,6 +46,15 @@ public struct Journal: Equatable, Sendable {
 
     public mutating func save(_ entry: Entry) { entries[entry.activity] = entry.isEmpty ? nil : entry }
 
+    public var allEntries: [Entry] { entries.values.sorted { $0.start < $1.start } }
+
+    /// The entry of the activity that began at a time, whatever number it has here.
+    public func entry(activity: Int64, start: Date) -> Entry? {
+        entries[activity] ?? entries.values.filter { $0.isNear(start) }.min {
+            abs($0.start.timeIntervalSince(start)) < abs($1.start.timeIntervalSince(start))
+        }
+    }
+
     /// Gives entries whose activity is gone to the one that began at the same time. Says whether any moved.
     public mutating func follow(_ activities: [Activity]) -> Bool {
         guard !entries.isEmpty else { return false }
@@ -51,8 +63,7 @@ public struct Journal: Equatable, Sendable {
         guard !lost.isEmpty else { return false }
         var hasMoved = false
         for var entry in lost {
-            // Watches and services round the start differently.
-            let near = activities.filter { abs($0.start.timeIntervalSince(entry.start)) < 90 && entries[$0.id] == nil }
+            let near = activities.filter { entry.isNear($0.start) && entries[$0.id] == nil }
             guard let match = near.min(by: {
                 abs($0.start.timeIntervalSince(entry.start)) < abs($1.start.timeIntervalSince(entry.start))
             }) else { continue }
@@ -100,6 +111,16 @@ public struct Journal: Equatable, Sendable {
         // Nothing to end where nothing began.
         guard id != nil || current(sport) != nil else { return }
         defaults.append(GearDefault(sport: sport, from: day, gear: id))
+    }
+
+    /// Puts a default in as it was elsewhere, in the place of one from the same day.
+    public mutating func restore(_ item: GearDefault) {
+        removeDefault(item.sport, from: item.from)
+        defaults.append(item)
+    }
+
+    public mutating func removeDefault(_ sport: Sport, from day: Date) {
+        defaults.removeAll { $0.sport == sport && $0.from == day }
     }
 
     private func current(_ sport: Sport) -> Gear.ID? { latest(sport)?.gear }
