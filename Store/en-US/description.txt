@@ -13,6 +13,7 @@ SEE WHERE YOU STAND
 - Records over each distance, and best power for each duration
 - Goals with an even-pace mark, and a countdown to your next race
 - A checklist for each race, with reminders for registration, hotel and travel
+- Shoes and bikes with the distance they have gone, and a default for each sport
 
 PLAY YOUR WORKOUT
 - At the gym: the movement as a moving figure, your last weight and repetitions, a rest timer
@@ -30,6 +31,8 @@ INSIDE AN ACTIVITY
 - Route and elevation coloured by gradient
 - Slide along a chart and the spot moves on the map
 - Laps, heart rate and power zones, power curve, every pool length
+- Running dynamics from a Garmin: cadence, stride, ground contact, balance
+- Your own notes, and a mark for races
 - Export as GPX or the original FIT file
 
 SHARE IT

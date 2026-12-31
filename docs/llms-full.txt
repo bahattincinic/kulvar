@@ -136,11 +136,11 @@ Every sport has its own lane. A mark shows where you were on the same day last w
 
 #### An overview of your own
 
-Add, remove and order its cards: form, goals, races, the last 12 months and more.
+Add, remove and order its cards: form, goals, races, the last 12 weeks of a sport and more. Plan can be ordered too.
 
 ### Weeks you can read at a glance
 
-Every session in its place, with the week's totals beside it. Scroll back to the first activity you ever recorded, or switch to a list. Filter by sport and date, and search by name or place.
+Every session in its place, with the week's totals beside it. Scroll back to the first activity you ever recorded, or switch to a list. Filter by sport and date, and search by name, place or note.
 
 ### How much, really
 
@@ -177,6 +177,12 @@ Add your races, and the next one counts down under Plan.
 - What is still open for all your races, in one list
 
 - Once it is over, open its recording from the same place
+
+- Mark any activity as a race and match it with your plan
+
+How far have these shoes gone?
+
+Add shoes and bikes, make one the default for a sport, and Kulvar counts the distance and says when it is time to replace them. Retired gear keeps its history.
 
 ### Press play at the gym
 
@@ -228,7 +234,9 @@ The route and its elevation share one set of colours: blue going down, red where
 
 - Pick a lap and it stands out on the charts and the map
 
-- Every pool length, with its strokes
+- Every pool length, with its strokes and SWOLF
+
+- A note for how it felt, and the gear you used
 
 - Export as GPX or as Garmin's original FIT file
 
@@ -239,6 +247,8 @@ Made for training by heart rate and watts.
 - Your best power for every duration, next to the 90 days before
 
 - Time in heart rate and power zones
+
+- Running dynamics from a Garmin: cadence, stride, ground contact, balance and how far you move up and down
 
 - Heart rate drift on sessions over 40 minutes
 
@@ -319,6 +329,7 @@ You need only your permission. No key and no account. Kulvar reads and never wri
 - **Route and elevation:** Garmin: Yes; Polar: Yes; Apple Health: Yes, if the app that recorded it saved one
 - **Heart rate:** Garmin: Yes, with Garmin's zones; Polar: Yes, with Polar's zones; Apple Health: Yes, zones estimated from your date of birth
 - **Power:** Garmin: Yes, with zones and normalized power; Polar: Yes, from power pedals and cranks, with zones; Apple Health: Yes, without zones
+- **Running dynamics:** Garmin: Yes, if your watch or strap measures them; Polar: No; Apple Health: No
 - **Laps:** Garmin: As recorded; Polar: As recorded; Apple Health: Cut by Kulvar at round distances
 - **Pool lengths:** Garmin: Yes; Polar: Yes; Apple Health: Yes
 - **Training load, for form:** Garmin: Garmin's training load; Polar: Polar's Cardio Load; Apple Health: Estimated by Kulvar from heart rate
@@ -340,7 +351,7 @@ No, one at a time. Garmin Connect also writes to Apple Health, so sessions would
 
 ### What happens when I switch?
 
-Settings has a button for it. Once the new source is connected, the activities on that device are deleted and read again from there. Goals, races and the workouts you made stay, and nothing is deleted at Garmin, Polar or Apple Health.
+Settings has a button for it. Once the new source is connected, the activities on that device are deleted and read again from there. Goals, races, notes, gear and the workouts you made stay, and nothing is deleted at Garmin, Polar or Apple Health.
 
 ### Why no Apple Health on the Mac?
 
@@ -409,6 +420,8 @@ There is no Kulvar account and no Kulvar server, so there is nowhere else for it
 - **Your goals and races:** In the app's settings, on the device where you set them.
 
 - **Your workouts and routes:** In a file of their own on the device where you made them, with the last weight you used for each exercise.
+
+- **Your notes and gear:** In another file of their own on the device where you wrote them, together with the activities you marked as races.
 
 - **What widgets show:** In a small file of its own on the same device, without the names and places of your activities. The iPhone sends a copy to your Apple Watch.
 
@@ -547,7 +560,7 @@ Open the Health app, tap your picture, then Apps, Kulvar, and turn everything on
 
 ### Can I use two sources together?
 
-No. Garmin Connect also writes to Apple Health, so sessions would be there twice. Settings has a button to switch to another source. Your goals, races and workouts stay.
+No. Garmin Connect also writes to Apple Health, so sessions would be there twice. Settings has a button to switch to another source. Your goals, races, notes, gear and workouts stay.
 
 ### The Apple Watch app is empty
 
@@ -570,7 +583,7 @@ Kulvar has no server, no account, no ads and no analytics. Its developer never r
 
 - **From Apple Health:** If you choose it: workouts, routes, heart rate, distance, power, energy, swimming strokes and your date of birth, which sets the heart rate zones. Kulvar only reads and never writes to Apple Health.
 
-- **From you:** Goals, races and their checklists, workouts and routes you put together, and a photo if you pick one for a picture to share. Reminders are planned on the device itself.
+- **From you:** Goals, races and their checklists, notes, gear, workouts and routes you put together, and a photo if you pick one for a picture to share. Reminders are planned on the device itself.
 
 - **Your location:** Only on iPhone and iPad, and only when you tap the location button while planning a route, to move the map there. It is not stored.
 
@@ -578,7 +591,7 @@ Kulvar has no server, no account, no ads and no analytics. Its developer never r
 
 - **Use:** Only to show you your training. It is never used for advertising, marketing or data mining, and never sold.
 
-- **Place:** On your device. An iPhone sends a small summary to your own Apple Watch. On iPhone and iPad, Kulvar's activity files are left out of iCloud backups; your goals, races, workouts and routes are part of the device's normal backup.
+- **Place:** On your device. An iPhone sends a small summary to your own Apple Watch. On iPhone and iPad, Kulvar's activity files are left out of iCloud backups; your goals, races, notes, gear, workouts and routes are part of the device's normal backup.
 
 - **Sharing:** Kulvar passes your data to nobody. It leaves the device only when you do it yourself: by exporting a file, sharing a picture, choosing a backup folder in a cloud, or connecting an AI assistant on the Mac.
 
@@ -598,7 +611,7 @@ Kulvar has no server, no account, no ads and no analytics. Its developer never r
 
 - **Keeping:** Until you delete it. Nobody else holds a copy made by Kulvar.
 
-- **Deleting:** Settings, Disconnect deletes the key or client and all activities on that device. Deleting the app from an iPhone or iPad also removes your goals, races, workouts and routes. Files you exported or backed up stay where you put them.
+- **Deleting:** Settings, Disconnect deletes the key or client and all activities on that device. Deleting the app from an iPhone or iPad also removes your goals, races, notes, gear, workouts and routes. Files you exported or backed up stay where you put them.
 
 - **Taking back permission:** For Apple Health, in the Health app under your picture, Apps, Kulvar. For Garmin, delete the key in Garmin Connect. For Polar, delete the client on its page.
 

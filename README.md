@@ -52,13 +52,14 @@ compared with a whole week. Step back to any earlier week, choose a day to see i
 ### An overview of your own
 
 The week, your sports, the days and the year are there from the start. **Customize overview** adds form, goals, races, a two-week
-calendar, the last 12 months, weekly volume and your newest records, in any order. Kulvar follows the light or dark look of the
+calendar, the last 12 weeks of a sport, the last 12 months, weekly volume and your newest records, in any order. The cards of **Plan** can be ordered
+the same way. Kulvar follows the light or dark look of the
 system, unless you choose one in Settings.
 
 ### A training calendar
 
 Weeks as rows, days as columns, every session in its place and the week's totals beside it. **Activities → Calendar** goes back
-to the beginning. The list and the calendar can be limited to a sport, a period and a name or place.
+to the beginning. The list and the calendar can be limited to a sport, a period, your races, and a name, a place or a word from your notes.
 
 ### Volume
 
@@ -91,6 +92,14 @@ Add the races you are training for, from a 5K to a full-distance triathlon, with
 registration, hotel and travel, and reminders for each. The next one
 counts down there too, with the next thing left to arrange. **Races** lists what is open over all of them, and what is over with its
 recording. **Goals** says where each is heading and how often it was reached before.
+
+### Gear, notes and races
+
+Add your shoes and bikes under **Plan → Gear** with their brand and model. Make one the default for a sport and it collects the distance
+of every session from that day on; a bar shows how far it is from the distance at which you want to replace it. Retired gear keeps its history.
+
+Every activity takes a note, other gear than usual, and a mark that says it was a race. A race can be matched with one in your plan, or
+added to it.
 
 ### Workouts you can play
 
@@ -148,7 +157,12 @@ The route and its elevation share one set of gradient colours. Slide along any c
 map. Choose a lap and it stands out on every chart and on the map, with its pace, heart rate and watts.
 
 For a closer look at the effort: a power curve against the 90 days before, time in heart rate and power zones, and heart
-rate drift on sessions over 40 minutes. Pool swims show every length. Any activity can be exported as GPX or as the
+rate drift on sessions over 40 minutes. Pool swims show every length, with SWOLF and strokes.
+
+Runs recorded by a Garmin show how they were run: cadence, stride length, ground contact, left and right balance, and how far you move up
+and down, each with its chart and a sentence on what it means. Training effect, breathing and temperature are there when the watch measured them.
+
+Any activity can be exported as GPX or as the
 original FIT file.
 
 ### A picture to share

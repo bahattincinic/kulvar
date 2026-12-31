@@ -65,6 +65,10 @@ In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, an
 
 **Workouts are apart from activities.** They live in one JSON file, `Workouts.json`, with the last weight per exercise. Changing the source deletes activities, never these. A file that cannot be read is renamed, not overwritten.
 
+**Notes, gear and race marks are in a journal.** `Journal.json` lies beside `Workouts.json` and follows the same rules. Its entries belong to an activity's number, and that changes with the source, so an entry also keeps the start time: after a switch it moves to the activity that began within 90 seconds. A default is stored as a sport and a day, not written into each activity, so changing it takes one line.
+
+**Running dynamics come from the FIT file.** Averages are read from Garmin's JSON, which is kept, so older activities show them without another download. The charts come from the recording. Kulvar gets none from Polar or Apple Health, so the card stays away there.
+
 **Figures are worked out, not filmed.** A movement is a function from time to a pose, and one skeleton draws them all, in light and dark and at any speed. Exercises are matched to 56 patterns by name; one that fits none is shown without a figure rather than with a wrong one. The pictures of the exercise dataset have another license and are not used.
 
 **Route servers are run by volunteers.** So requests go one at a time, a second apart, and Valhalla and BRouter stand in for each other. Answers stay in the drawing's history, so undoing asks nothing. The demo and the tests use `DemoRoads`, which answers on the device.

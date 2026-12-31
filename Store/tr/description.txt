@@ -13,6 +13,7 @@ NEREDE OLDUĞUNU GÖR
 - Her mesafede rekorların, her sürede en iyi gücün
 - Tempo işaretli hedefler ve sıradaki yarışına geri sayım
 - Her yarış için hazırlık listesi; kayıt, konaklama ve ulaşım hatırlatmaları
+- Ayakkabı ve bisikletlerin, yaptıkları mesafeyle; her spor için bir varsayılan
 
 ANTRENMANINI OYNAT
 - Salonda: hareketli figür, son kaldırdığın ağırlık ve tekrar, dinlenme sayacı
@@ -30,6 +31,8 @@ AKTİVİTENİN İÇİNDE
 - Eğime göre renklenen rota ve yükselti
 - Grafikte gezin, haritadaki nokta da ilerlesin
 - Turlar, nabız ve güç bölgeleri, güç eğrisi, her havuz boyu
+- Garmin'den koşu dinamikleri: kadans, adım uzunluğu, yere temas, denge
+- Kendi notların ve yarış işareti
 - GPX veya orijinal FIT dosyası olarak dışa aktarma
 
 PAYLAŞ
