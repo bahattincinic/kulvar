@@ -67,6 +67,16 @@ public final class ActivityStore: Sendable {
         }
     }
 
+    /// Every activity with what its source sent, newest first.
+    public func entries() async throws -> [(activity: Activity, json: Data)] {
+        try await database.read { db in
+            var sources: [Int64: Data] = [:]
+            let rows = try Row.fetchCursor(db, sql: "SELECT id, json FROM activitySource")
+            while let row = try rows.next() { sources[row["id"]] = row["json"] as Data }
+            return try Self.fetchAll(db).map { ($0, sources[$0.id] ?? Data("{}".utf8)) }
+        }
+    }
+
     /// What the source sent about one activity.
     public func source(of id: Int64) async throws -> Data? {
         try await database.read { try Data.fetchOne($0, sql: "SELECT json FROM activitySource WHERE id = ?", arguments: [id]) }
