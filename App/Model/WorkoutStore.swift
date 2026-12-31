@@ -41,7 +41,7 @@ final class WorkoutStore {
     subscript(id: Workout.ID) -> Workout? { contents.workouts.first { $0.id == id } }
     func used(_ exercise: String) -> Used? { contents.used[exercise] }
 
-    private static var file: URL { URL.applicationSupportDirectory.appending(path: "Kulvar/Workouts.json") }
+    private static let file = SavedFile(name: "Workouts.json")
 
     func load(demo: Bool) {
         isDemo = demo
@@ -50,16 +50,8 @@ final class WorkoutStore {
         finder = isInvented ? RouteFinder(transport: DemoRoads(), isPaced: false) : RouteFinder()
         if demo {
             contents = Contents(workouts: Workout.demo, used: Self.demoUsed, athlete: Athlete(ftp: 240))
-        } else if let data = try? Data(contentsOf: Self.file) {
-            do {
-                contents = try JSONDecoder().decode(Contents.self, from: data)
-            } catch {
-                // Kept aside rather than overwritten by the next change.
-                try? FileManager.default.moveItem(at: Self.file, to: Self.file.appendingPathExtension("unreadable-\(Int(Date.now.timeIntervalSince1970))"))
-                contents = Contents()
-            }
         } else {
-            contents = Contents()
+            contents = Self.file.read(Contents.self) ?? Contents()
         }
     }
 
@@ -85,14 +77,7 @@ final class WorkoutStore {
     }
 
     private func store() {
-        guard !isDemo else { return }
-        do {
-            try FileManager.default.createDirectory(at: Self.file.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try JSONEncoder().encode(contents).write(to: Self.file, options: .atomic)
-            failedToSave = false
-        } catch {
-            failedToSave = true
-        }
+        if !isDemo { failedToSave = !Self.file.write(contents) }
     }
 }
 
