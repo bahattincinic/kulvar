@@ -64,6 +64,11 @@ public protocol HealthReader: Sendable {
     func workouts(startingIn range: ClosedRange<Date>?) async throws -> [HealthWorkout]
     func recording(of workout: HealthWorkout) async throws -> HealthRecording
     func dateOfBirth() async throws -> Date?
+
+    /// Asks for sleep, steps and the like, which nobody needs who does not want to see them.
+    func requestDays() async throws
+    /// The days that begin in the range.
+    func days(in range: ClosedRange<Date>) async throws -> [DailyHealth]
 }
 
 /// Apple Health can only be read while the iPhone is unlocked.

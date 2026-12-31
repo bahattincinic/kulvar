@@ -25,6 +25,7 @@ public actor DemoPolar: HTTPTransport {
         if url.path().hasSuffix("/sports/list") {
             return try respond(url, 200, Self.sports.map { ["id": ["id": $0.key], "name": $0.value] })
         }
+        if let body = days(url) { return try respond(url, 200, body) }
         guard url.path().hasSuffix("/training-sessions/list") else { return try respond(url, 404) }
         let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
         func date(_ name: String) -> Date? {
@@ -35,6 +36,57 @@ public actor DemoPolar: HTTPTransport {
         else { return try respond(url, 400) }
         let sessions = athlete.activities.filter { $0.localStart >= from && $0.localStart < to }
         return try respond(url, 200, ["trainingSessions": sessions.map { json($0, withDetails: withDetails) }])
+    }
+
+    /// Details come for one day at a time only, and the end of a range is not in it.
+    private func days(_ url: URL) -> [String: Any]? {
+        let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        func day(_ name: String) -> Date? { query.first { $0.name == name }?.value.flatMap { Calendar.trainingDay($0) } }
+        guard let from = day("from"), let to = day("to") else { return nil }
+        let isDetailed = query.contains { $0.name == "features" }
+        let body = DemoBody(athlete)
+        let days = body.days.filter { $0.day >= from && $0.day < to }
+        func date(_ day: Date) -> String { Calendar.trainingDay(day) }
+        func seconds(_ value: Double?) -> String { "\(Int(value ?? 0))s" }
+        switch url.path() {
+        case let path where path.hasSuffix("/activity/list"):
+            guard !isDetailed || days.count <= 1 else { return nil }
+            return [
+                "activities": [
+                    "activityDays": days.map { item -> [String: Any] in
+                        guard isDetailed else { return ["date": date(item.day)] }
+                        let steps: [String: Any] = ["startTime": "00:00:00", "interval": 60000, "steps": [Int(item.steps ?? 0)]]
+                        return ["date": date(item.day), "activitiesPerDevice": [["activitySamples": [["stepSamples": steps]]]]]
+                    }
+                ]
+            ]
+        case let path where path.hasSuffix("/sleeps"):
+            guard !isDetailed || days.count <= 1 else { return nil }
+            return [
+                "nightSleeps": days.map { item -> [String: Any] in
+                    guard isDetailed else { return ["sleepDate": date(item.day)] }
+                    let phases = ["deep": seconds(item.deepSleep), "light": seconds(item.lightSleep), "rem": seconds(item.remSleep)]
+                    return ["sleepDate": date(item.day), "sleepEvaluation": ["asleepDuration": seconds(item.sleep), "phaseDurations": phases]]
+                }
+            ]
+        case let path where path.hasSuffix("/nightly-recharge-results"):
+            return [
+                "nightlyRechargeResults": [
+                    "nightlyRechargeResults": days.map {
+                        ["sleepResultDate": date($0.day), "meanNightlyRecoveryRmssd": Int($0.variability ?? 0)] as [String: Any]
+                    }
+                ]
+            ]
+        case let path where path.hasSuffix("/calendar/list"):
+            return [
+                "data": [
+                    "entries": body.weights.filter { $0.day >= from && $0.day < to }.map {
+                        ["weight": ["dateTime": date($0.day) + "T07:30:00", "value": $0.kilograms] as [String: Any]]
+                    }
+                ]
+            ]
+        default: return nil
+        }
     }
 
     /// Like Polar, takes each refresh token only once.

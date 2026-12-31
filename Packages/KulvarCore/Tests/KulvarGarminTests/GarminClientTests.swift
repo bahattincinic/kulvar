@@ -120,3 +120,48 @@ private func client(_ transport: StubTransport) -> GarminClient {
         #expect(!String(decoding: item.json, as: UTF8.self).contains("owner"))
     }
 }
+
+@Suite struct GarminDayTests {
+    private let first = Calendar.trainingDay("2026-09-01")!
+    private let last = Calendar.trainingDay("2026-10-15")!
+
+    /// As Garmin answers for someone who takes the watch off at night: every night is listed, with nothing in it.
+    @Test func nightsWithoutAWatchAreNoNights() async throws {
+        let transport = StubTransport { request, _ in
+            if isTokenRequest(request) { return (200, jwt) }
+            let path = request.url!.path()
+            if path.hasSuffix("dailysummaries") {
+                return (200, #"{"data":[{"calendarDate":"2026-09-01","movement":{"steps":8123},"heartRate":{"restingValue":48}},{"calendarDate":"2026-09-02","movement":{"steps":4000},"heartRate":{"restingValue":null}},{"calendarDate":"2026-09-03","movement":{"steps":0},"heartRate":null}]}"#)
+            }
+            if path.contains("/hrv/") { return (200, "null") }
+            return (200, #"[{"calendarDate":null,"sleepTimeSeconds":null,"sleepNeed":{"calendarDate":"2026-09-01","actual":480}}]"#)
+        }
+        let days = try await client(transport).days(from: first, to: last)
+        #expect(days == [DailyHealth(day: first, restingHeartRate: 48, steps: 8123), DailyHealth(day: first + 86_400, steps: 4000)])
+        let sleep = await transport.requests.compactMap(\.url).filter { $0.path().contains("sleep") }.map { $0.query() ?? "" }
+        #expect(sleep == ["startDate=2026-09-01&endDate=2026-09-28", "startDate=2026-09-29&endDate=2026-10-15"], "28 nights at once at most")
+    }
+
+    @Test func aNightHasItsPhasesAndVariability() async throws {
+        let transport = StubTransport { request, _ in
+            if isTokenRequest(request) { return (200, jwt) }
+            let path = request.url!.path()
+            if path.hasSuffix("dailysummaries") { return (200, #"{"data":[]}"#) }
+            if path.contains("/hrv/") {
+                return (200, #"{"hrvSummaries":[{"calendarDate":"2026-09-02","weeklyAvg":60,"lastNightAvg":58,"baseline":null,"status":"NONE"},{"calendarDate":"2026-09-03","weeklyAvg":60,"lastNightAvg":null}],"userProfilePk":1}"#)
+            }
+            return (200, #"[{"id":1,"calendarDate":"2026-09-02","sleepTimeSeconds":25200,"deepSleepSeconds":4000,"lightSleepSeconds":15000,"remSleepSeconds":6200,"awakeSleepSeconds":300}]"#)
+        }
+        let days = try await client(transport).days(from: first, to: first + 5 * 86_400)
+        #expect(days == [DailyHealth(day: first + 86_400, sleep: 25_200, deepSleep: 4000, lightSleep: 15_000, remSleep: 6200, variability: 58)])
+    }
+
+    @Test func weightsComeInGrams() async throws {
+        let transport = StubTransport { request, _ in
+            isTokenRequest(request)
+                ? (200, jwt)
+                : (200, #"{"dailyWeightSummaries":[{"summaryDate":"2026-09-04","numOfWeightEntries":2,"latestWeight":{"calendarDate":"2026-09-04","weight":74250.0}},{"summaryDate":"2026-09-05","latestWeight":{"weight":null}}],"totalAverage":{"weight":null}}"#)
+        }
+        #expect(try await client(transport).weights(from: first, to: last) == [BodyWeight(day: first + 3 * 86_400, kilograms: 74.25)])
+    }
+}

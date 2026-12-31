@@ -4,7 +4,7 @@
     import HealthKit
     import KulvarModel
 
-    /// Reads workouts from Apple Health. Kulvar never writes to it.
+    /// Reads workouts and days from Apple Health. Only `HealthScale` writes to it.
     public struct HealthKitReader: HealthReader {
         private let store = HKHealthStore()
 
@@ -61,6 +61,80 @@
             // Throws when it is not filled in, which is not a problem.
             guard let components = try? store.dateOfBirthComponents() else { return nil }
             return Calendar(identifier: .gregorian).date(from: components)
+        }
+
+        // MARK: - Days
+
+        public func requestDays() async throws {
+            try await store.requestAuthorization(
+                toShare: [],
+                read: [
+                    HKCategoryType(.sleepAnalysis), HKQuantityType(.stepCount), HKQuantityType(.restingHeartRate),
+                    HKQuantityType(.heartRateVariabilitySDNN),
+                ])
+        }
+
+        /// In the time zone the iPhone is in now. Days spent in another one are cut a little differently.
+        public func days(in range: ClosedRange<Date>) async throws -> [DailyHealth] {
+            let zone = TimeZone.current
+            // From wall-clock time to real time.
+            func real(_ day: Date) -> Date { day.addingTimeInterval(-TimeInterval(zone.secondsFromGMT(for: day))) }
+            let (start, end) = (real(range.lowerBound), real(range.upperBound.addingTimeInterval(86_400)))
+            return try await unlocked {
+                async let steps = values(.stepCount, .count(), .cumulativeSum, start, end)
+                async let resting = values(.restingHeartRate, Self.beatsPerMinute, .discreteAverage, start, end)
+                async let variability = values(.heartRateVariabilitySDNN, .secondUnit(with: .milli), .discreteAverage, start, end)
+                async let nights = nights(from: start, to: end, zone)
+                var days = Dictionary(try await nights.map { ($0.day, $0) }) { first, _ in first }
+                func add(_ values: [Date: Double], _ path: WritableKeyPath<DailyHealth, Double?>) {
+                    for (day, value) in values where value > 0 { days[day, default: DailyHealth(day: day)][keyPath: path] = value }
+                }
+                add(try await steps, \.steps)
+                add(try await resting, \.restingHeartRate)
+                add(try await variability, \.variability)
+                return days.values.sorted { $0.day < $1.day }
+            }
+        }
+
+        /// One value for each day. Health takes care of steps that a phone and a watch both counted.
+        private func values(
+            _ type: HKQuantityTypeIdentifier, _ unit: HKUnit, _ options: HKStatisticsOptions, _ start: Date, _ end: Date
+        ) async throws -> [Date: Double] {
+            let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
+            let collection = try await HKStatisticsCollectionQueryDescriptor(
+                predicate: .quantitySample(type: HKQuantityType(type), predicate: predicate), options: options,
+                anchorDate: Calendar.current.startOfDay(for: start), intervalComponents: DateComponents(day: 1)
+            ).result(for: store)
+            var values: [Date: Double] = [:]
+            for statistics in collection.statistics() {
+                let quantity = options == .cumulativeSum ? statistics.sumQuantity() : statistics.averageQuantity()
+                let day = Calendar.training.startOfDay(for: Calendar.trainingNow(statistics.startDate))
+                values[day] = quantity?.doubleValue(for: unit)
+            }
+            return values
+        }
+
+        private func nights(from start: Date, to end: Date, _ zone: TimeZone) async throws -> [DailyHealth] {
+            // The first night begins on the evening before.
+            let predicate = HKQuery.predicateForSamples(withStart: start.addingTimeInterval(-86_400), end: end)
+            let samples = try await HKSampleQueryDescriptor(
+                predicates: [.categorySample(type: HKCategoryType(.sleepAnalysis), predicate: predicate)],
+                sortDescriptors: [SortDescriptor(\.startDate)]
+            ).result(for: store)
+            let stretches = samples.compactMap { sample -> SleepStretch? in
+                let phase: SleepStretch.Phase
+                switch HKCategoryValueSleepAnalysis(rawValue: sample.value) {
+                case .asleepDeep: phase = .deep
+                case .asleepCore: phase = .light
+                case .asleepREM: phase = .rem
+                case .asleepUnspecified: phase = .unknown
+                default: return nil
+                }
+                return SleepStretch(
+                    start: sample.startDate, end: sample.endDate, phase: phase, source: sample.sourceRevision.source.bundleIdentifier)
+            }
+            let first = Calendar.training.startOfDay(for: Calendar.trainingNow(start, in: zone))
+            return SleepStretch.nights(stretches, in: zone).filter { $0.day >= first }
         }
 
         // MARK: - Queries

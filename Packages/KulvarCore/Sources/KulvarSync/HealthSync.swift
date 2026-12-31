@@ -74,6 +74,18 @@ public struct HealthSync: TrainingSync {
         return try await reader.recording(of: workout).track(sport: activity.sport)
     }
 
+    public func syncDays(now: Date) async throws {
+        try await reader.requestDays()
+        let range = DaySpan.range(since: try await store.date(for: .lastDays), reach: 363, now: now)
+        let days = try await reader.days(in: range)
+        try await store.replaceDays(from: range.lowerBound, with: days)
+        // Health looks empty until permission is given, and then all of it is wanted.
+        if !days.isEmpty { try await store.set(now, for: .lastDays) }
+    }
+
+    /// Weights of Apple Health are read apart from the training, because they can be wanted with any source.
+    public func syncWeights(now: Date) async throws {}
+
     private func details(
         of workout: HealthWorkout, _ recording: HealthRecording, birth: Date?
     ) throws -> (activity: Activity, json: Data) {

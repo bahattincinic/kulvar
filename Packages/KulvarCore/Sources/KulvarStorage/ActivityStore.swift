@@ -198,6 +198,57 @@ public final class ActivityStore: Sendable {
         try await database.write { try $0.execute(sql: "UPDATE activitySource SET fileState = 'pending'") }
     }
 
+    // MARK: - Days and weights
+
+    /// Oldest first.
+    public func days() async throws -> [DailyHealth] {
+        try await database.read { try DailyHealth.order(Column("day")).fetchAll($0) }
+    }
+
+    /// Replaces everything from `first` on, so that what is gone at the source goes here too.
+    public func replaceDays(from first: Date, with days: [DailyHealth]) async throws {
+        try await database.write { db in
+            try db.execute(sql: "DELETE FROM dailyHealth WHERE day >= ?", arguments: [first])
+            for day in days where day.day >= first && !day.isEmpty { try day.upsert(db) }
+        }
+    }
+
+    public func deleteDays() async throws {
+        try await database.write { try $0.execute(sql: "DELETE FROM dailyHealth") }
+        try await forget(.lastDays)
+    }
+
+    public enum WeightOrigin: String, Sendable {
+        /// The account the activities come from.
+        case source
+        case appleHealth
+    }
+
+    /// Oldest first.
+    public func weights(from origin: WeightOrigin) async throws -> [BodyWeight] {
+        try await database.read { db in
+            try Row.fetchAll(
+                db, sql: "SELECT day, kilograms FROM bodyWeight WHERE origin = ? ORDER BY day", arguments: [origin.rawValue]
+            ).map { BodyWeight(day: $0["day"], kilograms: $0["kilograms"]) }
+        }
+    }
+
+    public func replaceWeights(from first: Date, of origin: WeightOrigin, with weights: [BodyWeight]) async throws {
+        try await database.write { db in
+            try db.execute(sql: "DELETE FROM bodyWeight WHERE origin = ? AND day >= ?", arguments: [origin.rawValue, first])
+            for weight in weights where weight.day >= first && BodyWeight.plausible.contains(weight.kilograms) {
+                try db.execute(
+                    sql: "INSERT OR REPLACE INTO bodyWeight (origin, day, kilograms) VALUES (?, ?, ?)",
+                    arguments: [origin.rawValue, weight.day, weight.kilograms])
+            }
+        }
+    }
+
+    public func deleteWeights(of origin: WeightOrigin) async throws {
+        try await database.write { try $0.execute(sql: "DELETE FROM bodyWeight WHERE origin = ?", arguments: [origin.rawValue]) }
+        if origin == .source { try await forget(.lastWeights) }
+    }
+
     // MARK: - Sync bookkeeping
 
     public func date(for key: SyncKey) async throws -> Date? {
@@ -214,15 +265,23 @@ public final class ActivityStore: Sendable {
         }
     }
 
-    public enum SyncKey: String, Sendable { case lastSync, lastFullSync }
+    public enum SyncKey: String, Sendable { case lastSync, lastFullSync, lastDays, lastWeights }
+
+    public func forget(_ key: SyncKey) async throws {
+        try await database.write { try $0.execute(sql: "DELETE FROM syncState WHERE key = ?", arguments: [key.rawValue]) }
+    }
 
     /// Empties the database, for signing out.
     public func erase() async throws {
-        try await database.write { try $0.execute(sql: "DELETE FROM activity; DELETE FROM syncState") }
+        try await database.write { try $0.execute(sql: "DELETE FROM activity; DELETE FROM dailyHealth; DELETE FROM bodyWeight; DELETE FROM syncState") }
     }
 }
 
 // Columns are named after the properties of `Activity`, so the database reads well from outside too.
 extension Activity: FetchableRecord, PersistableRecord {
     public static var databaseTableName: String { "activity" }
+}
+
+extension DailyHealth: FetchableRecord, PersistableRecord {
+    public static var databaseTableName: String { "dailyHealth" }
 }

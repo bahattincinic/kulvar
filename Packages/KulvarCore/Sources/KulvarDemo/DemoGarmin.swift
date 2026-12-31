@@ -33,6 +33,7 @@ public struct DemoGarmin: HTTPTransport {
             let page = athlete.activities.dropFirst(number("start")).prefix(number("limit"))
             return respond(url, 200, try JSONSerialization.data(withJSONObject: page.map(Self.json)))
         }
+        if let body = try days(url) { return respond(url, 200, body) }
         guard let id = Int64(url.lastPathComponent),
             let activity = athlete.activities.first(where: { $0.id == id })
         else { return respond(url, 404) }
@@ -41,6 +42,43 @@ public struct DemoGarmin: HTTPTransport {
             return respond(url, 200, ZipArchive.storing(fit, as: "\(id)_ACTIVITY.fit"))
         }
         return respond(url, 200, try JSONSerialization.data(withJSONObject: Self.json(activity)))
+    }
+
+    /// Steps, nights and weights, each in an answer of its own as with Garmin.
+    private func days(_ url: URL) throws -> Data? {
+        let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        let ends = query.filter { $0.name.hasSuffix("Date") }.compactMap(\.value) + url.pathComponents.suffix(2)
+        guard ends.count >= 2, let first = Calendar.trainingDay(ends[0]), let last = Calendar.trainingDay(ends[1]) else { return nil }
+        let body = DemoBody(athlete)
+        let days = body.days.filter { $0.day >= first && $0.day <= last }
+        func date(_ day: Date) -> String { Calendar.trainingDay(day) }
+        let answer: Any
+        switch url.path() {
+        case let path where path.hasSuffix("/v2/dailysummaries"):
+            answer = [
+                "data": days.map {
+                    ["calendarDate": date($0.day), "movement": ["steps": $0.steps ?? 0], "heartRate": ["restingValue": $0.restingHeartRate ?? 0]]
+                        as [String: Any]
+                }
+            ]
+        case let path where path.contains("/hrv/daily/"):
+            answer = ["hrvSummaries": days.map { ["calendarDate": date($0.day), "lastNightAvg": $0.variability ?? 0] as [String: Any] }]
+        case let path where path.hasSuffix("/dailySleepSummariesByDate"):
+            answer = days.map {
+                [
+                    "calendarDate": date($0.day), "sleepTimeSeconds": $0.sleep ?? 0, "deepSleepSeconds": $0.deepSleep ?? 0,
+                    "lightSleepSeconds": $0.lightSleep ?? 0, "remSleepSeconds": $0.remSleep ?? 0,
+                ] as [String: Any]
+            }
+        case let path where path.contains("/weight/range/"):
+            answer = [
+                "dailyWeightSummaries": body.weights.filter { $0.day >= first && $0.day <= last }.map {
+                    ["summaryDate": date($0.day), "latestWeight": ["weight": $0.kilograms * 1000]] as [String: Any]
+                }
+            ]
+        default: return nil
+        }
+        return try JSONSerialization.data(withJSONObject: answer)
     }
 
     /// An unsigned JWT that expires in 2100.

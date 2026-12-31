@@ -76,6 +76,21 @@ enum Schema {
                     """)
             for id in ids { try db.execute(sql: "UPDATE activity SET isRace = 1 WHERE id = ?", arguments: [id]) }
         }
+        migrator.registerMigration("v5: days and weights") { db in
+            try db.create(table: "dailyHealth") { table in
+                table.primaryKey("day", .datetime)
+                for column in ["sleep", "deepSleep", "lightSleep", "remSleep", "variability", "restingHeartRate", "steps"] {
+                    table.column(column, .double)
+                }
+            }
+            // Weights can come from two places at once, and either can be turned off alone.
+            try db.create(table: "bodyWeight") { table in
+                table.column("origin", .text).notNull()
+                table.column("day", .datetime).notNull()
+                table.column("kilograms", .double).notNull()
+                table.primaryKey(["origin", "day"])
+            }
+        }
         return migrator
     }
 }

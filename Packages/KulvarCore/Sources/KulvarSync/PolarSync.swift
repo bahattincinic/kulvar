@@ -95,6 +95,21 @@ public struct PolarSync: TrainingSync {
         return try files.read(activity.id).map { try Track(fit: $0) }
     }
 
+    /// Three months at first: every day and night is a request of its own.
+    public func syncDays(now: Date) async throws {
+        let range = DaySpan.range(since: try await store.date(for: .lastDays), reach: 89, now: now)
+        let days = try await client.days(from: range.lowerBound, to: range.upperBound)
+        try await store.replaceDays(from: range.lowerBound, with: days)
+        try await store.set(now, for: .lastDays)
+    }
+
+    public func syncWeights(now: Date) async throws {
+        let range = DaySpan.range(since: try await store.date(for: .lastWeights), reach: 719, now: now)
+        let weights = try await client.weights(from: range.lowerBound, to: range.upperBound)
+        try await store.replaceWeights(from: range.lowerBound, of: .source, with: weights)
+        try await store.set(now, for: .lastWeights)
+    }
+
     private func readDay(_ day: Date, sports: [String: String], wanted: Set<Int64>) async throws {
         let sessions = try await client.sessions(from: day, to: day.addingTimeInterval(Self.day), withDetails: true)
         var left = wanted
