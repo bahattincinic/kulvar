@@ -7,10 +7,13 @@ struct CardEditor<Card: ScreenCard>: View {
     /// The screen, as tests know it.
     var identifier: String
     @Environment(\.dismiss) private var dismiss
+    #if os(macOS)
+        @State private var reordering = Reordering<Card.ID>()
+    #endif
 
     var body: some View {
         NavigationStack {
-            List {
+            Form {
                 Section("Shown") {
                     ForEach(layout.cards) { card in
                         row(card) {
@@ -25,8 +28,14 @@ struct CardEditor<Card: ScreenCard>: View {
                             Button("Move down", systemImage: "arrow.down") { layout.move(card, by: 1) }
                                 .disabled(card == layout.cards.last)
                         }
+                        #if os(macOS)
+                            .reorderHandle(card.id, in: reordering, order: layout.cards.map(\.id)) { layout.move(from: $0, to: $1) }
+                            .reorderable(card.id, in: reordering)
+                        #endif
                     }
-                    .onMove { layout.move(from: $0, to: $1) }
+                    #if os(iOS)
+                        .onMove { layout.move(from: $0, to: $1) }
+                    #endif
                 }
                 if !layout.available.isEmpty {
                     Section("Can be added") {
@@ -44,6 +53,7 @@ struct CardEditor<Card: ScreenCard>: View {
                     .font(.caption)
                     .foregroundStyle(Theme.secondary)
             }
+            .formStyle(.grouped)
             .navigationTitle(Text(title))
             #if os(iOS)
                 .environment(\.editMode, .constant(.active))

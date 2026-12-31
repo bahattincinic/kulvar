@@ -123,6 +123,20 @@ struct KulvarApp {
         waitFor("overview-done", file: file, line: line)
     }
 
+    /// Takes a card of the editor by its handle and lets go of it over another one.
+    func dragCard(_ card: String, onto other: String, file: StaticString = #filePath, line: UInt = #line) {
+        #if os(iOS)
+            func handle(_ name: String) -> XCUIElement {
+                app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Reorder' AND label CONTAINS %@", name)).firstMatch
+            }
+            XCTAssertTrue(handle(card).waitForExistence(timeout: 5), "\(card) has no handle", file: file, line: line)
+            let end = handle(other).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1))
+            handle(card).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 0.6, thenDragTo: end)
+        #else
+            app.staticTexts[card].firstMatch.click(forDuration: 0.3, thenDragTo: app.staticTexts[other].firstMatch)
+        #endif
+    }
+
     /// Opens a menu and takes one of its choices.
     func pick(_ choice: String, from menu: String) {
         tap(menu)

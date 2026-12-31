@@ -8,6 +8,9 @@ struct WorkoutEditor: View {
     @State private var workout: Workout
     @State private var path = NavigationPath()
     @State private var asksToLeave = false
+    #if os(macOS)
+        @State private var reordering = Reordering<Workout.Step.ID>()
+    #endif
     private let original: Workout
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -130,11 +133,29 @@ struct WorkoutEditor: View {
                     Text(block.repeats == 1 ? "Once" : "\(block.repeats) times").fontWeight(.medium)
                 }
                 ForEach(block.steps) { step in
-                    NavigationLink(value: Page.step(block: block.id, step: step.id)) { StepLine(step: step, sport: workout.sport, athlete: model.workouts.athlete) }
-                        .accessibilityIdentifier("edit-step")
+                    let link = NavigationLink(value: Page.step(block: block.id, step: step.id)) {
+                        StepLine(step: step, sport: workout.sport, athlete: model.workouts.athlete)
+                    }
+                    .accessibilityIdentifier("edit-step")
+                    #if os(macOS)
+                        HStack(spacing: 12) {
+                            Image(systemName: "line.3.horizontal").foregroundStyle(Theme.secondary).padding(.vertical, 6)
+                                .reorderHandle(step.id, in: reordering, order: block.steps.map(\.id)) {
+                                    block.steps.move(fromOffsets: $0, toOffset: $1)
+                                }
+                                .help("Drag to change the order")
+                                .accessibilityHidden(true)
+                            link
+                        }
+                        .reorderable(step.id, in: reordering)
+                    #else
+                        link
+                    #endif
                 }
-                .onDelete { block.steps.remove(atOffsets: $0) }
-                .onMove { block.steps.move(fromOffsets: $0, toOffset: $1) }
+                #if os(iOS)
+                    .onDelete { block.steps.remove(atOffsets: $0) }
+                    .onMove { block.steps.move(fromOffsets: $0, toOffset: $1) }
+                #endif
                 Button("Add step", systemImage: "plus") {
                     let previous = block.steps.last
                     block.steps.append(
