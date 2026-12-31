@@ -136,7 +136,7 @@ Every sport has its own lane. A mark shows where you were on the same day last w
 
 #### An overview of your own
 
-Add, remove and order its cards: form, goals, races, the last 12 weeks of a sport and more. Plan can be ordered too.
+Add, remove and order its cards: form, goals, races, how much was easy or hard, your streak of weeks, a workout to start and more. Plan can be ordered too.
 
 ### Weeks you can read at a glance
 
@@ -261,6 +261,8 @@ Made for training by heart rate and watts.
 ### A glance at your wrist
 
 Turn the crown for this week, your form, your goals and the next race.
+
+- Choose the pages and their order on the watch itself
 
 - On the watch face and in the Smart Stack too
 
@@ -611,7 +613,7 @@ Kulvar has no server, no account, no ads and no analytics. Its developer never r
 
 - **Use:** Only to show you your training and how you recover from it. It is never used for advertising, marketing or data mining, and never sold.
 
-- **Place:** On your device. An iPhone sends a small summary to your own Apple Watch. On iPhone and iPad, your activities, notes, gear, workouts, routes and body weight are left out of iCloud backups; your goals and races are part of the device's normal backup. If you turn on Sync through iCloud, your goals, races, notes, gear, workouts, routes and last lifted weights are also kept in your own iCloud, which the developer cannot see. Activities, your body weight, sleep, steps and anything from Apple Health are never put there.
+- **Place:** On your device. An iPhone sends a small summary to your own Apple Watch, with your recovery and weight if you turned them on. On iPhone and iPad, your activities, notes, gear, workouts, routes and body weight are left out of iCloud backups; your goals and races are part of the device's normal backup. If you turn on Sync through iCloud, your goals, races, notes, gear, workouts, routes and last lifted weights are also kept in your own iCloud, which the developer cannot see. Activities, your body weight, sleep, steps and anything from Apple Health are never put there.
 
 - **Sharing:** Kulvar passes your data to nobody. It leaves the device only when you do it yourself: by exporting a file, turning on iCloud, sharing a picture, choosing a backup folder in a cloud, or connecting an AI assistant on the Mac.
 

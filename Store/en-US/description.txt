@@ -42,10 +42,10 @@ SHARE IT
 - Sized for a story or a post
 
 ON EVERY SCREEN
-Two columns on the iPad, widgets on the Home Screen and Lock Screen, and your week, form, goals and next race on the Apple Watch. The watch app shows your training and does not record workouts.
+Two columns on the iPad, widgets on the Home Screen and Lock Screen, and your week, form, goals, next race and more on the Apple Watch, in the order you choose. The watch app shows your training and does not record workouts.
 
 CHOOSE YOUR SOURCE
-- Apple Health: workouts from your Apple Watch and every app that saves there. Kulvar only reads.
+- Apple Health: workouts from your Apple Watch and every app that saves there. Kulvar changes none of them.
 - Garmin Connect: with a personal key you create in your own Garmin account.
 - Polar Flow: with a free client you create in your own Polar account.
 One source at a time. No device? Look around with demo data.

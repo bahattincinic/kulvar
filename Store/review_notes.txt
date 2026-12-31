@@ -3,7 +3,8 @@ No sign-in is needed. On the first screen, choose "Try with demo data". Everythi
 To go back to the first screen: Settings (gear, top right), Disconnect.
 
 APPLE HEALTH
-On the first screen, "Connect Apple Health" asks to read workouts, routes, heart rate, distance, power, energy, swimming strokes and the date of birth (for heart rate zones). The app only reads, writes nothing to Health, and keeps what it reads on the device, excluded from iCloud backup.
+On the first screen, "Connect Apple Health" asks to read workouts, routes, heart rate, distance, power, energy, swimming strokes and the date of birth (for heart rate zones). What it reads stays on the device, excluded from iCloud and its backups.
+Two more things are off until the person turns them on in Settings, "Recovery and weight", and only then is permission asked for: Recovery reads sleep, heart rate variability, resting heart rate and steps, and shows them beside the training; Weight reads body weight and, with one more switch, adds the weights typed into the app to Health. Body weight is the only thing the app ever writes there. It gives no diagnosis, no score and no medical advice.
 
 GARMIN
 Garmin is optional. People use a personal key that they create in their own Garmin Connect account (Garmin Connect Personal API). The app contains no key of ours. Requests go straight from the device to Garmin; we run no server and never see the key or the data. The key is stored in the Keychain.
@@ -15,7 +16,7 @@ NON-COMMERCIAL
 Kulvar is free, with no ads, no in-app purchases, no subscription and no analytics. It is a non-commercial open source project under the MIT license: https://github.com/bahattincinic/kulvar
 
 APPLE WATCH
-The watch app shows a summary that the iPhone sends after each sync. It does not record workouts. Open the iPhone app once for the watch to fill.
+The watch app shows a summary that the iPhone sends after each sync. The last page chooses which pages are shown. It does not record workouts. Open the iPhone app once for the watch to fill.
 
 NOTIFICATIONS
 Only local reminders for races, asked for when the first one is set. The demo sends none.

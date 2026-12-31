@@ -42,10 +42,10 @@ PAYLAŞ
 - Hikâye veya gönderi boyutunda
 
 HER EKRANDA
-iPad'de iki sütun, ana ekranda ve kilit ekranında widget'lar, Apple Watch'ta haftan, formun, hedeflerin ve sıradaki yarışın. Saat uygulaması antrenmanını gösterir, kayıt yapmaz.
+iPad'de iki sütun, ana ekranda ve kilit ekranında widget'lar, Apple Watch'ta seçtiğin sırayla haftan, formun, hedeflerin, sıradaki yarışın ve dahası. Saat uygulaması antrenmanını gösterir, kayıt yapmaz.
 
 KAYNAĞINI SEÇ
-- Apple Sağlık: Apple Watch'undaki ve oraya kaydeden her uygulamadaki antrenmanlar. Kulvar yalnızca okur.
+- Apple Sağlık: Apple Watch'undaki ve oraya kaydeden her uygulamadaki antrenmanlar. Kulvar hiçbirini değiştirmez.
 - Garmin Connect: kendi Garmin hesabında oluşturduğun kişisel anahtarla.
 - Polar Flow: kendi Polar hesabında oluşturduğun ücretsiz bir client ile.
 Aynı anda tek kaynak. Cihazın yok mu? Demo veriyle gez.

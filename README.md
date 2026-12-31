@@ -52,7 +52,8 @@ compared with a whole week. Step back to any earlier week, choose a day to see i
 ### An overview of your own
 
 The week, your sports, the days and the year are there from the start. **Customize overview** adds form, goals, races, a two-week
-calendar, the last 12 weeks of a sport, the last 12 months, weekly volume and your newest records, in any order. The cards of **Plan** can be ordered
+calendar, the last 12 weeks of a sport, the last 12 months, weekly volume, your newest records, how much of your training was easy or hard, how many weeks in a row you trained, workouts to play, and
+your weight if it is turned on, in any order. The cards of **Plan** can be ordered
 the same way. Kulvar follows the light or dark look of the
 system, unless you choose one in Settings.
 
@@ -145,8 +146,9 @@ without a paid Apple account, so macOS may not offer its widgets everywhere.
 
 The iPad has room for two columns: the map with every chart on one side, details and zones on the other, upright or on its side.
 
-On the watch, turn the crown for this week, your form, your goals and the next race. The same four can go on the watch face and in the
-Smart Stack. The iPhone sends the numbers after every sync, so the watch needs no key. It only shows and does not record workouts.
+On the watch, turn the crown for this week, your last session, form, goals, the next race and how many weeks in a row you trained. The
+last page lets you add, remove and order them, with more to choose from: the year, easy and hard, recovery and weight. Most can go on the
+watch face and in the Smart Stack too. The iPhone sends the numbers after every sync, so the watch needs no key. It only shows and does not record workouts.
 
 <p align="center">
   <img alt="A ride on the iPad: map, charts and zones" src="docs/images/activity-ipad-en.webp" width="430">
@@ -265,6 +267,9 @@ End-to-end tests also run on a Mac with `-destination 'platform=macOS'`. They mo
 permission first.
 
 ## Releasing
+
+Give the version's section in [CHANGELOG.md](CHANGELOG.md) its date first: it becomes the release notes and what the Mac app shows about
+the update.
 
 ```bash
 git tag v0.2.0 && git push origin v0.2.0
