@@ -6,7 +6,6 @@ struct OverviewView: View {
     @Environment(AppModel.self) private var model
     @State private var comparedMetric = Metric.duration
     @Environment(\.isWideLayout) private var isWide
-    @State private var isEditing = false
     @State private var week = Period(.week, containing: Calendar.trainingNow())
 
     var body: some View {
@@ -36,15 +35,11 @@ struct OverviewView: View {
                 WeekPicker(week: $week, first: model.activities.last?.localStart ?? now, now: now)
             }
         }
-        .sheet(isPresented: $isEditing) { OverviewEditor(layout: model.overview) }
         .accessibilityIdentifier("screen-overview")
     }
 
     private var customize: some View {
-        Button("Customize overview", systemImage: "slider.horizontal.3") { isEditing = true }
-            .buttonStyle(.borderless)
-            .help("Choose what the overview shows")
-            .accessibilityIdentifier("customize")
+        CustomizeButton(title: "Customize overview", layout: model.overview, identifier: "overview")
     }
 
     private func title(now: Date) -> LocalizedStringResource {

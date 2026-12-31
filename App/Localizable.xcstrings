@@ -1707,12 +1707,12 @@
         }
       }
     },
-    "Choose what the overview shows": {
+    "Choose what is shown, and in what order": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Özet'te neler görüneceğini seç"
+            "value": "Nelerin hangi sırayla görüneceğini seç"
           }
         }
       }
@@ -2063,6 +2063,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Özet'i düzenle"
+          }
+        }
+      }
+    },
+    "Customize plan": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planı düzenle"
           }
         }
       }
@@ -4497,16 +4507,6 @@
         }
       }
     },
-    "On the overview": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Özet'te görünenler"
-          }
-        }
-      }
-    },
     "Once": {
       "localizations": {
         "tr": {
@@ -6005,6 +6005,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu aktiviteleri göster"
+          }
+        }
+      }
+    },
+    "Shown": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünenler"
           }
         }
       }

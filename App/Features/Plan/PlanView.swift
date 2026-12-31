@@ -14,22 +14,30 @@ struct PlanView: View {
     var body: some View {
         let now = Calendar.trainingNow()
         Page(title: "Plan") {
-            // Workouts need no activities, and are what someone opens in the middle of a session.
-            WorkoutsSummary()
-            if model.activities.isEmpty {
-                NoActivitiesView()
-            } else if isWide {
-                Pair(ratio: 1) {
-                    RacesSummary(now: now)
-                    GoalsSummary(now: now)
+            ForEach(model.plan.rows(paired: isWide), id: \.self) { row in
+                if row.count == 2 {
+                    Pair(ratio: 1) { ForEach(row) { card($0, now: now) } }.environment(\.fillsRow, true)
+                } else {
+                    card(row[0], now: now)
                 }
-                .environment(\.fillsRow, true)
-            } else {
-                RacesSummary(now: now)
-                GoalsSummary(now: now)
             }
+            if !isWide || model.plan.cards.isEmpty { customize.frame(maxWidth: .infinity).padding(.vertical, 8) }
+        } controls: {
+            if isWide { customize.labelStyle(.iconOnly).foregroundStyle(Theme.secondary) }
         }
         .accessibilityIdentifier("screen-plan")
+    }
+
+    private var customize: some View {
+        CustomizeButton(title: "Customize plan", layout: model.plan, identifier: "plan")
+    }
+
+    @ViewBuilder private func card(_ card: PlanCard, now: Date) -> some View {
+        switch card {
+        case .workouts: WorkoutsSummary()
+        case .races: RacesSummary(now: now)
+        case .goals: GoalsSummary(now: now)
+        }
     }
 }
 

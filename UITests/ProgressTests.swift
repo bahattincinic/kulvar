@@ -108,6 +108,24 @@ final class ProgressTests: XCTestCase {
         XCTAssertFalse(first.isSelected)
     }
 
+    func testThePlanShowsItsCardsInTheChosenOrder() {
+        let kulvar = KulvarApp(.demo)
+        kulvar.waitFor("week-card")
+        kulvar.open(.plan)
+        let (workouts, goals) = (kulvar.waitFor("workouts-card"), kulvar.waitFor("goals-card"))
+        XCTAssertLessThan(workouts.frame.minY, goals.frame.minY)
+        kulvar.scrollTo("customize-plan", above: 0.88)
+        kulvar.tap("customize-plan")
+        // Taken out and put back, a card comes last.
+        kulvar.tap("remove-workouts")
+        kulvar.tap("add-workouts")
+        kulvar.waitFor("remove-workouts")
+        kulvar.attachScreenshot("customize-plan", to: self)
+        kulvar.tap("plan-done")
+        kulvar.scrollTo("workouts-card")
+        XCTAssertGreaterThan(workouts.frame.minY, goals.frame.minY)
+    }
+
     func testAPastRaceOpensItsRecording() {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")

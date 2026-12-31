@@ -1,14 +1,17 @@
 import SwiftUI
 
-/// Adds, removes and orders the overview's cards. Changes show behind it right away.
-struct OverviewEditor: View {
-    var layout: OverviewLayout
+/// Adds, removes and orders the cards of a screen. Changes show behind it right away.
+struct CardEditor<Card: ScreenCard>: View {
+    var title: LocalizedStringResource
+    var layout: CardLayout<Card>
+    /// The screen, as tests know it.
+    var identifier: String
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             List {
-                Section("On the overview") {
+                Section("Shown") {
                     ForEach(layout.cards) { card in
                         row(card) {
                             Button("Remove", systemImage: "minus.circle.fill") { withAnimation { layout.remove(card) } }
@@ -41,7 +44,7 @@ struct OverviewEditor: View {
                     .font(.caption)
                     .foregroundStyle(Theme.secondary)
             }
-            .navigationTitle("Customize overview")
+            .navigationTitle(Text(title))
             #if os(iOS)
                 .environment(\.editMode, .constant(.active))
                 // A card added to a list that is already being edited gets no handle to drag it by.
@@ -51,11 +54,11 @@ struct OverviewEditor: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Reset") { withAnimation { layout.reset() } }
-                        .disabled(layout.cards == OverviewCard.standard)
-                        .accessibilityIdentifier("reset-overview")
+                        .disabled(layout.isStandard)
+                        .accessibilityIdentifier("reset-\(identifier)")
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }.accessibilityIdentifier("overview-done")
+                    Button("Done") { dismiss() }.accessibilityIdentifier("\(identifier)-done")
                 }
             }
         }
@@ -64,7 +67,7 @@ struct OverviewEditor: View {
         #endif
     }
 
-    private func row(_ card: OverviewCard, @ViewBuilder action: () -> some View) -> some View {
+    private func row(_ card: Card, @ViewBuilder action: () -> some View) -> some View {
         HStack(spacing: 12) {
             action().labelStyle(.iconOnly).buttonStyle(.borderless).imageScale(.large)
             Label { Text(card.title) } icon: { Image(systemName: card.symbol).foregroundStyle(Theme.secondary) }
@@ -112,5 +115,39 @@ extension OverviewCard {
         case .volume: "chart.bar.fill"
         case .records: "trophy.fill"
         }
+    }
+}
+
+extension PlanCard {
+    var title: LocalizedStringResource {
+        switch self {
+        case .workouts: "Workouts"
+        case .races: "Races"
+        case .goals: "Goals"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .workouts: "figure.strengthtraining.traditional"
+        case .races: "flag.checkered"
+        case .goals: "target"
+        }
+    }
+}
+
+/// Opens the editor of a screen's cards.
+struct CustomizeButton<Card: ScreenCard>: View {
+    var title: LocalizedStringResource
+    var layout: CardLayout<Card>
+    var identifier: String
+    @State private var isEditing = false
+
+    var body: some View {
+        Button { isEditing = true } label: { Label { Text(title) } icon: { Image(systemName: "slider.horizontal.3") } }
+            .buttonStyle(.borderless)
+            .help("Choose what is shown, and in what order")
+            .accessibilityIdentifier(identifier == "overview" ? "customize" : "customize-\(identifier)")
+            .sheet(isPresented: $isEditing) { CardEditor(title: title, layout: layout, identifier: identifier) }
     }
 }

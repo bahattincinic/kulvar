@@ -47,7 +47,8 @@ final class AppModel {
     let goals = SavedList<Goal>()
     let races = SavedList<Race>()
     let workouts = WorkoutStore()
-    let overview = OverviewLayout()
+    let overview = CardLayout<OverviewCard>()
+    let plan = CardLayout<PlanCard>()
     let reminders = RaceReminders()
     #if os(macOS)
         let backup = Backup()
@@ -230,6 +231,7 @@ final class AppModel {
         workouts.load(demo: session.isDemo)
         updateReminders()
         overview.load(demo: session.isDemo)
+        plan.load(demo: session.isDemo)
         observation = Task { [weak self] in
             do {
                 self?.lastSync = try await session.store.date(for: .lastSync)
