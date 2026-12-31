@@ -40,6 +40,8 @@ final class ConnectionTests: XCTestCase {
         kulvar.press(secret)
         #if os(macOS)
             secret.typeKey("a", modifierFlags: .command)
+        #else
+            secret.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "wrong-key".count))
         #endif
         secret.typeText("right-key\n")
         kulvar.tap("connect-polar")

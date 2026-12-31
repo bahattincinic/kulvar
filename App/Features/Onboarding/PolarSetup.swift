@@ -65,7 +65,8 @@ struct PolarSetup: View {
                     }
                     step(3, "Paste what Polar shows you") {
                         field { TextField("Client ID", text: $clientID).accessibilityIdentifier("polar-id") }
-                        field { SecureField("Client secret", text: $secret).accessibilityIdentifier("polar-secret") }
+                        // Not a `SecureField`: next to an ID, iOS takes it for a login and asks to save a password.
+                        field { TextField("Client secret", text: $secret).accessibilityIdentifier("polar-secret") }
                         Text("Both are kept in this device's Keychain and sent only to Polar.")
                     }
                     step(4, "Allow access") {
