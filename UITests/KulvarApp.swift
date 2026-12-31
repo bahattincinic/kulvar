@@ -175,13 +175,17 @@ struct KulvarApp {
             let (window, frame) = (app.windows.firstMatch.frame, target.frame)
             return !frame.isEmpty && frame.maxY > window.minY + 110 && frame.minY < window.minY + window.height * height
         }
+        #if os(iOS)
+            // A finger on the keyboard moves nothing.
+            let hasKeyboard = !isInView() && app.keyboards.firstMatch.exists
+        #endif
         for _ in 0..<25 where !isInView() {
             #if os(macOS)
                 app.scrollViews.firstMatch.scroll(byDeltaX: 0, deltaY: -350)
             #else
                 // Short and without momentum. It starts in the middle, so it also proves that charts let the page scroll.
-                let start = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65))
-                let end = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+                let start = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: hasKeyboard ? 0.55 : 0.65))
+                let end = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: hasKeyboard ? 0.25 : 0.35))
                 start.press(forDuration: 0.02, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0.1)
             #endif
         }
