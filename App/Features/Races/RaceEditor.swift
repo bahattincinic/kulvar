@@ -10,6 +10,7 @@ struct RaceEditor: View {
     }
 
     private let race: Race
+    private let onSave: () -> Void
     @State private var title: String
     @State private var day: Date
     @State private var kind: Race.Kind
@@ -21,8 +22,9 @@ struct RaceEditor: View {
     @FocusState private var isNaming: Bool
     @FocusState private var focusedGoal: UUID?
 
-    init(race: Race) {
+    init(race: Race, onSave: @escaping () -> Void = {}) {
         self.race = race
+        self.onSave = onSave
         _title = State(initialValue: race.title)
         _day = State(initialValue: race.day)
         _kind = State(initialValue: race.kind)
@@ -97,7 +99,7 @@ struct RaceEditor: View {
                 }
             }
         }
-        .onAppear { isNaming = isNew }
+        .onAppear { isNaming = isNew && title.isEmpty }
         #if os(macOS)
             .frame(width: 440, height: 460)
         #endif
@@ -109,7 +111,8 @@ struct RaceEditor: View {
             Race(
                 id: race.id, title: name, on: day, kind: kind,
                 note: note.trimmingCharacters(in: .whitespacesAndNewlines), goals: goals,
-                place: place.trimmingCharacters(in: .whitespacesAndNewlines), tasks: race.tasks, isAnnounced: race.isAnnounced))
+                place: place.trimmingCharacters(in: .whitespacesAndNewlines), tasks: race.tasks, isAnnounced: race.isAnnounced, recording: race.recording))
+        onSave()
         dismiss()
     }
 }

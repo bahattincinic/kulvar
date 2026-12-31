@@ -6,12 +6,13 @@ struct ActivitiesView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.isWideLayout) private var isWide
     @State private var filter = ActivityFilter()
+    @State private var showsRacesOnly = false
     @AppStorage("activitiesLayout") private var layout = Layout.list
 
     enum Layout: String { case list, calendar }
 
     var body: some View {
-        let found = model.activities.filter { filter.matches($0, note: filter.search.isEmpty ? "" : model.journal.journal.note($0)) }
+        let found = model.activities.filter { (!showsRacesOnly || model.isRace($0)) && filter.matches($0, note: filter.search.isEmpty ? "" : model.journal.journal.note($0)) }
         Page(title: "Activities") {
             if model.activities.isEmpty {
                 NoActivitiesView()
@@ -30,7 +31,14 @@ struct ActivitiesView: View {
                     #endif
                     if isWide { Spacer(minLength: 0) }
                 }
-                SportFilter(selection: $filter.sport, sports: Sport.present(in: model.activities))
+                SportFilter(selection: $filter.sport, sports: Sport.present(in: model.activities)) {
+                    if showsRacesOnly || model.activities.contains(where: model.isRace) {
+                        FilterChip(title: "Races", isSelected: showsRacesOnly) { showsRacesOnly.toggle() } icon: {
+                            Image(systemName: "flag.checkered").font(.caption)
+                        }
+                        .accessibilityIdentifier("races-only")
+                    }
+                }
                 if found.isEmpty {
                     nothingFound
                 } else if layout == .list {
@@ -47,6 +55,7 @@ struct ActivitiesView: View {
         .onChange(of: model.requestedFilter, initial: true) {
             guard let requested = model.requestedFilter else { return }
             filter = requested
+            showsRacesOnly = false
             model.requestedFilter = nil
         }
         .accessibilityIdentifier("screen-activities")
@@ -59,7 +68,10 @@ struct ActivitiesView: View {
             } description: {
                 Text("Nothing matches this sport and these dates.")
             } actions: {
-                Button("Show all activities") { filter = ActivityFilter() }.accessibilityIdentifier("show-all")
+                Button("Show all activities") {
+                    filter = ActivityFilter()
+                    showsRacesOnly = false
+                }.accessibilityIdentifier("show-all")
             }
         } else {
             ContentUnavailableView.search(text: filter.search)
@@ -171,6 +183,9 @@ struct ActivityRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     Text(activity.name.isEmpty ? String(localized: activity.sport.title) : activity.name).fontWeight(.medium)
+                    if model.isRace(activity) {
+                        Image(systemName: "flag.checkered").font(.caption).foregroundStyle(Theme.speed).accessibilityLabel("Race")
+                    }
                     if !model.journal.journal.note(activity).isEmpty {
                         Image(systemName: "text.bubble").font(.caption).foregroundStyle(Theme.secondary)
                             .accessibilityLabel("Has a note")

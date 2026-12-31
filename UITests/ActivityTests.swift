@@ -103,6 +103,30 @@ final class ActivityTests: XCTestCase {
         XCTAssertTrue(kulvar.waitFor("activity-gear").label.contains("Rüzgâr"))
     }
 
+    func testAnActivityIsMarkedAsARaceAndAddedToThePlan() {
+        let kulvar = openFirst(sport: "ride", named: "Sella Ronda")
+        kulvar.scrollTo("is-race", above: 0.6)
+        kulvar.flip("is-race")
+        kulvar.pick("Add it to the plan", from: "activity-race")
+        XCTAssertEqual(kulvar.waitFor("race-title").value as? String, "Sella Ronda")
+        kulvar.tap("save-race")
+        XCTAssertTrue(kulvar.element("save-race").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(kulvar.waitFor("activity-race").label.contains("Sella Ronda"), kulvar.element("activity-race").label)
+        kulvar.attachScreenshot("race-linked", to: self)
+        kulvar.tap("open-race")
+        kulvar.waitFor("race-page-result")
+        kulvar.back()
+        kulvar.waitFor("activity-race")
+        kulvar.back()
+        kulvar.tap("sport-all")
+        kulvar.tap("races-only")
+        kulvar.attachScreenshot("races-only", to: self)
+        // This one, and the half marathon of the demo's plan.
+        let rows = kulvar.app.descendants(matching: .any).matching(identifier: "activity-row")
+        XCTAssertEqual(rows.count, 2)
+        XCTAssertTrue(rows.firstMatch.label.contains("Race"), rows.firstMatch.label)
+    }
+
     func testASwimShowsPoolLengthsAndNoMap() {
         let kulvar = openFirst(sport: "swim", named: "Pool intervals")
         kulvar.scrollTo("pool-lengths")

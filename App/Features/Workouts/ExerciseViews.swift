@@ -95,24 +95,6 @@ struct PickButton: View {
     }
 }
 
-struct FilterChip: View {
-    var title: LocalizedStringResource
-    var isSelected: Bool
-    var action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            Text(title).font(.subheadline.weight(.medium)).padding(.horizontal, 12).padding(.vertical, 7)
-                .foregroundStyle(isSelected ? Theme.background : Theme.text)
-                .background(isSelected ? Theme.text : Theme.card, in: .capsule)
-                .overlay { if !isSelected { Capsule().strokeBorder(Theme.line) } }
-                .contentShape(.capsule)
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-}
-
 /// One exercise: the movement, the muscles, and how to do it.
 struct ExerciseView: View {
     var exercise: Exercise

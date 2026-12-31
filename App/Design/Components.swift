@@ -210,11 +210,24 @@ struct SportFilter<Leading: View>: View {
 
     private func chip(_ sport: Sport?, title: LocalizedStringResource) -> some View {
         let isSelected = selection == sport
-        return Button {
-            selection = sport
-        } label: {
+        return FilterChip(title: title, isSelected: isSelected) { selection = sport } icon: {
+            if let sport { Circle().fill(Theme.color(sport)).frame(width: 8, height: 8) }
+        }
+        .accessibilityIdentifier("sport-\(sport?.rawValue ?? "all")")
+    }
+}
+
+/// One choice in a row of filters.
+struct FilterChip<Icon: View>: View {
+    var title: LocalizedStringResource
+    var isSelected: Bool
+    var action: () -> Void
+    @ViewBuilder var icon: Icon
+
+    var body: some View {
+        Button(action: action) {
             HStack(spacing: 6) {
-                if let sport { Circle().fill(Theme.color(sport)).frame(width: 8, height: 8) }
+                icon
                 Text(title)
             }
             .font(.subheadline.weight(.medium))
@@ -227,7 +240,12 @@ struct SportFilter<Leading: View>: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
-        .accessibilityIdentifier("sport-\(sport?.rawValue ?? "all")")
+    }
+}
+
+extension FilterChip where Icon == EmptyView {
+    init(title: LocalizedStringResource, isSelected: Bool, action: @escaping () -> Void) {
+        self.init(title: title, isSelected: isSelected, action: action) { EmptyView() }
     }
 }
 

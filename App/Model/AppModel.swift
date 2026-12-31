@@ -404,6 +404,34 @@ final class AppModel {
     /// The original FIT file, once it has been downloaded.
     func file(for activity: Activity) -> Data? { session?.files.read(activity.id) }
 
+    // MARK: - Races
+
+    /// The race of the plan an activity is the recording of.
+    func race(of activity: Activity) -> Race? { races.all.first { $0.isRecorded(by: activity, among: activities) } }
+
+    /// What the person said, or else what the source and the plan say.
+    func isRace(_ activity: Activity) -> Bool {
+        journal.journal.entry(activity).isRace ?? (activity.isRace == true || race(of: activity) != nil)
+    }
+
+    func setIsRace(_ isRace: Bool, for activity: Activity) {
+        if !isRace { link(activity, to: nil) }
+        journal.change(activity) { $0.isRace = isRace }
+    }
+
+    /// Makes an activity the recording of a race, or of none.
+    func link(_ activity: Activity, to race: Race?) {
+        if var former = self.race(of: activity), former.id != race?.id {
+            former.recording = .none
+            races.save(former)
+            journal.change(activity) { $0.isRace = true }
+        }
+        guard var race else { return }
+        race.recording = .activity(activity.id)
+        races.save(race)
+        journal.change(activity) { $0.isRace = true }
+    }
+
     func records() async -> [Records.Record] {
         guard let store = session?.store, let entries = try? await store.recordEntries() else { return [] }
         let activities = activities

@@ -829,6 +829,16 @@
         }
       }
     },
+    "Add it to the plan": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plana ekle"
+          }
+        }
+      }
+    },
     "Add part": {
       "localizations": {
         "tr": {
@@ -4229,6 +4239,16 @@
         }
       }
     },
+    "Match it with a race of the plan": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plandaki bir yarışla eşleştir"
+          }
+        }
+      }
+    },
     "Measure": {
       "localizations": {
         "tr": {
@@ -4689,6 +4709,16 @@
         }
       }
     },
+    "None of these": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbiri"
+          }
+        }
+      }
+    },
     "Normalized power": {
       "localizations": {
         "tr": {
@@ -4885,6 +4915,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ bağlanınca bu cihazdaki aktiviteler silinir ve oradan yeniden okunur. Hedefler, yarışlar ve hazırladığın antrenmanlar kalır."
+          }
+        }
+      }
+    },
+    "Open": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aç"
           }
         }
       }
@@ -5505,6 +5545,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bir antrenman hazırla, salonda ya da havuzda oynat."
+          }
+        }
+      }
+    },
+    "Race": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarış"
           }
         }
       }
@@ -7257,6 +7307,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu rota başladığı yere çok yakın, orası gizlenemiyor."
+          }
+        }
+      }
+    },
+    "This was a race": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bir yarıştı"
           }
         }
       }

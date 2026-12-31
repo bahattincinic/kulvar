@@ -26,6 +26,8 @@ struct JournalCard: View {
             .accessibilityIdentifier("note")
             Divider().overlay(Theme.line)
             GearMenu(activity: activity)
+            Divider().overlay(Theme.line)
+            RaceRows(activity: activity)
             if model.journal.failedToSave {
                 Label("This could not be saved. Check the free space on this device.", systemImage: "exclamationmark.triangle")
                     .font(.subheadline).foregroundStyle(Theme.accent)
@@ -90,5 +92,72 @@ private struct NoteEditor: View {
         #else
             false
         #endif
+    }
+}
+
+/// Marks an activity as a race, and says which one of the plan it was.
+private struct RaceRows: View {
+    var activity: Activity
+    @Environment(AppModel.self) private var model
+    @State private var added: Race?
+
+    var body: some View {
+        let isRace = model.isRace(activity)
+        Toggle(isOn: Binding { isRace } set: { model.setIsRace($0, for: activity) }) {
+            HStack(spacing: 12) {
+                IconCircle(symbol: "flag.checkered", color: isRace ? Theme.speed : Theme.secondary)
+                Text("This was a race").foregroundStyle(isRace ? Theme.text : Theme.secondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .toggleStyle(.switch)
+        .tint(Theme.speed)
+        .accessibilityIdentifier("is-race")
+        if isRace {
+            let race = model.race(of: activity)
+            HStack(spacing: 12) {
+                Menu {
+                    ForEach(offered(race)) { item in
+                        Button { model.link(activity, to: item) } label: {
+                            let title = "\(item.title) · \(Format.shortDay(item.day))"
+                            if item.id == race?.id { Label(title, systemImage: "checkmark") } else { Text(title) }
+                        }
+                    }
+                    if race != nil { Button("None of these") { model.link(activity, to: nil) } }
+                    Divider()
+                    if race == nil { Button("Add it to the plan", systemImage: "plus") { added = Race(for: activity) } }
+                } label: {
+                    HStack(spacing: 8) {
+                        Text(race?.title ?? String(localized: "Match it with a race of the plan"))
+                            .foregroundStyle(race == nil ? Theme.accent : Theme.text).lineLimit(1)
+                        Image(systemName: "chevron.up.chevron.down").font(.caption.weight(.semibold)).foregroundStyle(Theme.secondary)
+                        Spacer(minLength: 0)
+                    }
+                    .frame(minHeight: 36)
+                    .contentShape(.rect)
+                }
+                .menuStyle(.button)
+                .buttonStyle(.plain)
+                .menuIndicator(.hidden)
+                .accessibilityIdentifier("activity-race")
+                if let race {
+                    NavigationLink(value: RaceLink(id: race.id)) { Text("Open").font(.subheadline.weight(.medium)).foregroundStyle(Theme.accent) }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("open-race")
+                }
+            }
+            .padding(.leading, 48)
+            .sheet(item: $added) { race in
+                RaceEditor(race: race) { model.journal.change(activity) { $0.isRace = true } }
+            }
+        }
+    }
+
+    /// The races nearest to the day, the one of that day first.
+    private func offered(_ race: Race?) -> [Race] {
+        let near = model.races.all.sorted {
+            abs($0.day.timeIntervalSince(activity.localStart)) < abs($1.day.timeIntervalSince(activity.localStart))
+        }
+        return near.prefix(6) + near.dropFirst(6).filter { $0.id == race?.id }
     }
 }
