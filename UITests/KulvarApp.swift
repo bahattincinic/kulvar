@@ -86,6 +86,15 @@ struct KulvarApp {
         }
     }
 
+    /// Leaves a page for the one before it.
+    func back() {
+        #if os(macOS)
+            press(app.toolbars.buttons["Back"].firstMatch)
+        #else
+            app.navigationBars.buttons.firstMatch.tap()
+        #endif
+    }
+
     /// Picks one of a few choices that stand next to each other.
     func choose(_ title: String, file: StaticString = #filePath, line: UInt = #line) {
         let choice = app.buttons[title].firstMatch

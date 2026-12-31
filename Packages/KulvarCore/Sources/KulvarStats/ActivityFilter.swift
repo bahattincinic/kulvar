@@ -14,11 +14,12 @@ public struct ActivityFilter: Equatable, Sendable {
         self.search = search
     }
 
-    public func matches(_ activity: Activity) -> Bool {
+    /// `note` is what the person wrote about it, and is searched too.
+    public func matches(_ activity: Activity, note: String = "") -> Bool {
         (sport == nil || activity.sport == sport)
             && dates.map { activity.localStart >= $0.start && activity.localStart < $0.end } ?? true
             && (search.isEmpty || activity.name.localizedStandardContains(search)
-                || activity.locationName?.localizedStandardContains(search) == true)
+                || note.localizedStandardContains(search) || activity.locationName?.localizedStandardContains(search) == true)
     }
 
     /// From one day to another, both included, in either order.

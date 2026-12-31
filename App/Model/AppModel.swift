@@ -47,6 +47,7 @@ final class AppModel {
     let goals = SavedList<Goal>()
     let races = SavedList<Race>()
     let workouts = WorkoutStore()
+    let journal = JournalStore()
     let overview = CardLayout<OverviewCard>()
     let plan = CardLayout<PlanCard>()
     let reminders = RaceReminders()
@@ -229,6 +230,7 @@ final class AppModel {
         goals.load(demo: session.isDemo)
         races.load(demo: session.isDemo)
         workouts.load(demo: session.isDemo)
+        journal.load(demo: session.isDemo)
         updateReminders()
         overview.load(demo: session.isDemo)
         plan.load(demo: session.isDemo)
@@ -237,6 +239,7 @@ final class AppModel {
                 self?.lastSync = try await session.store.date(for: .lastSync)
                 for try await activities in session.store.activityUpdates() {
                     self?.activities = activities
+                    self?.journal.follow(activities)
                     self?.phase = .ready
                     // A sync changes the list many times, and updates the widgets once at its end.
                     if self?.isSyncing == false { await self?.updateWidgets() }

@@ -29,9 +29,12 @@ struct ActivityDetailView: View {
             ScrollView {
                 VStack(spacing: Theme.spacing) {
                     ActivityHero(activity: activity, profile: loaded?.profile, cursor: cursor)
-                    details(scroller)
-                        .padding(.horizontal, Theme.spacing)
-                        .frame(maxWidth: 1240)
+                    Group {
+                        JournalCard(activity: activity)
+                        details(scroller)
+                    }
+                    .padding(.horizontal, Theme.spacing)
+                    .frame(maxWidth: 1240)
                 }
                 .padding(.bottom, Theme.spacing)
             }

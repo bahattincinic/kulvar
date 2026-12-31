@@ -71,6 +71,27 @@ final class ActivityTests: XCTestCase {
         }
     #endif
 
+    func testANoteIsWrittenAndFoundAgain() {
+        let kulvar = openFirst(sport: "ride", named: "Sella Ronda")
+        kulvar.tap("note")
+        let text = kulvar.waitFor("note-text")
+        kulvar.press(text)
+        text.typeText("Quince on the climb")
+        kulvar.tap("save-note")
+        XCTAssertTrue(kulvar.element("save-note").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(kulvar.waitFor("note").label.contains("Quince"), kulvar.element("note").label)
+        kulvar.scrollTo("note", above: 0.6)
+        kulvar.attachScreenshot("note", to: self)
+        kulvar.back()
+        let search = kulvar.waitFor("search")
+        kulvar.press(search)
+        search.typeText("quince")
+        let rows = kulvar.app.descendants(matching: .any).matching(identifier: "activity-row")
+        XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(rows.count, 1)
+        XCTAssertTrue(rows.firstMatch.label.contains("Has a note"), rows.firstMatch.label)
+    }
+
     func testASwimShowsPoolLengthsAndNoMap() {
         let kulvar = openFirst(sport: "swim", named: "Pool intervals")
         kulvar.scrollTo("pool-lengths")

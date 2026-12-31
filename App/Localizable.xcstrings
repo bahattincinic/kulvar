@@ -727,6 +727,16 @@
         }
       }
     },
+    "Add a note": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not ekle"
+          }
+        }
+      }
+    },
     "Add a race in Kulvar and it shows up here.": {
       "localizations": {
         "tr": {
@@ -3191,6 +3201,16 @@
         }
       }
     },
+    "Has a note": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notu var"
+          }
+        }
+      }
+    },
     "Health certificate": {
       "localizations": {
         "tr": {
@@ -3267,6 +3287,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "saat"
+          }
+        }
+      }
+    },
+    "How did it feel? What should you remember?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl hissettirdi? Neyi hatırlamak istersin?"
           }
         }
       }
@@ -4097,22 +4127,22 @@
         }
       }
     },
-    "Name or place": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İsim veya yer"
-          }
-        }
-      }
-    },
     "Name, muscle or equipment": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Ad, kas veya ekipman"
+          }
+        }
+      }
+    },
+    "Name, place or note": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad, yer veya not"
           }
         }
       }
@@ -4403,6 +4433,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not; örneğin su ya da jel"
+          }
+        }
+      }
+    },
+    "Note: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not: %@"
           }
         }
       }
@@ -6739,6 +6779,16 @@
         }
       }
     },
+    "This could not be saved. Check the free space on this device.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilemedi. Bu cihazdaki boş alanı kontrol et."
+          }
+        }
+      }
+    },
     "This file could not be opened": {
       "localizations": {
         "tr": {
@@ -7585,6 +7635,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bugün yüklenmeli mi, dinlenmeli mi."
+          }
+        }
+      }
+    },
+    "Windy on the way back. Legs were fine until 15 km, a gel at 9 km helped.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dönüşte rüzgâr vardı. Bacaklar 15. km’ye kadar iyiydi, 9. km’deki jel işe yaradı."
           }
         }
       }

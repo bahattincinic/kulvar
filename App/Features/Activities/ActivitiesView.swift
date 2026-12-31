@@ -11,7 +11,7 @@ struct ActivitiesView: View {
     enum Layout: String { case list, calendar }
 
     var body: some View {
-        let found = model.activities.filter(filter.matches)
+        let found = model.activities.filter { filter.matches($0, note: filter.search.isEmpty ? "" : model.journal.journal.note($0)) }
         Page(title: "Activities") {
             if model.activities.isEmpty {
                 NoActivitiesView()
@@ -101,10 +101,10 @@ struct ActivitiesView: View {
     }
 }
 
-/// Finds activities by name or place.
+/// Finds activities by what is written about them.
 struct SearchField: View {
     @Binding var text: String
-    var prompt: LocalizedStringResource = "Name or place"
+    var prompt: LocalizedStringResource = "Name, place or note"
 
     var body: some View {
         HStack(spacing: 8) {
@@ -162,13 +162,20 @@ struct ActivityRow: View {
     var activity: Activity
     /// Left out where the day is clear from what is around the row.
     var showsDay = true
+    @Environment(AppModel.self) private var model
     @Environment(\.isWideLayout) private var isWide
 
     var body: some View {
         HStack(spacing: 13) {
             IconCircle(symbol: activity.sport.symbol, color: Theme.color(activity.sport))
             VStack(alignment: .leading, spacing: 3) {
-                Text(activity.name.isEmpty ? String(localized: activity.sport.title) : activity.name).fontWeight(.medium)
+                HStack(spacing: 6) {
+                    Text(activity.name.isEmpty ? String(localized: activity.sport.title) : activity.name).fontWeight(.medium)
+                    if !model.journal.journal.note(activity).isEmpty {
+                        Image(systemName: "text.bubble").font(.caption).foregroundStyle(Theme.secondary)
+                            .accessibilityLabel("Has a note")
+                    }
+                }
                 Text(details).font(.caption).foregroundStyle(Theme.secondary)
             }
             Spacer(minLength: 8)
