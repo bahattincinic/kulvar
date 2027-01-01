@@ -18,6 +18,8 @@ final class SyncCoordinator {
     private(set) var lastSync: Date?
     /// How far the download of maps and charts is, when it is not done and will go on.
     private(set) var unfinishedFiles: ActivityStore.FileCounts?
+    /// Until the new activities are there. What follows, such as maps, can take much longer.
+    private(set) var isReadingList = false
     private var task: Task<Void, Never>?
 
     private let sessions: SessionStore
@@ -27,6 +29,8 @@ final class SyncCoordinator {
     private var lastAttempt: Date?
     /// Copies new files to the backup folder.
     @ObservationIgnored var backUp: () async -> Void = {}
+    /// Called once the new activities are there.
+    @ObservationIgnored var listRead: () -> Void = {}
 
     init(sessions: SessionStore, body: BodyCoordinator, widgets: WidgetPublisher, settings: UserDefaults) {
         self.sessions = sessions
@@ -41,8 +45,10 @@ final class SyncCoordinator {
     func start(full: Bool = false) {
         guard let session = sessions.session, task == nil else { return }
         lastAttempt = .now
+        isReadingList = true
         task = Task {
             await run(session, full: full)
+            isReadingList = false
             task = nil
         }
     }
@@ -89,6 +95,8 @@ final class SyncCoordinator {
                 await self?.update(.readingList(count: count))
             }
             lastSync = try await session.store.date(for: .lastSync)
+            isReadingList = false
+            listRead()
             await widgets.update()
             await backUp()
             // Before the files, which can take an hour.

@@ -17,6 +17,8 @@ What changed for the people who use Kulvar, newest first. Each version is on the
   recovery and weight, and three new complications. The week shows its seven days, and form shows its last six weeks.
 - Sync goals, races, notes, gear and workouts through your own iCloud. Off until you turn it on. Not in the Mac app yet.
 - Export everything to one file and import it on another device.
+- Siri, Shortcuts and Spotlight: ask how your week, your goals or your last run went and when your next race is, add your weight or
+  start a sync, and find an activity or a race from the system's search.
 
 ### Fixed
 

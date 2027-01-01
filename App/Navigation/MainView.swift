@@ -74,6 +74,10 @@ struct MainView: View {
                 guard let screen = router.screen else { return }
                 if Destination.reports.contains(screen) { report = screen }
                 open(MainTab(screen))
+                if screen == .activities, let activity = router.activity {
+                    paths[.activities] = NavigationPath([activity])
+                    router.activity = nil
+                }
                 if screen == .plan, let race = router.race {
                     var path = NavigationPath([PlanPage.races])
                     path.append(RaceLink(id: race))
@@ -132,7 +136,7 @@ struct MainView: View {
     private func stack(_ section: MainTab) -> some View {
         NavigationStack(path: path(section)) {
             screen(section)
-                .navigationDestination(for: Activity.self) { ActivityDetailView(activity: $0) }
+                .navigationDestination(for: Activity.self) { ActivityDetailView(activity: $0).shows(ActivityEntity.self, Int($0.id)) }
                 .navigationDestination(for: PlanPage.self) { page in
                     switch page {
                     case .races: RacesView()
@@ -144,7 +148,7 @@ struct MainView: View {
                     case .exercises: ExerciseLibraryView()
                     }
                 }
-                .navigationDestination(for: RaceLink.self) { RaceDetailView(id: $0.id) }
+                .navigationDestination(for: RaceLink.self) { RaceDetailView(id: $0.id).shows(RaceEntity.self, $0.id) }
                 .navigationDestination(for: GearLink.self) { GearDetailView(id: $0.id) }
                 .navigationDestination(for: WorkoutLink.self) { WorkoutDetailView(id: $0.id) }
                 .navigationDestination(for: Drill.self) { DrillView(drill: $0) }

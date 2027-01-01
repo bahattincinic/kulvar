@@ -33,6 +33,8 @@ struct Dependencies {
     /// Nil in tests, which must not plan notifications.
     var reminders: RaceReminders?
     var cloud: CloudSync.Place
+    /// Nil in tests and the demo, whose training is nobody's.
+    var search: (any SearchOutput)?
 
     @MainActor static func standard(_ launch: LaunchOptions) -> Dependencies {
         let isInvented = launch.usesDemoServer || launch.startsInDemo
@@ -55,6 +57,7 @@ struct Dependencies {
             polarKeys: isInvented ? PolarKeys(InMemoryKeyStore()) : PolarKeys(),
             garmin: garmin, polar: polar,
             health: health, widgets: SystemWidgets(), reminders: RaceReminders(),
-            cloud: launch.usesDemoCloud ? .folder(.temporaryDirectory.appending(path: "DemoCloud-\(UUID().uuidString)")) : .container)
+            cloud: launch.usesDemoCloud ? .folder(.temporaryDirectory.appending(path: "DemoCloud-\(UUID().uuidString)")) : .container,
+            search: isInvented ? nil : SystemSearch())
     }
 }

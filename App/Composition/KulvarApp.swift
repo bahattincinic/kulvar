@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 
 @main
@@ -20,12 +21,19 @@ private struct TestHost: App {
 }
 
 struct KulvarApp: App {
-    @State private var app = AppContainer(.standard(.current))
+    @State private var app: AppContainer
     @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
     #if os(macOS)
         @State private var updater = Updater()
         @Environment(\.openWindow) private var openWindow
     #endif
+
+    init() {
+        let app = AppContainer(.standard(.current))
+        _app = State(initialValue: app)
+        // Siri and Shortcuts ask the same app that is on screen.
+        AppDependencyManager.shared.add(dependency: app)
+    }
 
     var body: some Scene {
         WindowGroup {

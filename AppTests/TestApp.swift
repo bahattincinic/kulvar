@@ -51,6 +51,17 @@ final class TestWidgets: WidgetOutput, @unchecked Sendable {
     func announce() {}
 }
 
+/// Keeps what could be found in Spotlight.
+actor TestSearch: SearchOutput {
+    private(set) var activities: Set<Int> = []
+    private(set) var races: [String] = []
+    private(set) var writes = 0
+    func replace(_ activities: [ActivityEntity], _ races: [RaceEntity]) {
+        (self.activities, self.races, writes) = (Set(activities.map(\.id)), races.map(\.title), writes + 1)
+    }
+    func clear() { (activities, races) = ([], []) }
+}
+
 /// One person's device: folders, settings and keys of its own, and the demo's servers in place of the real ones. The
 /// app can be started on it again and again.
 @MainActor
@@ -62,6 +73,7 @@ final class TestDevice {
     let widgets: TestWidgets
     /// As on an iPhone.
     var hasHealth = false
+    let search = TestSearch()
     var place: PersonalPlace { PersonalPlace(settings: UserDefaults(suiteName: suite)!, folder: folder) }
     var accounts: AccountFolders { AccountFolders(place) }
 
@@ -83,7 +95,7 @@ final class TestDevice {
                 garmin: { GarminClient(apiKey: $0, transport: DemoGarmin(delay: delay), pacing: .immediate) },
                 polar: { PolarClient($0, keys: $1, transport: DemoPolar(delay: delay), pacing: .immediate) },
                 health: health, widgets: widgets, reminders: nil,
-                cloud: .folder(folder.appending(path: "Cloud"))))
+                cloud: .folder(folder.appending(path: "Cloud")), search: search))
     }
 
     /// An app that is connected and has synced its list.

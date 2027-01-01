@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        }
+      }
+    },
     "%@ · %@": {
       "localizations": {
         "en": {
@@ -417,6 +427,16 @@
         }
       }
     },
+    "%@: no training.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: antrenman yok."
+          }
+        }
+      }
+    },
     "%@. Still to do: %@": {
       "localizations": {
         "tr": {
@@ -589,6 +609,34 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld sn"
+          }
+        }
+      }
+    },
+    "%lld sessions": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld session"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sessions"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld antrenman"
           }
         }
       }
@@ -973,6 +1021,16 @@
         }
       }
     },
+    "Activity": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktivite"
+          }
+        }
+      }
+    },
     "Add": {
       "localizations": {
         "tr": {
@@ -989,6 +1047,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ kartını ekle"
+          }
+        }
+      }
+    },
+    "Add ${weight} as today's weight": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugünkü kilo olarak ${weight} ekle"
           }
         }
       }
@@ -1113,6 +1181,16 @@
         }
       }
     },
+    "Add Weight": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilo Ekle"
+          }
+        }
+      }
+    },
     "Add workout": {
       "localizations": {
         "tr": {
@@ -1149,6 +1227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sayfayı ekler"
+          }
+        }
+      }
+    },
+    "Adds your weight of today to Kulvar.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugünkü kilonu Kulvar'a ekler."
           }
         }
       }
@@ -1629,6 +1717,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ortalama"
+          }
+        }
+      }
+    },
+    "Average heart rate": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortalama nabız"
           }
         }
       }
@@ -4059,6 +4157,76 @@
         }
       }
     },
+    "Get Goals": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefleri Al"
+          }
+        }
+      }
+    },
+    "Get last activity": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son aktiviteyi al"
+          }
+        }
+      }
+    },
+    "Get Last Activity": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son Aktiviteyi Al"
+          }
+        }
+      }
+    },
+    "Get Next Race": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradaki Yarışı Al"
+          }
+        }
+      }
+    },
+    "Get training of ${period}": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${period} antrenmanlarını al"
+          }
+        }
+      }
+    },
+    "Get Training Summary": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenman Özetini Al"
+          }
+        }
+      }
+    },
+    "Gets new activities from Garmin, Polar or Apple Health.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garmin, Polar veya Apple Sağlık'tan yeni aktiviteleri alır."
+          }
+        }
+      }
+    },
     "Glutes": {
       "localizations": {
         "tr": {
@@ -4395,6 +4563,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaç haftadır üst üste antrenman yaptığın."
+          }
+        }
+      }
+    },
+    "How much do you weigh?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaç kilosun?"
           }
         }
       }
@@ -4845,6 +5023,16 @@
         }
       }
     },
+    "Kulvar could not read your training. Unlock your device, open Kulvar and try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar antrenmanlarını okuyamadı. Cihazının kilidini aç, Kulvar'ı açıp yeniden dene."
+          }
+        }
+      }
+    },
     "Kulvar may not add weights. To change that, open the Health app, tap your picture, then Apps, Kulvar.": {
       "localizations": {
         "tr": {
@@ -4961,6 +5149,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Son 12 hafta"
+          }
+        }
+      }
+    },
+    "Last Activity": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son Aktivite"
           }
         }
       }
@@ -5623,6 +5821,16 @@
         }
       }
     },
+    "New activities: %lld.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni aktivite: %lld."
+          }
+        }
+      }
+    },
     "New gear": {
       "localizations": {
         "tr": {
@@ -5723,6 +5931,16 @@
         }
       }
     },
+    "Next Race": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradaki Yarış"
+          }
+        }
+      }
+    },
     "Next: %@": {
       "localizations": {
         "tr": {
@@ -5819,6 +6037,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Burada tur bulunamadı. Başka bir uzunluk ya da yer dene."
+          }
+        }
+      }
+    },
+    "No new activities.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni aktivite yok."
           }
         }
       }
@@ -6233,6 +6461,16 @@
         }
       }
     },
+    "Open Activity": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviteyi Aç"
+          }
+        }
+      }
+    },
     "Open admin.polaraccesslink.com": {
       "localizations": {
         "tr": {
@@ -6269,6 +6507,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aç"
+          }
+        }
+      }
+    },
+    "Open Kulvar and connect your training first.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce Kulvar'ı açıp antrenmanlarını bağla."
           }
         }
       }
@@ -6323,6 +6571,26 @@
         }
       }
     },
+    "Open Race": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarışı Aç"
+          }
+        }
+      }
+    },
+    "Open Screen": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran Aç"
+          }
+        }
+      }
+    },
     "Open the Workout app on your watch. It is with the sport it belongs to.": {
       "localizations": {
         "tr": {
@@ -6359,6 +6627,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Açık su yüzme"
+          }
+        }
+      }
+    },
+    "Opens a race of your plan.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planındaki bir yarışı açar."
+          }
+        }
+      }
+    },
+    "Opens an activity with its map and charts.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir aktiviteyi haritası ve grafikleriyle açar."
+          }
+        }
+      }
+    },
+    "Opens one of Kulvar's screens.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar'ın ekranlarından birini açar."
           }
         }
       }
@@ -7619,6 +7917,66 @@
         }
       }
     },
+    "Saved %@ for today.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün için %@ kaydedildi."
+          }
+        }
+      }
+    },
+    "Says how far you are with each goal.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her hedefte ne durumda olduğunu söyler."
+          }
+        }
+      }
+    },
+    "Says how long it is until your next race and what is left to arrange.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıradaki yarışına ne kadar kaldığını ve eksik hazırlıkları söyler."
+          }
+        }
+      }
+    },
+    "Says how much you trained and how that compares with the period before.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne kadar antrenman yaptığını ve önceki döneme göre farkı söyler."
+          }
+        }
+      }
+    },
+    "Says what your last activity was, of one sport or of all.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son aktiviteni söyler; bir sporda ya da hepsinde."
+          }
+        }
+      }
+    },
+    "Screen": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran"
+          }
+        }
+      }
+    },
     "Second period": {
       "localizations": {
         "tr": {
@@ -8315,6 +8673,16 @@
         }
       }
     },
+    "Still to arrange: %lld.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan hazırlık: %lld."
+          }
+        }
+      }
+    },
     "Still to come": {
       "localizations": {
         "tr": {
@@ -8555,6 +8923,16 @@
         }
       }
     },
+    "Sync Training": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenmanları Senkronize Et"
+          }
+        }
+      }
+    },
     "Sync your watch.": {
       "localizations": {
         "tr": {
@@ -8641,6 +9019,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tenis"
+          }
+        }
+      }
+    },
+    "That cannot be right. How much do you weigh?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu doğru olamaz. Kaç kilosun?"
           }
         }
       }
@@ -8995,6 +9383,16 @@
         }
       }
     },
+    "The sync did not work. Open Kulvar to see why.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senkronizasyon olmadı. Nedenini görmek için Kulvar'ı aç."
+          }
+        }
+      }
+    },
     "The training load is Polar's Cardio Load. Where there is none, it is estimated from heart rate zones, or from time.": {
       "localizations": {
         "tr": {
@@ -9041,6 +9439,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Son dört haftada uyku yok. Saat uykuyu yalnızca gece takılınca ölçer."
+          }
+        }
+      }
+    },
+    "There is no such activity in Kulvar.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar'da böyle bir aktivite yok."
+          }
+        }
+      }
+    },
+    "There is no such race in Kulvar.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulvar'da böyle bir yarış yok."
           }
         }
       }
@@ -9481,6 +9899,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antrenman kaynağı"
+          }
+        }
+      }
+    },
+    "Training Summary": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenman Özeti"
           }
         }
       }
@@ -10481,6 +10909,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zwift"
+          }
+        }
+      }
+    },
+    "As much as the time before.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki dönemle aynı."
+          }
+        }
+      }
+    },
+    "%@ more than the week before.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki haftaya göre %@ fazla."
+          }
+        }
+      }
+    },
+    "%@ less than the week before.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki haftaya göre %@ az."
+          }
+        }
+      }
+    },
+    "%@ more than the month before.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki aya göre %@ fazla."
+          }
+        }
+      }
+    },
+    "%@ less than the month before.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki aya göre %@ az."
+          }
+        }
+      }
+    },
+    "%@ more than the year before.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki yıla göre %@ fazla."
+          }
+        }
+      }
+    },
+    "%@ less than the year before.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki yıla göre %@ az."
           }
         }
       }

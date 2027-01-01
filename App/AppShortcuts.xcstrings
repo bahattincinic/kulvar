@@ -1,0 +1,166 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "How is my training in ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "How is my training in ${applicationName}",
+              "How is my week in ${applicationName}",
+              "How much did I train in ${applicationName}",
+              "My training ${period} in ${applicationName}"
+            ]
+          }
+        },
+        "tr": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} antrenmanlarım nasıl",
+              "${applicationName} haftam nasıl",
+              "${applicationName} ne kadar antrenman yaptım",
+              "${applicationName} ${period} antrenmanlarım"
+            ]
+          }
+        }
+      }
+    },
+    "What was my last activity in ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "What was my last activity in ${applicationName}",
+              "Show my last workout in ${applicationName}",
+              "My last ${sport} in ${applicationName}"
+            ]
+          }
+        },
+        "tr": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} son aktivitem neydi",
+              "${applicationName} son antrenmanımı göster",
+              "${applicationName} son ${sport} aktivitem"
+            ]
+          }
+        }
+      }
+    },
+    "When is my next race in ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "When is my next race in ${applicationName}",
+              "How long until my race in ${applicationName}"
+            ]
+          }
+        },
+        "tr": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} sıradaki yarışım ne zaman",
+              "${applicationName} yarışıma ne kadar kaldı"
+            ]
+          }
+        }
+      }
+    },
+    "How are my goals in ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "How are my goals in ${applicationName}",
+              "Am I on track with my goals in ${applicationName}"
+            ]
+          }
+        },
+        "tr": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} hedeflerim ne durumda",
+              "${applicationName} hedeflerimde geride miyim"
+            ]
+          }
+        }
+      }
+    },
+    "Add my weight in ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Add my weight in ${applicationName}",
+              "Log my weight in ${applicationName}"
+            ]
+          }
+        },
+        "tr": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} kilomu ekle",
+              "${applicationName} kilomu kaydet"
+            ]
+          }
+        }
+      }
+    },
+    "Sync ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Sync ${applicationName}",
+              "Get my new activities in ${applicationName}"
+            ]
+          }
+        },
+        "tr": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} senkronize et",
+              "${applicationName} yeni aktivitelerimi al"
+            ]
+          }
+        }
+      }
+    },
+    "Open ${target} in ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Open ${target} in ${applicationName}",
+              "Show ${target} in ${applicationName}"
+            ]
+          }
+        },
+        "tr": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} ${target} ekranını aç",
+              "${applicationName} ${target} ekranını göster"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
