@@ -143,6 +143,10 @@ final class AppContainer {
 
     /// A sync while the app is not on screen, for the widgets. The system ends it when it takes too long.
     func syncInBackground() async {
+        #if os(iOS)
+            // Without a window nothing else has done this, and the watch would keep what it has.
+            WatchLink.shared.start()
+        #endif
         await sessions.start()
         sync.startIfDue()
         await withTaskCancellationHandler {

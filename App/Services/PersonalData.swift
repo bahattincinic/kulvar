@@ -123,7 +123,10 @@ struct PersonalData {
             personal.goals.update(saving: saved(.goal, Goal.self), removing: Set(removed(.goal, Goal.self).map(\.id)))
         }
         if isTouched(.race) {
-            personal.races.update(saving: saved(.race, Race.self), removing: Set(removed(.race, Race.self).map(\.id)))
+            // Their recordings have the numbers of the other device's source.
+            var races = saved(.race, Race.self)
+            _ = races.follow(activities)
+            personal.races.update(saving: races, removing: Set(removed(.race, Race.self).map(\.id)))
         }
         if isTouched(.workout, .weight) {
             func exercise(_ key: String) -> String { String(key.dropFirst(Kind.weight.rawValue.count + 1)) }

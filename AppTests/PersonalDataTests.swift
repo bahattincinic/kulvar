@@ -106,5 +106,13 @@ import Testing
         #expect(ledger == before)
         data.apply(ledger.values, deletesOthers: true)
         #expect(here.races.all.first?.recording == .activity(2))
+
+        // Edited there, it comes with their number and still means the activity that is here.
+        race.title = "Ten in the rain"
+        ledger.record([PersonalData.Kind.race.key(race.id): String(decoding: try! JSONEncoder().encode(race), as: UTF8.self)], now: .now, known: PersonalData.normalized)
+        let run = Activity(id: 2, name: "", typeKey: "running", start: start, localStart: start, duration: 60)
+        PersonalData(personal: here, body: data.body, activities: [run]).apply(ledger.values, deletesOthers: true)
+        #expect(here.races.all.first?.title == "Ten in the rain")
+        #expect(here.races.all.first?.recording == .activity(2))
     }
 }
