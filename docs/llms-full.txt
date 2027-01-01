@@ -130,13 +130,25 @@ Free for Mac, iPhone, iPad and Apple Watch. Look around with demo data, connect 
 
 The same app on Mac, iPhone and iPad, with the essentials on Apple Watch. In English and Turkish.
 
+### Look back
+
+What you did, week by week and metre by metre.
+
+- This week
+- Calendar
+- Comparison
+- Activities
+- Effort
+
 ### This week, fairly compared
 
 Every sport has its own lane. A mark shows where you were on the same day last week, so a Tuesday is never held against a whole week. Click a sport to see its activities, or step back to an earlier week.
 
 #### An overview of your own
 
-Add, remove and order its cards: form, goals, races, the last 12 weeks of a sport and more. Plan can be ordered too.
+Add, remove and order its cards: form, goals, races and more. Plan can be ordered too.
+
+Starting with 0.9.2 Cards for how much was easy or hard, your streak of weeks, a workout to start and your weight.
 
 ### Weeks you can read at a glance
 
@@ -150,9 +162,73 @@ Distance, time, climb and sessions per week, month or year, for one sport or all
 
 Any two weeks, months or years. If one is still running, both are cut to the same number of days.
 
+### See the climb where it happened
+
+The route and its elevation share one set of colours: blue going down, red where it hurts.
+
+- Slide along a chart and the spot moves on the map
+
+- Pick a lap and it stands out on the charts and the map
+
+- Every pool length, with its strokes and SWOLF
+
+- A note for how it felt, and the gear you used
+
+- Export as GPX or as Garmin's original FIT file
+
+### Look inside the effort
+
+Made for training by heart rate and watts.
+
+- Your best power for every duration, next to the 90 days before
+
+- Time in heart rate and power zones
+
+- Running dynamics from a Garmin: cadence, stride, ground contact, balance and how far you move up and down
+
+- Heart rate drift on sessions over 40 minutes
+
+### Your body
+
+What the training does to you, and what the rest gives back.
+
+- Form
+- Sleep and recovery
+- Weight
+
 ### Push today, or rest?
 
 Fitness is six weeks of training load, fatigue is one. Form is the gap between them. Where Garmin or Polar sends no training load, Kulvar estimates it from your heart rate zones and says so.
+
+### Is your body keeping up? Starting with 0.9.2
+
+Sleep and recovery beside your training, each against your own last four weeks. No score, just what changed.
+
+- Sleep, heart rate variability, resting heart rate and steps
+
+- From Garmin, Polar or Apple Health. On iPhone and iPad, choose where each one comes from
+
+- Off until you turn it on in Settings
+
+### One heavy morning does not count Starting with 0.9.2
+
+Set a goal for your weight, if you want one. Kulvar goes by the average of a week, not by this morning.
+
+- Read from your source, or typed in by you
+
+- How fast it changes, and when you get there at this pace
+
+- Can be added to Apple Health on iPhone and iPad
+
+- Off until you turn it on
+
+### Your aim
+
+What you are working towards, and how close you are.
+
+- Records and goals
+- Races
+- Gear
 
 ### Your best, by year
 
@@ -183,6 +259,14 @@ Add your races, and the next one counts down under Plan.
 How far have these shoes gone?
 
 Add shoes and bikes, make one the default for a sport, and Kulvar counts the distance and says when it is time to replace them. Retired gear keeps its history.
+
+### Train
+
+For the gym, the pool, the road and the trail.
+
+- Workouts
+- Swimming drills
+- Routes
 
 ### Press play at the gym
 
@@ -222,39 +306,46 @@ Tap the map to draw a route that follows roads and paths, or let Kulvar suggest 
 
 - Makes the file for Garmin, Polar, TrainingPeaks or Zwift and shows the steps, or sends the workout to an Apple Watch
 
+### Everywhere
+
+On every screen you have, and out of the way.
+
+- Siri and Shortcuts
+- Widgets
+- Apple Watch
+- Sharing
+- Sources
+- Sync
+
+### Just ask Siri Starting with 0.9.2
+
+Siri and the Shortcuts app get their answers from Kulvar on your device.
+
+- Ask about your week, your last activity, your goals or the next race
+
+- Add today's weight or start a sync without opening the app
+
+- Build your own shortcuts, such as a sync every morning
+
+- Find an activity or a race from Spotlight
+
+“How is my week in Kulvar?”
+
+This week: 5 sessions, 6 hours, 25 minutes, 92 km. 1 hour, 31 minutes more than the week before.
+
+“When is my next race in Kulvar?”
+
+Riverside Marathon: 47 days. Still to arrange: 2.
+
 ### Without opening the app
 
 Widgets for this week, form, the next race, goals and the year. Put them on the Home Screen, the Lock Screen or the Mac desktop.
 
-### See the climb where it happened
-
-The route and its elevation share one set of colours: blue going down, red where it hurts.
-
-- Slide along a chart and the spot moves on the map
-
-- Pick a lap and it stands out on the charts and the map
-
-- Every pool length, with its strokes and SWOLF
-
-- A note for how it felt, and the gear you used
-
-- Export as GPX or as Garmin's original FIT file
-
-### Look inside the effort
-
-Made for training by heart rate and watts.
-
-- Your best power for every duration, next to the 90 days before
-
-- Time in heart rate and power zones
-
-- Running dynamics from a Garmin: cadence, stride, ground contact, balance and how far you move up and down
-
-- Heart rate drift on sessions over 40 minutes
-
 ### A glance at your wrist
 
 Turn the crown for this week, your form, your goals and the next race.
+
+- Choose the pages and their order on the watch itself Starting with 0.9.2
 
 - On the watch face and in the Smart Stack too
 

@@ -37,3 +37,21 @@ document.querySelectorAll('[data-zoom]').forEach(button=>{
   })
 })
 viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()})
+
+// Marks the chapter that is being read.
+const chapters = [...document.querySelectorAll('.chapters a')]
+if (chapters.length) {
+  const bar = chapters[0].parentElement
+  let current
+  const mark = ()=>{
+    const passed = chapters.filter(link=>document.querySelector(link.hash).getBoundingClientRect().top < innerHeight/3)
+    const next = passed.at(-1)
+    if (next === current) return
+    current?.removeAttribute('aria-current')
+    next?.setAttribute('aria-current','true')
+    if (next) bar.scrollTo({left:next.offsetLeft - bar.offsetLeft - 20})
+    current = next
+  }
+  addEventListener('scroll',mark,{passive:true})
+  mark()
+}

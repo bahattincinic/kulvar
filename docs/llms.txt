@@ -15,7 +15,7 @@
 ## Pages
 
 - [Kulvar: Garmin, Polar and Apple Health training app](https://bahattincinic.github.io/kulvar/): Free, open source training app for Mac, iPhone, iPad and Apple Watch. Reads Garmin, Polar or Apple Health. Compare weeks and years, follow your form.
-- [Features: weekly summary, form, records and maps · Kulvar](https://bahattincinic.github.io/kulvar/features.html): Everything Kulvar does with your Garmin, Polar or Apple Health workouts: weekly summary, calendar, year comparison, form, records, races, maps and share pictures.
+- [Features: week, form, sleep, records, races and maps · Kulvar](https://bahattincinic.github.io/kulvar/features.html): Everything Kulvar does with your Garmin, Polar or Apple Health workouts: weekly summary, year comparison, form, sleep and recovery, weight, records, races, maps, widgets and Siri.
 - [Garmin, Polar and Apple Health: what Kulvar reads from each](https://bahattincinic.github.io/kulvar/sources.html): Connect Garmin, Polar or Apple Health to Kulvar. What each one needs, and which data comes from it: routes, heart rate, power, laps, pool lengths and training load.
 - [Ask Claude, Codex or Copilot about your training · Kulvar](https://bahattincinic.github.io/kulvar/ai.html): Ask your own AI assistant about your training. Kulvar gives it the data, read only, through the Model Context Protocol.
 - [Where your training data is kept · Kulvar](https://bahattincinic.github.io/kulvar/data.html): No account and no server: what Kulvar stores on your devices, where it stores it, and who else sees any of it.

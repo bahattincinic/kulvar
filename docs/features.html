@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Features: weekly summary, form, records and maps · Kulvar</title>
-<meta name="description" content="Everything Kulvar does with your Garmin, Polar or Apple Health workouts: weekly summary, calendar, year comparison, form, records, races, maps and share pictures.">
+<title>Features: week, form, sleep, records, races and maps · Kulvar</title>
+<meta name="description" content="Everything Kulvar does with your Garmin, Polar or Apple Health workouts: weekly summary, year comparison, form, sleep and recovery, weight, records, races, maps, widgets and Siri.">
 <link rel="canonical" href="https://bahattincinic.github.io/kulvar/features.html">
 <link rel="alternate" hreflang="en" href="https://bahattincinic.github.io/kulvar/features.html">
 <link rel="alternate" hreflang="tr" href="https://bahattincinic.github.io/kulvar/tr/features.html">
@@ -14,8 +14,8 @@
 <meta property="og:url" content="https://bahattincinic.github.io/kulvar/features.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="tr_TR">
-<meta property="og:title" content="Features: weekly summary, form, records and maps · Kulvar">
-<meta property="og:description" content="Everything Kulvar does with your Garmin, Polar or Apple Health workouts: weekly summary, calendar, year comparison, form, records, races, maps and share pictures.">
+<meta property="og:title" content="Features: week, form, sleep, records, races and maps · Kulvar">
+<meta property="og:description" content="Everything Kulvar does with your Garmin, Polar or Apple Health workouts: weekly summary, year comparison, form, sleep and recovery, weight, records, races, maps, widgets and Siri.">
 <meta property="og:image" content="https://bahattincinic.github.io/kulvar/images/social-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,8 +25,8 @@
 <link rel="icon" href="images/kulvar.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/icon.png">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?43d8f500">
-<script defer src="site.js?c5da2e4d"></script>
+<link rel="stylesheet" href="site.css?da820bd3">
+<script defer src="site.js?f63fc7eb"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -45,8 +45,8 @@
    "@type": "WebPage",
    "@id": "https://bahattincinic.github.io/kulvar/features.html",
    "url": "https://bahattincinic.github.io/kulvar/features.html",
-   "name": "Features: weekly summary, form, records and maps · Kulvar",
-   "description": "Everything Kulvar does with your Garmin, Polar or Apple Health workouts: weekly summary, calendar, year comparison, form, records, races, maps and share pictures.",
+   "name": "Features: week, form, sleep, records, races and maps · Kulvar",
+   "description": "Everything Kulvar does with your Garmin, Polar or Apple Health workouts: weekly summary, year comparison, form, sleep and recovery, weight, records, races, maps, widgets and Siri.",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://bahattincinic.github.io/kulvar/#website"
@@ -89,13 +89,19 @@
 <section class="intro">
     <h1>Every session, put to use</h1>
     <p>The same app on Mac, iPhone and iPad, with the essentials on Apple Watch. In English and Turkish.</p>
-    <p class="contents"><a href="#week">This week</a><a href="#calendar">Calendar</a><a href="#compare">Volume and comparison</a><a href="#form">Form</a><a href="#records">Records and goals</a><a href="#races">Races</a><a href="#play">Workouts</a><a href="#drills">Swimming drills</a><a href="#routes">Routes</a><a href="#widgets">Widgets</a><a href="#watch">Apple Watch</a><a href="#activity">Activities</a><a href="#effort">Effort</a><a href="#share">Sharing</a><a href="#health">Sources</a><a href="#sync">Sync</a></p>
+</section>
+<nav class="chapters" aria-label="On this page"><div class="wrap"><a href="#look-back">Look back</a><a href="#body">Your body</a><a href="#aim">Your aim</a><a href="#train">Train</a><a href="#everywhere">Everywhere</a></div></nav>
+<section class="chapter" id="look-back">
+  <h2>Look back</h2>
+  <p>What you did, week by week and metre by metre.</p>
+  <ul><li><a href="#week">This week</a></li><li><a href="#calendar">Calendar</a></li><li><a href="#compare">Comparison</a></li><li><a href="#activity">Activities</a></li><li><a href="#effort">Effort</a></li></ul>
 </section>
 <section class="split" id="week">
   <div><h2>This week, fairly compared</h2>
     <p>Every sport has its own lane. A mark shows where you were on the same day last week, so a Tuesday is never held against a whole week. Click a sport to see its activities, or step back to an earlier week.</p>
     <h3>An overview of your own</h3>
-    <p>Add, remove and order its cards: form, goals, races, the last 12 weeks of a sport and more. Plan can be ordered too.</p></div>
+    <p>Add, remove and order its cards: form, goals, races and more. Plan can be ordered too.</p>
+    <p class="new"> <span class="since">Starting with 0.9.2</span> Cards for how much was easy or hard, your streak of weeks, a workout to start and your weight.</p></div>
   <img src="images/overview-mac-en.webp" alt="This week by sport next to the year so far" width="2000" height="1333" class="shot mac">
 </section>
 <section class="wide" id="calendar">
@@ -109,17 +115,62 @@
   <div><h2>You against last year</h2><p>Any two weeks, months or years. If one is still running, both are cut to the same number of days.</p>
   <img src="images/compare-mac-en.webp" alt="Distance this year against last year" width="2000" height="1333" loading="lazy" class="shot mac"></div>
 </section>
+<section class="split phones" id="activity">
+  <div><h2>See the climb where it happened</h2>
+    <p>The route and its elevation share one set of colours: blue going down, red where it hurts.</p>
+    <ul><li>Slide along a chart and the spot moves on the map</li>
+    <li>Pick a lap and it stands out on the charts and the map</li>
+    <li>Every pool length, with its strokes and SWOLF</li>
+    <li>A note for how it felt, and the gear you used</li>
+    <li>Export as GPX or as Garmin's original FIT file</li></ul></div>
+  <div class="pair"><img src="images/activity-en.webp" alt="A mountain ride, its route coloured by gradient" width="780" height="1696" loading="lazy" class="shot phone"><img src="images/lap-en.webp" alt="One lap marked on every chart" width="780" height="1696" loading="lazy" class="shot phone"></div>
+</section>
+<section class="split phones" id="effort">
+  <div><h2>Look inside the effort</h2>
+    <p>Made for training by heart rate and watts.</p>
+    <ul><li>Your best power for every duration, next to the 90 days before</li>
+    <li>Time in heart rate and power zones</li>
+    <li>Running dynamics from a Garmin: cadence, stride, ground contact, balance and how far you move up and down</li>
+    <li>Heart rate drift on sessions over 40 minutes</li></ul></div>
+  <div class="pair"><img src="images/charts-en.webp" alt="Heart rate and power charts" width="780" height="1696" loading="lazy" class="shot phone"><img src="images/power-en.webp" alt="A power curve against the 90 days before" width="780" height="1696" loading="lazy" class="shot phone"></div>
+</section>
+<section class="chapter" id="body">
+  <h2>Your body</h2>
+  <p>What the training does to you, and what the rest gives back.</p>
+  <ul><li><a href="#form">Form</a></li><li><a href="#recovery">Sleep and recovery</a></li><li><a href="#weight">Weight</a></li></ul>
+</section>
 <section class="wide" id="form">
   <div class="text"><h2>Push today, or rest?</h2>
     <p>Fitness is six weeks of training load, fatigue is one. Form is the gap between them. Where Garmin or Polar sends no training load, Kulvar estimates it from your heart rate zones and says so.</p></div>
   <img src="images/form-mac-en.webp" alt="Fitness, fatigue and form over six months" width="2000" height="1333" loading="lazy" class="shot mac">
 </section>
+<section class="split phones" id="recovery">
+  <div><h2>Is your body keeping up? <span class="since">Starting with 0.9.2</span></h2>
+    <p>Sleep and recovery beside your training, each against your own last four weeks. No score, just what changed.</p>
+    <ul><li>Sleep, heart rate variability, resting heart rate and steps</li>
+    <li>From Garmin, Polar or Apple Health. On iPhone and iPad, choose where each one comes from</li>
+    <li>Off until you turn it on in Settings</li></ul></div>
+  <div class="pair"><img src="images/recovery-en.webp" alt="Recovery with what changed since the last four weeks" width="780" height="1696" loading="lazy" class="shot phone"><img src="images/steps-en.webp" alt="Resting heart rate and steps day by day" width="780" height="1696" loading="lazy" class="shot phone"></div>
+</section>
+<section class="split phones" id="weight">
+  <div><h2>One heavy morning does not count <span class="since">Starting with 0.9.2</span></h2>
+    <p>Set a goal for your weight, if you want one. Kulvar goes by the average of a week, not by this morning.</p>
+    <ul><li>Read from your source, or typed in by you</li>
+    <li>How fast it changes, and when you get there at this pace</li>
+    <li>Can be added to Apple Health on iPhone and iPad</li>
+    <li>Off until you turn it on</li></ul></div>
+  <div class="pair one"><img src="images/weight-en.webp" alt="Weight over three months with its goal" width="780" height="1696" loading="lazy" class="shot phone"></div>
+</section>
+<section class="chapter" id="aim">
+  <h2>Your aim</h2>
+  <p>What you are working towards, and how close you are.</p>
+  <ul><li><a href="#records">Records and goals</a></li><li><a href="#races">Races</a></li><li><a href="#gear">Gear</a></li></ul>
+</section>
 <section class="split" id="records">
   <div><h2>Your best, by year</h2>
     <p>From the fastest kilometre to the biggest climb, next to this year and last year. Each one opens the day you did it. Or put two years against each other and see how much faster, longer or stronger you got.</p>
     <h3>And what comes next</h3>
-    <p>Set a goal for the week, month or year. A mark shows where an even pace would have you, and Kulvar says where you are heading and how often you got there before.</p>
-</div>
+    <p>Set a goal for the week, month or year. A mark shows where an even pace would have you, and Kulvar says where you are heading and how often you got there before.</p></div>
   <img src="images/records-mac-en.webp" alt="Running and cycling records" width="2000" height="1333" loading="lazy" class="shot mac">
 </section>
 <section class="wide" id="plan">
@@ -138,6 +189,11 @@
     <h3 id="gear">How far have these shoes gone?</h3>
     <p>Add shoes and bikes, make one the default for a sport, and Kulvar counts the distance and says when it is time to replace them. Retired gear keeps its history.</p></div>
   <div class="pair"><img src="images/races-en.webp" alt="What the coming races still need, and the days left" width="780" height="1696" loading="lazy" class="shot phone"><img src="images/race-en.webp" alt="A race with its checklist" width="780" height="1696" loading="lazy" class="shot phone"></div>
+</section>
+<section class="chapter" id="train">
+  <h2>Train</h2>
+  <p>For the gym, the pool, the road and the trail.</p>
+  <ul><li><a href="#play">Workouts</a></li><li><a href="#drills">Swimming drills</a></li><li><a href="#routes">Routes</a></li></ul>
 </section>
 <section class="split phones" id="play">
   <div><h2>Press play at the gym</h2>
@@ -167,34 +223,30 @@
     <li>Makes the file for Garmin, Polar, TrainingPeaks or Zwift and shows the steps, or sends the workout to an Apple Watch</li></ul></div>
   <div class="pair"><img src="images/loops-en.webp" alt="Three loops to choose from" width="780" height="1696" loading="lazy" class="shot phone"><img src="images/route-en.webp" alt="A route with its climbs" width="780" height="1696" loading="lazy" class="shot phone"></div>
 </section>
+<section class="chapter" id="everywhere">
+  <h2>Everywhere</h2>
+  <p>On every screen you have, and out of the way.</p>
+  <ul><li><a href="#siri">Siri and Shortcuts</a></li><li><a href="#widgets">Widgets</a></li><li><a href="#watch">Apple Watch</a></li><li><a href="#share">Sharing</a></li><li><a href="#health">Sources</a></li><li><a href="#sync">Sync</a></li></ul>
+</section>
+<section class="split" id="siri">
+  <div><h2>Just ask Siri <span class="since">Starting with 0.9.2</span></h2>
+    <p>Siri and the Shortcuts app get their answers from Kulvar on your device.</p>
+    <ul><li>Ask about your week, your last activity, your goals or the next race</li>
+    <li>Add today's weight or start a sync without opening the app</li>
+    <li>Build your own shortcuts, such as a sync every morning</li>
+    <li>Find an activity or a race from Spotlight</li></ul></div>
+  <div class="ask"><p>“How is my week in Kulvar?”</p><p>This week: 5 sessions, 6 hours, 25 minutes, 92 km. 1 hour, 31 minutes more than the week before.</p><p>“When is my next race in Kulvar?”</p><p>Riverside Marathon: 47 days. Still to arrange: 2.</p></div>
+</section>
 <section class="wide" id="widgets">
   <div class="text"><h2>Without opening the app</h2>
     <p>Widgets for this week, form, the next race, goals and the year. Put them on the Home Screen, the Lock Screen or the Mac desktop.</p></div>
   <img src="images/widgets-en.webp" alt="Widgets with this week by sport, form, the next race and goals" width="2001" height="972" loading="lazy" class="shot mac">
 </section>
-<section class="split phones" id="activity">
-  <div><h2>See the climb where it happened</h2>
-    <p>The route and its elevation share one set of colours: blue going down, red where it hurts.</p>
-    <ul><li>Slide along a chart and the spot moves on the map</li>
-    <li>Pick a lap and it stands out on the charts and the map</li>
-    <li>Every pool length, with its strokes and SWOLF</li>
-    <li>A note for how it felt, and the gear you used</li>
-    <li>Export as GPX or as Garmin's original FIT file</li></ul></div>
-  <div class="pair"><img src="images/activity-en.webp" alt="A mountain ride, its route coloured by gradient" width="780" height="1696" loading="lazy" class="shot phone"><img src="images/lap-en.webp" alt="One lap marked on every chart" width="780" height="1696" loading="lazy" class="shot phone"></div>
-</section>
-<section class="split phones" id="effort">
-  <div><h2>Look inside the effort</h2>
-    <p>Made for training by heart rate and watts.</p>
-    <ul><li>Your best power for every duration, next to the 90 days before</li>
-    <li>Time in heart rate and power zones</li>
-    <li>Running dynamics from a Garmin: cadence, stride, ground contact, balance and how far you move up and down</li>
-    <li>Heart rate drift on sessions over 40 minutes</li></ul></div>
-  <div class="pair"><img src="images/charts-en.webp" alt="Heart rate and power charts" width="780" height="1696" loading="lazy" class="shot phone"><img src="images/power-en.webp" alt="A power curve against the 90 days before" width="780" height="1696" loading="lazy" class="shot phone"></div>
-</section>
 <section class="split phones" id="watch">
   <div><h2>A glance at your wrist</h2>
     <p>Turn the crown for this week, your form, your goals and the next race.</p>
-    <ul><li>On the watch face and in the Smart Stack too</li>
+    <ul><li>Choose the pages and their order on the watch itself <span class="since">Starting with 0.9.2</span></li>
+    <li>On the watch face and in the Smart Stack too</li>
     <li>The iPhone sends it after every sync, so the watch needs no key</li>
     <li>It only shows. Record with the app you already use</li></ul></div>
   <div class="pair watches"><img src="images/watch-week-en.webp" alt="This week by sport on the watch" width="416" height="496" loading="lazy" class="shot watch"><img src="images/watch-form-en.webp" alt="Form with fitness and fatigue on the watch" width="416" height="496" loading="lazy" class="shot watch"><img src="images/watch-goals-en.webp" alt="Goals on the watch" width="416" height="496" loading="lazy" class="shot watch"><img src="images/watch-race-en.webp" alt="Days to the next race on the watch" width="416" height="496" loading="lazy" class="shot watch"></div>
