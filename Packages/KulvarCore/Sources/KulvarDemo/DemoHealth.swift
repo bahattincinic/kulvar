@@ -12,8 +12,10 @@ public struct DemoHealth: HealthReader {
     public func requestAccess() {}
     public func dateOfBirth() -> Date? { Date(timeIntervalSince1970: 500_000_000) }
 
-    public func requestDays() {}
-    public func days(in range: ClosedRange<Date>) -> [DailyHealth] { DemoBody(athlete).days.filter { range.contains($0.day) } }
+    public func requestDays(_ measures: Set<RecoveryMeasure>) {}
+    public func days(in range: ClosedRange<Date>, _ measures: Set<RecoveryMeasure>) -> [DailyHealth] {
+        DailyHealth.combined([], DemoBody(athlete).days.filter { range.contains($0.day) }, taking: measures)
+    }
 
     public func workouts(startingIn range: ClosedRange<Date>?) -> [HealthWorkout] {
         athlete.activities.filter { range?.contains($0.start) ?? true }.map { activity in

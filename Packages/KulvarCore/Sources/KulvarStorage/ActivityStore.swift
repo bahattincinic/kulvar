@@ -229,31 +229,41 @@ public final class ActivityStore: Sendable {
     // MARK: - Days and weights
 
     /// Oldest first.
-    public func days() async throws -> [DailyHealth] {
-        try await database.read { try DailyHealth.order(Column("day")).fetchAll($0) }
-    }
-
-    /// Replaces everything from `first` on, so that what is gone at the source goes here too.
-    public func replaceDays(from first: Date, with days: [DailyHealth]) async throws {
-        try await database.write { db in
-            try db.execute(sql: "DELETE FROM dailyHealth WHERE day >= ?", arguments: [first])
-            for day in days where day.day >= first && !day.isEmpty { try day.upsert(db) }
+    public func days(from origin: DailyOrigin = .source) async throws -> [DailyHealth] {
+        try await database.read { db in
+            try DailyHealth.fetchAll(db, sql: "SELECT * FROM dailyHealth WHERE origin = ? ORDER BY day", arguments: [origin.rawValue])
         }
     }
 
-    public func deleteDays() async throws {
-        try await database.write { try $0.execute(sql: "DELETE FROM dailyHealth") }
-        try await forget(.lastDays)
+    /// Replaces everything from `first` on, so that what is gone at its origin goes here too.
+    public func replaceDays(from first: Date, of origin: DailyOrigin = .source, with days: [DailyHealth]) async throws {
+        try await database.write { db in
+            try db.execute(sql: "DELETE FROM dailyHealth WHERE origin = ? AND day >= ?", arguments: [origin.rawValue, first])
+            for day in days where day.day >= first && !day.isEmpty {
+                try db.execute(
+                    sql: """
+                        INSERT OR REPLACE INTO dailyHealth
+                        (origin, day, sleep, deepSleep, lightSleep, remSleep, variability, restingHeartRate, steps)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """,
+                    arguments: [
+                        origin.rawValue, day.day, day.sleep, day.deepSleep, day.lightSleep, day.remSleep, day.variability,
+                        day.restingHeartRate, day.steps,
+                    ])
+            }
+        }
     }
 
-    public enum WeightOrigin: String, Sendable {
-        /// The account the activities come from.
-        case source
-        case appleHealth
+    public func deleteDays(of origin: DailyOrigin) async throws {
+        try await database.write { try $0.execute(sql: "DELETE FROM dailyHealth WHERE origin = ?", arguments: [origin.rawValue]) }
+        switch origin {
+        case .source: try await forget(.lastDays)
+        case .appleHealth: for measure in RecoveryMeasure.allCases { try await forget(.health(measure)) }
+        }
     }
 
     /// Oldest first.
-    public func weights(from origin: WeightOrigin) async throws -> [BodyWeight] {
+    public func weights(from origin: DailyOrigin) async throws -> [BodyWeight] {
         try await database.read { db in
             try Row.fetchAll(
                 db, sql: "SELECT day, kilograms FROM bodyWeight WHERE origin = ? ORDER BY day", arguments: [origin.rawValue]
@@ -261,7 +271,7 @@ public final class ActivityStore: Sendable {
         }
     }
 
-    public func replaceWeights(from first: Date, of origin: WeightOrigin, with weights: [BodyWeight]) async throws {
+    public func replaceWeights(from first: Date, of origin: DailyOrigin, with weights: [BodyWeight]) async throws {
         try await database.write { db in
             try db.execute(sql: "DELETE FROM bodyWeight WHERE origin = ? AND day >= ?", arguments: [origin.rawValue, first])
             for weight in weights where weight.day >= first && BodyWeight.plausible.contains(weight.kilograms) {
@@ -272,7 +282,7 @@ public final class ActivityStore: Sendable {
         }
     }
 
-    public func deleteWeights(of origin: WeightOrigin) async throws {
+    public func deleteWeights(of origin: DailyOrigin) async throws {
         try await database.write { try $0.execute(sql: "DELETE FROM bodyWeight WHERE origin = ?", arguments: [origin.rawValue]) }
         if origin == .source { try await forget(.lastWeights) }
     }
@@ -293,7 +303,16 @@ public final class ActivityStore: Sendable {
         }
     }
 
-    public enum SyncKey: String, Sendable { case lastSync, lastFullSync, lastDays, lastWeights }
+    public struct SyncKey: Sendable {
+        let rawValue: String
+
+        public static let lastSync = SyncKey(rawValue: "lastSync")
+        public static let lastFullSync = SyncKey(rawValue: "lastFullSync")
+        public static let lastDays = SyncKey(rawValue: "lastDays")
+        public static let lastWeights = SyncKey(rawValue: "lastWeights")
+        /// Each measure that is taken from Apple Health has its own, as any of them can be chosen later than the others.
+        public static func health(_ measure: RecoveryMeasure) -> SyncKey { SyncKey(rawValue: "lastHealthDays/\(measure.rawValue)") }
+    }
 
     public func forget(_ key: SyncKey) async throws {
         try await database.write { try $0.execute(sql: "DELETE FROM syncState WHERE key = ?", arguments: [key.rawValue]) }
@@ -313,6 +332,4 @@ extension Activity: FetchableRecord, PersistableRecord {
     public static var databaseTableName: String { "activity" }
 }
 
-extension DailyHealth: FetchableRecord, PersistableRecord {
-    public static var databaseTableName: String { "dailyHealth" }
-}
+extension DailyHealth: FetchableRecord {}

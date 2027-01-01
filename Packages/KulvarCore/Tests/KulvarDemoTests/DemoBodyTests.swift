@@ -4,6 +4,7 @@ import KulvarGarmin
 import KulvarHealth
 import KulvarModel
 import KulvarPolar
+import KulvarRecording
 import KulvarStorage
 import KulvarSync
 import Testing
@@ -54,4 +55,47 @@ import Testing
         try await HealthSync(reader: DemoHealth(), store: store) { _ in "" }.syncDays(now: .now)
         #expect(try await store.days() == body.days)
     }
+
+    @Test func singleMeasuresComeFromAppleHealth() async throws {
+        let store = try ActivityStore()
+        let health = HealthDays(reader: DemoHealth(), store: store)
+        try await health.sync([.steps], now: .now)
+        let steps = try await store.days(from: .appleHealth)
+        #expect(steps.count > 300 && steps.allSatisfy { $0.sleep == nil && $0.steps != nil })
+        // One that is added later brings its whole history with it, and the first keeps its own.
+        try await health.sync([.steps, .sleep], now: .now)
+        let both = try await store.days(from: .appleHealth)
+        #expect(both.filter { $0.steps != nil }.count == steps.count)
+        #expect(both.filter { $0.sleep != nil }.count == body.days.filter { $0.sleep != nil }.count)
+        // Given up for a while, it must not leave a gap when it is wanted again.
+        try await health.sync([.sleep], now: .now)
+        try await health.sync([.steps, .sleep], now: .now)
+        #expect(try await store.days(from: .appleHealth) == both)
+        #expect(try await store.days().isEmpty, "the source's own days are another matter")
+        try await health.sync([], now: .now)
+        #expect(try await store.days(from: .appleHealth).isEmpty)
+        #expect(try await store.date(for: .health(.sleep)) == nil)
+    }
+
+    @Test func aMeasureWithoutPermissionIsAskedForFromTheStartAgain() async throws {
+        let store = try ActivityStore()
+        // Sleep was not allowed, which Health does not say: it only finds nothing.
+        try await HealthDays(reader: Forgetful(missing: .sleep), store: store).sync([.steps, .sleep], now: .now)
+        #expect(try await store.date(for: .health(.steps)) != nil)
+        #expect(try await store.date(for: .health(.sleep)) == nil)
+        try await HealthDays(reader: DemoHealth(), store: store).sync([.steps, .sleep], now: .now)
+        #expect(try await store.days(from: .appleHealth).filter { $0.sleep != nil }.count == body.days.filter { $0.sleep != nil }.count)
+    }
+}
+
+private struct Forgetful: HealthReader {
+    var missing: RecoveryMeasure
+    private var demo: DemoHealth { DemoHealth() }
+    init(missing: RecoveryMeasure) { self.missing = missing }
+    func requestAccess() {}
+    func workouts(startingIn range: ClosedRange<Date>?) -> [HealthWorkout] { [] }
+    func recording(of workout: HealthWorkout) -> Recording { demo.recording(of: workout) }
+    func dateOfBirth() -> Date? { nil }
+    func requestDays(_ measures: Set<RecoveryMeasure>) {}
+    func days(in range: ClosedRange<Date>, _ measures: Set<RecoveryMeasure>) -> [DailyHealth] { demo.days(in: range, measures.subtracting([missing])) }
 }

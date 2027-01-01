@@ -25,8 +25,8 @@ private actor FakeHealth: HealthReader {
     func hideAll() { workouts = [] }
     func requestAccess() {}
     func dateOfBirth() -> Date? { nil }
-    func requestDays() {}
-    func days(in range: ClosedRange<Date>) -> [DailyHealth] { days.filter { range.contains($0.day) } }
+    func requestDays(_ measures: Set<RecoveryMeasure>) {}
+    func days(in range: ClosedRange<Date>, _ measures: Set<RecoveryMeasure>) -> [DailyHealth] { days.filter { range.contains($0.day) } }
     var days: [DailyHealth] = []
     func set(_ days: [DailyHealth]) { self.days = days }
     func workouts(startingIn range: ClosedRange<Date>?) -> [HealthWorkout] {

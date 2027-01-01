@@ -3,7 +3,7 @@
     import Foundation
     import HealthKit
     import KulvarModel
-import KulvarRecording
+    import KulvarRecording
 
     /// Reads workouts and days from Apple Health. Only `HealthScale` writes to it.
     public struct HealthKitReader: HealthReader {
@@ -66,26 +66,32 @@ import KulvarRecording
 
         // MARK: - Days
 
-        public func requestDays() async throws {
-            try await store.requestAuthorization(
-                toShare: [],
-                read: [
-                    HKCategoryType(.sleepAnalysis), HKQuantityType(.stepCount), HKQuantityType(.restingHeartRate),
-                    HKQuantityType(.heartRateVariabilitySDNN),
-                ])
+        public func requestDays(_ measures: Set<RecoveryMeasure>) async throws {
+            let types = measures.map { measure -> HKObjectType in
+                switch measure {
+                case .sleep: HKCategoryType(.sleepAnalysis)
+                case .variability: HKQuantityType(.heartRateVariabilitySDNN)
+                case .restingHeartRate: HKQuantityType(.restingHeartRate)
+                case .steps: HKQuantityType(.stepCount)
+                }
+            }
+            try await store.requestAuthorization(toShare: [], read: Set(types))
         }
 
         /// In the time zone the iPhone is in now. Days spent in another one are cut a little differently.
-        public func days(in range: ClosedRange<Date>) async throws -> [DailyHealth] {
+        public func days(in range: ClosedRange<Date>, _ measures: Set<RecoveryMeasure>) async throws -> [DailyHealth] {
             let zone = TimeZone.current
             // From wall-clock time to real time.
             func real(_ day: Date) -> Date { day.addingTimeInterval(-TimeInterval(zone.secondsFromGMT(for: day))) }
             let (start, end) = (real(range.lowerBound), real(range.upperBound.addingTimeInterval(86_400)))
             return try await unlocked {
-                async let steps = values(.stepCount, .count(), .cumulativeSum, start, end)
-                async let resting = values(.restingHeartRate, Self.beatsPerMinute, .discreteAverage, start, end)
-                async let variability = values(.heartRateVariabilitySDNN, .secondUnit(with: .milli), .discreteAverage, start, end)
-                async let nights = nights(from: start, to: end, zone)
+                // Asking for what was never requested is an error.
+                async let steps = measures.contains(.steps) ? values(.stepCount, .count(), .cumulativeSum, start, end) : [:]
+                async let resting = measures.contains(.restingHeartRate)
+                    ? values(.restingHeartRate, Self.beatsPerMinute, .discreteAverage, start, end) : [:]
+                async let variability = measures.contains(.variability)
+                    ? values(.heartRateVariabilitySDNN, .secondUnit(with: .milli), .discreteAverage, start, end) : [:]
+                async let nights = measures.contains(.sleep) ? nights(from: start, to: end, zone) : []
                 var days = Dictionary(try await nights.map { ($0.day, $0) }) { first, _ in first }
                 func add(_ values: [Date: Double], _ path: WritableKeyPath<DailyHealth, Double?>) {
                     for (day, value) in values where value > 0 { days[day, default: DailyHealth(day: day)][keyPath: path] = value }

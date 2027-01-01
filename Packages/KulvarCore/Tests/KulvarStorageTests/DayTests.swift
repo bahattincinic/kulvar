@@ -17,9 +17,44 @@ private func day(_ number: Int) -> Date { first.addingTimeInterval(Double(number
     #expect(days.map(\.day) == [day(0), day(1), day(2), day(4)])
     #expect(days.map(\.steps) == [0, 1, 2, 90])
     try await store.set(.now, for: .lastDays)
-    try await store.deleteDays()
+    try await store.deleteDays(of: .source)
     #expect(try await store.days().isEmpty)
     #expect(try await store.date(for: .lastDays) == nil)
+}
+
+@Test func daysOfTwoPlacesAreKeptApart() async throws {
+    let store = try ActivityStore()
+    try await store.replaceDays(from: first, with: [DailyHealth(day: day(0), sleep: 1, steps: 10), DailyHealth(day: day(1), steps: 11)])
+    try await store.replaceDays(from: first, of: .appleHealth, with: [DailyHealth(day: day(0), steps: 20)])
+    try await store.replaceDays(from: day(1), with: [])
+    #expect(try await store.days().map(\.steps) == [10])
+    #expect(try await store.days(from: .appleHealth).map(\.steps) == [20])
+    try await store.set(.now, for: .lastDays)
+    try await store.set(.now, for: .health(.steps))
+    try await store.deleteDays(of: .appleHealth)
+    #expect(try await store.days(from: .appleHealth).isEmpty)
+    #expect(try await store.days().count == 1)
+    #expect(try await store.date(for: .health(.steps)) == nil)
+    #expect(try await store.date(for: .lastDays) != nil)
+}
+
+@Test func eachMeasureComesFromOnePlace() {
+    let source = [DailyHealth(day: day(0), sleep: 7, deepSleep: 1, variability: 50, steps: 10), DailyHealth(day: day(1), steps: 11)]
+    let health = [DailyHealth(day: day(0), sleep: 8, steps: 20), DailyHealth(day: day(2), sleep: 6, variability: 30)]
+    let days = DailyHealth.combined(source, health, taking: [.sleep])
+    // No deep sleep of one night beside the length of another, and nothing for the steps of the third day.
+    #expect(days == [DailyHealth(day: day(0), sleep: 8, variability: 50, steps: 10), DailyHealth(day: day(1), steps: 11), DailyHealth(day: day(2), sleep: 6)])
+    #expect(DailyHealth.combined(source, health, taking: []) == source)
+    #expect(DailyHealth.combined(source, health, taking: Set(RecoveryMeasure.allCases)) == health)
+}
+
+@Test func daysReadBeforeBelongToTheSource() throws {
+    let database = try DatabaseQueue()
+    try Schema.migrator.migrate(database, upTo: "v7: source")
+    try database.write { try $0.execute(sql: "INSERT INTO dailyHealth (day, sleep, deepSleep, steps) VALUES (?, 7, 1, 90)", arguments: [first]) }
+    try Schema.migrator.migrate(database)
+    let row = try #require(try database.read { try Row.fetchOne($0, sql: "SELECT * FROM dailyHealth") })
+    #expect(row["origin"] == "source" && row["day"] == first && row["sleep"] == 7.0 && row["deepSleep"] == 1.0 && row["steps"] == 90.0)
 }
 
 @Test func weightsOfTwoPlacesAreKeptApart() async throws {

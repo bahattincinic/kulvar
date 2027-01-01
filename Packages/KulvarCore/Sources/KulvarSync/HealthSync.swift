@@ -76,9 +76,10 @@ public struct HealthSync: TrainingSync, DailySource {
     }
 
     public func syncDays(now: Date) async throws {
-        try await reader.requestDays()
+        let all = Set(RecoveryMeasure.allCases)
+        try await reader.requestDays(all)
         let range = DaySpan.range(since: try await store.date(for: .lastDays), reach: 363, now: now)
-        let days = try await reader.days(in: range)
+        let days = try await reader.days(in: range, all)
         try await store.replaceDays(from: range.lowerBound, with: days)
         // Health looks empty until permission is given, and then all of it is wanted.
         if !days.isEmpty { try await store.set(now, for: .lastDays) }

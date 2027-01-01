@@ -1,22 +1,6 @@
 import Foundation
 import KulvarModel
 
-/// What can be followed from day to day besides training.
-public enum RecoveryMeasure: String, CaseIterable, Identifiable, Codable, Sendable {
-    case sleep, variability, restingHeartRate, steps
-
-    public var id: String { rawValue }
-
-    public func value(_ day: DailyHealth) -> Double? {
-        switch self {
-        case .sleep: day.sleep
-        case .variability: day.variability
-        case .restingHeartRate: day.restingHeartRate
-        case .steps: day.steps
-        }
-    }
-}
-
 /// How a person's days compare with their own usual. There is no score: nobody's body is an average of others.
 public struct Recovery: Sendable {
     public enum Standing: String, Codable, Sendable { case below, usual, above }

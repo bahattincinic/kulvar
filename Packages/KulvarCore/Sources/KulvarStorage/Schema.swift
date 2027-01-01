@@ -133,6 +133,19 @@ enum Schema {
                     AND EXISTS (SELECT 1 FROM activitySource WHERE revision IS NOT NULL)
                     """)
         }
+        migrator.registerMigration("v8: days of two places") { db in
+            let columns = ["sleep", "deepSleep", "lightSleep", "remSleep", "variability", "restingHeartRate", "steps"]
+            try db.rename(table: "dailyHealth", to: "formerDailyHealth")
+            try db.create(table: "dailyHealth") { table in
+                table.column("origin", .text).notNull()
+                table.column("day", .datetime).notNull()
+                for column in columns { table.column(column, .double) }
+                table.primaryKey(["origin", "day"])
+            }
+            let list = columns.joined(separator: ", ")
+            try db.execute(sql: "INSERT INTO dailyHealth (origin, day, \(list)) SELECT 'source', day, \(list) FROM formerDailyHealth")
+            try db.drop(table: "formerDailyHealth")
+        }
         return migrator
     }
 }
