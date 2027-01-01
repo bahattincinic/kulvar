@@ -143,7 +143,7 @@ final class ConnectionTests: XCTestCase {
     func testDemoDataNeedsNoKey() {
         let kulvar = KulvarApp(.keyScreen)
         kulvar.tap("try-demo")
-        kulvar.waitFor("week-card")
+        kulvar.waitFor("week-card", timeout: 30)
         kulvar.waitFor("synced", timeout: 30)
         kulvar.tap("synced")
         kulvar.waitFor("sync")
