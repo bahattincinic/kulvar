@@ -60,6 +60,44 @@ final class Screenshots: XCTestCase {
         #endif
     }
 
+    /// Recovery and weight, which are off in the other pictures as they are for someone new.
+    func testTakeBodyScreenshots() {
+        let isTurkish = ProcessInfo.processInfo.environment["KULVAR_LANGUAGE"] == "tr"
+        let kulvar = KulvarApp(.demo, language: isTurkish ? "tr" : "en", locale: isTurkish ? "tr_TR" : "en_GB", more: ["-demo-body", "YES"])
+        kulvar.waitFor("week-card")
+        kulvar.open(.recovery)
+        kulvar.waitFor("recovery-finding")
+        kulvar.attachScreenshot("recovery", to: self)
+        kulvar.scrollTo("recovery-steps", above: 0.6)
+        kulvar.attachScreenshot("steps", to: self)
+        kulvar.open(.plan)
+        kulvar.tap("plan-goals")
+        kulvar.scrollTo("weight-lane", above: 0.85)
+        kulvar.tap("weight-lane")
+        kulvar.waitFor("screen-weight")
+        kulvar.attachScreenshot("weight", to: self)
+    }
+
+    #if os(iOS)
+        /// The iPad on the first page of the website, which is dark.
+        func testTakeDarkTabletScreenshot() throws {
+            try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad)
+            let isTurkish = ProcessInfo.processInfo.environment["KULVAR_LANGUAGE"] == "tr"
+            XCUIDevice.shared.orientation = .landscapeLeft
+            let kulvar = KulvarApp(
+                .demo, language: isTurkish ? "tr" : "en", locale: isTurkish ? "tr_TR" : "en_GB", more: ["-appearance", "dark"])
+            kulvar.press(kulvar.app.buttons[isTurkish ? "Aktiviteler" : "Activities"].firstMatch)
+            kulvar.choose(isTurkish ? "Liste" : "List")
+            let ride = NSPredicate(format: "identifier == 'activity-row' AND label CONTAINS 'Sella Ronda'")
+            let row = kulvar.app.descendants(matching: .any).matching(ride).firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout: 15))
+            kulvar.press(row)
+            kulvar.waitFor("route-map")
+            Thread.sleep(forTimeInterval: 7)
+            kulvar.attachScreenshot("activity-ipad-dark", to: self)
+        }
+    #endif
+
     func testTakeScreenshots() {
         let isTurkish = ProcessInfo.processInfo.environment["KULVAR_LANGUAGE"] == "tr"
         let kulvar =

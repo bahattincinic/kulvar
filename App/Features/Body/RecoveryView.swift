@@ -60,7 +60,8 @@ struct RecoveryView: View {
         .task(id: training.activities) {
             let activities = training.activities
             let load = await inBackground { Fitness.days(activities, load: TrainingLoad(activities), now: Calendar.trainingNow()) }
-            if !Task.isCancelled { self.load = load }
+            // Not by whether the task was cancelled: changing tabs can do that to a page that stays.
+            if activities == training.activities { self.load = load }
         }
         .accessibilityIdentifier("screen-recovery")
     }

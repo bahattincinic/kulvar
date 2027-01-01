@@ -5,9 +5,11 @@ Each page in Scripts/site/pages has its text once per language, side by side:
   [[English|Türkçe]]             a text in both languages
   {{image name WxH: alt}}        a picture, which exists once per language
   {{image name WxH zoom: alt}}   the same, opening larger when clicked
+  {{since 1.2.3}}                says which version brings something, until that version is out
 
 What search engines and AI assistants read comes from the same pages, so it cannot say anything else: the structured
-data in each page, sitemap.xml, llms.txt and llms-full.txt.
+data in each page, sitemap.xml, llms.txt and llms-full.txt. The page of changes is made from CHANGELOG.md and
+CHANGELOG.tr.md, without what is not released yet.
 """
 import hashlib
 import html
@@ -37,10 +39,11 @@ PAGES = {
     "data": "[[Your data|Verilerin]]",
     "download": "[[Download|İndir]]",
     "support": "[[Help|Yardım]]",
+    "changelog": "[[What's new|Yenilikler]]",
     "privacy": "[[Privacy policy|Gizlilik politikası]]",
 }
 # Linked from the foot of every page, not from the menu.
-QUIET = ("support", "privacy")
+QUIET = ("support", "changelog", "privacy")
 LANGUAGES = {
     "en": {"folder": "", "root": "", "other_lang": "tr", "other_short": "TR", "other_name": "Türkçe", "other_root": "tr/"},
     "tr": {"folder": "tr/", "root": "../", "other_lang": "en", "other_short": "EN", "other_name": "English", "other_root": "../"},
@@ -82,7 +85,7 @@ def pictures(text: str, lang: str, prefix: str) -> str:
         file = f"images/{name}-{lang}.webp"
         if not (root / "docs" / file).exists():
             raise SystemExit(f"docs/{file} is missing")
-        kind = "watch" if name.startswith("watch-") else "phone" if int(height) > int(width) else "mac"
+        kind = "watch" if name.startswith("watch-") else "pad" if "-ipad" in name and zoom else "phone" if int(height) > int(width) else "mac"
         # The first pictures are on screen at once; the rest can wait until they are near.
         loading = 'fetchpriority="high"' if zoom else 'loading="lazy"' if seen else ""
         seen += 1
@@ -93,6 +96,48 @@ def pictures(text: str, lang: str, prefix: str) -> str:
         return f'{image} class="shot {kind}">'
 
     return re.sub(r"{{image (\S+) (\d+)x(\d+)( zoom)?: (.*?)}}", picture, text)
+
+
+def changelog(lang: str) -> str:
+    """Every released version with its date, newest first."""
+    def versions(file: str) -> dict[str, tuple[str, str]]:
+        found = re.findall(r"^## (\S+) \((\d{4}-\d\d-\d\d)\)\n(.*?)(?=^## |\Z)", (root / file).read_text(), flags=re.M | re.S)
+        return {name: (date, text) for name, date, text in found}
+
+    english = versions("CHANGELOG.md")
+    chosen = english if lang == "en" else versions("CHANGELOG.tr.md")
+    if missing := english.keys() ^ chosen.keys():
+        raise SystemExit(f"Not in both changelogs: {', '.join(sorted(missing))}")
+    months = ("January February March April May June July August September October November December" if lang == "en"
+              else "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık").split()
+
+    def entry(name: str, date: str, text: str) -> str:
+        year, month, day = date.split("-")
+        body, in_list = "", False
+        for block in re.split(r"\n(?=- |###|\n)", text.strip()):
+            block = " ".join(block.split())
+            if in_list and not block.startswith("- "):
+                body, in_list = body + "</ul>", False
+            words = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html.escape(re.sub(r"^(?:###|-) ", "", block), quote=False))
+            if block.startswith("### "):
+                body += f"<h3>{words}</h3>"
+            elif block.startswith("- "):
+                body, in_list = body + ("" if in_list else "<ul>") + f"<li>{words}</li>", True
+            elif block:
+                body += f"<p>{words}</p>"
+        body += "</ul>" if in_list else ""
+        return (f'<section class="release" id="v{name}"><div><h2>{name}</h2>'
+                f'<time datetime="{date}">{int(day)} {months[int(month) - 1]} {year}</time></div><div>{body}</div></section>')
+
+    return "\n".join(entry(name, *chosen[name]) for name in english)
+
+
+def news(text: str) -> str:
+    """What the next version brings is marked with its number, and with nothing once it is out."""
+    newest = re.search(r"^## (\S+) \(\d{4}-", (root / "CHANGELOG.md").read_text(), flags=re.M)[1]
+    number = lambda name: tuple(map(int, name.split(".")))
+    return re.sub(r" ?{{since (\S+)}}", lambda m: f' <span class="since">[[Starting with {m[1]}|{m[1]} ile geliyor]]</span>'
+                  if number(m[1]) > number(newest) else "", text)
 
 
 def plain(text: str) -> str:
@@ -117,7 +162,7 @@ def structured_data(page: str, lang: str, title: str, description: str, body: st
             "description": translate((source / "pages/index.html").read_text().split("\n---\n")[1], lang).strip(),
             "applicationCategory": "SportsApplication", "operatingSystem": "macOS 15, iOS 18, iPadOS 18, watchOS 11", "softwareVersion": version,
             "downloadUrl": f"{REPOSITORY}/releases/latest/download/Kulvar.dmg", "installUrl": address("download", lang),
-            "releaseNotes": f"{REPOSITORY}/releases", "license": f"{REPOSITORY}/blob/main/LICENSE",
+            "releaseNotes": address("changelog", lang), "license": f"{REPOSITORY}/blob/main/LICENSE",
             "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
             "inLanguage": ["en", "tr"], "author": author, "sameAs": REPOSITORY,
             "image": f"{BASE}images/icon.png", "featureList": translate(FEATURES, lang).split(", "),
@@ -172,7 +217,7 @@ def rows(table: re.Match) -> str:
 
 def markdown(body: str, page: str) -> str:
     """The text of a page, for assistants that read text better than HTML."""
-    text = re.sub(r"<(svg|button|div class=\"(?:display|chat|contents)\"|p class=\"contents\").*?</\1>", "", body, flags=re.S)
+    text = re.sub(r"<(svg|button|nav|div class=\"(?:display|chat|contents)\"|p class=\"contents\").*?</\1>", "", body, flags=re.S)
     text = re.sub(r'<div class="(?:display|chat)".*?(?=</section>|<div><div class="eyebrow">)', "", text, flags=re.S)
     text = re.sub(r'<div class="eyebrow">.*?</div>|<p class="(?:contents|actions)">.*?</p>|<img[^>]*>', "", text, flags=re.S)
     text = re.sub(r"<pre><code>(.*?)</code></pre>", lambda m: "\n```\n" + m[1].replace("\n", "\x00") + "\n```\n", text, flags=re.S)
@@ -196,20 +241,22 @@ summaries, texts = [], []
 for lang, words in LANGUAGES.items():
     for page in PAGES:
         title, description, hero, main = (
-            translate(part, lang) for part in (source / f"pages/{page}.html").read_text().split("\n---\n"))
+            translate(part, lang) for part in news((source / f"pages/{page}.html").read_text()).split("\n---\n"))
         title, description = title.strip(), description.strip()
-        main = label_cells(main)
+        main = label_cells(main.replace("{{changelog}}", changelog(lang)))
         nav = "".join(
             f'<a href="{other}.html"{" aria-current=page" if other == page else ""}>{label}</a>'
             for other, label in PAGES.items() if label and other not in QUIET
         )
-        quiet = "".join(f'<a href="{other}.html">{PAGES[other]}</a>' for other in QUIET)
+        menu, quiet = (
+            "".join(f'<li><a href="{other}.html">{label}</a></li>' for other, label in PAGES.items() if label and (other in QUIET) == is_quiet)
+            for is_quiet in (False, True))
         alternates = "\n".join(
             f'<link rel="alternate" hreflang="{code}" href="{address(page, other)}">'
             for code, other in (("en", "en"), ("tr", "tr"), ("x-default", "en"))
         )
         values = words | {
-            "lang": lang, "page": page, "title": title, "description": description, "hero": hero, "main": main, "nav": nav, "quiet": quiet,
+            "lang": lang, "page": page, "title": title, "description": description, "hero": hero, "main": main, "nav": nav, "menu": menu, "quiet": quiet,
             "footer": FOOTER, "url": address(page, lang), "base": BASE, "alternates": alternates, "arrow": ARROW,
             "other_href": words["other_root"] + ("" if page == "index" else f"{page}.html"),
             "data": structured_data(page, lang, title, description, hero + main),

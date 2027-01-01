@@ -1,4 +1,5 @@
 import Foundation
+import KulvarModel
 import KulvarStats
 import KulvarWorkouts
 import Observation
@@ -13,12 +14,19 @@ final class AppRouter {
     /// The race a reminder was about.
     var race: Race.ID?
     var workout: Workout.ID?
+    /// The activity Siri or a search was asked for.
+    var activity: Activity?
     /// A file that was sent to Kulvar and has to be read first.
     var file: URL?
 
     /// Opens the activities screen on a part of the training.
     func showActivities(_ filter: ActivityFilter) {
         self.filter = filter
+        screen = .activities
+    }
+
+    func showActivity(_ activity: Activity) {
+        self.activity = activity
         screen = .activities
     }
 

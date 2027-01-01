@@ -56,7 +56,8 @@ struct FormView: View {
                 return Result(
                     days: Fitness.days(activities, load: load, now: Calendar.trainingNow()), estimated: load.estimated.count)
             }
-            if !Task.isCancelled { self.result = result }
+            // Not by whether the task was cancelled: changing tabs can do that to a page that stays.
+            if activities == training.activities { self.result = result }
         }
         .accessibilityIdentifier("screen-form")
     }

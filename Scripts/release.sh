@@ -1,7 +1,8 @@
 #!/bin/sh
 # Builds the Mac app into dist/ as a DMG, with the feed that tells installed copies about it.
 # Usage: Scripts/release.sh 0.2.0
-# Signs with SPARKLE_PRIVATE_KEY, or without it with the key in this Mac's Keychain.
+# Signs the update with SPARKLE_PRIVATE_KEY, or without it with the key in this Mac's Keychain. What else it needs is in
+# mac-app.sh.
 set -eu
 cd "$(dirname "$0")/.."
 version=$1
@@ -12,9 +13,7 @@ derived=build/release
 # The same name every time, so the website can link to the newest one.
 name=Kulvar.dmg
 
-# There is no paid Apple account behind this, so the app is signed ad hoc. The hardened runtime would then refuse to
-# load Sparkle, and only matters for notarization.
-rm -rf dist "$derived/Build/Products"
+rm -rf dist
 mkdir -p dist/content
 
 # What changed, in the words of the changelog. A version that is not in it yet is not ready.
@@ -28,17 +27,13 @@ if not found:
 pathlib.Path("dist/notes.md").write_text(re.sub(r"\n  (?=\S)", " ", found[1].strip()) + "\n")
 PY
 
-xcodebuild build -project Kulvar.xcodeproj -scheme Kulvar -configuration Release -destination 'generic/platform=macOS' \
-    -derivedDataPath "$derived" -quiet ONLY_ACTIVE_ARCH=NO ARCHS='arm64 x86_64' \
-    MARKETING_VERSION="$version" CURRENT_PROJECT_VERSION="$build" \
-    CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= KULVAR_BUNDLE_ID=app.kulvar.Kulvar \
-    ENABLE_HARDENED_RUNTIME=NO CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO
-
-ditto "$derived/Build/Products/Release/Kulvar.app" dist/content/Kulvar.app
-codesign --verify --deep --strict dist/content/Kulvar.app
+KULVAR_BUILD=$build Scripts/mac-app.sh "$version"
+ditto "$derived/Kulvar.app" dist/content/Kulvar.app
 ln -s /Applications dist/content/Applications
 hdiutil create -volname Kulvar -srcfolder dist/content -format UDZO -ov -quiet "dist/$name"
 rm -rf dist/content
+codesign --timestamp --sign "$(codesign -dvv "$derived/Kulvar.app" 2>&1 | sed -n 's/^Authority=\(Developer ID Application: .*\)/\1/p')" "dist/$name"
+Scripts/notarize.sh "dist/$name"
 
 sign=$derived/SourcePackages/artifacts/sparkle/Sparkle/bin/sign_update
 if [ -n "${SPARKLE_PRIVATE_KEY:-}" ]; then

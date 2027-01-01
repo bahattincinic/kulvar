@@ -139,7 +139,9 @@ struct KulvarApp {
             }
             XCTAssertTrue(handle(card).waitForExistence(timeout: 5), "\(card) has no handle", file: file, line: line)
             let end = handle(other).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1))
-            handle(card).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 0.6, thenDragTo: end)
+            // Held at the end: a slow computer needs a moment until the list has made room.
+            handle(card).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                .press(forDuration: 0.6, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 1)
         #else
             app.staticTexts[card].firstMatch.click(forDuration: 0.3, thenDragTo: app.staticTexts[other].firstMatch)
         #endif

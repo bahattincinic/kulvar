@@ -8,10 +8,15 @@ private actor SlowTransport: HTTPTransport {
     private(set) var mostAtOnce = 0
     private(set) var times: [ContinuousClock.Instant] = []
     private var underWay = 0
+    private var isHeld = false
     private let statuses: [String: [Int]]
 
     /// - Parameter statuses: What each path answers, one after the other. 200 after that.
     init(_ statuses: [String: [Int]] = [:]) { self.statuses = statuses }
+
+    /// Answers nothing until `letGo`.
+    func hold() { isHeld = true }
+    func letGo() { isHeld = false }
 
     func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
         let path = request.url!.path()
@@ -21,7 +26,7 @@ private actor SlowTransport: HTTPTransport {
         underWay += 1
         mostAtOnce = max(mostAtOnce, underWay)
         defer { underWay -= 1 }
-        try await Task.sleep(for: .milliseconds(30))
+        repeat { try await Task.sleep(for: .milliseconds(30)) } while isHeld
         let status = statuses[path].flatMap { $0.indices.contains(count) ? $0[count] : nil } ?? 200
         return (Data(), HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!)
     }
@@ -53,6 +58,7 @@ private func request(_ path: String) -> URLRequest { URLRequest(url: URL(string:
     /// Whoever gives up while waiting leaves the line, and the others move up.
     @Test func oneThatIsCancelledWhileWaitingIsNeverSent() async throws {
         let slow = SlowTransport()
+        await slow.hold()
         let paced = PacedTransport(slow, pacing: .immediate)
         let first = Task { try await paced.send(request("first")) }
         while await slow.sent.isEmpty { await Task.yield() }
@@ -61,6 +67,7 @@ private func request(_ path: String) -> URLRequest { URLRequest(url: URL(string:
         let third = Task { try await paced.send(request("third")) }
         second.cancel()
         await #expect(throws: CancellationError.self) { try await second.value }
+        await slow.letGo()
         _ = try await first.value
         _ = try await third.value
         #expect(await slow.sent == ["/first", "/third"])

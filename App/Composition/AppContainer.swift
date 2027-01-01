@@ -18,6 +18,7 @@ final class AppContainer {
     let cloud: CloudSync
     let transfer: TransferService
     let reminders: ReminderPlanner
+    let search: SearchIndex
     #if os(macOS)
         let backup: Backup
         let aiAccess: AIAccess
@@ -40,6 +41,7 @@ final class AppContainer {
         widgets = WidgetPublisher(outside.widgets, personal: personal, showsDemo: showsDemo)
         sync = SyncCoordinator(sessions: sessions, body: body, widgets: widgets, settings: outside.place.settings)
         reminders = ReminderPlanner(outside.reminders, sessions: sessions, races: personal.races)
+        search = SearchIndex(outside.search, settings: outside.place.settings)
         let data = { sessions.session.map { _ in PersonalData(personal: personal, body: body, activities: training.activities) } }
         cloud = CloudSync(outside.cloud, outside.place)
         cloud.data = data
@@ -64,6 +66,7 @@ final class AppContainer {
 
     private func followChanges() {
         let (widgets, cloud, sync, personal, sessions) = (widgets, cloud, sync, personal, sessions)
+        let updateSearch = { [search, training] in if !sessions.isDemo { search.update(training.activities, personal.races.all) } }
         personal.goals.onChange = {
             cloud.changed()
             Task { await widgets.update() }
@@ -71,6 +74,7 @@ final class AppContainer {
         personal.races.onChange = { [reminders] in
             cloud.changed()
             reminders.update()
+            updateSearch()
             Task { await widgets.update() }
         }
         personal.workouts.onChange = { cloud.changed() }
@@ -81,7 +85,9 @@ final class AppContainer {
             sessions.showedActivities()
             // A sync changes the list many times, and updates the widgets once at its end.
             if !sync.isRunning { await widgets.update() }
+            if !sync.isReadingList { updateSearch() }
         }
+        sync.listRead = updateSearch
         training.onFailure = {
             sync.failed($0)
             sessions.showedActivities()
@@ -109,6 +115,7 @@ final class AppContainer {
         sessions.hooks.resumed = { sync.start() }
         sessions.hooks.closed = { [weak self] session in
             await training.stop()
+            await self?.search.clear()
             #if os(macOS)
                 // The next account must not end up in the same folder.
                 if !session.isDemo { self?.backup.turnOff() }
