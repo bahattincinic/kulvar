@@ -93,7 +93,11 @@ final class RoutePlannerModel {
     func finished() -> Workout? {
         guard var route = draft.route else { return nil }
         // The same line, but with the heights of its straight parts.
-        if let measured, measured.points.count == route.points.count { route.points = measured.points }
+        if let measured, measured.points.count == route.points.count,
+            zip(measured.points, route.points).allSatisfy({ $0.latitude == $1.latitude && $0.longitude == $1.longitude })
+        {
+            route.points = measured.points
+        }
         route.speed = workout.route?.speed
         var workout = workout
         workout.route = route
