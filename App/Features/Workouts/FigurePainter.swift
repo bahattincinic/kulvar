@@ -68,33 +68,50 @@ struct FigurePainter {
             group(at: side.hip.mix(side.knee, 0.55), lift: 0.01)
             add([(side.hip, 0.09), (side.hip.mix(side.knee, 0.45), 0.077), (side.knee, 0.054)], skin, shade)
             if faces(side.kneeFront) {
-                muscle(.quads, [
-                    (side.hip.mix(side.knee, 0.3).moved(side.kneeFront, 0.02), 0.055), (side.hip.mix(side.knee, 0.6).moved(side.kneeFront, 0.02), 0.052),
-                    (side.hip.mix(side.knee, 0.88).moved(side.kneeFront, 0.012), 0.03)])
+                muscle(
+                    .quads,
+                    [
+                        (side.hip.mix(side.knee, 0.3).moved(side.kneeFront, 0.02), 0.055), (side.hip.mix(side.knee, 0.6).moved(side.kneeFront, 0.02), 0.052),
+                        (side.hip.mix(side.knee, 0.88).moved(side.kneeFront, 0.012), 0.03),
+                    ])
             }
-            muscle(.hamstrings, [
-                (side.hip.mix(side.knee, 0.35).moved(side.kneeFront, -0.028), 0.046), (side.hip.mix(side.knee, 0.9).moved(side.kneeFront, -0.016), 0.028)])
+            muscle(
+                .hamstrings,
+                [
+                    (side.hip.mix(side.knee, 0.35).moved(side.kneeFront, -0.028), 0.046), (side.hip.mix(side.knee, 0.9).moved(side.kneeFront, -0.016), 0.028),
+                ])
             add([(side.hip, 0.098), (side.hip.mix(side.knee, 0.36), 0.086)], suit, suitShade)
             add(
                 [(side.knee, 0.054), (side.knee.mix(side.ankle, 0.3).moved(side.kneeFront, -0.014), 0.056), (side.ankle, 0.033)], skin, shade)
-            muscle(.calves, [
-                (side.knee.mix(side.ankle, 0.18).moved(side.kneeFront, -0.022), 0.04), (side.knee.mix(side.ankle, 0.5).moved(side.kneeFront, -0.018), 0.03)])
+            muscle(
+                .calves,
+                [
+                    (side.knee.mix(side.ankle, 0.18).moved(side.kneeFront, -0.022), 0.04), (side.knee.mix(side.ankle, 0.5).moved(side.kneeFront, -0.018), 0.03),
+                ])
             let foot = side.toes.minus(side.ankle)
             add([(side.ankle.moved(foot, -0.12), 0.034), (side.ankle.moved(foot, 0.7), 0.026), (side.toes, 0.018)], skin, shade)
 
             group(at: side.elbow.mix(side.wrist, 0.3), lift: 0.03)
             add([(side.shoulder, 0.068), (side.shoulder.mix(side.elbow, 0.5), 0.053), (side.elbow, 0.041)], skin, shade)
             muscle(.shoulders, [(side.shoulder, 0.066), (side.shoulder.mix(side.elbow, 0.35), 0.04)])
-            muscle(.biceps, [
-                (side.shoulder.mix(side.elbow, 0.35).moved(side.elbowBack, -0.014), 0.036), (side.shoulder.mix(side.elbow, 0.62).moved(side.elbowBack, -0.02), 0.038),
-                (side.shoulder.mix(side.elbow, 0.88).moved(side.elbowBack, -0.012), 0.024)])
-            muscle(.triceps, [
-                (side.shoulder.mix(side.elbow, 0.3).moved(side.elbowBack, 0.014), 0.036), (side.shoulder.mix(side.elbow, 0.6).moved(side.elbowBack, 0.018), 0.036),
-                (side.shoulder.mix(side.elbow, 0.9).moved(side.elbowBack, 0.01), 0.022)])
+            muscle(
+                .biceps,
+                [
+                    (side.shoulder.mix(side.elbow, 0.35).moved(side.elbowBack, -0.014), 0.036), (side.shoulder.mix(side.elbow, 0.62).moved(side.elbowBack, -0.02), 0.038),
+                    (side.shoulder.mix(side.elbow, 0.88).moved(side.elbowBack, -0.012), 0.024),
+                ])
+            muscle(
+                .triceps,
+                [
+                    (side.shoulder.mix(side.elbow, 0.3).moved(side.elbowBack, 0.014), 0.036), (side.shoulder.mix(side.elbow, 0.6).moved(side.elbowBack, 0.018), 0.036),
+                    (side.shoulder.mix(side.elbow, 0.9).moved(side.elbowBack, 0.01), 0.022),
+                ])
             add([(side.elbow, 0.041), (side.elbow.mix(side.wrist, 0.3), 0.044), (side.wrist, 0.027)], skin, shade)
             muscle(.forearms, [(side.elbow.mix(side.wrist, 0.15), 0.036), (side.elbow.mix(side.wrist, 0.6), 0.028)])
             let grips = side.isHolding && !scene.isInWater && scene.props.contains { [.bar, .dumbbells, .kettlebell].contains($0) }
-            add([(side.wrist, 0.027), (side.wrist.mix(side.fingers, 0.4), grips ? 0.042 : 0.034), (side.wrist.mix(side.fingers, grips ? 0.5 : 1), grips ? 0.04 : 0.014)], skin, shade)
+            add(
+                [(side.wrist, 0.027), (side.wrist.mix(side.fingers, 0.4), grips ? 0.042 : 0.034), (side.wrist.mix(side.fingers, grips ? 0.5 : 1), grips ? 0.04 : 0.014)], skin,
+                shade)
 
             if side.isHolding, scene.props.contains(.dumbbells) {
                 let grip = side.wrist.mix(side.fingers, 0.45)
@@ -126,8 +143,11 @@ struct FigurePainter {
             }
         }
         add([(body.pelvis.mix(body.waist, 0.3), 0.107), (body.left.hip, 0.1), (body.right.hip, 0.1)], suit, suitShade)
-        muscle(.glutes, [
-            (body.left.hip.moved(body.front, -0.045), 0.066), (body.right.hip.moved(body.front, -0.045), 0.066)])
+        muscle(
+            .glutes,
+            [
+                (body.left.hip.moved(body.front, -0.045), 0.066), (body.right.hip.moved(body.front, -0.045), 0.066),
+            ])
 
         group(at: body.head)
         add([(body.neck.moved(body.crown, -0.03), 0.054), (body.head, 0.05)], skin, shade)
@@ -215,9 +235,10 @@ struct FigurePainter {
                 let feet = body.left.ankle.mix(body.right.ankle, 0.5)
                 let away = Vector(0.8, 0.6), along = Vector(-0.6, 0.8)
                 group(at: feet, lift: -0.2)
-                add([(-0.16, -0.26), (-0.16, 0.26), (0.3, -0.26), (0.3, 0.26)].map {
-                    (feet.moved(away, 0.09).moved(along, $0.0).moved(Vector(0, 0, 1), $0.1), 0.025)
-                }, steel, steelShade)
+                add(
+                    [(-0.16, -0.26), (-0.16, 0.26), (0.3, -0.26), (0.3, 0.26)].map {
+                        (feet.moved(away, 0.09).moved(along, $0.0).moved(Vector(0, 0, 1), $0.1), 0.025)
+                    }, steel, steelShade)
             case .cable(let anchor):
                 for side in [body.left, body.right] where side.isHolding {
                     group(at: anchor.mix(side.wrist, 0.5), lift: 0.05)

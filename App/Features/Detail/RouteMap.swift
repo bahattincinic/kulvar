@@ -43,26 +43,26 @@ struct RouteMap: View {
     var body: some View {
         // Still inside the page, or it would swallow scrolling. Pan and zoom happen in the large map.
         map(interactive: false)
-        .contentShape(.rect)
-        .onTapGesture { isLarge = true }
-        .accessibilityRegion("route-map")
-        .sheet(isPresented: $isLarge) {
-            NavigationStack {
-                map(interactive: true)
-                    .mapControls {
-                        MapCompass()
-                        MapScaleView()
-                    }
-                    .toolbar {
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button("Done") { isLarge = false }.accessibilityIdentifier("close-map")
+            .contentShape(.rect)
+            .onTapGesture { isLarge = true }
+            .accessibilityRegion("route-map")
+            .sheet(isPresented: $isLarge) {
+                NavigationStack {
+                    map(interactive: true)
+                        .mapControls {
+                            MapCompass()
+                            MapScaleView()
                         }
-                    }
+                        .toolbar {
+                            ToolbarItem(placement: .confirmationAction) {
+                                Button("Done") { isLarge = false }.accessibilityIdentifier("close-map")
+                            }
+                        }
+                }
+                #if os(macOS)
+                    .frame(minWidth: 900, idealWidth: 1100, minHeight: 620, idealHeight: 760)
+                #endif
             }
-            #if os(macOS)
-                .frame(minWidth: 900, idealWidth: 1100, minHeight: 620, idealHeight: 760)
-            #endif
-        }
     }
 
     private func map(interactive: Bool) -> some View {

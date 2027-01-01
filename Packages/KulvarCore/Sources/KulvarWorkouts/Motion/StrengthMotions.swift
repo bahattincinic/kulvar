@@ -82,7 +82,8 @@ extension StrengthPattern {
     private var movesOnlyArms: Bool {
         switch self {
         case .benchPress, .inclinePress, .fly, .overheadPress, .lateralRaise, .frontRaise, .bentRow, .curl, .hammerCurl, .wristCurl,
-            .pushdown, .overheadExtension, .lyingExtension, .kickback, .reverseFly, .chestPress, .pulldown, .seatedRow, .uprightRow: true
+            .pushdown, .overheadExtension, .lyingExtension, .kickback, .reverseFly, .chestPress, .pulldown, .seatedRow, .uprightRow:
+            true
         default: false
         }
     }
@@ -595,7 +596,8 @@ extension StrengthPattern {
             let low = Vector(0.12, -0.52, 0.06)
             let chest = Vector(0.2, -0.04, 0.02)
             let top = Vector(0.02, 0.53, 0.08)
-            let path = self == .clean
+            let path =
+                self == .clean
                 ? low.mixed(with: chest, pull) : pull < 0.5 ? low.mixed(with: chest, pull * 2) : chest.mixed(with: top, pull * 2 - 1)
             P.hands(&pose, path, elbow: Vector(0.2, -0.2 + 0.6 * bump(pull, 0, 1), 1), fingers: Vector(0.1, pull > 0.5 ? 1 : -1))
             return pose

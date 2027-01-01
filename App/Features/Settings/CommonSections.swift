@@ -91,8 +91,10 @@ struct SourceSection: View {
             }
             switch sessions.source {
             case .health:
-                Text("Kulvar reads your training from Apple Health and changes nothing there. Zones are counted from your maximum heart rate, estimated from your date of birth. To change what Kulvar may read, open the Health app, tap your picture, then Apps, Kulvar.")
-                    .settingsNote()
+                Text(
+                    "Kulvar reads your training from Apple Health and changes nothing there. Zones are counted from your maximum heart rate, estimated from your date of birth. To change what Kulvar may read, open the Health app, tap your picture, then Apps, Kulvar."
+                )
+                .settingsNote()
             case .garmin:
                 Text("Your key is in this device's Keychain. Activities stay on this device.").settingsNote()
             case .polar:
@@ -160,7 +162,9 @@ private struct SwitchSourceButton: View {
                             }
                         }
                     } message: {
-                        Text("All activities on this device are deleted, then your workouts are read from Apple Health. Goals, races and the workouts you made stay. Nothing is deleted at \(sessions.source.name).")
+                        Text(
+                            "All activities on this device are deleted, then your workouts are read from Apple Health. Goals, races and the workouts you made stay. Nothing is deleted at \(sessions.source.name)."
+                        )
                     }
                     .alert("Apple Health could not be opened", isPresented: $hasFailed) {}
             #endif

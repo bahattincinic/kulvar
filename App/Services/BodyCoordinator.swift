@@ -108,7 +108,7 @@ final class BodyCoordinator {
         func attempt(_ place: Source, _ read: () async throws -> Void) async {
             do { try await read() } catch is HealthLocked {
                 // Worth another try once the iPhone is opened.
-            } catch where SyncFailure.isCancellation(error) {
+            } catch  where SyncFailure.isCancellation(error) {
             } catch {
                 let failure = SyncFailure(error)
                 let problem = place == .polar && failure == .invalidKey ? BodyStore.Problem.needsPermission : .failed(failure, at: place)

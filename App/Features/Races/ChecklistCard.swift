@@ -98,20 +98,26 @@ struct ChecklistCard: View {
         _ title: LocalizedStringResource, _ symbol: String, _ identifier: String, action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            Label { Text(title) } icon: { Image(systemName: symbol) }
-                .labelStyle(TightLabelStyle())
-                .font(.subheadline.weight(.medium))
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(Theme.raised, in: .capsule)
-                .contentShape(.capsule)
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: symbol)
+            }
+            .labelStyle(TightLabelStyle())
+            .font(.subheadline.weight(.medium))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(Theme.raised, in: .capsule)
+            .contentShape(.capsule)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(identifier)
     }
 
     private var announcement: Binding<Bool> {
-        Binding { race.isAnnounced } set: { isOn in
+        Binding {
+            race.isAnnounced
+        } set: { isOn in
             change { $0.isAnnounced = isOn }
             if isOn, !sessions.isDemo { Task { isRefused = await !reminders.allow() } }
         }

@@ -19,8 +19,14 @@ final class TestKeys: KeyStore, @unchecked Sendable {
     private var refuses = false
 
     init(_ key: String? = nil) { self.key = key }
-    var isLocked: Bool { get { lock.withLock { locked } } set { lock.withLock { locked = newValue } } }
-    var refusesToSave: Bool { get { lock.withLock { refuses } } set { lock.withLock { refuses = newValue } } }
+    var isLocked: Bool {
+        get { lock.withLock { locked } }
+        set { lock.withLock { locked = newValue } }
+    }
+    var refusesToSave: Bool {
+        get { lock.withLock { refuses } }
+        set { lock.withLock { refuses = newValue } }
+    }
     func load() throws -> String? { try lock.withLock { if locked { throw Locked() } else { key } } }
     func save(_ key: String) throws { try lock.withLock { if locked || refuses { throw Locked() } else { self.key = key } } }
     func delete() throws { try lock.withLock { if locked { throw Locked() } else { key = nil } } }

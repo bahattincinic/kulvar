@@ -11,7 +11,9 @@ struct JournalCard: View {
     var body: some View {
         let note = personal.journal.journal.note(activity)
         Card {
-            Button { isWriting = true } label: {
+            Button {
+                isWriting = true
+            } label: {
                 HStack(alignment: .top, spacing: 12) {
                     IconCircle(symbol: "square.and.pencil", color: Theme.accent)
                     Text(note.isEmpty ? String(localized: "Add a note") : note)
@@ -104,7 +106,13 @@ private struct RaceRows: View {
 
     var body: some View {
         let isRace = personal.isRace(activity, among: training.activities)
-        Toggle(isOn: Binding { isRace } set: { personal.setIsRace($0, for: activity, among: training.activities) }) {
+        Toggle(
+            isOn: Binding {
+                isRace
+            } set: {
+                personal.setIsRace($0, for: activity, among: training.activities)
+            }
+        ) {
             HStack(spacing: 12) {
                 IconCircle(symbol: "flag.checkered", color: isRace ? Theme.speed : Theme.secondary)
                 Text("This was a race").foregroundStyle(isRace ? Theme.text : Theme.secondary)
@@ -119,7 +127,9 @@ private struct RaceRows: View {
             HStack(spacing: 12) {
                 Menu {
                     ForEach(offered(race)) { item in
-                        Button { personal.link(activity, to: item, among: training.activities) } label: {
+                        Button {
+                            personal.link(activity, to: item, among: training.activities)
+                        } label: {
                             let title = "\(item.title) · \(Format.shortDay(item.day))"
                             if item.id == race?.id { Label(title, systemImage: "checkmark") } else { Text(title) }
                         }

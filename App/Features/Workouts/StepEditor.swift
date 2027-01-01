@@ -25,11 +25,25 @@ struct StepEditor: View {
                 }
                 switch step.length {
                 case .time(let seconds):
-                    Ladder(title: "Time", value: Binding { seconds } set: { step.length = .time($0) }, step: timeStep, range: 5...21_600) {
+                    Ladder(
+                        title: "Time",
+                        value: Binding {
+                            seconds
+                        } set: {
+                            step.length = .time($0)
+                        }, step: timeStep, range: 5...21_600
+                    ) {
                         Workout.Length.time($0)
                     }
                 case .distance(let metres):
-                    Ladder(title: "Distance", value: Binding { metres } set: { step.length = .distance($0) }, step: distanceStep, range: 25...300_000) {
+                    Ladder(
+                        title: "Distance",
+                        value: Binding {
+                            metres
+                        } set: {
+                            step.length = .distance($0)
+                        }, step: distanceStep, range: 25...300_000
+                    ) {
                         Workout.Length.distance($0).text(sport)
                     }
                 case .open: EmptyView()
@@ -120,21 +134,75 @@ struct StepEditor: View {
         switch step.target {
         case .none: EmptyView()
         case .power(let low, let high):
-            Ladder(title: "From", value: Binding { low * 100 } set: { step.target = .power($0 / 100, max($0 / 100, high)) }, step: { _ in 1 }, range: 20...250) { "\(Format.whole($0))%" }
-            Ladder(title: "To", value: Binding { high * 100 } set: { step.target = .power(min($0 / 100, low), $0 / 100) }, step: { _ in 1 }, range: 20...250) { "\(Format.whole($0))%" }
+            Ladder(
+                title: "From",
+                value: Binding {
+                    low * 100
+                } set: {
+                    step.target = .power($0 / 100, max($0 / 100, high))
+                }, step: { _ in 1 }, range: 20...250
+            ) { "\(Format.whole($0))%" }
+            Ladder(
+                title: "To",
+                value: Binding {
+                    high * 100
+                } set: {
+                    step.target = .power(min($0 / 100, low), $0 / 100)
+                }, step: { _ in 1 }, range: 20...250
+            ) { "\(Format.whole($0))%" }
         case .heartRate(let low, let high):
-            Ladder(title: "From", value: Binding { low } set: { step.target = .heartRate($0, max($0, high)) }, step: { _ in 1 }, range: 60...230) { "\(Format.whole($0)) bpm" }
-            Ladder(title: "To", value: Binding { high } set: { step.target = .heartRate(min($0, low), $0) }, step: { _ in 1 }, range: 60...230) { "\(Format.whole($0)) bpm" }
+            Ladder(
+                title: "From",
+                value: Binding {
+                    low
+                } set: {
+                    step.target = .heartRate($0, max($0, high))
+                }, step: { _ in 1 }, range: 60...230
+            ) { "\(Format.whole($0)) bpm" }
+            Ladder(
+                title: "To",
+                value: Binding {
+                    high
+                } set: {
+                    step.target = .heartRate(min($0, low), $0)
+                }, step: { _ in 1 }, range: 60...230
+            ) { "\(Format.whole($0)) bpm" }
         case .speed(let low, let high):
             if sport == .ride {
-                Ladder(title: "From", value: Binding { low * 3.6 } set: { step.target = .speed($0 / 3.6, max($0 / 3.6, high)) }, step: { _ in 1 }, range: 5...90) { "\(Format.whole($0)) km/h" }
-                Ladder(title: "To", value: Binding { high * 3.6 } set: { step.target = .speed(min($0 / 3.6, low), $0 / 3.6) }, step: { _ in 1 }, range: 5...90) { "\(Format.whole($0)) km/h" }
+                Ladder(
+                    title: "From",
+                    value: Binding {
+                        low * 3.6
+                    } set: {
+                        step.target = .speed($0 / 3.6, max($0 / 3.6, high))
+                    }, step: { _ in 1 }, range: 5...90
+                ) { "\(Format.whole($0)) km/h" }
+                Ladder(
+                    title: "To",
+                    value: Binding {
+                        high * 3.6
+                    } set: {
+                        step.target = .speed(min($0 / 3.6, low), $0 / 3.6)
+                    }, step: { _ in 1 }, range: 5...90
+                ) { "\(Format.whole($0)) km/h" }
             } else {
                 // In seconds for each kilometre or 100 metres, so the faster end is the smaller number.
                 let unit = sport == .swim ? 100.0 : 1000
                 let pace = { (value: Double) in "\(Format.clock(value)) \(Format.effortUnit(sport))" }
-                Ladder(title: "Fastest", value: Binding { (unit / high).rounded() } set: { step.target = .speed(min(low, unit / $0), unit / $0) }, step: { _ in 1 }, range: sport == .swim ? 45...300 : 140...900, label: pace)
-                Ladder(title: "Slowest", value: Binding { (unit / low).rounded() } set: { step.target = .speed(unit / $0, max(high, unit / $0)) }, step: { _ in 1 }, range: sport == .swim ? 45...300 : 140...900, label: pace)
+                Ladder(
+                    title: "Fastest",
+                    value: Binding {
+                        (unit / high).rounded()
+                    } set: {
+                        step.target = .speed(min(low, unit / $0), unit / $0)
+                    }, step: { _ in 1 }, range: sport == .swim ? 45...300 : 140...900, label: pace)
+                Ladder(
+                    title: "Slowest",
+                    value: Binding {
+                        (unit / low).rounded()
+                    } set: {
+                        step.target = .speed(unit / $0, max(high, unit / $0))
+                    }, step: { _ in 1 }, range: sport == .swim ? 45...300 : 140...900, label: pace)
             }
         }
     }

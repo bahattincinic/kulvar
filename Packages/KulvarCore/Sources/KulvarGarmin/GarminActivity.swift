@@ -63,7 +63,7 @@ enum GarminActivity {
                 heartRateZoneSeconds: GarminZones.heartRate(in: item),
                 powerZoneSeconds: GarminZones.power(in: item),
                 locationName: locationName, isManual: manualActivity ?? false, isRace: GarminEvent.isRace(in: item))
-    }
+        }
 
         /// Garmin writes "2026-12-29 08:12:13", without a zone.
         private static func date(_ text: String) throws -> Date {

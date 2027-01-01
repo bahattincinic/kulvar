@@ -54,7 +54,8 @@
                 IntervalBlock(steps: block.steps.map { IntervalStep($0.kind == .rest || $0.kind == .recovery ? .recovery : .work, step: step($0)) }, iterations: block.repeats)
             }
             intervals += exercises.map { planned in
-                let name = "\(ExerciseLibrary[planned.exercise]?.name ?? "") · \([planned.amount.text, planned.weight.map(Format.weight)].compactMap { $0 }.joined(separator: " · "))"
+                let name =
+                    "\(ExerciseLibrary[planned.exercise]?.name ?? "") · \([planned.amount.text, planned.weight.map(Format.weight)].compactMap { $0 }.joined(separator: " · "))"
                 let length: Length = if case .seconds(let seconds) = planned.amount { .time(seconds) } else { .open }
                 return IntervalBlock(
                     steps: [

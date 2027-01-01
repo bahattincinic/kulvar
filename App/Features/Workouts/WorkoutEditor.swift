@@ -37,7 +37,14 @@ struct WorkoutEditor: View {
                     TextField("Name", text: $draft.workout.title, prompt: Text(draft.defaultTitle)).accessibilityIdentifier("workout-title")
                     TextField("Note", text: $draft.workout.note, axis: .vertical).lineLimit(1...4)
                     if workout.sport == .swim {
-                        Picker("Pool length", selection: Binding { workout.poolLength ?? 0 } set: { workout.poolLength = $0 == 0 ? nil : $0 }) {
+                        Picker(
+                            "Pool length",
+                            selection: Binding {
+                                workout.poolLength ?? 0
+                            } set: {
+                                workout.poolLength = $0 == 0 ? nil : $0
+                            }
+                        ) {
                             ForEach([20.0, 25, 33, 50], id: \.self) { Text(Format.metres($0)).tag($0) }
                             Text("Open water").tag(0.0)
                         }

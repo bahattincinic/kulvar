@@ -87,9 +87,11 @@
             return try await unlocked {
                 // Asking for what was never requested is an error.
                 async let steps = measures.contains(.steps) ? values(.stepCount, .count(), .cumulativeSum, start, end) : [:]
-                async let resting = measures.contains(.restingHeartRate)
+                async let resting =
+                    measures.contains(.restingHeartRate)
                     ? values(.restingHeartRate, Self.beatsPerMinute, .discreteAverage, start, end) : [:]
-                async let variability = measures.contains(.variability)
+                async let variability =
+                    measures.contains(.variability)
                     ? values(.heartRateVariabilitySDNN, .secondUnit(with: .milli), .discreteAverage, start, end) : [:]
                 async let nights = measures.contains(.sleep) ? nights(from: start, to: end, zone) : []
                 var days = Dictionary(try await nights.map { ($0.day, $0) }) { first, _ in first }

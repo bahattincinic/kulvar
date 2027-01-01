@@ -14,7 +14,8 @@ public enum Sport: String, CaseIterable, Codable, Sendable, Identifiable {
     public init(typeKey key: String) {
         switch key {
         case let key where key.contains("running"): self = .run
-        case let key where key.contains("cycling") || key.contains("biking") || key.contains("ride")
+        case let key
+        where key.contains("cycling") || key.contains("biking") || key.contains("ride")
             || key.contains("bmx") || key.contains("cyclocross"):
             self = .ride
         case let key where key.contains("swimming"): self = .swim

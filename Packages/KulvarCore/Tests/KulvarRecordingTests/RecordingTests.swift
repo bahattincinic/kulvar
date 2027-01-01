@@ -52,9 +52,11 @@ private func readings(_ values: [Double], every seconds: Double) -> [Recording.R
 
 @Test func smallWaversAreNotAClimb() {
     func climb(_ altitudes: [Double]) -> Double? {
-        Recording(places: altitudes.enumerated().map {
-            .init(time: start + Double($0.offset), latitude: 0, longitude: 0, altitude: $0.element)
-        }).climb
+        Recording(
+            places: altitudes.enumerated().map {
+                .init(time: start + Double($0.offset), latitude: 0, longitude: 0, altitude: $0.element)
+            }
+        ).climb
     }
     #expect(climb([100, 102, 99, 101, 100]) == 0)
     #expect(climb([100, 120, 119, 140, 100, 130]) == 70)

@@ -10,8 +10,15 @@ struct CloudSection: View {
     var body: some View {
         if cloud.isOffered {
             Section("iCloud") {
-                Toggle("Sync through iCloud", isOn: Binding { cloud.isOn } set: { if $0 { cloud.turnOn() } else { cloud.turnOff() } })
-                    .accessibilityIdentifier("cloud-sync")
+                Toggle(
+                    "Sync through iCloud",
+                    isOn: Binding {
+                        cloud.isOn
+                    } set: {
+                        if $0 { cloud.turnOn() } else { cloud.turnOff() }
+                    }
+                )
+                .accessibilityIdentifier("cloud-sync")
                 if cloud.isOn {
                     LabeledContent("Status") { status.accessibilityIdentifier("cloud-status") }
                     Button("Delete from iCloud…", role: .destructive) { asksToDelete = true }
@@ -24,8 +31,10 @@ struct CloudSection: View {
                         }
                         .alert("The data in iCloud could not be deleted", isPresented: $hasFailed) {}
                 }
-                Text("Keeps your goals, races, notes, gear, workouts and last used weights the same on your devices. Activities are never put in iCloud: every device reads them from their source.")
-                    .settingsNote()
+                Text(
+                    "Keeps your goals, races, notes, gear, workouts and last used weights the same on your devices. Activities are never put in iCloud: every device reads them from their source."
+                )
+                .settingsNote()
             }
         }
     }
@@ -154,16 +163,33 @@ struct ImportQuestion: ViewModifier {
             }
             // Each on a view of its own, so that they do not get in each other's way.
             .background {
-                Color.clear.alert("Import this file?", isPresented: Binding { offer != nil } set: { if !$0 { offer = nil } }, presenting: offer) { offer in
+                Color.clear.alert(
+                    "Import this file?",
+                    isPresented: Binding {
+                        offer != nil
+                    } set: {
+                        if !$0 { offer = nil }
+                    }, presenting: offer
+                ) { offer in
                     Button("Import") { take(offer) }.accessibilityIdentifier("confirm-import")
                     Button("Cancel", role: .cancel) { try? FileManager.default.removeItem(at: offer.file) }
-                } message: { Text(description($0.contents)) }
+                } message: {
+                    Text(description($0.contents))
+                }
             }
             .background {
                 Color.clear.alert(
-                    outcome.map { Text($0.title) } ?? Text(verbatim: ""), isPresented: Binding { outcome != nil } set: { if !$0 { outcome = nil } },
+                    outcome.map { Text($0.title) } ?? Text(verbatim: ""),
+                    isPresented: Binding {
+                        outcome != nil
+                    } set: {
+                        if !$0 { outcome = nil }
+                    },
                     presenting: outcome
-                ) { _ in } message: { Text($0.message) }
+                ) { _ in
+                } message: {
+                    Text($0.message)
+                }
             }
     }
 

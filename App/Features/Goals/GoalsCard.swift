@@ -23,7 +23,9 @@ struct GoalsCard: View {
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 28)], alignment: .leading, spacing: 22) {
                 ForEach(personal.goals.all) { goal in
-                    Button { edited = goal } label: {
+                    Button {
+                        edited = goal
+                    } label: {
                         GoalLane(goal: goal, progress: GoalProgress(goal, activities: activities, now: now))
                     }
                     .buttonStyle(.plain)

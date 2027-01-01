@@ -95,7 +95,9 @@ struct RunningFormCard: View {
     }
 
     private func tile(_ measure: Measure, isShown: Bool) -> some View {
-        Button { chosen = measure } label: {
+        Button {
+            chosen = measure
+        } label: {
             VStack(alignment: .leading, spacing: 4) {
                 Text(measure.title).font(.caption).foregroundStyle(Theme.secondary).lineLimit(1).minimumScaleFactor(0.8)
                 FigureText(readings[keyPath: measure.average].map(measure.format) ?? "", size: 19).minimumScaleFactor(0.6)

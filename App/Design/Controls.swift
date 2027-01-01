@@ -27,7 +27,9 @@ struct SportFilter<Leading: View>: View {
 
     private func chip(_ sport: Sport?, title: LocalizedStringResource) -> some View {
         let isSelected = selection == sport
-        return FilterChip(title: title, isSelected: isSelected) { selection = sport } icon: {
+        return FilterChip(title: title, isSelected: isSelected) {
+            selection = sport
+        } icon: {
             if let sport { Circle().fill(Theme.color(sport)).frame(width: 8, height: 8) }
         }
         .accessibilityIdentifier("sport-\(sport?.rawValue ?? "all")")
@@ -79,7 +81,9 @@ struct Segments<Value: Hashable>: View {
         HStack(spacing: 2) {
             ForEach(options, id: \.self) { option in
                 let isSelected = option == selection
-                Button { selection = option } label: {
+                Button {
+                    selection = option
+                } label: {
                     Group {
                         if let symbol {
                             Image(systemName: symbol(option)).accessibilityLabel(Text(title(option)))
@@ -142,10 +146,14 @@ struct DatePill: View {
 
     private func arrow(_ title: LocalizedStringResource, _ symbol: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Label { Text(title) } icon: { Image(systemName: symbol).font(.footnote.weight(.semibold)) }
-                .labelStyle(.iconOnly)
-                .frame(width: 34, height: 36)
-                .contentShape(.rect)
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: symbol).font(.footnote.weight(.semibold))
+            }
+            .labelStyle(.iconOnly)
+            .frame(width: 34, height: 36)
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("\(identifier)-\(symbol == "chevron.left" ? "previous" : "next")")

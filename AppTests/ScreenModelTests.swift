@@ -21,7 +21,11 @@ import Testing
         let lookup = ActivityDetailModel.Lookup { activity in
             if activity.id == 1 { try? await Task.sleep(for: .milliseconds(300)) }
             return self.track(Double(activity.id))
-        } readings: { _ in Readings() } powerBests: { _ in [:] }
+        } readings: { _ in
+            Readings()
+        } powerBests: { _ in
+            [:]
+        }
         async let first: Void = model.load(activity(1), from: lookup)
         try? await Task.sleep(for: .milliseconds(50))
         await model.load(activity(2), from: lookup)
@@ -32,9 +36,25 @@ import Testing
 
     @Test func aDownloadThatWasEndedCanBeTriedAgain() async {
         let model = ActivityDetailModel()
-        await model.load(activity(1), from: .init { _ in throw URLError(.cancelled) } readings: { _ in Readings() } powerBests: { _ in [:] })
+        await model.load(
+            activity(1),
+            from: .init { _ in
+                throw URLError(.cancelled)
+            } readings: { _ in
+                Readings()
+            } powerBests: { _ in
+                [:]
+            })
         #expect(!model.isLoading)
-        await model.load(activity(1), from: .init { _ in nil } readings: { _ in Readings() } powerBests: { _ in [:] })
+        await model.load(
+            activity(1),
+            from: .init { _ in
+                nil
+            } readings: { _ in
+                Readings()
+            } powerBests: { _ in
+                [:]
+            })
         if case .noFile = model.content {} else { Issue.record("still shows something else") }
     }
 

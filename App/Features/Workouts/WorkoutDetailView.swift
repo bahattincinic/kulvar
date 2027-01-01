@@ -78,7 +78,9 @@ struct WorkoutDetailView: View {
     private func heading(_ workout: Workout) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
-                Label { Text(workout.sport.title) } icon: {
+                Label {
+                    Text(workout.sport.title)
+                } icon: {
                     Image(systemName: workout.symbol).foregroundStyle(Theme.color(workout.sport))
                 }
                 .font(.subheadline.weight(.semibold))
@@ -87,7 +89,9 @@ struct WorkoutDetailView: View {
                 Text(workout.summary(for: personal.workouts.athlete)).foregroundStyle(Theme.secondary)
             }
             if workout.canPlay {
-                Button { played = workout } label: {
+                Button {
+                    played = workout
+                } label: {
                     Label("Start", systemImage: "play.fill").font(.headline).frame(maxWidth: isWide ? 220 : .infinity, minHeight: 36).foregroundStyle(.white)
                 }
                 .buttonStyle(.borderedProminent)
@@ -105,7 +109,9 @@ struct WorkoutDetailView: View {
             case .swim: String(localized: "Threshold \(Format.effort(athlete.swimThreshold, sport: .swim) ?? "–")")
             default: String(localized: "Threshold \(Format.effort(athlete.runThreshold, sport: .run) ?? "–")")
             }
-        return Button { editsNumbers = true } label: {
+        return Button {
+            editsNumbers = true
+        } label: {
             HStack {
                 Label("Worked out for you", systemImage: "gauge.with.needle")
                 Spacer()

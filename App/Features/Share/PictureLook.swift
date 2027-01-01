@@ -106,7 +106,9 @@
 
         private func swatch(_ choice: PictureLook) -> some View {
             let isOn = photo == nil && look == choice
-            return Button { (look, photo) = (choice, nil) } label: {
+            return Button {
+                (look, photo) = (choice, nil)
+            } label: {
                 Circle().fill(choice.color).stroke(Theme.secondary.opacity(0.5), lineWidth: 1).frame(width: 26, height: 26)
                     .padding(4)
                     .overlay { if isOn { Circle().strokeBorder(Theme.accent, lineWidth: 2) } }
@@ -160,9 +162,15 @@
         @State private var isShown = false
 
         var body: some View {
-            Button { isShown = true } label: {
-                Label { Text(title) } icon: { Image(systemName: "square.and.arrow.up") }
-                    .labelStyle(.iconOnly).frame(width: 44, height: 44).contentShape(.rect)
+            Button {
+                isShown = true
+            } label: {
+                Label {
+                    Text(title)
+                } icon: {
+                    Image(systemName: "square.and.arrow.up")
+                }
+                .labelStyle(.iconOnly).frame(width: 44, height: 44).contentShape(.rect)
             }
             .accessibilityIdentifier(identifier)
             .sheet(isPresented: $isShown) { sheet }

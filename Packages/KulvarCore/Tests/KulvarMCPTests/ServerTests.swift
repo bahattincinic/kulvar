@@ -115,11 +115,12 @@ private func connect(_ server: Server) async throws -> Client {
         #expect(elapsed.allSatisfy { (600...1200).contains($0) })
     }
 
-    @Test(arguments: [
-        ("get_volume", ["granularity": "day"], "week, month, year"), ("get_volume", ["count": 0], "from 1 to 104"),
-        ("list_activities", ["from": "yesterday"], "2026-12-29"), ("list_activities", ["town": "x"], "town"),
-        ("get_activity", ["id": 1], "list_activities"), ("get_activity", [:], "id must be"),
-    ] as [(String, [String: Value], String)])
+    @Test(
+        arguments: [
+            ("get_volume", ["granularity": "day"], "week, month, year"), ("get_volume", ["count": 0], "from 1 to 104"),
+            ("list_activities", ["from": "yesterday"], "2026-12-29"), ("list_activities", ["town": "x"], "town"),
+            ("get_activity", ["id": 1], "list_activities"), ("get_activity", [:], "id must be"),
+        ] as [(String, [String: Value], String)])
     func explainsWhatIsWrong(tool: String, arguments: [String: Value], hint: String) async throws {
         let client = try await connect(try await makeServer())
         let result = try await client.callTool(name: tool, arguments: arguments)

@@ -66,7 +66,10 @@ extension Recovery.Finding {
     var sentence: String {
         switch self {
         case .loadUpRestDown(let load, let signs):
-            String(localized: "In the last 7 days your training load was \(Format.share(load)) above your four weeks before, with \(Self.list(signs)). An easy day may do more than a hard one.")
+            String(
+                localized:
+                    "In the last 7 days your training load was \(Format.share(load)) above your four weeks before, with \(Self.list(signs)). An easy day may do more than a hard one."
+            )
         case .restDown(let signs):
             String(localized: "The last 7 days came with \(Self.list(signs)) than in your four weeks before. Your training load rose little or not at all.")
         case .loadUpRestSteady(let load):

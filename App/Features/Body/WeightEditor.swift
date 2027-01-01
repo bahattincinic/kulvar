@@ -105,9 +105,11 @@ struct WeightGoalEditor: View {
                     }
                 } footer: {
                     if let goal, let pace = goal.pace {
-                        Text(goal.isFast
-                            ? "That is \(Format.weightChange(pace)) a week, more than 1% of your weight. A slower pace is easier to keep, and leaves you the strength to train."
-                            : "That is \(Format.weightChange(pace)) a week.")
+                        Text(
+                            goal.isFast
+                                ? "That is \(Format.weightChange(pace)) a week, more than 1% of your weight. A slower pace is easier to keep, and leaves you the strength to train."
+                                : "That is \(Format.weightChange(pace)) a week."
+                        )
                         .settingsNote()
                         .accessibilityIdentifier("goal-pace")
                     }
@@ -162,6 +164,8 @@ private struct KilogramField: View {
                     .accessibilityIdentifier(identifier)
                 Text(verbatim: "kg").foregroundStyle(Theme.secondary)
             }
-        } label: { Text(title) }
+        } label: {
+            Text(title)
+        }
     }
 }

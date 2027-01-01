@@ -15,19 +15,43 @@ struct PlannedExerciseFields: View {
         Stepper(value: $planned.sets, in: 1...20) { line("Sets", planned.sets.formatted()) }
         switch planned.amount {
         case .repetitions(let count):
-            Stepper(value: Binding { count } set: { planned.amount = .repetitions($0) }, in: 1...100) { line("Repetitions", count.formatted()) }
+            Stepper(
+                value: Binding {
+                    count
+                } set: {
+                    planned.amount = .repetitions($0)
+                }, in: 1...100
+            ) { line("Repetitions", count.formatted()) }
         case .seconds(let seconds):
-            Stepper(value: Binding { seconds } set: { planned.amount = .seconds($0) }, in: 5...3600, step: 5) {
+            Stepper(
+                value: Binding {
+                    seconds
+                } set: {
+                    planned.amount = .seconds($0)
+                }, in: 5...3600, step: 5
+            ) {
                 line("Time", Workout.Length.time(seconds))
             }
         }
         if gear.hasWeight || planned.weight != nil {
-            Stepper(value: Binding { planned.weight ?? 0 } set: { planned.weight = $0 > 0 ? $0 : nil }, in: 0...500, step: gear.weightStep) {
+            Stepper(
+                value: Binding {
+                    planned.weight ?? 0
+                } set: {
+                    planned.weight = $0 > 0 ? $0 : nil
+                }, in: 0...500, step: gear.weightStep
+            ) {
                 line("Weight", planned.weight.map(Format.weight) ?? "–")
             }
         }
         Stepper(value: $planned.rest, in: 0...600, step: 15) { line("Rest", planned.rest > 0 ? Workout.Length.time(planned.rest) : "–") }
-        Toggle("By time", isOn: Binding { if case .seconds = planned.amount { true } else { false } } set: { planned.amount = $0 ? .seconds(30) : .repetitions(10) })
+        Toggle(
+            "By time",
+            isOn: Binding {
+                if case .seconds = planned.amount { true } else { false }
+            } set: {
+                planned.amount = $0 ? .seconds(30) : .repetitions(10)
+            })
     }
 
     private func line(_ title: LocalizedStringResource, _ value: String) -> some View {

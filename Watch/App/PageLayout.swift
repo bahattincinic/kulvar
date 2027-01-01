@@ -139,7 +139,9 @@ struct PageEditor: View {
     }
 
     private func row(_ page: WatchPage, _ symbol: String, _ color: Color, action: @escaping () -> Void) -> some View {
-        Button { withAnimation { action() } } label: {
+        Button {
+            withAnimation { action() }
+        } label: {
             HStack(spacing: 8) {
                 Image(systemName: page.symbol).font(.footnote).foregroundStyle(Theme.brand).frame(width: 20)
                 VStack(alignment: .leading, spacing: 0) {

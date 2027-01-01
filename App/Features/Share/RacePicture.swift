@@ -44,7 +44,9 @@
         private func content(_ u: CGFloat) -> some View {
             VStack(alignment: .leading, spacing: 18 * u) {
                 VStack(alignment: .leading, spacing: 5 * u) {
-                    Label { Text(race.kind.title) } icon: {
+                    Label {
+                        Text(race.kind.title)
+                    } icon: {
                         Image(systemName: race.sport.symbol).foregroundStyle(look.color(Theme.color(race.sport)))
                     }
                     .font(.system(size: 15 * u, weight: .semibold))

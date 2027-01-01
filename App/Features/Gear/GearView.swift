@@ -201,7 +201,11 @@ struct GearDetailView: View {
                     LabeledContent {
                         Text("since \(Format.shortDay(since))").foregroundStyle(Theme.secondary)
                     } label: {
-                        Label { Text(sport.title) } icon: { Image(systemName: sport.symbol).foregroundStyle(Theme.color(sport)) }
+                        Label {
+                            Text(sport.title)
+                        } icon: {
+                            Image(systemName: sport.symbol).foregroundStyle(Theme.color(sport))
+                        }
                     }
                 }
             }

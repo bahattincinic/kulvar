@@ -83,8 +83,12 @@ private struct RaceHero: View {
     var body: some View {
         let days = race.daysLeft(now: now)
         VStack(alignment: .leading, spacing: 6) {
-            Label { Text(race.kind.title) } icon: { Image(systemName: race.sport.symbol).foregroundStyle(Theme.color(race.sport)) }
-                .font(.subheadline.weight(.semibold))
+            Label {
+                Text(race.kind.title)
+            } icon: {
+                Image(systemName: race.sport.symbol).foregroundStyle(Theme.color(race.sport))
+            }
+            .font(.subheadline.weight(.semibold))
             Text(race.title).font(.system(isWide ? .largeTitle : .title, weight: .bold)).tracking(-0.8)
                 .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
             Group {

@@ -40,7 +40,11 @@ final class SavedList<Item: SavedItem> {
         for element in list {
             if let data = try? JSONSerialization.data(withJSONObject: element, options: .fragmentsAllowed),
                 let item = try? JSONDecoder().decode(Item.self, from: data)
-            { items.append(item) } else { unread.append(element) }
+            {
+                items.append(item)
+            } else {
+                unread.append(element)
+            }
         }
         return (items, unread, true)
     }

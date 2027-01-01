@@ -14,7 +14,13 @@ struct AthleteView: View {
         NavigationStack {
             Form {
                 Section {
-                    Stepper(value: Binding { workouts.athlete.ftp ?? 200 } set: { workouts.athlete.ftp = $0 }, in: 60...600, step: 5) {
+                    Stepper(
+                        value: Binding {
+                            workouts.athlete.ftp ?? 200
+                        } set: {
+                            workouts.athlete.ftp = $0
+                        }, in: 60...600, step: 5
+                    ) {
                         row("FTP", workouts.athlete.ftp.map { "\(Format.whole($0)) W" } ?? "–")
                     }
                     .accessibilityIdentifier("ftp")
@@ -65,6 +71,10 @@ struct AthleteView: View {
         func change(_ seconds: Double) { speed.wrappedValue = metres / min(900, max(40, (metres / speed.wrappedValue).rounded() + seconds)) }
         return Stepper {
             row(title, Format.effort(speed.wrappedValue, sport: sport) ?? "–")
-        } onIncrement: { change(-step) } onDecrement: { change(step) }
+        } onIncrement: {
+            change(-step)
+        } onDecrement: {
+            change(step)
+        }
     }
 }

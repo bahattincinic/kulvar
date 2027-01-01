@@ -37,7 +37,11 @@
                     photo: photo)
             } controls: {
                 Segments(
-                    selection: Binding { period.granularity } set: { period = Period($0, containing: now) },
+                    selection: Binding {
+                        period.granularity
+                    } set: {
+                        period = Period($0, containing: now)
+                    },
                     options: Granularity.allCases, identifier: "recap-granularity"
                 ) { $0.title }
                 HStack(spacing: 10) {
@@ -65,9 +69,15 @@
         }
 
         private func arrow(_ title: LocalizedStringResource, _ symbol: String, by count: Int) -> some View {
-            Button { period = period.shifted(by: count) } label: {
-                Label { Text(title) } icon: { Image(systemName: symbol).font(.footnote.weight(.semibold)) }
-                    .labelStyle(.iconOnly).frame(width: 40, height: 36).contentShape(.rect)
+            Button {
+                period = period.shifted(by: count)
+            } label: {
+                Label {
+                    Text(title)
+                } icon: {
+                    Image(systemName: symbol).font(.footnote.weight(.semibold))
+                }
+                .labelStyle(.iconOnly).frame(width: 40, height: 36).contentShape(.rect)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier(count < 0 ? "recap-previous" : "recap-next")

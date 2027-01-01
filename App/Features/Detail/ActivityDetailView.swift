@@ -85,7 +85,7 @@ struct ActivityDetailView: View {
                     ZonesCard(kind: .heartRate, seconds: activity.heartRateZoneSeconds)
                     ZonesCard(kind: .power, seconds: activity.powerZoneSeconds)
                 }
-                if track.laps.count > 1 { 
+                if track.laps.count > 1 {
                     LapsCard(laps: track.laps, sport: activity.sport, cursor: cursor) { index in
                         choose(cursor.lap == index ? nil : index)
                         // The page runs under the toolbar, so stop short of its top edge.
@@ -176,11 +176,13 @@ private struct SummaryTiles: View {
                 if let drift { StatTile(title: "Heart rate drift", value: Format.percent(drift)) }
             }
             if drift != nil {
-                Text(activity.sport == .ride
-                    ? "Drift is how much less power each heartbeat gave in the second half. Under 5% is a steady effort."
-                    : "Drift is how much less speed each heartbeat gave in the second half. Under 5% is a steady effort.")
-                    .font(.caption)
-                    .foregroundStyle(Theme.secondary)
+                Text(
+                    activity.sport == .ride
+                        ? "Drift is how much less power each heartbeat gave in the second half. Under 5% is a steady effort."
+                        : "Drift is how much less speed each heartbeat gave in the second half. Under 5% is a steady effort."
+                )
+                .font(.caption)
+                .foregroundStyle(Theme.secondary)
             }
         }
         .accessibilityRegion("summary")

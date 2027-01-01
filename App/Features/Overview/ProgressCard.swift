@@ -47,7 +47,9 @@ struct ProgressCard: View {
             Text(week.contains(now) ? "Last 12 weeks" : "12 weeks up to this one").font(.caption).foregroundStyle(Theme.secondary)
             chart(points, shown: shown, metric: metric, color: color)
                 .frame(minHeight: 180, idealHeight: 190, maxHeight: fillsRow ? .infinity : 200)
-            Button { router.screen = .volume } label: {
+            Button {
+                router.screen = .volume
+            } label: {
                 Text("More in the analysis").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 40)
                     .overlay { Capsule().strokeBorder(Theme.line, lineWidth: 1.5) }
                     .contentShape(.capsule)
@@ -78,7 +80,11 @@ struct ProgressCard: View {
             Picker("Sport", selection: $storedSport) {
                 Label("All sports", systemImage: "square.stack.3d.up").tag("")
                 ForEach(sports) { sport in
-                    Label { Text(sport.title) } icon: { Image(systemName: sport.symbol) }.tag(sport.rawValue)
+                    Label {
+                        Text(sport.title)
+                    } icon: {
+                        Image(systemName: sport.symbol)
+                    }.tag(sport.rawValue)
                 }
             }
             .pickerStyle(.inline)
@@ -103,7 +109,9 @@ struct ProgressCard: View {
 
     private func chart(_ points: [Point], shown: Point, metric: Metric, color: Color) -> some View {
         let value = { (point: Point) in point.totals[metric] / metric.axisDivisor }
-        let cursor = Binding<Date?> { nil } set: { date in
+        let cursor = Binding<Date?> {
+            nil
+        } set: { date in
             if let date {
                 chosen = points.min { abs($0.id.timeIntervalSince(date)) < abs($1.id.timeIntervalSince(date)) }?.id
             } else {

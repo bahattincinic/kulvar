@@ -25,7 +25,8 @@ public enum Equipment: String, CaseIterable, Sendable {
             case "cable", "rope": .cable
             case "band", "resistance band": .band
             case "leverage machine", "smith machine", "sled machine", "upper body ergometer", "skierg machine", "stationary bike",
-                "elliptical machine", "stepmill machine": .machine
+                "elliptical machine", "stepmill machine":
+                .machine
             default: .other
             }
     }

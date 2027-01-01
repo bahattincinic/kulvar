@@ -19,7 +19,9 @@ struct DailyCard: View {
         let day = days.first { $0.date == chosen } ?? usual
         Card {
             CardHeader("Daily") {
-                Button { router.showActivities(ActivityFilter()) } label: {
+                Button {
+                    router.showActivities(ActivityFilter())
+                } label: {
                     HStack(spacing: 5) {
                         Text("All activities")
                         Image(systemName: "chevron.right").font(.caption.weight(.semibold))
@@ -33,10 +35,14 @@ struct DailyCard: View {
             }
             HStack(spacing: 4) {
                 ForEach(days) { item in
-                    Button { chosen = item.date } label: { DayTab(day: item, isChosen: item.id == day.id, isAhead: item.date > today) }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(item.id == day.id ? .isSelected : [])
-                        .accessibilityIdentifier("day")
+                    Button {
+                        chosen = item.date
+                    } label: {
+                        DayTab(day: item, isChosen: item.id == day.id, isAhead: item.date > today)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(item.id == day.id ? .isSelected : [])
+                    .accessibilityIdentifier("day")
                 }
             }
             VStack(spacing: 0) {

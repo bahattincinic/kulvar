@@ -53,10 +53,11 @@ public struct PolarSync: TrainingSync, DailySource {
             seen.formUnion(sessions.map(\.activityID))
             // What is known already has more to it than the list says, and must not be overwritten.
             let changed = sessions.filter { full || edits[$0.activityID] != ($0.modified ?? "") }
-            try await store.save(changed.compactMap { session in
-                guard let activity = session.activity(sports: sports, title: title) else { return nil }
-                return ActivityRecord(activity, revision: session.modified ?? "")
-            })
+            try await store.save(
+                changed.compactMap { session in
+                    guard let activity = session.activity(sports: sports, title: title) else { return nil }
+                    return ActivityRecord(activity, revision: session.modified ?? "")
+                })
             for session in changed { try await store.setFileState(.pending, for: session.activityID) }
             await progress(seen.count)
             end = start

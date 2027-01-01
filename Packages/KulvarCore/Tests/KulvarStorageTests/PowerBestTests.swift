@@ -33,10 +33,11 @@ import Testing
             record(2, "lap_swimming", day: 1, Best(.time, 1000, 1210)), record(3, "strength_training", day: 1),
         ])
         let entries = try await store.recordEntries().sorted { $0.activityID < $1.activityID }
-        #expect(entries == [
-            RecordEntry(kind: RecordKind(.run, .time(over: 1000)), activityID: 1, value: 251.5),
-            RecordEntry(kind: RecordKind(.swim, .time(over: 1000)), activityID: 2, value: 1210),
-        ])
+        #expect(
+            entries == [
+                RecordEntry(kind: RecordKind(.run, .time(over: 1000)), activityID: 1, value: 251.5),
+                RecordEntry(kind: RecordKind(.swim, .time(over: 1000)), activityID: 2, value: 1210),
+            ])
     }
 
     /// A database as 0.9.1 left it, with an activity of each source and one that nobody can read.

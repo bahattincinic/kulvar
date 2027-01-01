@@ -116,7 +116,9 @@ public struct RouteDraft: Equatable, Sendable {
         let joint = isInside ? leg(from: now.pins[index - 1].point, to: now.pins[index + 1].point) : nil
         change {
             $0.pins.remove(at: index)
-            if let joint { $0.legs.replaceSubrange(index - 1...index, with: [joint]) } else if !$0.legs.isEmpty {
+            if let joint {
+                $0.legs.replaceSubrange(index - 1...index, with: [joint])
+            } else if !$0.legs.isEmpty {
                 $0.legs.remove(at: index == 0 ? 0 : index - 1)
             }
         }
@@ -189,7 +191,9 @@ public struct RouteDraft: Equatable, Sendable {
         for part in 1..<count {
             if let index = distances.firstIndex(where: { $0 >= length * Double(part) / Double(count) }), index > cuts[cuts.count - 1],
                 index < points.count - 1
-            { cuts.append(index) }
+            {
+                cuts.append(index)
+            }
         }
         cuts.append(points.count - 1)
         change {

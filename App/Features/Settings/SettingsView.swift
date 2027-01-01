@@ -40,9 +40,13 @@ import SwiftUI
         var body: some View {
             NavigationSplitView {
                 List(Pane.allCases, selection: $pane) { pane in
-                    Label { Text(pane.title) } icon: { Image(systemName: pane.symbol) }
-                        .padding(.vertical, 3)
-                        .accessibilityIdentifier("settings-\(pane.rawValue)")
+                    Label {
+                        Text(pane.title)
+                    } icon: {
+                        Image(systemName: pane.symbol)
+                    }
+                    .padding(.vertical, 3)
+                    .accessibilityIdentifier("settings-\(pane.rawValue)")
                 }
                 .toolbar(removing: .sidebarToggle)
                 .frame(minWidth: 210)

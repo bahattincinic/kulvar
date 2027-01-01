@@ -6,7 +6,9 @@ struct SyncButton: View {
     @State private var isOpen = false
 
     var body: some View {
-        Button { isOpen = true } label: {
+        Button {
+            isOpen = true
+        } label: {
             HStack(spacing: 5) {
                 Image(systemName: symbol)
                     .foregroundStyle(hasFailed ? Theme.heart : Theme.secondary)

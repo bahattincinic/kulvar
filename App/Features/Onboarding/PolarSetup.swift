@@ -12,10 +12,14 @@ struct PolarChoice: View {
             Text("Reads your training from Polar Flow with a free client of your own. Setting it up takes about five minutes, once.")
                 .foregroundStyle(Theme.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Button { isSettingUp = true } label: { Text("Set up Polar").frame(minWidth: 120) }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
-                .accessibilityIdentifier("set-up-polar")
+            Button {
+                isSettingUp = true
+            } label: {
+                Text("Set up Polar").frame(minWidth: 120)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            .accessibilityIdentifier("set-up-polar")
         }
         .sheet(isPresented: $isSettingUp) { PolarSetup() }
     }

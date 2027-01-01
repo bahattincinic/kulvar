@@ -46,7 +46,9 @@ extension LabelStyle where Self == AdaptiveLabels {
         @State private var isRefused = false
 
         var body: some View {
-            Button { isLooking = true } label: {
+            Button {
+                isLooking = true
+            } label: {
                 Group { if isLooking { ProgressView() } else { Image(systemName: "location") } }
                     .frame(width: 44, height: 44).background(.regularMaterial, in: .circle)
             }

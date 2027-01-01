@@ -70,8 +70,16 @@ struct NewWorkoutMenu: View {
     var body: some View {
         Menu {
             ForEach(Workout.sports) { sport in
-                Button { create(.starting(sport)) } label: { Label { Text(sport.title) } icon: { Image(systemName: sport.symbol) } }
-                    .accessibilityIdentifier("new-\(sport.rawValue)")
+                Button {
+                    create(.starting(sport))
+                } label: {
+                    Label {
+                        Text(sport.title)
+                    } icon: {
+                        Image(systemName: sport.symbol)
+                    }
+                }
+                .accessibilityIdentifier("new-\(sport.rawValue)")
             }
             Divider()
             Button("Route", systemImage: "map") { create(Workout(title: "", sport: .run, route: Route(points: []))) }.accessibilityIdentifier("new-route")

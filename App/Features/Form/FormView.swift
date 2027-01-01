@@ -79,8 +79,10 @@ struct FormView: View {
                 } else if sessions.source == .polar {
                     Text("The training load is Polar's Cardio Load. Where there is none, it is estimated from heart rate zones, or from time.")
                 } else if result.estimated > 0 {
-                    Text("Garmin sent no training load for \(result.estimated) of \(training.activities.count) activities. Theirs is estimated from heart rate zones, or from time when there is no heart rate.")
-                        .accessibilityIdentifier("estimated-load")
+                    Text(
+                        "Garmin sent no training load for \(result.estimated) of \(training.activities.count) activities. Theirs is estimated from heart rate zones, or from time when there is no heart rate."
+                    )
+                    .accessibilityIdentifier("estimated-load")
                 }
                 Text("It counts training only, not sleep, stress or illness.")
             }

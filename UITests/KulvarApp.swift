@@ -73,7 +73,8 @@ struct KulvarApp {
         #else
             let tab = report != nil ? 2 : [.overview: 0, .activities: 1, .records: 3, .plan: 4][section]!
             // An iPad has its tabs at the top, outside of any tab bar.
-            let button = UIDevice.current.userInterfaceIdiom == .pad
+            let button =
+                UIDevice.current.userInterfaceIdiom == .pad
                 ? app.buttons[["Overview", "Activities", "Analysis", "Records", "Plan"][tab]].firstMatch
                 : app.tabBars.buttons.element(boundBy: tab)
             XCTAssertTrue(button.waitForExistence(timeout: 15), "no \(section) tab", file: file, line: line)

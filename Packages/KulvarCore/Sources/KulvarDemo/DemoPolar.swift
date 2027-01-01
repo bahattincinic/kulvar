@@ -102,9 +102,11 @@ public actor DemoPolar: HTTPTransport {
         guard !isRefused, isKnown else { return try respond(url, isRefused ? 401 : 400) }
         refreshes += 1
         if form.contains("code=\(Self.code)") { allowsExtras = form.contains("code=\(Self.codeWithExtras)") }
-        return try respond(url, 200, [
-            "access_token": "demo-access", "refresh_token": "demo-refresh-\(refreshes)", "token_type": "bearer", "expires_in": 3599,
-        ])
+        return try respond(
+            url, 200,
+            [
+                "access_token": "demo-access", "refresh_token": "demo-refresh-\(refreshes)", "token_type": "bearer", "expires_in": 3599,
+            ])
     }
 
     private static let sports = [

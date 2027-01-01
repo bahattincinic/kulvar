@@ -172,7 +172,9 @@ extension [Race] {
         for index in indices {
             guard case .activity(let id) = self[index].recording else { continue }
             let found: Activity?
-            if let same = activities.first(where: { $0.id == id }) { found = same } else {
+            if let same = activities.first(where: { $0.id == id }) {
+                found = same
+            } else {
                 found = self[index].recordingStart.flatMap { start in
                     activities.filter { Journal.isSameStart($0.start, start) }.min {
                         abs($0.start.timeIntervalSince(start)) < abs($1.start.timeIntervalSince(start))
@@ -249,7 +251,8 @@ extension [Race] {
             let tasks = race.tasks.compactMap { task in
                 task.isDone ? nil : task.reminder.map { RaceReminder(race: race, day: $0, subject: .task(task)) }
             }
-            let race = race.isAnnounced
+            let race =
+                race.isAnnounced
                 ? [7, 1].map { RaceReminder(race: race, day: race.day.addingTimeInterval(-Double($0) * 86_400), subject: .race) } : []
             return tasks + race
         }

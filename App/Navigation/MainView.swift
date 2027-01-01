@@ -100,7 +100,11 @@ struct MainView: View {
     }
 
     private func path(_ section: MainTab) -> Binding<NavigationPath> {
-        Binding { paths[section] ?? NavigationPath() } set: { paths[section] = $0 }
+        Binding {
+            paths[section] ?? NavigationPath()
+        } set: {
+            paths[section] = $0
+        }
     }
 
     @ViewBuilder private func screen(_ section: MainTab) -> some View {
@@ -168,7 +172,11 @@ struct MainView: View {
                     Tab(value: section) {
                         stack(section)
                     } label: {
-                        Label { Text(section.title) } icon: { Image(systemName: section.symbol) }
+                        Label {
+                            Text(section.title)
+                        } icon: {
+                            Image(systemName: section.symbol)
+                        }
                     }
                     .accessibilityIdentifier("nav-\(section.rawValue)")
                 }
@@ -198,7 +206,9 @@ struct MainView: View {
         }
 
         private var settings: some View {
-            Button { openWindow(id: SettingsView.windowID) } label: {
+            Button {
+                openWindow(id: SettingsView.windowID)
+            } label: {
                 Label("Settings", systemImage: "gearshape").foregroundStyle(Theme.secondary)
             }
             .accessibilityIdentifier("settings")
@@ -208,7 +218,9 @@ struct MainView: View {
             HStack(spacing: 6) {
                 ForEach(MainTab.allCases) { section in
                     let isSelected = section == tab
-                    Button { open(section) } label: {
+                    Button {
+                        open(section)
+                    } label: {
                         Text(section.title)
                             .font(.system(size: 14, weight: isSelected ? .semibold : .medium))
                             .foregroundStyle(isSelected ? Theme.text : Theme.secondary)

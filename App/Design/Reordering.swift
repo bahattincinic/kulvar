@@ -53,11 +53,15 @@ extension View {
                     .padding(.horizontal, -6).padding(.vertical, -4)
             }
         }
-            .offset(y: reordering.offset(of: id))
-            .zIndex(isDragged ? 1 : 0)
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { reordering.frames[id] = $0 }
-            // The row under the pointer follows it at once. Only the others slide.
-            .transaction { if isDragged { $0.animation = nil } }
+        .offset(y: reordering.offset(of: id))
+        .zIndex(isDragged ? 1 : 0)
+        .onGeometryChange(for: CGRect.self) {
+            $0.frame(in: .global)
+        } action: {
+            reordering.frames[id] = $0
+        }
+        // The row under the pointer follows it at once. Only the others slide.
+        .transaction { if isDragged { $0.animation = nil } }
     }
 
     func reorderHandle<ID: Hashable>(

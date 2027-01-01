@@ -294,9 +294,10 @@ extension Facts {
             "place": race.place.isEmpty ? nil : .string(race.place),
             "checklist": race.tasks.isEmpty
                 ? nil
-                : .array(race.tasks.map {
-                    object(["task": .string($0.title), "done": .bool($0.isDone), "reminder": $0.reminder.map { day($0) }])
-                }),
+                : .array(
+                    race.tasks.map {
+                        object(["task": .string($0.title), "done": .bool($0.isDone), "reminder": $0.reminder.map { day($0) }])
+                    }),
         ])
     }
 
@@ -304,12 +305,13 @@ extension Facts {
         func amount(_ value: Double) -> Value? {
             goal.metric == .distance ? number(value / 1000, digits: 1) : number(value)
         }
-        let unit = switch goal.metric {
-        case .distance: "km"
-        case .duration: "seconds"
-        case .elevation: "m"
-        case .count: "sessions"
-        }
+        let unit =
+            switch goal.metric {
+            case .distance: "km"
+            case .duration: "seconds"
+            case .elevation: "m"
+            case .count: "sessions"
+            }
         return object([
             "every": .string(goal.granularity.rawValue), "sport": .string(goal.sport?.rawValue ?? "all"),
             "metric": .string(goal.metric.rawValue), "unit": .string(unit), "target": amount(goal.target),

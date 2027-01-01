@@ -13,7 +13,9 @@ struct FormCard: View {
     @Environment(\.fillsRow) private var fillsRow
 
     var body: some View {
-        Button { router.screen = .form } label: {
+        Button {
+            router.screen = .form
+        } label: {
             Card("Form") {
                 if let today = days.last {
                     Headline(figure: Format.signed(today.form), sentence: Fitness.state(today).sentence, size: 32)

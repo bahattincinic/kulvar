@@ -51,8 +51,8 @@ struct KulvarApp: App {
                 CommandGroup(after: .appInfo) { Button("Check for Updates…") { updater.check() } }
                 CommandGroup(replacing: .newItem) {
                     Button("Sync") { app.sync.start() }
-                        .keyboardShortcut("r")
-                        .disabled(!app.sync.canStart)
+                    .keyboardShortcut("r")
+                    .disabled(!app.sync.canStart)
                 }
             }
         #endif

@@ -26,9 +26,13 @@ struct GoalsView: View {
                     Card(granularity.every, symbol: "target") {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 28)], alignment: .leading, spacing: 26) {
                             ForEach(goals) { goal in
-                                Button { edited = goal } label: { GoalStory(goal: goal, activities: training.activities, now: now) }
-                                    .buttonStyle(.plain)
-                                    .accessibilityIdentifier("goal")
+                                Button {
+                                    edited = goal
+                                } label: {
+                                    GoalStory(goal: goal, activities: training.activities, now: now)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("goal")
                             }
                         }
                     }
@@ -37,7 +41,9 @@ struct GoalsView: View {
             if personal.body.showsWeight {
                 Card(.bodyWeight, symbol: "scalemass.fill") { WeightLane(now: now) }.accessibilityRegion("weight-card")
             } else {
-                Button { setsWeightGoal = true } label: {
+                Button {
+                    setsWeightGoal = true
+                } label: {
                     Label("Set a weight goal", systemImage: "scalemass").frame(minHeight: 44)
                 }
                 .buttonStyle(.borderless)

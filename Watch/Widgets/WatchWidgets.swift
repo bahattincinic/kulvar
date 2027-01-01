@@ -108,7 +108,11 @@ private struct LatestComplication: View {
         if let activity = digest.latest {
             let main = activity.distance > 0 ? Format.distance(activity) : Format.hours(activity.duration)
             if family == .accessoryInline {
-                Label { Text(verbatim: main) } icon: { Image(systemName: activity.sport.symbol) }
+                Label {
+                    Text(verbatim: main)
+                } icon: {
+                    Image(systemName: activity.sport.symbol)
+                }
             } else {
                 VStack(alignment: .leading, spacing: 1) {
                     HStack(spacing: 5) {

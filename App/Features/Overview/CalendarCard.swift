@@ -119,7 +119,9 @@ struct CalendarCard: View {
                     if durations[selected] == nil {
                         sentence.foregroundStyle(Theme.text)
                     } else {
-                        Button { open(selected) } label: {
+                        Button {
+                            open(selected)
+                        } label: {
                             HStack(spacing: 4) {
                                 sentence.fontWeight(.semibold)
                                 Image(systemName: "chevron.right").imageScale(.small)

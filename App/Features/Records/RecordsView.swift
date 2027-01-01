@@ -50,7 +50,9 @@ struct RecordsView: View {
     }
 
     private func yearRow(_ years: [Int]) -> some View {
-        let selection = Binding { year } set: { new in
+        let selection = Binding {
+            year
+        } set: { new in
             year = new
             // The year before is what people want to know about first.
             other = new.flatMap { new in years.first { $0 < new } ?? years.first { $0 != new } }

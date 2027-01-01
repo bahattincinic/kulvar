@@ -13,7 +13,9 @@ struct RecoveryCard: View {
     var body: some View {
         let recovery = Recovery(personal.body.days, now: Calendar.trainingNow())
         let readings = recovery.measures.compactMap { measure in recovery.latest(measure).map { (measure: measure, reading: $0) } }
-        Button { router.screen = .recovery } label: {
+        Button {
+            router.screen = .recovery
+        } label: {
             Card(.recovery) {
                 if readings.isEmpty {
                     if personal.body.isReading {

@@ -59,9 +59,13 @@ struct WeightView: View {
                 .foregroundStyle(Theme.secondary)
             }
         } controls: {
-            Button { editsGoal = true } label: { Label("Goal", systemImage: "target") }
-                .buttonStyle(.bordered)
-                .accessibilityIdentifier("weight-goal")
+            Button {
+                editsGoal = true
+            } label: {
+                Label("Goal", systemImage: "target")
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("weight-goal")
             AddButton(title: "Add weight", identifier: "add-weight") { edited = .new(trend: trend, now: now) }
         }
         .sheet(item: $edited) { WeightEditor(entry: $0) }
@@ -96,9 +100,13 @@ struct WeightView: View {
             VStack(spacing: 0) {
                 ForEach(shown) { weight in
                     if own.contains(weight.day) {
-                        Button { edited = WeightEntry(former: weight.day, day: weight.day, kilograms: weight.kilograms) } label: { row(weight, isOwn: true) }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("weight-entry")
+                        Button {
+                            edited = WeightEntry(former: weight.day, day: weight.day, kilograms: weight.kilograms)
+                        } label: {
+                            row(weight, isOwn: true)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("weight-entry")
                     } else {
                         row(weight, isOwn: false)
                     }
@@ -206,7 +214,9 @@ struct WeightLane: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("weight-lane")
-            Button { edited = .new(trend: trend, now: now) } label: {
+            Button {
+                edited = .new(trend: trend, now: now)
+            } label: {
                 Label("Add weight", systemImage: "plus").labelStyle(.iconOnly).foregroundStyle(Theme.accent)
                     .frame(width: 44, height: 44).background(Theme.accent.opacity(0.13), in: .circle)
             }

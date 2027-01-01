@@ -93,7 +93,9 @@ struct RoutePlanner: View {
             if loops.found.indices.contains(loops.active) { strong(loops.found[loops.active]) }
         } else {
             ForEach(draft.legs) { leg in
-                if leg.state == .found { strong(leg.points) } else {
+                if leg.state == .found {
+                    strong(leg.points)
+                } else {
                     MapPolyline(coordinates: leg.points.map(\.coordinate))
                         .stroke(leg.state == .failed ? Theme.heart : Theme.secondary, style: StrokeStyle(lineWidth: 3, dash: [6, 7]))
                 }
@@ -127,7 +129,8 @@ struct RoutePlanner: View {
                             .onEnded { _ in
                                 if let dragged { draft.move(dragged.id, to: dragged.place) }
                                 dragged = nil
-                            })
+                            }
+                    )
                     .accessibilityLabel(index == 0 ? "Start" : "Point \(index + 1)")
             }
             .annotationTitles(.hidden)
@@ -241,11 +244,22 @@ struct RoutePlanner: View {
 
     private var tools: some View {
         HStack(spacing: 8) {
-            MenuPill(label: "Kind of route", selection: Binding { draft.terrain } set: { draft.setTerrain($0) }, options: Route.Terrain.allCases, identifier: "terrain") {
+            MenuPill(
+                label: "Kind of route",
+                selection: Binding {
+                    draft.terrain
+                } set: {
+                    draft.setTerrain($0)
+                }, options: Route.Terrain.allCases, identifier: "terrain"
+            ) {
                 String(localized: $0.title)
             }
-            Button { planner.openLoops() } label: { Label("Loop", systemImage: "point.topleft.down.to.point.bottomright.curvepath").labelStyle(.titleAndIcon) }
-                .buttonStyle(.bordered).buttonBorderShape(.capsule).accessibilityIdentifier("loops")
+            Button {
+                planner.openLoops()
+            } label: {
+                Label("Loop", systemImage: "point.topleft.down.to.point.bottomright.curvepath").labelStyle(.titleAndIcon)
+            }
+            .buttonStyle(.bordered).buttonBorderShape(.capsule).accessibilityIdentifier("loops")
             Spacer(minLength: 0)
             Button("Undo", systemImage: "arrow.uturn.backward") { draft.undo() }.disabled(!draft.canUndo).accessibilityIdentifier("undo")
             Menu("More", systemImage: "ellipsis") {

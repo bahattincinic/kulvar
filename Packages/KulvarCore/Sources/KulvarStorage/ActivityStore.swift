@@ -162,9 +162,10 @@ public final class ActivityStore: Sendable {
     /// The best of each activity in every kind of record that is a part of one.
     public func recordEntries() async throws -> [RecordEntry] {
         struct Key: Hashable { var sport: String, kind: String, amount: Int }
-        let kinds = Dictionary(uniqueKeysWithValues: RecordKind.all.compactMap { kind in
-            kind.best.map { (Key(sport: kind.sport.rawValue, kind: $0.kind.rawValue, amount: $0.amount), kind) }
-        })
+        let kinds = Dictionary(
+            uniqueKeysWithValues: RecordKind.all.compactMap { kind in
+                kind.best.map { (Key(sport: kind.sport.rawValue, kind: $0.kind.rawValue, amount: $0.amount), kind) }
+            })
         return try await database.read { db in
             let rows = try Row.fetchCursor(db, sql: "SELECT id, sport, kind, amount, value FROM activityBest JOIN activity USING (id)")
             var entries: [RecordEntry] = []

@@ -89,8 +89,12 @@ struct PlayerView: View {
 
     private func round(_ title: LocalizedStringResource, _ symbol: String, identifier: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Label { Text(title) } icon: { Image(systemName: symbol).font(.body.weight(.semibold)) }
-                .labelStyle(.iconOnly).frame(width: 44, height: 44).background(Theme.raised, in: .circle).contentShape(.circle)
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: symbol).font(.body.weight(.semibold))
+            }
+            .labelStyle(.iconOnly).frame(width: 44, height: 44).background(Theme.raised, in: .circle).contentShape(.circle)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(identifier)
@@ -108,7 +112,9 @@ struct PlayerView: View {
                 .clipShape(.rect(cornerRadius: Theme.corner))
                 .cardSurface()
                 .overlay(alignment: .topLeading) {
-                    if isResting { Text("Next").font(.subheadline.weight(.semibold)).padding(.horizontal, 12).padding(.vertical, 6).background(Theme.raised, in: .capsule).padding(12) }
+                    if isResting {
+                        Text("Next").font(.subheadline.weight(.semibold)).padding(.horizontal, 12).padding(.vertical, 6).background(Theme.raised, in: .capsule).padding(12)
+                    }
                 }
             VStack(spacing: 4) {
                 Text(name).font(.title2.weight(.bold)).tracking(-0.4).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.7)
@@ -191,7 +197,9 @@ struct PlayerView: View {
     private func clock(size: CGFloat) -> some View {
         TimelineView(.periodic(from: .now, by: 0.2)) { timeline in
             let left = (player.timeLeft(at: timeline.date) ?? 0).rounded(.up)
-            Button { player.togglePause(now: .now) } label: {
+            Button {
+                player.togglePause(now: .now)
+            } label: {
                 HStack(spacing: 12) {
                     Text(Format.clock(left)).font(.figure(size)).monospacedDigit().contentTransition(.numericText(countsDown: true))
                     Image(systemName: player.isPaused ? "play.fill" : "pause.fill").font(.title2).foregroundStyle(Theme.secondary)
@@ -211,7 +219,9 @@ struct PlayerView: View {
         HStack(spacing: 12) {
             round("Previous", "chevron.left", identifier: "session-back") { player.goBack(now: .now) }.disabled(player.index == 0)
                 .opacity(player.index == 0 ? 0.35 : 1)
-            Button { play.done(in: personal.workouts) } label: {
+            Button {
+                play.done(in: personal.workouts)
+            } label: {
                 Text(isResting ? "Skip rest" : "Done").font(.title3.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 46).foregroundStyle(.white)
             }
             .buttonStyle(.borderedProminent)
@@ -232,9 +242,13 @@ struct PlayerView: View {
             )
             .foregroundStyle(Theme.secondary).multilineTextAlignment(.center)
             Spacer()
-            Button { dismiss() } label: { Text("Close").font(.title3.weight(.semibold)).frame(maxWidth: 520, minHeight: 46).foregroundStyle(.white) }
-                .buttonStyle(.borderedProminent)
-                .accessibilityIdentifier("session-close")
+            Button {
+                dismiss()
+            } label: {
+                Text("Close").font(.title3.weight(.semibold)).frame(maxWidth: 520, minHeight: 46).foregroundStyle(.white)
+            }
+            .buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("session-close")
         }
         .frame(maxWidth: .infinity)
     }
@@ -275,9 +289,15 @@ private struct Dial: View {
     }
 
     private func button(_ name: LocalizedStringResource, _ symbol: String, _ direction: Int) -> some View {
-        Button { change(direction) } label: {
-            Label { Text(name) } icon: { Image(systemName: symbol).font(.title3.weight(.semibold)) }
-                .labelStyle(.iconOnly).frame(width: 54, height: 46).background(Theme.raised, in: .rect(cornerRadius: 12)).contentShape(.rect)
+        Button {
+            change(direction)
+        } label: {
+            Label {
+                Text(name)
+            } icon: {
+                Image(systemName: symbol).font(.title3.weight(.semibold))
+            }
+            .labelStyle(.iconOnly).frame(width: 54, height: 46).background(Theme.raised, in: .rect(cornerRadius: 12)).contentShape(.rect)
         }
         .buttonStyle(.plain)
         .buttonRepeatBehavior(.enabled)

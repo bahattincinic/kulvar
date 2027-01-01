@@ -111,7 +111,11 @@ struct SendView: View {
             List {
                 ForEach(Place.allCases.filter { $0.takes(workout) }) { place in
                     NavigationLink(value: place) {
-                        Label { Text(place.title) } icon: { Image(systemName: place.symbol).foregroundStyle(Theme.accent) }.padding(.vertical, 4)
+                        Label {
+                            Text(place.title)
+                        } icon: {
+                            Image(systemName: place.symbol).foregroundStyle(Theme.accent)
+                        }.padding(.vertical, 4)
                     }
                     .accessibilityIdentifier("send-\(place.rawValue)")
                 }
@@ -158,7 +162,9 @@ private struct PlaceView: View {
                     }
                 default:
                     action("Save file…", "square.and.arrow.down") { if file == nil { hasFailed = true } else { isExporting = true } }
-                    if let shared { ShareLink(item: shared) { Label("Share…", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity, minHeight: 30) }.buttonStyle(.bordered) }
+                    if let shared {
+                        ShareLink(item: shared) { Label("Share…", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity, minHeight: 30) }.buttonStyle(.bordered)
+                    }
                 }
             }
             .padding(20)
@@ -178,7 +184,11 @@ private struct PlaceView: View {
 
     private func action(_ title: LocalizedStringResource, _ symbol: String, _ act: @escaping () -> Void) -> some View {
         Button(action: act) {
-            Label { Text(title) } icon: { Image(systemName: symbol) }.fontWeight(.semibold).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 34)
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: symbol)
+            }.fontWeight(.semibold).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 34)
         }
         .buttonStyle(.borderedProminent)
         .accessibilityIdentifier("send-action")

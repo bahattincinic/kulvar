@@ -14,7 +14,9 @@ struct ActivitiesView: View {
     enum Layout: String { case list, calendar }
 
     var body: some View {
-        let found = training.activities.filter { (!showsRacesOnly || personal.isRace($0, among: training.activities)) && filter.matches($0, note: filter.search.isEmpty ? "" : personal.journal.journal.note($0)) }
+        let found = training.activities.filter {
+            (!showsRacesOnly || personal.isRace($0, among: training.activities)) && filter.matches($0, note: filter.search.isEmpty ? "" : personal.journal.journal.note($0))
+        }
         Page(title: "Activities") {
             if training.activities.isEmpty {
                 NoActivitiesView()
@@ -35,7 +37,9 @@ struct ActivitiesView: View {
                 }
                 SportFilter(selection: $filter.sport, sports: Sport.present(in: training.activities)) {
                     if showsRacesOnly || training.activities.contains(where: { personal.isRace($0, among: training.activities) }) {
-                        FilterChip(title: "Races", isSelected: showsRacesOnly) { showsRacesOnly.toggle() } icon: {
+                        FilterChip(title: "Races", isSelected: showsRacesOnly) {
+                            showsRacesOnly.toggle()
+                        } icon: {
                             Image(systemName: "flag.checkered").font(.caption)
                         }
                         .accessibilityIdentifier("races-only")

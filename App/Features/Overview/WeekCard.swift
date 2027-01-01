@@ -72,11 +72,15 @@ struct WeekCard: View {
 
     private func figure(_ metric: Metric, _ symbol: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Label { Text(metric.title) } icon: { Image(systemName: symbol) }
-                .labelStyle(TightLabelStyle())
-                .font(isWide ? .subheadline : .caption)
-                .minimumScaleFactor(0.7)
-                .foregroundStyle(.white.opacity(0.8))
+            Label {
+                Text(metric.title)
+            } icon: {
+                Image(systemName: symbol)
+            }
+            .labelStyle(TightLabelStyle())
+            .font(isWide ? .subheadline : .caption)
+            .minimumScaleFactor(0.7)
+            .foregroundStyle(.white.opacity(0.8))
             FigureText(metric.format(summary.comparison.current[metric]), size: isWide ? 25 : 20).minimumScaleFactor(0.7)
         }
         .lineLimit(1)

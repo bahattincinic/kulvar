@@ -8,7 +8,7 @@
 
         /// `insets` keep the route clear of what is written on the map. `displayScale` must be the screen's own,
         /// as maps refuse any other. Nil when the map cannot be loaded.
-        static func make(
+        @MainActor static func make(
             _ route: [CLLocationCoordinate2D], style: Style, size: CGSize, insets: EdgeInsets, displayScale: CGFloat
         ) async -> UIImage? {
             guard route.count > 1 else { return nil }

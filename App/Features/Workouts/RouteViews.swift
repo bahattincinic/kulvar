@@ -9,7 +9,11 @@ struct EditorCover: ViewModifier {
     @Binding var workout: Workout?
 
     private func only(_ isRoute: Bool) -> Binding<Workout?> {
-        Binding { workout.flatMap { ($0.route != nil) == isRoute ? $0 : nil } } set: { if $0 == nil { workout = nil } }
+        Binding {
+            workout.flatMap { ($0.route != nil) == isRoute ? $0 : nil }
+        } set: {
+            if $0 == nil { workout = nil }
+        }
     }
 
     func body(content: Content) -> some View {
@@ -48,7 +52,14 @@ struct FileReceiver: ViewModifier {
                 }
                 router.file = nil
             }
-            .alert("This file could not be opened", isPresented: Binding { failure != nil } set: { if !$0 { failure = nil } }) {
+            .alert(
+                "This file could not be opened",
+                isPresented: Binding {
+                    failure != nil
+                } set: {
+                    if !$0 { failure = nil }
+                }
+            ) {
             } message: {
                 if let failure { Text(failure) }
             }
@@ -107,7 +118,11 @@ struct RouteSections: View {
                     Text(Format.effort(speed, sport: terrain.sport) ?? "–").font(.subheadline).foregroundStyle(Theme.secondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-            } onIncrement: { change(by: 1) } onDecrement: { change(by: -1) }
+            } onIncrement: {
+                change(by: 1)
+            } onDecrement: {
+                change(by: -1)
+            }
             .accessibilityIdentifier("route-speed")
         }
         if loaded.track.hasAltitude {
@@ -153,7 +168,8 @@ struct RouteSections: View {
     private func change(by step: Double) {
         var workout = workout
         // Up is faster: a higher speed, but fewer seconds for a kilometre.
-        workout.route?.speed = terrain.isRide
+        workout.route?.speed =
+            terrain.isRide
             ? max(5, (speed * 3.6).rounded() + step) / 3.6 : 1000 / min(900, max(150, (1000 / speed / 5).rounded() * 5 - step * 5))
         personal.workouts.save(workout)
     }
@@ -193,9 +209,10 @@ private struct RouteShape: Shape {
         let (left, right) = (flat.map(\.x).min()!, flat.map(\.x).max()!), (top, bottom) = (flat.map(\.y).min()!, flat.map(\.y).max()!)
         let scale = Swift.min(rect.width / Swift.max(right - left, 1e-6), rect.height / Swift.max(bottom - top, 1e-6))
         return Path { path in
-            path.addLines(flat.map {
-                CGPoint(x: rect.midX + ($0.x - (left + right) / 2) * scale, y: rect.midY + ($0.y - (top + bottom) / 2) * scale)
-            })
+            path.addLines(
+                flat.map {
+                    CGPoint(x: rect.midX + ($0.x - (left + right) / 2) * scale, y: rect.midY + ($0.y - (top + bottom) / 2) * scale)
+                })
         }
     }
 }

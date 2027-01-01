@@ -244,9 +244,15 @@ struct AddButton: View {
     var action: () -> Void
 
     var body: some View {
-        Button(action: action) { Label { Text(title) } icon: { Image(systemName: "plus") } }
-            .buttonStyle(.bordered)
-            .accessibilityIdentifier(identifier)
+        Button(action: action) {
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: "plus")
+            }
+        }
+        .buttonStyle(.bordered)
+        .accessibilityIdentifier(identifier)
     }
 }
 

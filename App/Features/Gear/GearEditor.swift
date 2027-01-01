@@ -80,16 +80,27 @@ struct GearEditor: View {
     private var defaultSection: some View {
         Section {
             ForEach(sports) { sport in
-                let isOn = Binding { defaults[sport] != nil } set: {
+                let isOn = Binding {
+                    defaults[sport] != nil
+                } set: {
                     defaults[sport] = $0 ? Calendar.training.startOfDay(for: Calendar.trainingNow()) : nil
                 }
                 Toggle(isOn: isOn) {
-                    Label { Text(sport.title) } icon: { Image(systemName: sport.symbol).foregroundStyle(Theme.color(sport)) }
+                    Label {
+                        Text(sport.title)
+                    } icon: {
+                        Image(systemName: sport.symbol).foregroundStyle(Theme.color(sport))
+                    }
                 }
                 .accessibilityIdentifier("default-\(sport.rawValue)")
                 if let day = defaults[sport] {
                     DatePicker(
-                        "Since", selection: Binding { day } set: { defaults[sport] = $0 }, in: ...Calendar.trainingNow(),
+                        "Since",
+                        selection: Binding {
+                            day
+                        } set: {
+                            defaults[sport] = $0
+                        }, in: ...Calendar.trainingNow(),
                         displayedComponents: .date
                     )
                     // Like every local time in Kulvar, days are kept in UTC.

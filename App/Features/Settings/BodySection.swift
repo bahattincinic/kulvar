@@ -11,17 +11,33 @@ struct BodySection: View {
     var body: some View {
         if sessions.phase == .ready {
             Section("Recovery and weight") {
-                Toggle(isOn: Binding { personal.body.showsRecovery } set: { measures.setRecovery($0) }) { Text(.recovery) }
-                    .accessibilityIdentifier("shows-recovery")
+                Toggle(
+                    isOn: Binding {
+                        personal.body.showsRecovery
+                    } set: {
+                        measures.setRecovery($0)
+                    }
+                ) { Text(.recovery) }
+                .accessibilityIdentifier("shows-recovery")
                 Text(recoveryNote).settingsNote()
                 if personal.body.showsRecovery, measures.canChooseHealth { places }
-                Toggle(isOn: Binding { personal.body.showsWeight } set: { measures.setWeight($0) }) { Text(.bodyWeight) }
-                    .accessibilityIdentifier("shows-weight")
+                Toggle(
+                    isOn: Binding {
+                        personal.body.showsWeight
+                    } set: {
+                        measures.setWeight($0)
+                    }
+                ) { Text(.bodyWeight) }
+                .accessibilityIdentifier("shows-weight")
                 #if os(iOS)
                     if personal.body.showsWeight, HealthScale.isAvailable, !sessions.isDemo {
                         Toggle(
                             "Read and add weight in Apple Health",
-                            isOn: Binding { personal.body.usesAppleHealth } set: { isOn in Task { await measures.setWeightInAppleHealth(isOn) } })
+                            isOn: Binding {
+                                personal.body.usesAppleHealth
+                            } set: { isOn in
+                                Task { await measures.setWeightInAppleHealth(isOn) }
+                            })
                         if personal.body.usesAppleHealth, !HealthScale().canWrite {
                             Text("Kulvar may not add weights. To change that, open the Health app, tap your picture, then Apps, Kulvar.")
                                 .settingsNote()
@@ -45,7 +61,13 @@ struct BodySection: View {
     /// Where each measure comes from. Your training keeps its one source.
     @ViewBuilder private var places: some View {
         ForEach(RecoveryMeasure.allCases) { measure in
-            Picker(selection: Binding { measures.measuresFromHealth.contains(measure) } set: { measures.take(measure, fromHealth: $0) }) {
+            Picker(
+                selection: Binding {
+                    measures.measuresFromHealth.contains(measure)
+                } set: {
+                    measures.take(measure, fromHealth: $0)
+                }
+            ) {
                 Group {
                     if sessions.source.measures.contains(measure) { Text(verbatim: sessions.source.name) } else { Text("Not measured") }
                 }
@@ -58,9 +80,11 @@ struct BodySection: View {
         }
         Text("Each comes from one place and is never added up. Your training still comes from \(sessions.source.name) alone.").settingsNote()
         if !missing.isEmpty, !personal.body.isReading {
-            Text("Apple Health shows Kulvar nothing for: \(missing.map { String(localized: $0.title) }.formatted(.list(type: .and))). If there should be something, open the Health app, tap your picture, then Apps, Kulvar.")
-                .settingsNote()
-                .accessibilityIdentifier("nothing-in-health")
+            Text(
+                "Apple Health shows Kulvar nothing for: \(missing.map { String(localized: $0.title) }.formatted(.list(type: .and))). If there should be something, open the Health app, tap your picture, then Apps, Kulvar."
+            )
+            .settingsNote()
+            .accessibilityIdentifier("nothing-in-health")
         }
     }
 
@@ -76,9 +100,11 @@ struct BodySection: View {
             return "Reads what you choose below, and shows it on the overview and in the analysis. Turning it off deletes it from Kulvar."
         }
         return switch sessions.source {
-        case .garmin: "Reads sleep, heart rate variability, resting heart rate and steps from Garmin, and shows them on the overview and in the analysis. Turning it off deletes them from this device."
+        case .garmin:
+            "Reads sleep, heart rate variability, resting heart rate and steps from Garmin, and shows them on the overview and in the analysis. Turning it off deletes them from this device."
         case .polar: "Reads sleep, heart rate variability and steps from Polar, and shows them on the overview and in the analysis. Turning it off deletes them from this device."
-        case .health: "Reads sleep, heart rate variability, resting heart rate and steps from Apple Health, and shows them on the overview and in the analysis. Turning it off deletes them from Kulvar."
+        case .health:
+            "Reads sleep, heart rate variability, resting heart rate and steps from Apple Health, and shows them on the overview and in the analysis. Turning it off deletes them from Kulvar."
         }
     }
 }

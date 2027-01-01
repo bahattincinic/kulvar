@@ -14,7 +14,13 @@ struct LoopPanel: View {
                 Button("Close", systemImage: "xmark") { planner.loops = nil }.labelStyle(.iconOnly).foregroundStyle(Theme.secondary)
             }
             HStack(spacing: 8) {
-                Stepper(value: Binding { loops.kilometres } set: { planner.loops?.kilometres = $0 }, in: 1...200) {
+                Stepper(
+                    value: Binding {
+                        loops.kilometres
+                    } set: {
+                        planner.loops?.kilometres = $0
+                    }, in: 1...200
+                ) {
                     FigureText("\(Format.whole(loops.kilometres)) km", size: 26)
                 }
             }
@@ -27,14 +33,19 @@ struct LoopPanel: View {
             }
             if loops.found.isEmpty {
                 Text(
-                    loops.isLooking ? "Looking for quiet ways…" : loops.turn > 0 ? "No loop was found here. Try another length or place."
-                        : planner.draft.pins.isEmpty ? "It starts in the middle of the map." : "It starts at your first point."
+                    loops.isLooking
+                        ? "Looking for quiet ways…"
+                        : loops.turn > 0
+                            ? "No loop was found here. Try another length or place."
+                            : planner.draft.pins.isEmpty ? "It starts in the middle of the map." : "It starts at your first point."
                 )
                 .font(.subheadline).foregroundStyle(Theme.secondary)
             } else {
                 HStack(spacing: 8) {
                     ForEach(Array(loops.profiles.enumerated()), id: \.offset) { index, profile in
-                        Button { planner.loops?.active = index } label: {
+                        Button {
+                            planner.loops?.active = index
+                        } label: {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(Format.kilometres(profile.length)).fontWeight(.semibold)
                                 Text("↑ \(Format.metres(profile.gain))").font(.subheadline).foregroundStyle(Theme.secondary)

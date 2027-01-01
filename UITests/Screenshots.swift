@@ -62,7 +62,8 @@ final class Screenshots: XCTestCase {
 
     func testTakeScreenshots() {
         let isTurkish = ProcessInfo.processInfo.environment["KULVAR_LANGUAGE"] == "tr"
-        let kulvar = isTurkish
+        let kulvar =
+            isTurkish
             ? KulvarApp(.demo, language: "tr", locale: "tr_TR") : KulvarApp(.demo)
         kulvar.waitFor("week-card")
         _ = kulvar.element("synced").waitForExistence(timeout: 20)
@@ -148,7 +149,8 @@ final class Screenshots: XCTestCase {
         kulvar.waitFor("chosen-lap")
         kulvar.attachScreenshot("lap", to: self)
         kulvar.app.terminate()
-        let start = isTurkish
+        let start =
+            isTurkish
             ? KulvarApp(.keyScreen, language: "tr", locale: "tr_TR") : KulvarApp(.keyScreen)
         start.waitFor("key-field")
         start.attachScreenshot("connect", to: self)
