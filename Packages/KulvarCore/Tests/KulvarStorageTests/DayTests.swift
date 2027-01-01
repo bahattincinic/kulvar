@@ -54,7 +54,12 @@ private func day(_ number: Int) -> Date { first.addingTimeInterval(Double(number
     try database.write { try $0.execute(sql: "INSERT INTO dailyHealth (day, sleep, deepSleep, steps) VALUES (?, 7, 1, 90)", arguments: [first]) }
     try Schema.migrator.migrate(database)
     let row = try #require(try database.read { try Row.fetchOne($0, sql: "SELECT * FROM dailyHealth") })
-    #expect(row["origin"] == "source" && row["day"] == first && row["sleep"] == 7.0 && row["deepSleep"] == 1.0 && row["steps"] == 90.0)
+    let origin: String = row["origin"]
+    let day: Date = row["day"]
+    let values: [Double?] = [row["sleep"], row["deepSleep"], row["remSleep"], row["steps"]]
+    #expect(origin == "source")
+    #expect(day == first)
+    #expect(values == [7, 1, nil, 90])
 }
 
 @Test func weightsOfTwoPlacesAreKeptApart() async throws {
