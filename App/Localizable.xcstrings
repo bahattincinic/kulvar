@@ -4217,12 +4217,12 @@
         }
       }
     },
-    "Gets new activities from Garmin, Polar or Apple Health.": {
+    "Gets new activities from where your training comes from.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Garmin, Polar veya Apple Sağlık'tan yeni aktiviteleri alır."
+            "value": "Antrenmanlarının geldiği yerden yeni aktiviteleri alır."
           }
         }
       }
