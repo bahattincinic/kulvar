@@ -299,6 +299,9 @@ public final class ActivityStore: Sendable {
         try await database.write { try $0.execute(sql: "DELETE FROM syncState WHERE key = ?", arguments: [key.rawValue]) }
     }
 
+    /// Lets go of the file, so that it can be deleted. Nothing can be read after this.
+    public func close() throws { try database.close() }
+
     /// Empties the database, for signing out.
     public func erase() async throws {
         try await database.write { try $0.execute(sql: "DELETE FROM activity; DELETE FROM dailyHealth; DELETE FROM bodyWeight; DELETE FROM syncState") }

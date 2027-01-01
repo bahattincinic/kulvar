@@ -113,6 +113,7 @@ struct TransferSection: View {
 /// Says what is in a file before anything of it is taken over.
 struct ImportQuestion: ViewModifier {
     @Binding var file: URL?
+    @Environment(SessionStore.self) private var sessions
     @Environment(TransferService.self) private var transfer
     @State private var offer: (file: URL, contents: TransferFile.Contents)?
     @State private var outcome: Outcome?
@@ -192,6 +193,9 @@ struct ImportQuestion: ViewModifier {
         ].compactMap(\.self)
         if contents.activityCount > 0, !transfer.canImportActivities(of: contents) {
             lines.append(String(localized: "The activities are left out, because they come from another source than those on this device."))
+        }
+        if sessions.isDemo {
+            lines.append(String(localized: "This is the demo, which forgets everything when Kulvar is closed. Connect a source first to keep what you import."))
         }
         lines.append(String(localized: "Nothing here is deleted. Where both have the same item, the one in the file is taken."))
         return lines.joined(separator: "\n")

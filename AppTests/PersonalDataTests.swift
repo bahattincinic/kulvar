@@ -51,21 +51,24 @@ import Testing
     }
 
     /// As on a locked iPhone: the file is fine and cannot be opened now.
-    @Test func aFileThatCannotBeOpenedIsNotOverwritten() throws {
+    @Test(arguments: [true, false]) func aFileThatCannotBeOpenedIsNotOverwritten(isFolderLocked: Bool) throws {
         defer { device.cleanUp() }
         let first = store()
         first.body.save([BodyWeight(day: Date(timeIntervalSince1970: 0), kilograms: 70)])
         let file = device.folder.appending(path: "Weight.json")
         let before = try Data(contentsOf: file)
         try FileManager.default.setAttributes([.posixPermissions: 0], ofItemAtPath: file.path)
-        try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: device.folder.path)
+        if isFolderLocked { try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: device.folder.path) }
         let second = store()
         #expect(second.body.ownWeights.isEmpty)
         second.body.save([BodyWeight(day: Date(timeIntervalSince1970: 86_400), kilograms: 71)])
-        #expect(second.failedToSave)
+        #expect(second.failedToSave == isFolderLocked)
         try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: device.folder.path)
-        try FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: file.path)
-        #expect(try Data(contentsOf: file) == before)
+        // Either it is still there, or it was put aside.
+        let names = try FileManager.default.contentsOfDirectory(atPath: device.folder.path)
+        let kept = device.folder.appending(path: try #require(names.first { $0.hasPrefix("Weight.json") && ($0 == "Weight.json") == isFolderLocked }))
+        try FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: kept.path)
+        #expect(try Data(contentsOf: kept) == before)
     }
 
     /// The settings were lost and the record of what was shared was not. That is no deletion on every device.

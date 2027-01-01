@@ -17,6 +17,21 @@ import Testing
         #expect(device.widgets.digest == nil)
     }
 
+    /// It was still being put together then.
+    @Test func aDigestFromBeforeIsThrownAway() async throws {
+        let device = TestDevice()
+        defer { device.cleanUp() }
+        let app = try await device.connectedApp()
+        for _ in 0..<20 {
+            app.widgets.open(try #require(app.sessions.session))
+            let update = Task { await app.widgets.update() }
+            await Task.yield()
+            await app.widgets.close()
+            await update.value
+            #expect(device.widgets.digest == nil)
+        }
+    }
+
     @Test func workInALineEndsAsAWhole() async {
         let line = WorkLine()
         var done: [Int] = []

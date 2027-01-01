@@ -699,12 +699,6 @@
     },
     "%lld weeks in a row": {
       "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld hafta üst üste"
-          }
-        },
         "en": {
           "variations": {
             "plural": {
@@ -721,6 +715,12 @@
                 }
               }
             }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld hafta üst üste"
           }
         }
       }
@@ -2409,6 +2409,16 @@
         }
       }
     },
+    "Connect again…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden bağlan…"
+          }
+        }
+      }
+    },
     "Connect Apple Health": {
       "localizations": {
         "tr": {
@@ -3201,6 +3211,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kolay ve zor"
+          }
+        }
+      }
+    },
+    "easy in the last 4 weeks": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "son 4 haftanın kolay kısmı"
           }
         }
       }
@@ -4925,6 +4945,16 @@
         }
       }
     },
+    "Last session": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son antrenman"
+          }
+        }
+      }
+    },
     "Last week": {
       "localizations": {
         "tr": {
@@ -6049,6 +6079,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz gösterecek bir şey yok"
+          }
+        }
+      }
+    },
+    "Nothing was deleted. Check that there is enough space on this device, then try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbir şey silinmedi. Bu cihazda yeterli boş alan olduğundan emin ol, sonra yeniden dene."
           }
         }
       }
@@ -9035,6 +9075,16 @@
         }
       }
     },
+    "This is the demo, which forgets everything when Kulvar is closed. Connect a source first to keep what you import.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, demo: Kulvar kapanınca her şeyi unutur. İçe aktardıklarını saklamak için önce bir kaynak bağla."
+          }
+        }
+      }
+    },
     "This month": {
       "localizations": {
         "tr": {
@@ -9765,6 +9815,16 @@
         }
       }
     },
+    "Usually %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genelde %@"
+          }
+        }
+      }
+    },
     "Value": {
       "localizations": {
         "tr": {
@@ -10255,6 +10315,16 @@
         }
       }
     },
+    "Your training could not be opened": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenmanların açılamadı"
+          }
+        }
+      }
+    },
     "Your training, lane by lane.": {
       "localizations": {
         "tr": {
@@ -10361,36 +10431,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zwift"
-          }
-        }
-      }
-    },
-    "Last session": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Son antrenman"
-          }
-        }
-      }
-    },
-    "easy in the last 4 weeks": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "son 4 haftanın kolay kısmı"
-          }
-        }
-      }
-    },
-    "Usually %@": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Genelde %@"
           }
         }
       }

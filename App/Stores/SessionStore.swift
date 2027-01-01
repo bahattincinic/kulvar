@@ -218,6 +218,7 @@ final class SessionStore {
         await hooks.closed(former)
         // Emptied as well as deleted below, in case something still has the file open.
         try? await former.erase()
+        try? former.store.close()
     }
 
     /// Deletes the activities and the keys of every account but the one that is written down.

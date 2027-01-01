@@ -63,6 +63,7 @@ enum MainTab: String, CaseIterable, Identifiable {
 struct MainView: View {
     @Environment(AppRouter.self) private var router
     @Environment(PersonalDataStore.self) private var personal
+    @State private var showsSaveFailure = false
     @State private var tab = MainTab.overview
     @State private var report = Destination.volume
     @State private var paths: [MainTab: NavigationPath] = [:]
@@ -88,6 +89,8 @@ struct MainView: View {
                 router.screen = nil
             }
             .modifier(FileReceiver())
+            .onChange(of: personal.failedToSave) { if personal.failedToSave { showsSaveFailure = true } }
+            .alert("This could not be saved. Check the free space on this device.", isPresented: $showsSaveFailure) {}
     }
 
     /// Goes to a section's first screen. An activity left open would cover what was asked for.
