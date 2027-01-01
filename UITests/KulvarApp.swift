@@ -107,7 +107,17 @@ struct KulvarApp {
     /// Turns a switch on or off. On a phone the row holds the switch itself.
     func flip(_ identifier: String, file: StaticString = #filePath, line: UInt = #line) {
         let row = waitFor(identifier, file: file, line: line)
-        press(row.switches.firstMatch.exists ? row.switches.firstMatch : row)
+        let control = row.switches.firstMatch.exists ? row.switches.firstMatch : row
+        #if os(iOS)
+            let before = control.value as? String
+            press(control)
+            // A slow simulator can lose a touch.
+            let changed = XCTNSPredicateExpectation(
+                predicate: NSPredicate { _, _ in !control.exists || control.value as? String != before }, object: nil)
+            if XCTWaiter().wait(for: [changed], timeout: 5) != .completed { press(control) }
+        #else
+            press(control)
+        #endif
     }
 
     /// Picks one of a few choices that stand next to each other.
@@ -132,17 +142,20 @@ struct KulvarApp {
         waitFor("overview-done", file: file, line: line)
     }
 
-    /// Takes a card of the editor by its handle and lets go of it over another one.
+    /// Takes a card of the editor by its handle and lets go of it over another one further up.
     func dragCard(_ card: String, onto other: String, file: StaticString = #filePath, line: UInt = #line) {
         #if os(iOS)
             func handle(_ name: String) -> XCUIElement {
                 app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Reorder' AND label CONTAINS %@", name)).firstMatch
             }
             XCTAssertTrue(handle(card).waitForExistence(timeout: 5), "\(card) has no handle", file: file, line: line)
-            let end = handle(other).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1))
-            // Held at the end: a slow computer needs a moment until the list has made room.
-            handle(card).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-                .press(forDuration: 0.6, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 1)
+            // Again when it was let go too early, or never picked up: both happen on a slow simulator.
+            for _ in 0..<3 where handle(card).frame.minY > handle(other).frame.minY {
+                let end = handle(other).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1))
+                // Held at the end until the list has made room.
+                handle(card).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                    .press(forDuration: 1, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 1)
+            }
         #else
             app.staticTexts[card].firstMatch.click(forDuration: 0.3, thenDragTo: app.staticTexts[other].firstMatch)
         #endif
