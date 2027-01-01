@@ -31,7 +31,7 @@ enum Facts {
         let speed = activity.averageSpeed ?? (activity.duration > 0 ? activity.distance / activity.duration : 0)
         return object([
             "id": .int(Int(activity.id)), "name": .string(activity.name), "sport": .string(activity.sport.rawValue),
-            "garmin_type": .string(activity.typeKey), "local_start": time(activity.localStart),
+            "type": .string(activity.typeKey), "local_start": time(activity.localStart),
             "place": activity.locationName.map { .string($0) },
             "duration_s": number(activity.duration), "moving_s": number(activity.movingDuration),
             "distance_km": activity.distance > 0 ? number(activity.distance / 1000, digits: 2) : nil,

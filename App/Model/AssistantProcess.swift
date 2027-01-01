@@ -45,21 +45,22 @@
     }
 
     extension Session {
-        /// The open session. A recording that is not here yet is fetched from Garmin.
+        /// The open session. A recording that is not here yet is fetched from its source.
         func trainingSource(goals: [Goal], races: [Race]) -> TrainingSource {
             let engine = engine
-            return TrainingSource(store: store, goals: goals, races: races, isDemo: isDemo) {
+            return TrainingSource(store: store, goals: goals, races: races, isDemo: isDemo, name: source.name) {
                 try await engine.track(for: $0)
             }
         }
 
-        /// What is on disk, without the Garmin key.
+        /// What is on disk, without the key.
         static func savedData(goals: [Goal], races: [Race]) throws -> TrainingSource {
             guard FileManager.default.fileExists(atPath: databaseFile.path) else { throw Refusal.notConnected }
             let files = try FileArchive(folder: filesFolder)
             do {
                 return TrainingSource(
-                    store: try ActivityStore(readingAt: databaseFile), goals: goals, races: races, isDemo: false
+                    store: try ActivityStore(readingAt: databaseFile), goals: goals, races: races, isDemo: false,
+                    name: (Source.remembered ?? .garmin).name
                 ) {
                     try files.read($0.id).map { try Track(fit: $0) }
                 }

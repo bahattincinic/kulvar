@@ -129,7 +129,7 @@ extension Toolbox {
         name: "get_records", title: "Personal records",
         description: """
             The best ever and the best of each year: fastest times over set distances, best power for set durations, \
-            longest and hilliest. Older activities can lack the times and power, because Garmin works those out.
+            longest and hilliest. Older activities can lack the times and power, because not every recording has them.
             """,
         properties: ["sport": Schema.choice(Sport.self, "run, ride or swim. Default: all three.")]
     ) { toolbox, arguments in

@@ -26,7 +26,8 @@ extension Toolbox {
         let races = toolbox.source.races.upcoming(now: toolbox.now)
 
         let facts = Facts.object([
-            "today": Facts.day(toolbox.now), "is_demo_data": toolbox.source.isDemo ? true : nil,
+            "today": Facts.day(toolbox.now), "source": .string(toolbox.source.name),
+            "is_demo_data": toolbox.source.isDemo ? true : nil,
             "last_sync": try await toolbox.source.store.date(for: .lastSync).map { Facts.time(Calendar.trainingNow($0)) },
             "activities_in_total": .int(activities.count),
             "this_week": Facts.totals(weeks.current), "last_week_same_days": Facts.totals(weeks.previous),

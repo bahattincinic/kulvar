@@ -25,7 +25,7 @@ private let demo = Task {
         races: [
             Race(title: "Old race", on: now.addingTimeInterval(-86_400), kind: .tenK),
             Race(title: "Marathon", on: now.addingTimeInterval(12 * 86_400), kind: .marathon, goals: ["Under 3:30"]),
-        ], isDemo: true,
+        ], isDemo: true, name: "Garmin",
         track: { try await engine.track(for: $0.id) })
 }
 
