@@ -41,11 +41,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Each about as long as the others.
+        # Each about as long as the others. The last one runs whatever the others do not name, so that no new test is
+        # left out.
         part:
-          - { name: activities, tests: ActivityTests }
-          - { name: progress, tests: ProgressTests BodyTests WidgetTests }
-          - { name: workouts, tests: WorkoutTests ConnectionTests ReportTests }
+          - { name: activities, option: only, tests: ActivityTests FilterTests }
+          - { name: progress, option: only, tests: ProgressTests BodyTests WidgetTests ReportTests }
+          - { name: rest, option: skip, tests: ActivityTests FilterTests ProgressTests BodyTests WidgetTests ReportTests Screenshots }
     steps:
       - uses: actions/checkout@v7
       - run: brew install xcodegen && xcodegen generate
@@ -57,8 +58,8 @@ jobs:
           devices = json.load(sys.stdin)["devices"]
           print(next(d["udid"] for r, group in sorted(devices.items(), reverse=True) if "iOS" in r
                      for d in group if d["name"].startswith("iPhone")))')
-          only=(); for name in ${{ matrix.part.tests }}; do only+=("-only-testing:KulvarUITests/$name"); done
-          xcodebuild test -project Kulvar.xcodeproj -scheme Kulvar -destination "id=$id" "${only[@]}" \
+          chosen=(); for name in ${{ matrix.part.tests }}; do chosen+=("-${{ matrix.part.option }}-testing:KulvarUITests/$name"); done
+          xcodebuild test -project Kulvar.xcodeproj -scheme Kulvar -destination "id=$id" "${chosen[@]}" \
             -parallel-testing-enabled NO -resultBundlePath TestResults/iphone.xcresult -quiet
       - name: What failed
         if: failure()
