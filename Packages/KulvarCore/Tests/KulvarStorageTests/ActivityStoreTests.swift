@@ -40,15 +40,24 @@ private func activity(_ id: Int64, day: Int, name: String = "Run") -> Activity {
         let url = folder.appending(path: "kulvar.sqlite")
         let date = Date(timeIntervalSince1970: 1_760_000_000)
         do {
-            let store = try ActivityStore(at: url)
+            let store = try ActivityStore(at: url, source: "garmin")
             try await store.save([ActivityRecord(activity(1, day: 1))])
             try await store.set(date, for: .lastSync)
         }
-        let store = try ActivityStore(at: url)
+        let store = try ActivityStore(at: url, source: "garmin")
         #expect(try await store.activities().count == 1)
         #expect(try await store.date(for: .lastSync) == date)
         try await store.erase()
         #expect(try await store.activities().isEmpty)
+    }
+
+    @Test func activitiesOfAnotherSourceAreNotTakenOver() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appending(path: "kulvar.sqlite")
+        try await ActivityStore(at: url, source: "garmin").save([ActivityRecord(activity(1, day: 1))])
+        #expect(throws: ActivityStore.OtherSource.self) { try ActivityStore(at: url, source: "polar") }
+        #expect(try await ActivityStore(at: url, source: "garmin").activities().count == 1)
     }
 
     @Test func publishesChanges() async throws {

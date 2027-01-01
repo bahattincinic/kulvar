@@ -6,12 +6,22 @@ import KulvarModel
 public final class ActivityStore: Sendable {
     private let database: any DatabaseWriter
 
-    public init(at url: URL) throws {
+    /// `source` is where the activities come from. Fails with `OtherSource` when those in the file came from elsewhere,
+    /// since a sync would delete them or mix the two.
+    public init(at url: URL, source: String) throws {
         try FileManager.default.createDirectory(
             at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         database = try DatabasePool(path: url.path)
         try Schema.migrator.migrate(database)
+        try database.write { db in
+            guard let known = try String.fetchOne(db, sql: "SELECT name FROM source") else {
+                return try db.execute(sql: "INSERT INTO source (name) VALUES (?)", arguments: [source])
+            }
+            guard known == source else { throw OtherSource(name: known) }
+        }
     }
+
+    public struct OtherSource: Error, Equatable { public var name: String }
 
     /// Opens a database that another process may be writing to, without changing it.
     /// Fails when there is none, or when it was last opened by an older version.

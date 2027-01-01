@@ -119,6 +119,20 @@ enum Schema {
                     arguments: [readings, item["modified"] as? String, id])
             }
         }
+        migrator.registerMigration("v7: source") { db in
+            // One row at most. Whose activities these are was only known to the app's settings before.
+            try db.create(table: "source") { $0.column("name", .text).notNull() }
+            try db.execute(
+                sql: """
+                    INSERT INTO source (name) SELECT 'garmin' WHERE EXISTS (SELECT 1 FROM activitySource
+                    WHERE CASE WHEN json_valid(CAST(json AS TEXT)) THEN json_extract(CAST(json AS TEXT), '$.activityId') END IS NOT NULL)
+                    """)
+            try db.execute(
+                sql: """
+                    INSERT INTO source (name) SELECT 'polar' WHERE NOT EXISTS (SELECT 1 FROM source)
+                    AND EXISTS (SELECT 1 FROM activitySource WHERE revision IS NOT NULL)
+                    """)
+        }
         return migrator
     }
 }

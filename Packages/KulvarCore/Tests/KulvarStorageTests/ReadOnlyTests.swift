@@ -14,7 +14,7 @@ import Testing
     @Test func readsWhatAnotherConnectionWrites() async throws {
         defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
         #expect(throws: (any Error).self) { try ActivityStore(readingAt: file) }
-        var writer: ActivityStore? = try ActivityStore(at: file)
+        var writer: ActivityStore? = try ActivityStore(at: file, source: "garmin")
         try await writer?.save([entry(1)])
         let reader = try ActivityStore(readingAt: file)
         #expect(try await reader.activities().count == 1)

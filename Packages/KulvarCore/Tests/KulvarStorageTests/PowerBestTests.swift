@@ -65,7 +65,7 @@ import Testing
                 }
             }
         }
-        let store = try ActivityStore(at: url)
+        let store = try ActivityStore(at: url, source: "polar")
         let records = Dictionary(uniqueKeysWithValues: try await store.records().map { ($0.activity.id, $0) })
         #expect(records.count == 5)
         #expect(Set(records[1]?.bests ?? []) == [Best(.time, 1000, 251.5), Best(.power, 60, 400)])
@@ -76,6 +76,7 @@ import Testing
         #expect(records[4]?.raw == Data("not json".utf8) && records[4]?.bests == [])
         #expect(try await store.fileCounts() == .init(downloaded: 5, pending: 0))
         #expect(try await store.readings(of: 5) == Readings())
+        // Nothing says whose they are, except that Polar's carry a revision.
     }
 
     @Test func powerZonesAreFilledInForActivitiesSyncedBefore() throws {
