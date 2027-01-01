@@ -79,6 +79,40 @@ private func client(_ transport: StubTransport) -> GarminClient {
         #expect(await transport.requests.map(isTokenRequest) == [true, false, true, false])
     }
 
+    @Test func manyAtOnceShareOneToken() async throws {
+        let transport = StubTransport { request, _ in (200, isTokenRequest(request) ? jwt : "[]") }
+        let client = client(transport)
+        try await withThrowingTaskGroup(of: Void.self) { group in
+            for page in 0..<6 { group.addTask { _ = try await client.activities(start: page * 100) } }
+            try await group.waitForAll()
+        }
+        #expect(await transport.requests.filter(isTokenRequest).count == 1)
+    }
+
+    @Test func aTokenThatRanOutIsReplaced() async throws {
+        let old = "e30.eyJleHAiOjE2MDAwMDAwMDB9.x"  // expired in 2020
+        let transport = StubTransport { request, count in (200, isTokenRequest(request) ? (count == 1 ? old : jwt) : "[]") }
+        let client = client(transport)
+        try await client.checkKey()
+        _ = try await client.activities(start: 0)
+        #expect(await transport.requests.last?.value(forHTTPHeaderField: "Authorization") == "Bearer \(jwt)")
+    }
+
+    /// Both were sent with the revoked token. The second refusal says nothing about the token that replaced it.
+    @Test func aLateRefusalDoesNotThrowAwayTheNewToken() async throws {
+        let fresh = jwt + "2"
+        let transport = StubTransport { request, count in
+            if isTokenRequest(request) { return (200, count == 1 ? jwt : fresh) }
+            return (request.value(forHTTPHeaderField: "Authorization") == "Bearer \(jwt)" ? 401 : 200, "[]")
+        }
+        let client = client(transport)
+        try await client.checkKey()
+        async let one = client.activities(start: 0)
+        async let two = client.activities(start: 100)
+        _ = try await (one, two)
+        #expect(await transport.requests.filter(isTokenRequest).count == 2)
+    }
+
     @Test func waitsOutThrottling() async throws {
         let transport = StubTransport { request, count in
             isTokenRequest(request) ? (200, jwt) : (count == 2 ? 429 : 200, "[]")
