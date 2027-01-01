@@ -53,6 +53,7 @@ let package = Package(
                 "KulvarModel", "KulvarStats", "KulvarStorage", .product(name: "MCP", package: "swift-sdk"),
             ],
             resources: [.copy("Resources/view.html")]),
+        .testTarget(name: "KulvarConnectTests", dependencies: ["KulvarConnect"]),
         .testTarget(name: "KulvarFITTests", dependencies: ["KulvarFIT"]),
         .testTarget(name: "KulvarGarminTests", dependencies: ["KulvarGarmin"]),
         .testTarget(name: "KulvarPolarTests", dependencies: ["KulvarPolar"]),
