@@ -275,11 +275,14 @@ Give the version's section in [CHANGELOG.md](CHANGELOG.md) its date first: it be
 the update.
 
 ```bash
+Scripts/release.sh 0.2.0
 git tag v0.2.0 && git push origin v0.2.0
+gh release create v0.2.0 --verify-tag --title "Kulvar 0.2.0" --notes-file dist/notes.md dist/Kulvar.dmg dist/appcast.xml
 ```
 
-GitHub Actions builds the DMG, signs it for [Sparkle](https://sparkle-project.org) with the `SPARKLE_PRIVATE_KEY` secret and
-publishes it with the update feed. `Scripts/release.sh 0.2.0` does the same build locally, into `dist/`.
+The script builds the Mac app, signs it with a Developer ID, has Apple notarize it and writes the DMG and the signed
+[Sparkle](https://sparkle-project.org) feed into `dist/`. It runs on a Mac that has the certificate, not on GitHub, so that the
+certificate stays in one place. `Scripts/mac-app.sh` says what it needs.
 
 ## Repository layout
 

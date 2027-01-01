@@ -93,7 +93,7 @@ A new account is complete in a folder of its own before the former one is given 
 
 **A tool gives two things.** Facts are for the model: English names, fixed units, and nothing where nothing is known. The view is for the person, in their language, and travels in `_meta` so that it does not fill the model's memory. `view.html` draws whatever a view describes and loads nothing from the internet. Positions leave neither way; a route is scaled into a square first.
 
-**Updates come through Sparkle, from GitHub releases.** The Mac app is signed ad hoc, so trust rests on Sparkle's EdDSA signature: the public key is in `project.yml`, the private one in the repository's secrets. Losing it means installed copies can no longer be updated. The build number is the number of commits, and debug builds never update themselves.
+**Updates come through Sparkle, from GitHub releases.** The Mac app is signed with a Developer ID and notarized, and each update carries Sparkle's EdDSA signature as well: the public key is in `project.yml`, the private one in a Keychain. Versions up to 0.9.1 were signed ad hoc and trust that signature alone, so losing the key means they can no longer be updated. The build number is the number of commits, and debug builds never update themselves.
 
 **Colours.** Sport colours were checked for contrast and colour-blind separation on the card colour, in stacking order. Gradient colours run from cool downhill through neutral to warm uphill. More training is not marked as good or bad.
 
