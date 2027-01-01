@@ -570,6 +570,131 @@ Open Kulvar on the iPhone once, with the watch nearby. After that the watch foll
 
 Settings, Disconnect. The [privacy policy](https://bahattincinic.github.io/kulvar/privacy.html) says what goes and what stays.
 
+<!-- https://bahattincinic.github.io/kulvar/changelog.html -->
+## What's new
+
+What changed in each version, newest first. The Mac app tells you about a new one by itself.
+
+### 0.9.1
+
+31 December 2026
+
+#### Added
+
+- Notes on activities, which the search finds too.
+- Gear: shoes and bikes that collect their distance, with a default for each sport and a bar until they are due.
+- Mark an activity as a race and match it with your plan.
+- Running dynamics, stroke figures and what else the watch measured, each with its chart.
+- A card with the last twelve weeks of a sport.
+- The cards of the plan can be chosen and ordered.
+
+### 0.9.0
+
+31 December 2026
+
+#### Added
+
+- Workouts for the gym, the pool, the bike and the run, with a player that leads through gym and pool sessions.
+- 1,324 exercises and 64 swimming drills, most of them drawn as moving figures.
+- Routes: draw one that follows roads and paths, or ask for a loop of the length you want.
+- Open GPX, FIT and ZWO files, and send workouts to Garmin, Polar, TrainingPeaks, Zwift and Apple Watch.
+
+### 0.8.1
+
+30 December 2026
+
+#### Added
+
+- Share a race or your goals as a picture, on iPhone and iPad.
+- Switch from any source to any other in Settings.
+
+### 0.8.0
+
+30 December 2026
+
+#### Added
+
+- Polar as a source, through a free client of your own.
+- Records of one year against those of another.
+- Yoga, pilates and dance as sports of their own.
+- Races and goals have a page each under Plan.
+
+#### Changed
+
+- Analysis is easier to read, and a period in its table opens the activities behind it.
+
+#### Fixed
+
+- Suggestions for a race checklist stay inside their card.
+
+### 0.7.0
+
+30 December 2026
+
+#### Added
+
+- Share a week, a month or a year as a picture, and an activity on a map.
+- A page for each race, with a checklist and reminders.
+- An icon that follows the dark, clear and tinted looks of the system.
+- A privacy policy and a help page.
+
+### 0.6.0
+
+30 December 2026
+
+#### Added
+
+- Apple Health as a source on iPhone and iPad.
+- Kulvar for iPad and Apple Watch.
+- Turn an activity into a picture for a story or a post.
+
+### 0.5.0
+
+30 December 2026
+
+#### Added
+
+- Filter activities by date, and open them from the week and the year.
+- Choose and order the cards of the overview.
+
+#### Changed
+
+- A new design with tabs, light and dark looks and a new icon.
+- An interrupted download goes on from where it stopped.
+
+### 0.4.0
+
+29 December 2026
+
+#### Added
+
+- Widgets for the week, form, goals and the year.
+- Races, with a countdown in the app and in a widget.
+
+### 0.3.0
+
+29 December 2026
+
+#### Added
+
+- AI assistants on the Mac can read your training over MCP, with charts inside the conversation. Off until you turn it on.
+
+### 0.2.0
+
+29 December 2026
+
+#### Added
+
+- Fitness, fatigue and form, with an estimate where a training load is missing.
+- Goals measured against an even pace, and personal records overall and by year.
+- A sync every hour while the app is open.
+
+### 0.1.0
+
+29 December 2026
+
+The first release: your Garmin history on Mac and iPhone, with maps, charts and comparisons.
+
 <!-- https://bahattincinic.github.io/kulvar/privacy.html -->
 ## Privacy policy
 

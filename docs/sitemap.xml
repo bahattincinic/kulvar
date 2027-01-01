@@ -85,6 +85,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bahattincinic.github.io/kulvar/support.html"/>
   </url>
   <url>
+    <loc>https://bahattincinic.github.io/kulvar/changelog.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bahattincinic.github.io/kulvar/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bahattincinic.github.io/kulvar/tr/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bahattincinic.github.io/kulvar/changelog.html"/>
+  </url>
+  <url>
+    <loc>https://bahattincinic.github.io/kulvar/tr/changelog.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bahattincinic.github.io/kulvar/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://bahattincinic.github.io/kulvar/tr/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bahattincinic.github.io/kulvar/changelog.html"/>
+  </url>
+  <url>
     <loc>https://bahattincinic.github.io/kulvar/privacy.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://bahattincinic.github.io/kulvar/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://bahattincinic.github.io/kulvar/tr/privacy.html"/>

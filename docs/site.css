@@ -13,13 +13,13 @@ a:hover,summary:hover{color:#d03905}
 img{display:block;height:auto;max-width:100%}
 [hidden]{display:none!important}
 .wrap{width:min(100% - var(--gutter)*2,1430px);margin-inline:auto}
-header .wrap,nav,.tools,.brand,.tools a,.actions,.cta,.secondary,footer,footer a,.eyebrow{display:flex;align-items:center}
+header .wrap,header nav,.tools,.brand,.tools a,.actions,.cta,.secondary,.eyebrow{display:flex;align-items:center}
 header .wrap{height:94px;justify-content:space-between}
 header{position:relative;z-index:3;font-size:15px;font-weight:550;letter-spacing:-.018em}
 .brand{font-weight:790;letter-spacing:-.065em;line-height:1;font-size:29px;gap:7px}
 .brand:hover{color:inherit}
-nav{gap:clamp(24px,3vw,55px)}
-nav a,.tools a{padding-block:10px}
+header nav{gap:clamp(24px,3vw,55px)}
+header nav a,.tools a{padding-block:10px}
 .tools{gap:22px}
 .tools .lang{font-size:13px;font-weight:650;color:var(--muted)}
 .tools .github{border:1px solid #c8c8c4;padding:9px 16px;gap:7px;border-radius:30px;font-size:14px}
@@ -106,11 +106,17 @@ summary::-webkit-details-marker{display:none}
 .setup .cta{padding:13px 21px}
 .connect{border-top:1px solid var(--edge);padding-top:30px;color:var(--muted)}
 .connect a{text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
-footer{gap:25px;padding-block:42px;font-weight:550;font-size:14px}
-footer .brand{font-size:23px}
-footer .brand img{width:29px}
-footer p{font-weight:420;color:var(--muted);margin-right:auto}
-footer a{gap:5px}
+footer{background:var(--paper);border-top:1px solid var(--edge);font-size:15px;line-height:1.5}
+footer .wrap{display:grid;grid-template-columns:1fr 2fr;gap:48px clamp(48px,8vw,143px);padding-block:clamp(44px,4.6vw,72px) 34px}
+footer .brand{font-size:26px;width:fit-content}
+footer .about p{color:var(--muted);margin-top:16px;max-width:28ch;text-wrap:balance}
+footer nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:32px 24px}
+footer h2{font-size:14px;line-height:1.5;font-weight:500;letter-spacing:0;color:var(--muted);margin:0 0 8px}
+footer ul{list-style:none;margin:0;padding:0;font-weight:600;letter-spacing:-.01em}
+footer li a{display:inline-block;padding-block:5px}
+footer li svg{display:inline;width:12px;height:12px;margin-left:2px;color:var(--muted)}
+footer .legal{grid-column:1/-1;border-top:1px solid var(--edge);padding-top:24px;color:var(--muted);font-size:13px;text-wrap:pretty}
+footer .legal a{text-decoration:underline;text-underline-offset:3px}
 dialog{background:none;border:0;padding:0;max-width:97vw;max-height:96dvh;overflow:visible}
 dialog::backdrop{background:#0b0c0ee6;backdrop-filter:blur(12px)}
 dialog img{width:auto;max-width:94vw;max-height:85dvh}
@@ -134,8 +140,8 @@ body:has(dialog[open]){overflow:hidden}
  .tools{gap:17px}
  .tools .github{padding:6px 12px}
  .menu{display:grid;place-items:center;min-width:38px;height:44px}
- nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;align-items:stretch;padding:12px 24px;background:white;border-radius:16px;box-shadow:0 15px 45px #0002;gap:0}
- nav a{min-height:46px}
+ header nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;align-items:stretch;padding:12px 24px;background:white;border-radius:16px;box-shadow:0 15px 45px #0002;gap:0}
+ header nav a{min-height:46px}
  header.open nav{display:flex}
  .lead{display:flex;flex-direction:column;text-align:center;gap:44px;padding:46px 0 84px}
  .hero:before{background-size:133% 59%;background-position:45% bottom}
@@ -151,9 +157,7 @@ body:has(dialog[open]){overflow:hidden}
  .privacy h2{margin-bottom:16px}
  .setup{margin:34px 0 26px}
  .setup>div+div{padding-top:32px;border-top:1px solid var(--edge)}
- footer{flex-wrap:wrap}
- footer p{order:4;width:100%}
- footer .brand{margin-right:auto}
+ footer .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
 }
 @media(max-width:540px){
  :root{--gutter:5.25vw}
@@ -182,7 +186,7 @@ body:has(dialog[open]){overflow:hidden}
  .race{font-size:14px}
  .symbol{width:21px;height:21px}
  .split p,.option p,details p{font-size:16px!important}
- footer{gap:16px}
+ footer nav{grid-template-columns:1fr 1fr}
  .chat>div{gap:10px;margin-block:26px}
 }
 @media(max-width:370px){
@@ -201,7 +205,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* Every page but the first: the same type and colours around pictures of the app. */
-nav a[aria-current]{box-shadow:inset 0 -3px var(--orange)}
+header nav a[aria-current]{box-shadow:inset 0 -3px var(--orange)}
 body:not(.page-index) main>section{padding-inline:max(var(--gutter),(100% - 1430px)/2);padding-block:clamp(44px,5.6vw,92px)}
 body:not(.page-index) main{padding-bottom:clamp(30px,4vw,60px)}
 .intro{background:var(--paper);border-bottom:1px solid var(--edge)}
@@ -291,9 +295,9 @@ pre{margin:26px 0 0;overflow-x:auto;background:#191b1f;color:#f4f4f2;border-radi
 .compare-sources :is(.yes,.own):before{content:'';position:absolute;left:0;top:25px;width:10px;height:10px;border-radius:50%;background:var(--orange)}
 .compare-sources .own:before{background:none;border:2px solid var(--orange)}
 .compare-sources .note{margin-top:28px;max-width:70ch;color:var(--muted);font-size:17px;text-wrap:pretty}
-@media(max-width:1100px){nav{gap:20px}}
+@media(max-width:1100px){header nav{gap:20px}}
 @media(max-width:900px){
- nav{gap:0}
+ header nav{gap:0}
  .source-cards{grid-template-columns:minmax(0,1fr);max-width:520px}
  .compare-sources :is(table,tbody,tr,th,td){display:block}
  .compare-sources thead{display:none}
@@ -301,4 +305,23 @@ pre{margin:26px 0 0;overflow-x:auto;background:#191b1f;color:#f4f4f2;border-radi
  .compare-sources :is(tbody th,tbody td){border:0;padding-block:4px}
  .compare-sources tbody td[data-source]{padding-left:128px;position:relative}
  .compare-sources tbody td[data-source]:before{content:attr(data-source);position:absolute;left:0;top:4px;width:auto;height:auto;border:0;border-radius:0;background:none;color:var(--ink);font-weight:560;white-space:nowrap}
+}
+
+/* What changed: the version stays beside its list while that scrolls by. */
+.release{display:grid;grid-template-columns:1fr 2fr;gap:20px clamp(48px,8vw,143px);scroll-margin-top:24px}
+body.page-changelog main>.release{padding-block:clamp(34px,3.6vw,58px)}
+.release+.release:before{content:'';grid-column:1/-1;border-top:1px solid var(--edge);margin-bottom:clamp(14px,2vw,38px)}
+.release>div:first-of-type{position:sticky;top:24px;align-self:start}
+.release h2{margin:0;font-size:clamp(34px,3.2vw,54px)}
+.release time{display:block;margin-top:10px;color:var(--muted)}
+.release h3{margin:0 0 12px}
+.release ul+h3{margin-top:32px}
+.release ul{margin:0;padding:0;list-style:none}
+.release li{position:relative;padding:7px 0 7px 22px;font-size:17px;max-width:68ch;color:var(--muted);text-wrap:pretty}
+.release li:before{content:'';position:absolute;left:0;top:18px;width:10px;height:3px;background:var(--orange);transform:skew(-24deg)}
+.release p{font-size:17px;color:var(--muted);max-width:68ch}
+.release strong{color:var(--ink);font-weight:660}
+@media(max-width:900px){
+ .release{grid-template-columns:minmax(0,1fr)}
+ .release>div:first-of-type{position:static}
 }
