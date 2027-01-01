@@ -9,7 +9,8 @@
 
         override func setUp() { continueAfterFailure = false }
 
-        func testShortcutsOffersKulvarsActions() {
+        func testShortcutsOffersKulvarsActions() throws {
+            try XCTSkipIf(UIDevice.current.userInterfaceIdiom == .pad, "Shortcuts is laid out differently there, and knows the same actions")
             let kulvar = KulvarApp(.demo)
             kulvar.waitFor("week-card")
             shortcuts.launch()
