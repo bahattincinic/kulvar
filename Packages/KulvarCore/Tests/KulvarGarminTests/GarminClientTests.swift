@@ -63,7 +63,7 @@ private func client(_ transport: StubTransport) -> GarminClient {
             """
         }
         let client = client(StubTransport { request, _ in (200, isTokenRequest(request) ? jwt : "[\(list.joined(separator: ","))]") })
-        #expect(try await client.activities(start: 0).map(\.activity.isRace) == [true, nil])
+        #expect(try await client.activities(start: 0).records.map(\.activity.isRace) == [true, nil])
     }
 
     @Test func reportsARefusedKey() async {
@@ -117,12 +117,12 @@ private func client(_ transport: StubTransport) -> GarminClient {
         let transport = StubTransport { request, count in
             isTokenRequest(request) ? (200, jwt) : (count == 2 ? 429 : 200, "[]")
         }
-        #expect(try await client(transport).activities(start: 0).isEmpty)
+        #expect(try await client(transport).activities(start: 0).records.isEmpty)
     }
 
     @Test func survivesADroppedConnectionButNotALostOne() async throws {
         let dropping = GarminClient(apiKey: "k", transport: DroppingTransport(drops: 2), pacing: .immediate)
-        #expect(try await dropping.activities(start: 0).isEmpty)
+        #expect(try await dropping.activities(start: 0).records.isEmpty)
         let lost = GarminClient(apiKey: "k", transport: DroppingTransport(drops: 9), pacing: .immediate)
         await #expect(throws: URLError.self) { try await lost.activities(start: 0) }
     }
@@ -146,13 +146,67 @@ private func client(_ transport: StubTransport) -> GarminClient {
               "ownerFullName": "Somebody", "ownerId": 5}]
             """
         let client = client(StubTransport { request, _ in (200, isTokenRequest(request) ? jwt : body) })
-        let item = try #require(try await client.activities(start: 0).first)
+        let item = try #require(try await client.activities(start: 0).records.first)
         #expect(item.activity.sport == .run)
         #expect(item.activity.localStart.timeIntervalSince(item.activity.start) == 3 * 3600)
         #expect(item.activity.heartRateZoneSeconds == [0, 60, 0, 0, 0])
         #expect(item.activity.elevationGain == 0)
-        #expect(!String(decoding: item.json, as: UTF8.self).contains("owner"))
+        #expect(!String(decoding: item.raw!, as: UTF8.self).contains("owner"))
     }
+}
+
+/// What Garmin says about one activity, in Kulvar's terms.
+@Suite struct GarminRecordTests {
+    private func item(_ id: Int, _ typeKey: String, _ fields: String) -> String {
+        """
+        {"activityId": \(id), "activityType": {"typeKey": "\(typeKey)"}, "startTimeGMT": "2026-12-29 08:12:13",
+         "startTimeLocal": "2026-12-29 11:12:13", \(fields)}
+        """
+    }
+
+    private func page(_ items: [String]) async throws -> GarminPage {
+        let body = "[\(items.joined(separator: ","))]"
+        return try await client(StubTransport { request, _ in (200, isTokenRequest(request) ? jwt : body) }).activities(start: 0)
+    }
+
+    private func record(_ typeKey: String, _ fields: String) async throws -> ActivityRecord {
+        try #require(try await page([item(1, typeKey, fields)]).records.first)
+    }
+
+    @Test func bestsComeWithoutAPowerMeterThatWasLeftOut() async throws {
+        let fields = #""fastestSplit_1000": 251.5, "maxAvgPower_60": 400, "maxAvgPower_5": 0"#
+        #expect(Set(try await record("running", fields).bests) == [Best(.time, 1000, 251.5), Best(.power, 60, 400)])
+        #expect(try await record("running", fields + #", "excludeFromPowerCurveReports": true"#).bests == [Best(.time, 1000, 251.5)])
+    }
+
+    /// The next page still has to begin after all that were sent.
+    @Test func oneThatCannotBeReadDoesNotKeepTheOthersAway() async throws {
+        let page = try await page([item(1, "running", #""distance": 5"#), #"{"activityId": 2}"#, item(3, "cycling", #""distance": 5"#)])
+        #expect(page.records.map(\.activity.id) == [1, 3])
+        #expect(page.received == 3)
+        await #expect(throws: GarminError.unexpectedResponse) { try await self.page([#"{"activityId": 2}"#]) }
+    }
+
+    @Test func readsARunInUsefulUnits() async throws {
+        let fields =
+            """
+            "averageRunningCadenceInStepsPerMinute": 166.4, "avgStrideLength": 110.8, "avgGroundContactTime": 260,
+             "avgGroundContactBalance": 48.9, "avgVerticalOscillation": 10.35, "avgVerticalRatio": 9.7, "maxPower": 0,
+             "minTemperature": 0, "maxTemperature": 4, "trainingEffectLabel": "TEMPO"
+            """
+        let readings = try await record("running", fields).readings
+        #expect(readings.cadence == 166.4)
+        #expect(abs(readings.strideLength! - 1.108) < 1e-9)
+        #expect(readings.groundContact == 260)
+        #expect(abs(readings.contactBalance! - 0.489) < 1e-9)
+        #expect(abs(readings.verticalRatio! - 0.097) < 1e-9)
+        #expect(readings.maxPower == nil, "zero is no reading")
+        #expect(readings.temperature == 0...4)
+        #expect(readings.benefit == "TEMPO")
+        #expect(!(try await record("cycling", fields).readings.hasRunningForm))
+        #expect(try await record("running", "\"avgStrokes\": 3").readings == Readings())
+    }
+
 }
 
 @Suite struct GarminDayTests {

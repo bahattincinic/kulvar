@@ -45,7 +45,7 @@ struct Session: Sendable {
     let source: Source
     let store: ActivityStore
     let files: FileArchive
-    let engine: any TrainingSync
+    let engine: any TrainingSync & DailySource
 
     private static let folder = URL.applicationSupportDirectory.appending(path: "Kulvar")
     static let databaseFile = folder.appending(path: "kulvar.sqlite")

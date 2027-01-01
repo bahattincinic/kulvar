@@ -10,6 +10,10 @@ public protocol TrainingSync: Sendable {
     func syncDetails(progress: @Sendable (Int, Int) async -> Void) async throws
     /// The recorded track, or nil when there is none.
     func track(for activity: Activity) async throws -> Track?
+}
+
+/// Fills this device's copy of what is measured by the day.
+public protocol DailySource: Sendable {
     /// Brings sleep, steps and the like up to date. Only called once a person wants to see them.
     func syncDays(now: Date) async throws
     /// Brings the weights that the source knows up to date.
@@ -43,7 +47,7 @@ extension SyncEngine: TrainingSync {
     public func track(for activity: Activity) async throws -> Track? { try await track(for: activity.id) }
 }
 
-extension SyncEngine {
+extension SyncEngine: DailySource {
     public func syncDays(now: Date) async throws {
         let range = DaySpan.range(since: try await store.date(for: .lastDays), reach: 363, now: now)
         let days = try await client.days(from: range.lowerBound, to: range.upperBound)

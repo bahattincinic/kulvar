@@ -1,9 +1,9 @@
 import Foundation
 import KulvarModel
-import KulvarStats
 
-/// What was measured during a workout. Apple Health keeps every kind of reading apart, each with its own times.
-public struct HealthRecording: Equatable, Sendable {
+/// What was measured during a workout, every kind of reading apart and each with its own times. That is how Apple Health
+/// and Polar keep them.
+public struct Recording: Equatable, Sendable {
     public struct Place: Equatable, Sendable {
         public var time: Date
         public var latitude: Double
@@ -85,7 +85,7 @@ public struct HealthRecording: Equatable, Sendable {
         return Track(samples: samples, laps: laps(sport: sport, line: line), lengths: lengths)
     }
 
-    /// Apple Health has no laps that every app agrees on, so they are cut at round distances. A pool has its lengths.
+    /// Without laps of its own a recording has none that every app agrees on, so they are cut at round distances. A pool has its lengths.
     private func laps(sport: Sport, line: DistanceLine) -> [Track.Lap] {
         let length: Double
         switch sport {
@@ -113,7 +113,7 @@ public struct HealthRecording: Equatable, Sendable {
         return laps
     }
 
-    // MARK: - What Garmin works out by itself
+    // MARK: - What some sources leave to whoever reads them
 
     /// Seconds in each of five zones, from half of the maximum heart rate up in steps of a tenth.
     public func zoneSeconds(maximumHeartRate: Double) -> [Double] {
@@ -165,11 +165,11 @@ public struct HealthRecording: Equatable, Sendable {
 
 /// The last reading before a moment, unless it is too old. Moments have to be asked for in order.
 private struct Latest {
-    private let readings: [HealthRecording.Reading]
+    private let readings: [Recording.Reading]
     private let limit: TimeInterval
     private var index = 0
 
-    init(_ readings: [HealthRecording.Reading], holding limit: TimeInterval) {
+    init(_ readings: [Recording.Reading], holding limit: TimeInterval) {
         self.readings = readings
         self.limit = limit
     }
@@ -193,7 +193,7 @@ struct DistanceLine {
     private(set) var points: [Point] = []
     var isEmpty: Bool { points.count < 2 }
 
-    init(_ stretches: [HealthRecording.Stretch]) {
+    init(_ stretches: [Recording.Stretch]) {
         for stretch in stretches where stretch.distance > 0 {
             let last = points.last
             // Two sources can overlap by a moment. Time only goes forward.
@@ -205,8 +205,8 @@ struct DistanceLine {
         }
     }
 
-    init(_ places: [HealthRecording.Place]) {
-        var previous: HealthRecording.Place?
+    init(_ places: [Recording.Place]) {
+        var previous: Recording.Place?
         for place in places {
             if let last = points.last, let before = previous {
                 guard place.time > last.time else { continue }
@@ -281,7 +281,7 @@ struct DistanceLine {
         return low
     }
 
-    private static func metres(_ from: HealthRecording.Place, _ to: HealthRecording.Place) -> Double {
+    private static func metres(_ from: Recording.Place, _ to: Recording.Place) -> Double {
         let (lat1, lat2) = (from.latitude * .pi / 180, to.latitude * .pi / 180)
         let (dLat, dLon) = (lat2 - lat1, (to.longitude - from.longitude) * .pi / 180)
         let a = sin(dLat / 2) * sin(dLat / 2) + cos(lat1) * cos(lat2) * sin(dLon / 2) * sin(dLon / 2)

@@ -6,8 +6,8 @@ import Testing
 @Suite struct ReadOnlyTests {
     private let file = FileManager.default.temporaryDirectory.appending(path: "kulvar-\(UUID().uuidString)/kulvar.sqlite")
 
-    private func entry(_ id: Int64) -> (activity: Activity, json: Data) {
-        (Activity(id: id, name: "Run", typeKey: "running", start: .now, localStart: .now, duration: 60), Data("{}".utf8))
+    private func entry(_ id: Int64) -> ActivityRecord {
+        ActivityRecord(Activity(id: id, name: "Run", typeKey: "running", start: .now, localStart: .now, duration: 60))
     }
 
     /// How an assistant sees the database: next to the running app, and after it has closed.

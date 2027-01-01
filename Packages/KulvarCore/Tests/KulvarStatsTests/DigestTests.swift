@@ -94,3 +94,24 @@ import Testing
     #expect(packed.count < 200_000)
     #expect(try TrainingDigest(packed: packed) == digest)
 }
+
+/// What 0.9.1 left behind, and what a newer version may send.
+@Suite struct OlderDigestTests {
+    private func digest(sport: String) -> Data {
+        Data(
+            """
+            {"activities":[{"id":1,"name":"","typeKey":"running","sport":"\(sport)","start":788400000,"localStart":788400000,
+              "duration":60,"distance":200,"elevationGain":0,"heartRateZoneSeconds":[],"powerZoneSeconds":[],"isManual":false}],
+             "goals":[],"races":[],"load":{"day":788400000,"fitness":1,"fatigue":2,"form":3},"updated":788400000,"language":"tr"}
+            """.utf8)
+    }
+
+    @Test func isStillRead() throws {
+        let read = try JSONDecoder().decode(TrainingDigest.self, from: digest(sport: "run"))
+        #expect(read.activities.map(\.sport) == [.run])
+    }
+
+    @Test func anUnknownSportIsOther() throws {
+        #expect(try JSONDecoder().decode(TrainingDigest.self, from: digest(sport: "curling")).activities.map(\.sport) == [.other])
+    }
+}

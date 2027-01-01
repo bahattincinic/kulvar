@@ -53,42 +53,73 @@ public final class ActivityStore: Sendable {
     public func activities() async throws -> [Activity] { try await database.read(Self.fetchAll) }
 
     /// Inserts or updates. What is known about an activity's file is kept.
-    public func save(_ entries: [(activity: Activity, json: Data)]) async throws {
+    public func save(_ records: [ActivityRecord]) async throws {
         try await database.write { db in
-            for entry in entries {
-                try entry.activity.upsert(db)
+            let encoder = JSONEncoder()
+            for record in records {
+                let id = record.activity.id
+                try record.activity.upsert(db)
                 try db.execute(
                     sql: """
-                        INSERT INTO activitySource (id, json) VALUES (?, ?)
-                        ON CONFLICT (id) DO UPDATE SET json = excluded.json
+                        INSERT INTO activitySource (id, json, readings, revision) VALUES (?, ?, ?, ?)
+                        ON CONFLICT (id) DO UPDATE
+                        SET json = excluded.json, readings = excluded.readings, revision = excluded.revision
                         """,
-                    arguments: [entry.activity.id, entry.json])
+                    arguments: [
+                        id, record.raw ?? Self.noSource, String(decoding: try encoder.encode(record.readings), as: UTF8.self),
+                        record.revision,
+                    ])
+                try db.execute(sql: "DELETE FROM activityBest WHERE id = ?", arguments: [id])
+                for best in record.bests {
+                    try db.execute(
+                        sql: "INSERT OR REPLACE INTO activityBest (id, kind, amount, value) VALUES (?, ?, ?, ?)",
+                        arguments: [id, best.kind.rawValue, best.amount, best.value])
+                }
             }
         }
     }
 
-    /// Every activity with what its source sent, newest first.
-    public func entries() async throws -> [(activity: Activity, json: Data)] {
+    private static let noSource = Data("{}".utf8)
+
+    /// Every activity with all that is known about it, newest first.
+    public func records() async throws -> [ActivityRecord] {
         try await database.read { db in
-            var sources: [Int64: Data] = [:]
-            let rows = try Row.fetchCursor(db, sql: "SELECT id, json FROM activitySource")
-            while let row = try rows.next() { sources[row["id"]] = row["json"] as Data }
-            return try Self.fetchAll(db).map { ($0, sources[$0.id] ?? Data("{}".utf8)) }
+            var bests: [Int64: [Best]] = [:]
+            let values = try Row.fetchCursor(db, sql: "SELECT id, kind, amount, value FROM activityBest")
+            while let row = try values.next() {
+                guard let kind = Best.Kind(rawValue: row["kind"]) else { continue }
+                bests[row["id"], default: []].append(Best(kind, row["amount"], row["value"]))
+            }
+            var records: [Int64: (raw: Data, readings: Readings, revision: String?)] = [:]
+            let rows = try Row.fetchCursor(db, sql: "SELECT id, json, readings, revision FROM activitySource")
+            while let row = try rows.next() { records[row["id"]] = (row["json"], Self.readings(row["readings"]), row["revision"]) }
+            return try Self.fetchAll(db).map { activity in
+                let known = records[activity.id]
+                return ActivityRecord(
+                    activity, raw: known?.raw, bests: bests[activity.id] ?? [], readings: known?.readings ?? Readings(),
+                    revision: known?.revision)
+            }
         }
     }
 
-    /// What the source sent about one activity.
-    public func source(of id: Int64) async throws -> Data? {
-        try await database.read { try Data.fetchOne($0, sql: "SELECT json FROM activitySource WHERE id = ?", arguments: [id]) }
+    /// What the source said about an activity besides the numbers of the lists.
+    public func readings(of id: Int64) async throws -> Readings {
+        let text = try await database.read {
+            try String.fetchOne($0, sql: "SELECT readings FROM activitySource WHERE id = ?", arguments: [id])
+        }
+        return Self.readings(text)
     }
 
-    /// One text value of what the source sent, for every activity that has it.
-    public func sourceValues(_ field: String) async throws -> [Int64: String] {
+    private static func readings(_ text: String?) -> Readings {
+        text.flatMap { try? JSONDecoder().decode(Readings.self, from: Data($0.utf8)) } ?? Readings()
+    }
+
+    /// The revision of every activity whose source gives them.
+    public func revisions() async throws -> [Int64: String] {
         try await database.read { db in
-            let rows = try Row.fetchCursor(
-                db, sql: "SELECT id, json_extract(CAST(json AS TEXT), ?) AS value FROM activitySource", arguments: ["$.\(field)"])
+            let rows = try Row.fetchCursor(db, sql: "SELECT id, revision FROM activitySource WHERE revision IS NOT NULL")
             var values: [Int64: String] = [:]
-            while let row = try rows.next() { values[row["id"]] = row["value"] as String? }
+            while let row = try rows.next() { values[row["id"]] = row["revision"] as String? }
             return values
         }
     }
@@ -101,48 +132,35 @@ public final class ActivityStore: Sendable {
         try Activity.order(Column("localStart").desc, Column("id").desc).fetchAll(db)
     }
 
-    /// The best average power held for each duration, in seconds, over a sport's activities in a time range.
-    /// Garmin works these out for every activity, so no file has to be read.
+    /// The best average power held for each duration, in seconds, over a sport's activities in a time range. No file has
+    /// to be read for it.
     public func powerBests(_ sport: Sport, durations: [Int], in range: ClosedRange<Date>) async throws -> [Int: Double] {
         try await database.read { db in
-            // One pass over the activities for all durations.
-            let columns = durations.map { "MAX(json_extract(CAST(json AS TEXT), '$.maxAvgPower_\($0)'))" }
-            let row = try Row.fetchOne(
+            let rows = try Row.fetchCursor(
                 db,
                 sql: """
-                    SELECT \(columns.joined(separator: ", ")) FROM activity JOIN activitySource USING (id)
-                    WHERE sport = ? AND localStart BETWEEN ? AND ?
-                      AND COALESCE(json_extract(CAST(json AS TEXT), '$.excludeFromPowerCurveReports'), 0) = 0
+                    SELECT amount, MAX(value) AS value FROM activityBest JOIN activity USING (id)
+                    WHERE kind = 'power' AND sport = ? AND localStart BETWEEN ? AND ? GROUP BY amount
                     """,
                 arguments: [sport.rawValue, range.lowerBound, range.upperBound])
             var bests: [Int: Double] = [:]
-            for (index, duration) in durations.enumerated() { bests[duration] = row?[index] as Double? }
+            while let row = try rows.next() { if durations.contains(row["amount"]) { bests[row["amount"]] = row["value"] as Double } }
             return bests
         }
     }
 
-    /// The records Garmin worked out for each activity, without the ones it was told to leave out.
+    /// The best of each activity in every kind of record that is a part of one.
     public func recordEntries() async throws -> [RecordEntry] {
-        let kinds = RecordKind.all.filter { $0.garminField != nil }
-        let fields = Array(Set(kinds.compactMap(\.garminField))).sorted()
+        struct Key: Hashable { var sport: String, kind: String, amount: Int }
+        let kinds = Dictionary(uniqueKeysWithValues: RecordKind.all.compactMap { kind in
+            kind.best.map { (Key(sport: kind.sport.rawValue, kind: $0.kind.rawValue, amount: $0.amount), kind) }
+        })
         return try await database.read { db in
-            let columns = fields.map { "json_extract(CAST(json AS TEXT), '$.\($0)') AS \($0)" }
-            let rows = try Row.fetchCursor(
-                db,
-                sql: """
-                    SELECT id, sport, json_extract(CAST(json AS TEXT), '$.excludeFromPowerCurveReports') AS excluded,
-                      \(columns.joined(separator: ", "))
-                    FROM activity JOIN activitySource USING (id) WHERE sport IN ('run', 'ride', 'swim')
-                    """)
+            let rows = try Row.fetchCursor(db, sql: "SELECT id, sport, kind, amount, value FROM activityBest JOIN activity USING (id)")
             var entries: [RecordEntry] = []
             while let row = try rows.next() {
-                let isExcluded = (row["excluded"] as Bool?) ?? false
-                for kind in kinds where kind.sport.rawValue == row["sport"] as String {
-                    if case .power = kind.measure, isExcluded { continue }
-                    if let value = row[kind.garminField!] as Double? {
-                        entries.append(RecordEntry(kind: kind, activityID: row["id"], value: value))
-                    }
-                }
+                guard let kind = kinds[Key(sport: row["sport"], kind: row["kind"], amount: row["amount"])] else { continue }
+                entries.append(RecordEntry(kind: kind, activityID: row["id"], value: row["value"]))
             }
             return entries
         }

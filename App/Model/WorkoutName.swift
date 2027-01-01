@@ -27,7 +27,7 @@ enum WorkoutName {
             case "basketball": "Basketball"
             case "tennis": "Tennis"
             case "dance": "Dance"
-            default: Sport(garminTypeKey: typeKey).title
+            default: Sport(typeKey: typeKey).title
             }
         return String(localized: name)
     }

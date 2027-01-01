@@ -1,8 +1,8 @@
 import Foundation
 import KulvarFIT
-import KulvarHealth
 import KulvarModel
 import KulvarPolar
+import KulvarRecording
 import KulvarStats
 import KulvarStorage
 
@@ -10,7 +10,7 @@ import KulvarStorage
 ///
 /// The list comes 90 days at a time and says little. The readings of a day are asked for once, and kept as a FIT file
 /// like the ones Garmin gives, so that maps, exports and backups need not know where a session came from.
-public struct PolarSync: TrainingSync {
+public struct PolarSync: TrainingSync, DailySource {
     /// Edits and deletions made in Polar Flow are noticed this far back. Older ones need a full sync.
     static let lookBack: TimeInterval = 30 * 24 * 3600
     static let day: TimeInterval = 24 * 3600
@@ -39,7 +39,7 @@ public struct PolarSync: TrainingSync {
     func syncActivities(full: Bool = false, now: Date, progress: @Sendable (Int) async -> Void = { _ in }) async throws {
         let sports = try await client.sports()
         let known = try await store.activities()
-        let edits = try await store.sourceValues("modified")
+        let edits = try await store.revisions()
         let isFull = try await store.date(for: .lastFullSync) == nil || full
         let last = try await store.date(for: .lastSync) ?? .distantPast
         // A day more at both ends, as the days are those of the person's own clock.
@@ -53,9 +53,9 @@ public struct PolarSync: TrainingSync {
             seen.formUnion(sessions.map(\.activityID))
             // What is known already has more to it than the list says, and must not be overwritten.
             let changed = sessions.filter { full || edits[$0.activityID] != ($0.modified ?? "") }
-            try await store.save(try changed.compactMap { session in
+            try await store.save(changed.compactMap { session in
                 guard let activity = session.activity(sports: sports, title: title) else { return nil }
-                return (activity, try Self.json(session, [:]))
+                return ActivityRecord(activity, revision: session.modified ?? "")
             })
             for session in changed { try await store.setFileState(.pending, for: session.activityID) }
             await progress(seen.count)
@@ -63,7 +63,7 @@ public struct PolarSync: TrainingSync {
         }
         let missing = Set(known.filter { $0.localStart >= first }.map(\.id)).subtracting(seen)
         // An account that suddenly looks empty is more likely trouble at Polar than a person deleting everything.
-        if !seen.isEmpty || !isFull {
+        if !seen.isEmpty {
             try await store.delete(ids: missing)
             for id in missing { try files.delete(id) }
         }
@@ -123,7 +123,9 @@ public struct PolarSync: TrainingSync {
                 activity.averageSpeed = distance / activity.duration
             }
             if activity.elevationGain == 0 { activity.elevationGain = recording.climb ?? 0 }
-            try await store.save([(activity, try Self.json(session, recording.garminBests(sport: activity.sport, track: track)))])
+            try await store.save([
+                ActivityRecord(activity, bests: recording.bests(sport: activity.sport, track: track), revision: session.modified ?? "")
+            ])
             if let track { try files.write(FITWriter.data(for: track), for: activity.id) } else { try files.delete(activity.id) }
             try await store.setFileState(track == nil ? .unavailable : .downloaded, for: activity.id)
         }
@@ -132,10 +134,4 @@ public struct PolarSync: TrainingSync {
     }
 
     private static func startOfDay(_ date: Date) -> Date { Calendar.training.startOfDay(for: date) }
-
-    private static func json(_ session: PolarSession, _ bests: [String: Double]) throws -> Data {
-        var values: [String: Any] = bests
-        values["modified"] = session.modified ?? ""
-        return try JSONSerialization.data(withJSONObject: values, options: .sortedKeys)
-    }
 }

@@ -25,11 +25,11 @@ public actor GarminClient {
     public func checkKey() async throws { _ = try await accessToken() }
 
     /// A page of activities, newest first.
-    public func activities(start: Int, limit: Int = maximumPageSize) async throws -> [GarminActivity] {
+    public func activities(start: Int, limit: Int = maximumPageSize) async throws -> GarminPage {
         let data = try await get(
             "activitylist-service/activities/search/activities",
             query: [.init(name: "start", value: "\(start)"), .init(name: "limit", value: "\(limit)")])
-        return try GarminActivity.list(from: data)
+        return try GarminActivity.page(from: data)
     }
 
     public func activityExists(_ id: Int64) async throws -> Bool {

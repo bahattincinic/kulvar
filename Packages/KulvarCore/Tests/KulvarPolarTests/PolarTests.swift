@@ -166,7 +166,7 @@ private func makeClient(_ transport: StubTransport, refreshToken: String? = "old
         ("NORDIC_WALKING", .walk), ("YOGA", .yoga), ("PILATES", .pilates), ("LATIN_DANCING", .dance), ("STRENGTH_TRAINING", .strength), ("LES_MILLS_GRIT_STRENGTH", .other),
     ])
     func polarSportsFindTheirFamily(name: String, sport: Sport) {
-        #expect(Sport(garminTypeKey: PolarSport.typeKey(name)) == sport)
+        #expect(Sport(typeKey: PolarSport.typeKey(name)) == sport)
     }
 
     @Test func theSportListComesInTwoShapes() throws {

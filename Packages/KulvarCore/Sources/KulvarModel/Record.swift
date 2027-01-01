@@ -27,11 +27,11 @@ public struct RecordKind: Hashable, Sendable {
 
     public var isLowerBetter: Bool { if case .time = measure { true } else { false } }
 
-    /// Garmin's name for the value, when it is worked out there.
-    public var garminField: String? {
+    /// What the value is looked up by, when it is a part of an activity and not all of it.
+    public var best: (kind: Best.Kind, amount: Int)? {
         switch measure {
-        case .time(let metres): "fastestSplit_\(metres)"
-        case .power(let seconds): "maxAvgPower_\(seconds)"
+        case .time(let metres): (.time, metres)
+        case .power(let seconds): (.power, seconds)
         default: nil
         }
     }

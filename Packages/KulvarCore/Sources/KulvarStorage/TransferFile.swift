@@ -27,11 +27,6 @@ public enum TransferFile {
 
     public enum Failure: Error, Equatable { case unreadable, tooNew }
 
-    private struct StoredActivity: Codable {
-        var activity: Activity
-        var json: Data
-    }
-
     private static let contentsName = "kulvar.json"
     private static let activitiesName = "activities.json"
     private static func fileName(_ id: Int64) -> String { "files/\(id).fit" }
@@ -42,7 +37,7 @@ public enum TransferFile {
         progress: @Sendable (Int, Int) async -> Void = { _, _ in }
     ) async throws {
         var contents = contents
-        let entries = try await activities?.store.entries() ?? []
+        let entries = try await activities?.store.records() ?? []
         contents.activityCount = entries.count
         guard FileManager.default.createFile(atPath: url.path, contents: nil) else { throw CocoaError(.fileWriteUnknown) }
         let handle = try FileHandle(forWritingTo: url)
@@ -52,8 +47,7 @@ public enum TransferFile {
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         try zip.add(try encoder.encode(contents), as: contentsName, compressed: true)
         if let activities {
-            let list = entries.map { StoredActivity(activity: $0.activity, json: $0.json) }
-            try zip.add(try encoder.encode(list), as: activitiesName, compressed: true)
+            try zip.add(try encoder.encode(entries), as: activitiesName, compressed: true)
             for (index, entry) in entries.enumerated() {
                 try Task.checkCancellation()
                 if index.isMultiple(of: 50) { await progress(index, entries.count) }
@@ -83,10 +77,10 @@ public enum TransferFile {
     ) async throws -> Int {
         let zip = try open(url).zip
         guard let json = try zip.read(activitiesName) else { return 0 }
-        guard let list = try? JSONDecoder().decode([StoredActivity].self, from: json) else { throw Failure.unreadable }
+        guard let list = try? JSONDecoder().decode([ActivityRecord].self, from: json) else { throw Failure.unreadable }
         let known = Set(try await store.activities().map(\.id))
         let new = list.filter { !known.contains($0.activity.id) }
-        try await store.save(new.map { ($0.activity, $0.json) })
+        try await store.save(new)
         for (index, entry) in list.enumerated() {
             try Task.checkCancellation()
             if index.isMultiple(of: 50) { await progress(index, list.count) }

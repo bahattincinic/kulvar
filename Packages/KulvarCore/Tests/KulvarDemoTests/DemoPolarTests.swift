@@ -56,4 +56,33 @@ import Testing
         let swim = try #require(listed.first { $0.sport == .swim })
         #expect(try await setup.sync.track(for: swim)?.lengths.isEmpty == false)
     }
+
+    /// Polar answering with nothing is trouble there, and no reason to delete what is here.
+    @Test func anEmptyAnswerDeletesNothing() async throws {
+        let (setup, polar) = (try Setup(), FadingPolar())
+        let client = PolarClient(
+            PolarCredentials(clientID: "id", clientSecret: "secret"), keys: PolarKeys(InMemoryKeyStore()), transport: polar,
+            pacing: .immediate)
+        try await client.signIn(code: "demo-code")
+        let files = try FileArchive(folder: .temporaryDirectory.appending(path: "KulvarPolar-\(UUID().uuidString)"))
+        let sync = PolarSync(client: client, store: setup.store, files: files) { $0 }
+        try await sync.syncActivities(full: false) { _ in }
+        let before = try await setup.store.activities()
+        #expect(!before.isEmpty)
+        await polar.fade()
+        try await sync.syncActivities(full: false) { _ in }
+        #expect(try await setup.store.activities() == before)
+    }
+}
+
+/// The demo's Polar, until it has no sessions any more.
+private actor FadingPolar: HTTPTransport {
+    private let demo = DemoPolar()
+    private var isEmpty = false
+    func fade() { isEmpty = true }
+
+    func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        let (data, response) = try await demo.send(request)
+        return (isEmpty && request.url!.path().contains("training-sessions") ? Data("{}".utf8) : data, response)
+    }
 }

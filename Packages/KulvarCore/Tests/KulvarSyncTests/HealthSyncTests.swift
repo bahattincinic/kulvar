@@ -1,5 +1,6 @@
 import Foundation
 import KulvarHealth
+import KulvarRecording
 import KulvarModel
 import KulvarStorage
 import Testing
@@ -31,9 +32,9 @@ private actor FakeHealth: HealthReader {
     func workouts(startingIn range: ClosedRange<Date>?) -> [HealthWorkout] {
         workouts.filter { range?.contains($0.start) ?? true }
     }
-    func recording(of workout: HealthWorkout) -> HealthRecording {
+    func recording(of workout: HealthWorkout) -> Recording {
         recordingsRead += 1
-        return HealthRecording(
+        return Recording(
             heartRate: (0...60).map { .init(time: workout.start + Double($0) * 10, value: 150) },
             stretches: (0..<200).map {
                 .init(start: workout.start + Double($0) * 3, end: workout.start + Double($0 + 1) * 3, distance: 10)

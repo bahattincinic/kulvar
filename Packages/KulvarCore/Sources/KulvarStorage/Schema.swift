@@ -49,7 +49,7 @@ enum Schema {
             for row in rows {
                 guard let item = try? JSONSerialization.jsonObject(with: row["json"] as Data) as? [String: Any]
                 else { continue }
-                let zones = GarminZones.power(in: item)
+                let zones = FormerFields.powerZones(in: item)
                 guard !zones.isEmpty else { continue }
                 let text = String(decoding: try JSONEncoder().encode(zones), as: UTF8.self)
                 try db.execute(
@@ -59,10 +59,9 @@ enum Schema {
         migrator.registerMigration("v3: yoga, pilates and dance") { db in
             // They were stored as "other" before they became sports of their own.
             for key in try String.fetchAll(db, sql: "SELECT DISTINCT typeKey FROM activity WHERE sport = 'other'") {
-                let sport = Sport(garminTypeKey: key)
-                guard sport != .other else { continue }
+                guard let sport = FormerFields.sport(of: key) else { continue }
                 try db.execute(
-                    sql: "UPDATE activity SET sport = ? WHERE sport = 'other' AND typeKey = ?", arguments: [sport.rawValue, key])
+                    sql: "UPDATE activity SET sport = ? WHERE sport = 'other' AND typeKey = ?", arguments: [sport, key])
             }
         }
         migrator.registerMigration("v4: races") { db in
@@ -89,6 +88,35 @@ enum Schema {
                 table.column("day", .datetime).notNull()
                 table.column("kilograms", .double).notNull()
                 table.primaryKey(["origin", "day"])
+            }
+        }
+        migrator.registerMigration("v6: bests and readings") { db in
+            try db.create(table: "activityBest", options: .withoutRowID) { table in
+                table.column("id", .integer).notNull().references("activity", onDelete: .cascade)
+                table.column("kind", .text).notNull()
+                table.column("amount", .integer).notNull()
+                table.column("value", .double).notNull()
+                table.primaryKey(["id", "kind", "amount"])
+            }
+            try db.alter(table: "activitySource") { table in
+                table.add(column: "readings", .jsonText).notNull().defaults(to: "{}")
+                table.add(column: "revision", .text)
+            }
+            // They were looked up in what the source sent each time.
+            let rows = try Row.fetchCursor(db, sql: "SELECT id, sport, json FROM activity JOIN activitySource USING (id)")
+            let encoder = JSONEncoder()
+            while let row = try rows.next() {
+                let id = row["id"] as Int64
+                guard let item = (try? JSONSerialization.jsonObject(with: row["json"] as Data)) as? [String: Any] else { continue }
+                for best in FormerFields.bests(in: item) {
+                    try db.execute(
+                        sql: "INSERT INTO activityBest (id, kind, amount, value) VALUES (?, ?, ?, ?)",
+                        arguments: [id, best.kind.rawValue, best.amount, best.value])
+                }
+                let readings = String(decoding: try encoder.encode(FormerFields.readings(in: item, sport: row["sport"])), as: UTF8.self)
+                try db.execute(
+                    sql: "UPDATE activitySource SET readings = ?, revision = ? WHERE id = ?",
+                    arguments: [readings, item["modified"] as? String, id])
             }
         }
         return migrator

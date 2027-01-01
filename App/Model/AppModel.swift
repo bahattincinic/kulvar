@@ -461,8 +461,7 @@ final class AppModel {
 
     /// What the source said about an activity besides the numbers of the lists.
     func readings(of activity: Activity) async -> Readings {
-        guard let json = try? await session?.store.source(of: activity.id) else { return Readings() }
-        return Readings(garmin: json, sport: activity.sport)
+        (try? await session?.store.readings(of: activity.id)) ?? Readings()
     }
 
     /// The original FIT file, once it has been downloaded.

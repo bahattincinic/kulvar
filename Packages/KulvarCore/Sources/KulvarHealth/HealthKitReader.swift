@@ -3,6 +3,7 @@
     import Foundation
     import HealthKit
     import KulvarModel
+import KulvarRecording
 
     /// Reads workouts and days from Apple Health. Only `HealthScale` writes to it.
     public struct HealthKitReader: HealthReader {
@@ -37,12 +38,12 @@
             }
         }
 
-        public func recording(of workout: HealthWorkout) async throws -> HealthRecording {
+        public func recording(of workout: HealthWorkout) async throws -> Recording {
             try await unlocked {
                 let found = try await HKSampleQueryDescriptor(
                     predicates: [.workout(HKQuery.predicateForObject(with: workout.id))], sortDescriptors: [], limit: 1
                 ).result(for: store)
-                guard let source = found.first else { return HealthRecording() }
+                guard let source = found.first else { return Recording() }
                 let own = HKQuery.predicateForObjects(from: source)
                 // Many apps save heart rate next to the workout and not in it. Anything else measured at the same time
                 // may be the phone counting along with the watch.
@@ -50,7 +51,7 @@
                     withStart: source.startDate, end: source.endDate, options: .strictStartDate)
 
                 let strokes = source.isPoolSwim ? try await stretches([.swimmingStrokeCount], .count(), own) : []
-                return try await HealthRecording(
+                return try await Recording(
                     places: places(own), heartRate: readings([.heartRate], Self.beatsPerMinute, during),
                     power: readings(Self.powers, .watt(), own), stretches: stretches(Self.distances, .meter(), own),
                     lengths: Self.lengths(of: source, strokes: strokes))
@@ -145,11 +146,11 @@
             }
         }
 
-        private func places(_ predicate: NSPredicate) async throws -> [HealthRecording.Place] {
+        private func places(_ predicate: NSPredicate) async throws -> [Recording.Place] {
             let routes = try await HKSampleQueryDescriptor(
                 predicates: [.workoutRoute(predicate)], sortDescriptors: [SortDescriptor(\.startDate)]
             ).result(for: store)
-            var places: [HealthRecording.Place] = []
+            var places: [Recording.Place] = []
             for route in routes {
                 for try await location in HKWorkoutRouteQueryDescriptor(route).results(for: store)
                 where location.horizontalAccuracy >= 0 {
@@ -166,15 +167,15 @@
 
         private func readings(
             _ types: [HKQuantityTypeIdentifier], _ unit: HKUnit, _ predicate: NSPredicate
-        ) async throws -> [HealthRecording.Reading] {
+        ) async throws -> [Recording.Reading] {
             try await stretches(types, unit, predicate).map { .init(time: $0.start, value: $0.distance) }
         }
 
         /// Older readings are stored many to a sample, so a plain query would only see their averages.
         private func stretches(
             _ types: [HKQuantityTypeIdentifier], _ unit: HKUnit, _ predicate: NSPredicate
-        ) async throws -> [HealthRecording.Stretch] {
-            var found: [HealthRecording.Stretch] = []
+        ) async throws -> [Recording.Stretch] {
+            var found: [Recording.Stretch] = []
             for type in types {
                 let query = HKQuantitySeriesSampleQueryDescriptor(
                     predicate: .quantitySample(type: HKQuantityType(type), predicate: predicate),
@@ -214,7 +215,7 @@
 
         /// A watch marks every length of a pool as a lap.
         private static func lengths(
-            of workout: HKWorkout, strokes: [HealthRecording.Stretch]
+            of workout: HKWorkout, strokes: [Recording.Stretch]
         ) -> [Track.PoolLength] {
             guard workout.isPoolSwim else { return [] }
             return (workout.workoutEvents ?? []).filter { $0.type == .lap && $0.dateInterval.duration > 0 }.map { event in

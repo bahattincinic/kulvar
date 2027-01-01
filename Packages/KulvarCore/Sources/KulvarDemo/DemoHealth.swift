@@ -1,5 +1,6 @@
 import Foundation
 import KulvarHealth
+import KulvarRecording
 import KulvarModel
 
 /// A stand-in for Apple Health with the workouts of the demo athlete.
@@ -24,13 +25,13 @@ public struct DemoHealth: HealthReader {
         }
     }
 
-    public func recording(of workout: HealthWorkout) -> HealthRecording {
+    public func recording(of workout: HealthWorkout) -> Recording {
         guard let activity = athlete.activities.first(where: { Self.uuid($0.id) == workout.id }) else { return .init() }
         let track = athlete.track(for: activity)
-        func readings(_ value: KeyPath<Track.Sample, Double?>) -> [HealthRecording.Reading] {
+        func readings(_ value: KeyPath<Track.Sample, Double?>) -> [Recording.Reading] {
             track.samples.compactMap { sample in sample[keyPath: value].map { .init(time: sample.time, value: $0) } }
         }
-        return HealthRecording(
+        return Recording(
             places: track.samples.compactMap { sample in
                 guard let latitude = sample.latitude, let longitude = sample.longitude else { return nil }
                 return .init(

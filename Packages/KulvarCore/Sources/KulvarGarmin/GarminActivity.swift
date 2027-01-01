@@ -1,22 +1,31 @@
 import Foundation
 import KulvarModel
 
-/// An activity as Garmin sent it: the fields Kulvar uses, plus the untouched JSON for later features.
-public struct GarminActivity: Sendable {
-    public var activity: Activity
-    public var json: Data
+/// Part of the list of activities.
+public struct GarminPage: Sendable {
+    public var records: [ActivityRecord]
+    /// How many Garmin sent, with those that could not be read. The next page begins after all of them.
+    public var received: Int
+}
 
-    static func list(from data: Data) throws -> [GarminActivity] {
+enum GarminActivity {
+    static func page(from data: Data) throws -> GarminPage {
         guard let items = try JSONSerialization.jsonObject(with: data) as? [[String: Any]] else {
             throw GarminError.unexpectedResponse
         }
-        return try items.map { item in
-            // Unused personal fields are dropped before anything is stored.
-            let kept = item.filter { !$0.key.hasPrefix("owner") && !$0.key.hasPrefix("userRoles") }
-            let json = try JSONSerialization.data(withJSONObject: kept, options: .sortedKeys)
-            return GarminActivity(
-                activity: try JSONDecoder().decode(Payload.self, from: json).activity(from: kept), json: json)
-        }
+        // One that lacks its type or its start must not keep every other from arriving.
+        let records = items.compactMap { try? record($0) }
+        guard !records.isEmpty || items.isEmpty else { throw GarminError.unexpectedResponse }
+        return GarminPage(records: records, received: items.count)
+    }
+
+    private static func record(_ item: [String: Any]) throws -> ActivityRecord {
+        // Unused personal fields are dropped before anything is stored.
+        let kept = item.filter { !$0.key.hasPrefix("owner") && !$0.key.hasPrefix("userRoles") }
+        let json = try JSONSerialization.data(withJSONObject: kept, options: .sortedKeys)
+        let activity = try JSONDecoder().decode(Payload.self, from: json).activity(from: kept)
+        return ActivityRecord(
+            activity, raw: json, bests: GarminBests.all(in: kept), readings: Readings(garmin: kept, sport: activity.sport))
     }
 
     private struct Payload: Decodable {

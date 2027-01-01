@@ -49,15 +49,15 @@ public struct SyncEngine: Sendable {
         while !reachedEnd {
             try Task.checkCancellation()
             let page = try await client.activities(start: offset)
-            try await store.save(page.map { ($0.activity, $0.json) })
-            seen.formUnion(page.map(\.activity.id))
-            oldest = min(oldest, page.map(\.activity.start).min() ?? .distantFuture)
-            offset += page.count
+            try await store.save(page.records)
+            seen.formUnion(page.records.map(\.activity.id))
+            oldest = min(oldest, page.records.map(\.activity.start).min() ?? .distantFuture)
+            offset += page.received
             await progress(offset)
-            if page.count < GarminClient.maximumPageSize {
+            if page.received < GarminClient.maximumPageSize {
                 reachedEnd = true
                 if isFull { oldest = .distantPast }
-            } else if page.allSatisfy({ $0.activity.start < cutoff }) {
+            } else if page.records.allSatisfy({ $0.activity.start < cutoff }) {
                 reachedEnd = true
             }
         }
