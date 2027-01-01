@@ -33,7 +33,7 @@ extension Route.Terrain {
     }
 }
 
-extension AppModel {
+extension TrainingStore {
     /// Metres per second on the flat: the middle of the last sessions, slowed for rougher ground.
     func usualSpeed(on terrain: Route.Terrain) -> Double {
         let speeds = activities.lazy.filter { $0.sport == terrain.sport && $0.distance > 2000 }.compactMap(\.averageSpeed).filter { $0 > 0.5 }
@@ -55,29 +55,5 @@ extension AppModel {
             }
         }
         return nil
-    }
-
-    /// The best 20 minutes of the last 90 days, less 5%: the usual way to estimate an FTP.
-    func suggestedFTP() async -> Double? {
-        let now = Calendar.trainingNow()
-        let bests = try? await session?.store.powerBests(.ride, durations: [1200], in: now.addingTimeInterval(-90 * 86_400)...now)
-        return bests?[1200].map { ($0 * 0.95).rounded() }
-    }
-
-    /// Reads a file someone chose or sent, and keeps what is in it.
-    func receive(_ url: URL) async throws {
-        let isOpen = url.startAccessingSecurityScopedResource()
-        defer { if isOpen { url.stopAccessingSecurityScopedResource() } }
-        // Nothing with a workout in it is that large.
-        guard let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize, size < 60_000_000 else { throw WorkoutFiles.Failure.unknown }
-        let data = try Data(contentsOf: url), name = url.lastPathComponent
-        var workout = try await Task.detached { try WorkoutFiles.workout(from: data, name: name) }.value
-        if let route = workout.route {
-            workout.route?.points = await workouts.finder.withHeights(route.points)
-            if route.terrain == nil { workout.route?.terrain = workout.sport == .ride ? .road : .run }
-        }
-        workouts.save(workout)
-        requestedWorkout = workout.id
-        requestedScreen = .plan
     }
 }

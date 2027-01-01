@@ -23,7 +23,10 @@ final class CloudSync {
 
     private(set) var isOn: Bool
     private(set) var status = Status.waiting
-    @ObservationIgnored weak var model: AppModel?
+    /// What is on this device. Nil without a session.
+    @ObservationIgnored var data: () -> PersonalData? = { nil }
+    /// The demo's items are invented.
+    @ObservationIgnored var isDemo: () -> Bool = { false }
 
     private let place: Place
     @ObservationIgnored private var memory = Memory()
@@ -33,18 +36,20 @@ final class CloudSync {
     @ObservationIgnored private var observers: [any NSObjectProtocol] = []
 
     private static let storageKey = "cloudSync"
-    private static let file = SavedFile(name: "Sync.json")
+    @ObservationIgnored private let file: SavedFile<Memory>
+    private let settings: UserDefaults
     private nonisolated static var container: String? {
         (Bundle.main.object(forInfoDictionaryKey: "KulvarCloud") as? String).flatMap { $0.isEmpty ? nil : $0 }
     }
 
-    init(_ place: Place) {
+    init(_ place: Place, _ personal: PersonalPlace) {
         self.place = place
+        settings = personal.settings
+        file = SavedFile(name: "Sync.json", in: personal.folder)
         switch place {
         case .container:
-            isOn = Self.container != nil && UserDefaults.standard.bool(forKey: Self.storageKey)
-            var isBroken = false
-            memory = Self.file.read(Memory.self, isBroken: &isBroken) ?? Memory()
+            isOn = Self.container != nil && settings.bool(forKey: Self.storageKey)
+            memory = file.read() ?? Memory()
         case .folder: isOn = false
         }
     }
@@ -52,12 +57,12 @@ final class CloudSync {
     /// Builds without the entitlement have no iCloud to offer. Nor does the demo, whose items are invented.
     var isOffered: Bool {
         switch place {
-        case .container: Self.container != nil && model?.isDemo == false
+        case .container: Self.container != nil && !isDemo()
         case .folder: true
         }
     }
 
-    private var isReady: Bool { isOn && isOffered && model?.session != nil }
+    private var isReady: Bool { isOn && isOffered && data() != nil }
 
     // MARK: - On and off
 
@@ -79,9 +84,9 @@ final class CloudSync {
         await task?.value
         guard let folder = await folder() else { throw CocoaError(.ubiquitousFileUnavailable) }
         let shared = SharedFolder(folder, device: memory.device)
-        try await Task.detached { try shared.erase() }.value
+        try await inBackground { try shared.erase() }
         memory.ledger = nil
-        save()
+        _ = save()
     }
 
     /// To be called when a session opens.
@@ -136,17 +141,16 @@ final class CloudSync {
     }
 
     private func pass() async throws {
-        guard isReady, let model else { return }
+        guard isReady else { return }
         guard let folder = await folder() else { return status = .noAccount }
         let shared = SharedFolder(folder, device: memory.device)
-        let contents = try await Task.detached { try shared.read() }.value
+        let contents = try await inBackground { try shared.read() }
         // Turned off, or in the demo by now. From here to the end of `apply` nothing else can run.
-        guard isReady else { return }
+        guard isReady, let data = data() else { return }
         let isJoining = memory.ledger == nil
         // It would take what is still on its way for something nobody has. iCloud says when it is here.
         if isJoining, contents.missing > 0 { return status = .waiting }
 
-        let data = PersonalData(model: model)
         var others = Ledger()
         for ledger in contents.ledgers { others.merge(ledger) }
         var ledger = memory.ledger ?? Ledger()
@@ -154,15 +158,15 @@ final class CloudSync {
         // Nobody knows how old the items of a device that joins are, so the others' versions of them count.
         ledger.record(
             data.items(known: isJoining ? others.values : ledger.values), now: isJoining ? .distantPast : .now,
-            known: PersonalData.normalized, mayBeDeleted: data.isIntact)
+            known: PersonalData.normalized, mayBeDeleted: data.mayBeDeleted)
         ledger.merge(others)
         data.apply(ledger.values, deletesOthers: true)
-        data.markIntact()
         if memory.ledger != ledger {
             memory.ledger = ledger
-            save()
+            // Unwritten, it would take the next start for a device that joins. Better to try again with the next change.
+            guard save() else { return status = .failed }
         }
-        try await Task.detached { [ledger] in try shared.write(ledger) }.value
+        try await inBackground { [ledger] in try shared.write(ledger) }
         status = .done(.now)
     }
 
@@ -171,17 +175,17 @@ final class CloudSync {
         case .folder(let url): url
         case .container:
             // The first call can take a while.
-            await Task.detached {
+            await inBackground {
                 FileManager.default.url(forUbiquityContainerIdentifier: Self.container)?.appending(path: "Sync")
-            }.value
+            }
         }
     }
 
     private func remember() {
-        if case .container = place { UserDefaults.standard.set(isOn, forKey: Self.storageKey) }
+        if case .container = place { settings.set(isOn, forKey: Self.storageKey) }
     }
 
-    private func save() {
-        if case .container = place { _ = Self.file.write(memory) }
+    private func save() -> Bool {
+        if case .container = place { file.write(memory) } else { true }
     }
 }

@@ -87,7 +87,7 @@ struct WeekCard: View {
 /// Every sport in its own lane, with a mark where it was a week earlier. A lane opens its activities.
 struct SportsCard: View {
     var summary: WeekSummary
-    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
 
     var body: some View {
         let lanes = summary.lanes.sorted { $0.comparison.current.duration > $1.comparison.current.duration }
@@ -107,7 +107,7 @@ struct SportsCard: View {
             VStack(spacing: 0) {
                 ForEach(lanes) { lane in
                     Button {
-                        model.showActivities(ActivityFilter(sport: lane.sport, dates: summary.week.interval))
+                        router.showActivities(ActivityFilter(sport: lane.sport, dates: summary.week.interval))
                     } label: {
                         LaneRow(lane: lane, scale: max(longest * 1.12, 1))
                     }

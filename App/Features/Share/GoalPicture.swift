@@ -91,7 +91,8 @@
         /// More would be too small to read.
         private static let most = 5
 
-        @Environment(AppModel.self) private var model
+        @Environment(TrainingStore.self) private var training
+        @Environment(PersonalDataStore.self) private var personal
         @AppStorage("goalPace") private var showsPace = true
         @AppStorage("recapLook") private var look = PictureLook.night
         @AppStorage("recapFormat") private var format = PictureFormat.story
@@ -100,11 +101,11 @@
         @State private var photo: UIImage?
 
         var body: some View {
-            let all = Granularity.allCases.flatMap { granularity in model.goals.all.filter { $0.granularity == granularity } }
+            let all = Granularity.allCases.flatMap { granularity in personal.goals.all.filter { $0.granularity == granularity } }
             let shown = chosen.map { chosen in all.filter { chosen.contains($0.id) } } ?? Array(all.prefix(Self.most))
             PictureEditor(title: "Share picture", name: String(localized: "Goals"), format: format) {
                 GoalPicture(
-                    goals: shown, activities: model.activities, now: Calendar.trainingNow(), showsPace: showsPace,
+                    goals: shown, activities: training.activities, now: Calendar.trainingNow(), showsPace: showsPace,
                     look: photo == nil ? look : .photo, format: format, photo: photo)
             } controls: {
                 if all.count > 1 {

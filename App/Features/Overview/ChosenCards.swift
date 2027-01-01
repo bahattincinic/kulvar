@@ -126,12 +126,12 @@ struct RhythmCard: View {
 
 /// The sessions Kulvar can lead through, one tap from the first screen.
 struct PlayCard: View {
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
     @State private var edited: Workout?
     @State private var played: Workout?
 
     var body: some View {
-        let shown = Array(model.workouts.all.filter(\.canPlay).prefix(3))
+        let shown = Array(personal.workouts.all.filter(\.canPlay).prefix(3))
         Card("Quick start") {
             if shown.isEmpty {
                 Text("Put a session together, then play it at the gym or at the pool.").foregroundStyle(Theme.secondary)

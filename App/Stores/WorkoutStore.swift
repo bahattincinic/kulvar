@@ -14,7 +14,7 @@ final class WorkoutStore {
         var day: Date
     }
 
-    private struct Contents: Codable {
+    struct Contents: Codable {
         var workouts: [Workout] = []
         /// By the ID of the exercise.
         var used: [String: Used] = [:]
@@ -27,8 +27,6 @@ final class WorkoutStore {
     private(set) var finder = RouteFinder()
     /// Set when the file could not be written, until the next time it can.
     private(set) var failedToSave = false
-    /// The file could not be read, so what is missing was not deleted.
-    @ObservationIgnored var wasBroken = false
     @ObservationIgnored var onChange: () -> Void = {}
 
     /// Newest first.
@@ -44,7 +42,9 @@ final class WorkoutStore {
     subscript(id: Workout.ID) -> Workout? { contents.workouts.first { $0.id == id } }
     func used(_ exercise: String) -> Used? { contents.used[exercise] }
 
-    private static let file = SavedFile(name: "Workouts.json")
+    @ObservationIgnored let file: SavedFile<Contents>
+
+    init(_ place: PersonalPlace) { file = SavedFile(name: "Workouts.json", in: place.folder) }
 
     func load(demo: Bool) {
         isDemo = demo
@@ -54,7 +54,7 @@ final class WorkoutStore {
         if demo {
             contents = Contents(workouts: Workout.demo, used: Self.demoUsed, athlete: Athlete(ftp: 240))
         } else {
-            contents = Self.file.read(Contents.self, isBroken: &wasBroken) ?? Contents()
+            contents = file.read() ?? Contents()
         }
     }
 
@@ -92,7 +92,7 @@ final class WorkoutStore {
 
     private func store() {
         defer { onChange() }
-        if !isDemo { failedToSave = !Self.file.write(contents) }
+        if !isDemo { failedToSave = !file.write(contents) }
     }
 }
 

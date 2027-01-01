@@ -20,26 +20,25 @@ struct PlayerCover: ViewModifier {
 /// Goes along with a session: what to do now as a moving figure, the clock for the rest, and what comes next.
 /// Made to be read from a bench or the edge of a pool, with wet or tired hands.
 struct PlayerView: View {
-    private struct Load: Equatable {
-        var weight: Double?
-        var repetitions: Int?
-    }
-
     var workout: Workout
-    @State private var player: Player
-    /// What is lifted now, by exercise. It starts from the last time.
-    @State private var loads: [String: Load] = [:]
+    @State private var play: PlayerModel
     @State private var asksToLeave = false
-    @State private var rang = 0
     @State private var isShowingHelp = false
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.dismiss) private var dismiss
     @Environment(\.isWideLayout) private var isWide
 
     init(workout: Workout) {
         self.workout = workout
-        _player = State(initialValue: Player(workout))
+        _play = State(initialValue: PlayerModel(workout))
     }
+
+    private var player: Player {
+        get { play.player }
+        nonmutating set { play.player = newValue }
+    }
+    private var isResting: Bool { play.isResting }
+    private var shown: Player.Item? { play.shown }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -48,8 +47,8 @@ struct PlayerView: View {
         }
         .padding(isWide ? 24 : 16)
         .background(Theme.background)
-        .task(id: player.end) { await ring() }
-        .sensoryFeedback(.success, trigger: rang)
+        .task(id: player.end) { await play.ring(in: personal.workouts) { AudioServicesPlaySystemSound(1057) } }
+        .sensoryFeedback(.success, trigger: play.rang)
         .confirmationDialog("End this session?", isPresented: $asksToLeave, titleVisibility: .visible) {
             Button("End session", role: .destructive) { dismiss() }.accessibilityIdentifier("confirm-end")
         }
@@ -99,9 +98,6 @@ struct PlayerView: View {
 
     // MARK: Now
 
-    private var isResting: Bool { if case .rest = player.current { true } else { false } }
-    /// While resting, the figure already shows what comes next.
-    private var shown: Player.Item? { isResting ? player.next : player.current }
     private var shownExercise: Exercise? { if case .set(let planned, _) = shown { ExerciseLibrary[planned.exercise] } else { nil } }
     private var shownDrill: Drill? { if case .step(let step, _, _) = shown { step.drill.flatMap { DrillLibrary[$0] } } else { nil } }
 
@@ -144,7 +140,7 @@ struct PlayerView: View {
         switch shown {
         case .set(let planned, let number): return String(localized: "Set \(number) of \(planned.sets)")
         case .step(let step, let round, let rounds):
-            let target = step.target.text(workout.sport, athlete: model.workouts.athlete)
+            let target = step.target.text(workout.sport, athlete: personal.workouts.athlete)
             return [rounds > 1 ? String(localized: "\(round) of \(rounds)") : nil, target, step.note.isEmpty ? nil : step.note]
                 .compactMap { $0 }.joined(separator: " · ")
         default: return ""
@@ -158,13 +154,17 @@ struct PlayerView: View {
                 if case .seconds = planned.amount {
                     clock(size: 60)
                 } else {
-                    let count = load(planned).repetitions ?? 10
-                    Dial(title: "Repetitions", value: "\(count)", identifier: "repetitions") { change(planned) { $0.repetitions = min(100, max(1, count + $1)) }($0) }
+                    let count = play.load(planned, in: personal.workouts).repetitions ?? 10
+                    Dial(title: "Repetitions", value: "\(count)", identifier: "repetitions") { direction in
+                        play.change(planned, in: personal.workouts) { $0.repetitions = min(100, max(1, count + direction)) }
+                    }
                 }
                 if ExerciseLibrary[planned.exercise]?.gear.hasWeight == true || planned.weight != nil {
-                    let weight = load(planned).weight ?? 0
+                    let weight = play.load(planned, in: personal.workouts).weight ?? 0
                     let step = ExerciseLibrary[planned.exercise]?.gear.weightStep ?? 1
-                    Dial(title: "Weight", value: Format.weight(weight), identifier: "weight") { change(planned) { $0.weight = min(500, max(0, weight + Double($1) * step)) }($0) }
+                    Dial(title: "Weight", value: Format.weight(weight), identifier: "weight") { direction in
+                        play.change(planned, in: personal.workouts) { $0.weight = min(500, max(0, weight + Double(direction) * step)) }
+                    }
                 }
             }
         case .step(let step, _, _):
@@ -211,7 +211,7 @@ struct PlayerView: View {
         HStack(spacing: 12) {
             round("Previous", "chevron.left", identifier: "session-back") { player.goBack(now: .now) }.disabled(player.index == 0)
                 .opacity(player.index == 0 ? 0.35 : 1)
-            Button(action: done) {
+            Button { play.done(in: personal.workouts) } label: {
                 Text(isResting ? "Skip rest" : "Done").font(.title3.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 46).foregroundStyle(.white)
             }
             .buttonStyle(.borderedProminent)
@@ -249,46 +249,6 @@ struct PlayerView: View {
         #if os(macOS)
             .frame(width: 760, height: 620)
         #endif
-    }
-
-    // MARK: Doing it
-
-    private func done() {
-        if case .set(let planned, _) = player.current {
-            let load = load(planned)
-            model.workouts.use(planned.exercise, weight: load.weight, repetitions: load.repetitions)
-        }
-        player.advance(now: .now)
-    }
-
-    private func load(_ planned: Workout.PlannedExercise) -> Load {
-        if let load = loads[planned.exercise] { return load }
-        let used = model.workouts.used(planned.exercise)
-        // The plan says how often, the last time says how heavy.
-        if case .repetitions(let count) = planned.amount { return Load(weight: used?.weight ?? planned.weight, repetitions: count) }
-        return Load(weight: used?.weight ?? planned.weight)
-    }
-
-    private func change(_ planned: Workout.PlannedExercise, _ change: @escaping (inout Load, Int) -> Void) -> (Int) -> Void {
-        { direction in
-            var load = load(planned)
-            change(&load, direction)
-            loads[planned.exercise] = load
-        }
-    }
-
-    /// Waits for the clock to run out, says so, and goes on.
-    private func ring() async {
-        guard let end = player.end else { return }
-        try? await Task.sleep(for: .seconds(max(0, end.timeIntervalSinceNow)))
-        guard !Task.isCancelled else { return }
-        if !isResting, case .set(let planned, _) = player.current {
-            model.workouts.use(planned.exercise, weight: load(planned).weight, repetitions: nil)
-        }
-        if player.tick(now: .now) {
-            rang += 1
-            AudioServicesPlaySystemSound(1057)
-        }
     }
 }
 

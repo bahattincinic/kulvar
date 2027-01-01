@@ -4,7 +4,8 @@ import SwiftUI
 
 /// All races: first what is waiting to be arranged, over all of them, then the races themselves.
 struct RacesView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.isWideLayout) private var isWide
     @State private var edited: Race?
     @State private var shown = Shown.upcoming
@@ -15,11 +16,11 @@ struct RacesView: View {
 
     var body: some View {
         let now = Calendar.trainingNow()
-        let upcoming = model.races.all.upcoming(now: now)
-        let past = model.races.all.past(now: now)
-        let tasks = model.races.all.openTasks(now: now, keeping: ticked)
+        let upcoming = personal.races.all.upcoming(now: now)
+        let past = personal.races.all.past(now: now)
+        let tasks = personal.races.all.openTasks(now: now, keeping: ticked)
         Page(title: "Races") {
-            if model.races.all.isEmpty {
+            if personal.races.all.isEmpty {
                 ContentUnavailableView {
                     Label("No races yet", systemImage: "flag.checkered")
                 } description: {
@@ -50,13 +51,13 @@ struct RacesView: View {
             }
         } controls: {
             #if os(iOS)
-                if !model.races.all.isEmpty {
+                if !personal.races.all.isEmpty {
                     PictureButton(title: "Share a picture of the races", identifier: "share-races") {
                         RacePictureSheet(subject: upcoming.isEmpty || shown == .past ? .past : .ahead)
                     }
                 }
             #endif
-            AddButton(title: "Add race", identifier: "add-race") { edited = .new(for: model.activities, now: now) }
+            AddButton(title: "Add race", identifier: "add-race") { edited = .new(for: training.activities, now: now) }
         }
         .sheet(item: $edited) { RaceEditor(race: $0) }
         .modifier(InlineTitle())
@@ -101,7 +102,7 @@ struct RacesView: View {
     private func over(_ races: [Race]) -> some View {
         Card("Past races", symbol: "clock.arrow.circlepath") {
             ForEach(races) { race in
-                PastRace(race: race, activities: model.activities)
+                PastRace(race: race, activities: training.activities)
                 if race.id != races.last?.id { Divider().overlay(Theme.line) }
             }
         }

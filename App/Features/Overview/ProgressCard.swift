@@ -9,7 +9,7 @@ struct ProgressCard: View {
     /// The week the overview shows, which the line ends with.
     var week: Period
     var now: Date
-    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
     @Environment(\.fillsRow) private var fillsRow
     /// The raw value of a sport, or empty for all.
     @AppStorage("progressSport") private var storedSport = ""
@@ -47,7 +47,7 @@ struct ProgressCard: View {
             Text(week.contains(now) ? "Last 12 weeks" : "12 weeks up to this one").font(.caption).foregroundStyle(Theme.secondary)
             chart(points, shown: shown, metric: metric, color: color)
                 .frame(minHeight: 180, idealHeight: 190, maxHeight: fillsRow ? .infinity : 200)
-            Button { model.requestedScreen = .volume } label: {
+            Button { router.screen = .volume } label: {
                 Text("More in the analysis").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 40)
                     .overlay { Capsule().strokeBorder(Theme.line, lineWidth: 1.5) }
                     .contentShape(.capsule)

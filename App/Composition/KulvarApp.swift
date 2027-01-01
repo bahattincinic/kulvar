@@ -9,12 +9,18 @@ enum Main {
                 dispatchMain()
             }
         #endif
+        // Unit tests run inside the app. It must not open a person's training next to them.
+        if NSClassFromString("XCTestCase") != nil { return TestHost.main() }
         KulvarApp.main()
     }
 }
 
+private struct TestHost: App {
+    var body: some Scene { WindowGroup { Color.clear } }
+}
+
 struct KulvarApp: App {
-    @State private var model = AppModel(launch: .current)
+    @State private var app = AppContainer(.standard(.current))
     @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
     #if os(macOS)
         @State private var updater = Updater()
@@ -23,16 +29,16 @@ struct KulvarApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(model)
+            RootView(app: app)
+                .environment(app)
                 .preferredColorScheme(appearance.colorScheme)
                 .tint(Theme.accent)
-                .task { await model.start() }
+                .task { await app.start() }
         }
         #if os(iOS)
             .backgroundTask(.appRefresh(BackgroundSync.identifier)) {
                 await BackgroundSync.schedule()
-                await model.syncInBackground()
+                await app.syncInBackground()
             }
         #endif
         #if os(macOS)
@@ -44,9 +50,9 @@ struct KulvarApp: App {
                 }
                 CommandGroup(after: .appInfo) { Button("Check for Updates…") { updater.check() } }
                 CommandGroup(replacing: .newItem) {
-                    Button("Sync") { model.sync() }
+                    Button("Sync") { app.sync.start() }
                         .keyboardShortcut("r")
-                        .disabled(!model.canSync)
+                        .disabled(!app.sync.canStart)
                 }
             }
         #endif
@@ -55,7 +61,7 @@ struct KulvarApp: App {
             // Not a Settings scene, whose window is a fixed panel that cannot be made larger.
             Window("Settings", id: SettingsView.windowID) {
                 SettingsView()
-                    .environment(model)
+                    .environment(app)
                     .environment(updater)
                     .preferredColorScheme(appearance.colorScheme)
                     .tint(Theme.accent)
@@ -71,14 +77,16 @@ struct KulvarApp: App {
 
 /// Picks between connecting and the app itself.
 private struct RootView: View {
-    @Environment(AppModel.self) private var model
+    var app: AppContainer
+    @Environment(SessionStore.self) private var sessions
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         Group {
-            switch model.phase {
-            case .loading: ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+            switch sessions.phase {
+            case .loading, .switching: ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             case .needsKey: OnboardingView()
+            case .failed: OpeningFailedView()
             case .ready: MainView()
             }
         }
@@ -86,25 +94,21 @@ private struct RootView: View {
         .foregroundStyle(Theme.text)
         .onChange(of: scenePhase) {
             if scenePhase == .active {
-                model.syncIfDue()
-                model.cloud.changed()
+                app.cameForward()
+                app.cloud.changed()
             }
             #if os(iOS)
                 if scenePhase == .background { BackgroundSync.schedule() }
             #endif
         }
-        .onOpenURL { url in
-            if url.isFileURL {
-                model.receivedFile = url
-            } else if url.scheme == WidgetFile.scheme { model.requestedScreen = url.host().flatMap(Destination.init) }
-        }
+        .onOpenURL { app.router.open($0) }
         // A widget opens its screen in the window that is there, not in a new one.
         .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
         .task {
             // For a window that stays open all day.
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(60))
-                model.syncIfDue()
+                app.sync.startIfDue()
             }
         }
     }

@@ -4,7 +4,8 @@ import SwiftUI
 
 /// The best in each distance, duration and power: ever, or in one year next to another.
 struct RecordsView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
+    @Environment(TrainingStore.self) private var training
     @State private var sport: Sport?
     @State private var records: [Records.Record]?
     /// Nil shows the best ever.
@@ -13,7 +14,7 @@ struct RecordsView: View {
 
     var body: some View {
         Page(title: "Records") {
-            if model.activities.isEmpty {
+            if training.activities.isEmpty {
                 NoActivitiesView()
             } else if let records {
                 let shown = records.filter { record in
@@ -41,7 +42,10 @@ struct RecordsView: View {
                 ProgressView().frame(maxWidth: .infinity, minHeight: 320)
             }
         }
-        .task(id: model.activities) { records = await model.records() }
+        .task(id: training.activities) {
+            let records = await training.records()
+            if !Task.isCancelled { self.records = records }
+        }
         .accessibilityIdentifier("screen-records")
     }
 
@@ -67,7 +71,7 @@ struct RecordsView: View {
     }
 
     private var explanation: LocalizedStringResource {
-        switch model.source {
+        switch sessions.source {
         case .garmin: "Times and power come from what Garmin worked out for each activity. Older activities may have none."
         case .health: "Times and power are worked out from the distance and power Apple Health has for each workout."
         case .polar: "Times and power are worked out from the distance and power Polar has for each session."

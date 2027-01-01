@@ -38,7 +38,7 @@ struct OnboardingView: View {
 private struct GarminKeyForm: View {
     var offersDemo = false
     var onConnected: () -> Void = {}
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
     @State private var key = ""
     @State private var isConnecting = false
     @State private var failure: SyncFailure?
@@ -78,7 +78,7 @@ private struct GarminKeyForm: View {
                     .disabled(isConnecting || key.isEmpty)
                     .accessibilityIdentifier("connect")
                     if offersDemo {
-                        Button("Try with demo data") { model.startDemo() }
+                        Button("Try with demo data") { Task { await sessions.startDemo() } }
                             .accessibilityIdentifier("try-demo")
                     }
                 }
@@ -93,7 +93,7 @@ private struct GarminKeyForm: View {
         failure = nil
         Task {
             do {
-                try await model.connect(key: key)
+                try await sessions.connect(key: key)
                 onConnected()
             } catch { failure = SyncFailure(error) }
             isConnecting = false
@@ -128,7 +128,7 @@ struct GarminSetup: View {
 
 #if os(iOS)
     private struct HealthChoice: View {
-        @Environment(AppModel.self) private var model
+        @Environment(SessionStore.self) private var sessions
         @State private var isConnecting = false
         @State private var hasFailed = false
 
@@ -155,7 +155,7 @@ struct GarminSetup: View {
             isConnecting = true
             hasFailed = false
             Task {
-                do { try await model.connectHealth() } catch { hasFailed = true }
+                do { try await sessions.connectHealth() } catch { hasFailed = true }
                 isConnecting = false
             }
         }

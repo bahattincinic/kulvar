@@ -9,7 +9,7 @@
         nonisolated static let identifier = "app.kulvar.sync"
 
         static func schedule() {
-            guard AutoSync.isOn else { return }
+            guard AutoSync.isOn() else { return }
             let request = BGAppRefreshTaskRequest(identifier: identifier)
             request.earliestBeginDate = .now.addingTimeInterval(AutoSync.interval)
             // Fails in the simulator and where background refresh is turned off. The app then syncs when it is opened.

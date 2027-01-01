@@ -29,7 +29,7 @@
         private static func makeSource() -> @Sendable () async throws -> TrainingSource {
             if LaunchOptions.current.startsInDemo {
                 let demo = Task {
-                    let session = try Session.demo()
+                    let session = try Session()
                     try await session.engine.syncActivities(full: false) { _ in }
                     return session.trainingSource(goals: Goal.demo, races: Race.demo)
                 }
@@ -39,7 +39,7 @@
             return {
                 guard AIAccess.isAllowed else { throw Refusal.turnedOff }
                 guard let key, key == AIAccess.storedKey else { throw Refusal.wrongKey }
-                return try Session.savedData(goals: SavedList<Goal>.saved, races: SavedList<Race>.saved)
+                return try Session.savedData(in: .standard)
             }
         }
     }
@@ -54,13 +54,21 @@
         }
 
         /// What is on disk, without the key.
-        static func savedData(goals: [Goal], races: [Race]) throws -> TrainingSource {
-            guard FileManager.default.fileExists(atPath: databaseFile.path) else { throw Refusal.notConnected }
-            let files = try FileArchive(folder: filesFolder)
+        static func savedData(in place: PersonalPlace) throws -> TrainingSource {
+            let accounts = AccountFolders(place)
+            let account: Account
+            switch accounts.known {
+            case .account(let known): account = known
+            case .unrecorded(let source): account = Account(source: source ?? .garmin, folder: nil)
+            case .nobody: throw Refusal.notConnected
+            }
+            let database = accounts.database(of: account)
+            guard FileManager.default.fileExists(atPath: database.path) else { throw Refusal.notConnected }
+            let files = FileArchive(readingAt: accounts.files(of: account))
             do {
                 return TrainingSource(
-                    store: try ActivityStore(readingAt: databaseFile), goals: goals, races: races, isDemo: false,
-                    name: (Source.remembered ?? .garmin).name
+                    store: try ActivityStore(readingAt: database), goals: SavedList<Goal>.saved(in: place.settings),
+                    races: SavedList<Race>.saved(in: place.settings), isDemo: false, name: account.source.name
                 ) {
                     try files.read($0.id).map { try Track(fit: $0) }
                 }

@@ -16,7 +16,7 @@ struct WeightEntry: Identifiable {
 
 struct WeightEditor: View {
     @State var entry: WeightEntry
-    @Environment(AppModel.self) private var model
+    @Environment(BodyCoordinator.self) private var measures
     @Environment(\.dismiss) private var dismiss
     @FocusState private var isTyping: Bool
 
@@ -30,7 +30,7 @@ struct WeightEditor: View {
                     .environment(\.timeZone, .gmt)
                 if let former = entry.former {
                     Button("Delete weight", role: .destructive) {
-                        model.removeWeight(former)
+                        measures.removeWeight(former)
                         dismiss()
                     }
                     .accessibilityIdentifier("delete-weight")
@@ -58,7 +58,7 @@ struct WeightEditor: View {
 
     private func save() {
         guard let kilograms = entry.kilograms else { return }
-        model.saveWeight(
+        measures.saveWeight(
             BodyWeight(day: Calendar.training.startOfDay(for: entry.day), kilograms: kilograms), replacing: entry.former)
         dismiss()
     }
@@ -70,7 +70,8 @@ struct WeightGoalEditor: View {
     @State private var target: Double?
     @State private var hasDate: Bool
     @State private var date: Date
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
+    @Environment(BodyCoordinator.self) private var measures
     @Environment(\.dismiss) private var dismiss
 
     /// - Parameter current: What the person weighs now, if it is known.
@@ -113,7 +114,7 @@ struct WeightGoalEditor: View {
                 }
                 if former != nil {
                     Button("Delete goal", role: .destructive) {
-                        model.body.setGoal(nil)
+                        personal.body.setGoal(nil)
                         dismiss()
                     }
                     .accessibilityIdentifier("delete-weight-goal")
@@ -128,7 +129,7 @@ struct WeightGoalEditor: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
-                        if let goal { model.saveWeightGoal(goal) }
+                        if let goal { measures.saveWeightGoal(goal) }
                         dismiss()
                     }
                     .disabled(goal == nil)

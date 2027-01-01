@@ -60,6 +60,9 @@ final class CardLayout<Card: ScreenCard> {
     var hidden: Set<Card> = []
     private var chosen = Card.standard
     private var isDemo = false
+    private let settings: UserDefaults
+
+    init(_ place: PersonalPlace) { settings = place.settings }
 
     var cards: [Card] { chosen.filter { !hidden.contains($0) } }
     var available: [Card] { Card.allCases.filter { !cards.contains($0) && !hidden.contains($0) } }
@@ -81,7 +84,7 @@ final class CardLayout<Card: ScreenCard> {
 
     func load(demo: Bool) {
         isDemo = demo
-        let saved = demo ? nil : UserDefaults.standard.stringArray(forKey: Card.storageKey)
+        let saved = demo ? nil : settings.stringArray(forKey: Card.storageKey)
         chosen = saved?.compactMap(Card.init) ?? Card.standard
     }
 
@@ -121,11 +124,11 @@ final class CardLayout<Card: ScreenCard> {
 
     func reset() {
         chosen = Card.standard
-        if !isDemo { UserDefaults.standard.removeObject(forKey: Card.storageKey) }
+        if !isDemo { settings.removeObject(forKey: Card.storageKey) }
     }
 
     private func store() {
         guard !isDemo else { return }
-        UserDefaults.standard.set(chosen.map(\.rawValue), forKey: Card.storageKey)
+        settings.set(chosen.map(\.rawValue), forKey: Card.storageKey)
     }
 }

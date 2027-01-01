@@ -3,7 +3,9 @@ import KulvarStats
 import SwiftUI
 
 struct ActivitiesView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(AppRouter.self) private var router
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.isWideLayout) private var isWide
     @State private var filter = ActivityFilter()
     @State private var showsRacesOnly = false
@@ -12,9 +14,9 @@ struct ActivitiesView: View {
     enum Layout: String { case list, calendar }
 
     var body: some View {
-        let found = model.activities.filter { (!showsRacesOnly || model.isRace($0)) && filter.matches($0, note: filter.search.isEmpty ? "" : model.journal.journal.note($0)) }
+        let found = training.activities.filter { (!showsRacesOnly || personal.isRace($0, among: training.activities)) && filter.matches($0, note: filter.search.isEmpty ? "" : personal.journal.journal.note($0)) }
         Page(title: "Activities") {
-            if model.activities.isEmpty {
+            if training.activities.isEmpty {
                 NoActivitiesView()
             } else {
                 HStack(spacing: 10) {
@@ -31,8 +33,8 @@ struct ActivitiesView: View {
                     #endif
                     if isWide { Spacer(minLength: 0) }
                 }
-                SportFilter(selection: $filter.sport, sports: Sport.present(in: model.activities)) {
-                    if showsRacesOnly || model.activities.contains(where: model.isRace) {
+                SportFilter(selection: $filter.sport, sports: Sport.present(in: training.activities)) {
+                    if showsRacesOnly || training.activities.contains(where: { personal.isRace($0, among: training.activities) }) {
                         FilterChip(title: "Races", isSelected: showsRacesOnly) { showsRacesOnly.toggle() } icon: {
                             Image(systemName: "flag.checkered").font(.caption)
                         }
@@ -48,15 +50,15 @@ struct ActivitiesView: View {
                 }
             }
         } controls: {
-            if !model.activities.isEmpty {
-                DateFilter(dates: $filter.dates, first: model.activities.last?.localStart ?? .distantPast)
+            if !training.activities.isEmpty {
+                DateFilter(dates: $filter.dates, first: training.activities.last?.localStart ?? .distantPast)
             }
         }
-        .onChange(of: model.requestedFilter, initial: true) {
-            guard let requested = model.requestedFilter else { return }
+        .onChange(of: router.filter, initial: true) {
+            guard let requested = router.filter else { return }
             filter = requested
             showsRacesOnly = false
-            model.requestedFilter = nil
+            router.filter = nil
         }
         .accessibilityIdentifier("screen-activities")
     }
@@ -174,7 +176,8 @@ struct ActivityRow: View {
     var activity: Activity
     /// Left out where the day is clear from what is around the row.
     var showsDay = true
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.isWideLayout) private var isWide
 
     var body: some View {
@@ -183,10 +186,10 @@ struct ActivityRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     Text(activity.name.isEmpty ? String(localized: activity.sport.title) : activity.name).fontWeight(.medium)
-                    if model.isRace(activity) {
+                    if personal.isRace(activity, among: training.activities) {
                         Image(systemName: "flag.checkered").font(.caption).foregroundStyle(Theme.speed).accessibilityLabel("Race")
                     }
-                    if !model.journal.journal.note(activity).isEmpty {
+                    if !personal.journal.journal.note(activity).isEmpty {
                         Image(systemName: "text.bubble").font(.caption).foregroundStyle(Theme.secondary)
                             .accessibilityLabel("Has a note")
                     }

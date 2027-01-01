@@ -42,7 +42,8 @@ struct CloudSection: View {
 
 /// One file with everything, to keep or to take to another device.
 struct TransferSection: View {
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
+    @Environment(TransferService.self) private var transfer
     @State private var takesActivities = true
     @State private var exported: URL?
     @State private var showsExported = false
@@ -51,12 +52,12 @@ struct TransferSection: View {
     @State private var hasFailed = false
 
     var body: some View {
-        if model.phase == .ready {
+        if sessions.phase == .ready {
             Section("Export and import") {
-                if model.canExportActivities {
+                if transfer.canExportActivities {
                     Toggle("Include activities and their recordings", isOn: $takesActivities).accessibilityIdentifier("export-activities")
                 }
-                if let progress = model.transferProgress {
+                if let progress = transfer.progress {
                     ProgressView(value: progress)
                 } else {
                     Button("Export…", action: export).accessibilityIdentifier("export-data")
@@ -81,7 +82,7 @@ struct TransferSection: View {
     }
 
     private var note: LocalizedStringResource {
-        model.source == .health
+        sessions.source == .health
             ? "The file has your goals, races, notes, gear, workouts and the order of your cards. Your activities stay in Apple Health. Keep it in a safe place: it is not encrypted."
             : "The file has your goals, races, notes, gear, workouts and the order of your cards. Send it to your other device and open it there. Keep it in a safe place: it is not encrypted, and recordings show where you were."
     }
@@ -89,7 +90,7 @@ struct TransferSection: View {
     private func export() {
         Task {
             do {
-                exported = try await model.makeTransferFile(withActivities: takesActivities)
+                exported = try await transfer.makeTransferFile(withActivities: takesActivities)
                 showsExported = true
             } catch { hasFailed = true }
         }
@@ -112,7 +113,7 @@ struct TransferSection: View {
 /// Says what is in a file before anything of it is taken over.
 struct ImportQuestion: ViewModifier {
     @Binding var file: URL?
-    @Environment(AppModel.self) private var model
+    @Environment(TransferService.self) private var transfer
     @State private var offer: (file: URL, contents: TransferFile.Contents)?
     @State private var outcome: Outcome?
 
@@ -142,7 +143,7 @@ struct ImportQuestion: ViewModifier {
             .task(id: file) {
                 guard let url = file else { return }
                 do {
-                    offer = try await model.openTransferFile(url)
+                    offer = try await transfer.openTransferFile(url)
                 } catch TransferFile.Failure.tooNew {
                     outcome = .tooNew
                 } catch {
@@ -168,7 +169,7 @@ struct ImportQuestion: ViewModifier {
     private func take(_ offer: (file: URL, contents: TransferFile.Contents)) {
         Task {
             do {
-                outcome = .done(new: try await model.importTransferFile(offer.file, offer.contents))
+                outcome = .done(new: try await transfer.importTransferFile(offer.file, offer.contents))
             } catch {
                 outcome = .failed
             }
@@ -189,7 +190,7 @@ struct ImportQuestion: ViewModifier {
             line("Weights", counts[.bodyWeight]),
             line("Activities", contents.activityCount > 0 ? contents.activityCount : nil),
         ].compactMap(\.self)
-        if contents.activityCount > 0, !model.canImportActivities(of: contents) {
+        if contents.activityCount > 0, !transfer.canImportActivities(of: contents) {
             lines.append(String(localized: "The activities are left out, because they come from another source than those on this device."))
         }
         lines.append(String(localized: "Nothing here is deleted. Where both have the same item, the one in the file is taken."))

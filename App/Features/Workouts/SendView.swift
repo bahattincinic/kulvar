@@ -42,7 +42,7 @@ private enum Place: String, CaseIterable, Identifiable {
         }
     }
 
-    func takes(_ workout: Workout) -> Bool {
+    @MainActor func takes(_ workout: Workout) -> Bool {
         switch self {
         case .watch:
             #if os(iOS)
@@ -105,7 +105,6 @@ private enum Place: String, CaseIterable, Identifiable {
 
 struct SendView: View {
     var workout: Workout
-    @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -136,7 +135,7 @@ struct SendView: View {
 private struct PlaceView: View {
     var place: Place
     var workout: Workout
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
     @State private var isExporting = false
     @State private var hasFailed = false
     @State private var isCopied = false
@@ -169,7 +168,7 @@ private struct PlaceView: View {
         .navigationTitle(Text(place.title))
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
-            .modifier(WatchPreview(workout: workout, athlete: model.workouts.athlete, isPresented: $showsPreview))
+            .modifier(WatchPreview(workout: workout, athlete: personal.workouts.athlete, isPresented: $showsPreview))
         #endif
         .fileExporter(isPresented: $isExporting, document: file.map { ExportedFile(data: $0, type: place.type) }, contentType: place.type, defaultFilename: name) {
             if case .failure = $0 { hasFailed = true }
@@ -198,7 +197,7 @@ private struct PlaceView: View {
         case .polar: workout.route?.gpx(name: workout.title, sport: workout.sport, most: 500)
         case .garmin, .gpx: workout.route?.gpx(name: workout.title, sport: workout.sport)
         case .garminCable: WorkoutFIT.data(for: workout)
-        case .trainingPeaks, .zwift: ZWO.data(for: workout, athlete: model.workouts.athlete)
+        case .trainingPeaks, .zwift: ZWO.data(for: workout, athlete: personal.workouts.athlete)
         case .kulvar: try? WorkoutFiles.data(for: workout)
         case .watch, .text: nil
         }
@@ -213,7 +212,7 @@ private struct PlaceView: View {
     }
 
     private var text: String {
-        let athlete = model.workouts.athlete
+        let athlete = personal.workouts.athlete
         var lines = [workout.title]
         for block in workout.blocks {
             let steps = block.steps.map { step in

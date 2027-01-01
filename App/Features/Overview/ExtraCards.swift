@@ -8,12 +8,12 @@ import SwiftUI
 /// Today's form with the last three months behind it.
 struct FormCard: View {
     var activities: [Activity]
-    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
     @State private var days: [Fitness.Day] = []
     @Environment(\.fillsRow) private var fillsRow
 
     var body: some View {
-        Button { model.requestedScreen = .form } label: {
+        Button { router.screen = .form } label: {
             Card("Form") {
                 if let today = days.last {
                     Headline(figure: Format.signed(today.form), sentence: Fitness.state(today).sentence, size: 32)
@@ -42,9 +42,10 @@ struct FormCard: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("form-card")
         .task(id: activities) {
-            days = await Task.detached {
-                Fitness.days(activities, load: TrainingLoad(activities), now: Calendar.trainingNow()).suffix(91)
-            }.value
+            let days = await inBackground {
+                Array(Fitness.days(activities, load: TrainingLoad(activities), now: Calendar.trainingNow()).suffix(91))
+            }
+            if !Task.isCancelled { self.days = days }
         }
     }
 
@@ -59,7 +60,7 @@ struct FormCard: View {
 /// The records set last, over all sports.
 struct NewestRecordsCard: View {
     var activities: [Activity]
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
     @State private var records: [Records.Record]?
 
     var body: some View {
@@ -78,8 +79,8 @@ struct NewestRecordsCard: View {
         }
         .accessibilityRegion("newest-records")
         .task(id: activities) {
-            let newestFirst = await model.records().sorted { $0.best.activity.localStart > $1.best.activity.localStart }
-            records = Array(newestFirst.prefix(5))
+            let newestFirst = await training.records().sorted { $0.best.activity.localStart > $1.best.activity.localStart }
+            if !Task.isCancelled { records = Array(newestFirst.prefix(5)) }
         }
     }
 

@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The cloud in the top bar: how the sync stands at a glance, and what can be done about it once it is opened.
 struct SyncButton: View {
-    @Environment(AppModel.self) private var model
+    @Environment(SyncCoordinator.self) private var sync
     @State private var isOpen = false
 
     var body: some View {
@@ -10,9 +10,9 @@ struct SyncButton: View {
             HStack(spacing: 5) {
                 Image(systemName: symbol)
                     .foregroundStyle(hasFailed ? Theme.heart : Theme.secondary)
-                    .symbolEffect(.pulse, isActive: model.isSyncing)
+                    .symbolEffect(.pulse, isActive: sync.isRunning)
                 #if os(macOS)
-                    if case .downloading(let done, let total) = model.syncStatus {
+                    if case .downloading(let done, let total) = sync.status {
                         Text(verbatim: "\(Format.whole(Double(done))) / \(Format.whole(Double(total)))")
                             .font(.caption).monospacedDigit().foregroundStyle(Theme.secondary)
                     }
@@ -22,15 +22,15 @@ struct SyncButton: View {
             .contentShape(.rect)
         }
         .accessibilityLabel(Text("Sync"))
-        .accessibilityIdentifier(model.isSyncing ? "syncing" : "synced")
+        .accessibilityIdentifier(sync.isRunning ? "syncing" : "synced")
         .popover(isPresented: $isOpen, arrowEdge: .bottom) {
             VStack(alignment: .leading, spacing: 14) {
                 SyncStatusView()
-                if model.isSyncing {
-                    Button("Stop sync", systemImage: "stop.fill") { model.stopSync() }
+                if sync.isRunning {
+                    Button("Stop sync", systemImage: "stop.fill") { sync.cancel() }
                         .accessibilityIdentifier("sync-stop")
                 } else {
-                    Button("Sync now", systemImage: "arrow.triangle.2.circlepath") { model.sync() }
+                    Button("Sync now", systemImage: "arrow.triangle.2.circlepath") { sync.start() }
                         .buttonStyle(.borderedProminent)
                         .accessibilityIdentifier("sync")
                 }
@@ -41,29 +41,30 @@ struct SyncButton: View {
         }
     }
 
-    private var hasFailed: Bool { if case .failed = model.syncStatus { true } else { false } }
+    private var hasFailed: Bool { if case .failed = sync.status { true } else { false } }
 
     private var symbol: String {
         if hasFailed { return "exclamationmark.icloud" }
-        return model.isSyncing ? "arrow.triangle.2.circlepath.icloud" : "checkmark.icloud"
+        return sync.isRunning ? "arrow.triangle.2.circlepath.icloud" : "checkmark.icloud"
     }
 }
 
 private struct SyncStatusView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
+    @Environment(SyncCoordinator.self) private var sync
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            switch model.syncStatus {
+            switch sync.status {
             case .idle:
-                if model.isDemo { Text("Demo data").fontWeight(.semibold) }
-                if let date = model.lastSync {
+                if sessions.isDemo { Text("Demo data").fontWeight(.semibold) }
+                if let date = sync.lastSync {
                     Text("Synced \(date.formatted(date: .abbreviated, time: .shortened))")
                         .accessibilityIdentifier("sync-done")
                 } else {
                     Text("Not synced yet")
                 }
-                if let files = model.unfinishedFiles {
+                if let files = sync.unfinishedFiles {
                     Text("Maps and charts: \(files.downloaded) of \(files.total). The next sync goes on from here.")
                 }
             case .readingList(let count):
@@ -76,7 +77,7 @@ private struct SyncStatusView: View {
                 ProgressView(value: Double(done), total: Double(max(total, 1)))
                 Text("Reading heart rate and distances: \(done) of \(total)")
             case .failed(let failure):
-                Text(failure.message(for: model.source)).accessibilityIdentifier("sync-failed")
+                Text(failure.message(for: sessions.source)).accessibilityIdentifier("sync-failed")
             }
         }
         .font(.subheadline)

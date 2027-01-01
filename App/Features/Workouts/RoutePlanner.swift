@@ -6,45 +6,33 @@ import SwiftUI
 /// Draws a route on the map: tap to go on, drag to change, or ask for a loop of a certain length.
 struct RoutePlanner: View {
     var workout: Workout
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.dismiss) private var dismiss
     @Environment(\.isWideLayout) private var isWide
 
-    @State private var draft: RouteDraft
-    @State private var original: [Route.Point]
+    @State private var planner: RoutePlannerModel
     @State private var camera = MapCameraPosition.automatic
     @State private var region: MKCoordinateRegion?
     @State private var selected: RouteDraft.Pin.ID?
     @State private var dragged: (id: RouteDraft.Pin.ID, place: Route.Point)?
-    /// The line with its heights, once they are read.
-    @State private var measured: Route?
-    @State private var profile: RouteProfile?
-    @State private var loops: LoopSearch?
-    @State private var title: String
     @State private var search = ""
     @State private var asksForTitle = false
     @State private var asksToLeave = false
     @State private var foundNothing = false
 
-    private struct LoopSearch {
-        var kilometres: Double
-        var found: [[Route.Point]] = []
-        var profiles: [RouteProfile] = []
-        var active = 0
-        /// Counts the searches: each looks in other directions.
-        var turn = 0
-        var isLooking = false
+    private var draft: RouteDraft {
+        get { planner.draft }
+        nonmutating set { planner.draft = newValue }
     }
+    private var finder: RouteFinder { personal.workouts.finder }
 
     init(workout: Workout) {
         self.workout = workout
-        let draft = workout.route.flatMap { $0.points.count > 1 ? RouteDraft($0) : nil } ?? RouteDraft(terrain: workout.route?.terrain ?? .run)
-        _draft = State(initialValue: draft)
-        _original = State(initialValue: draft.points)
-        _title = State(initialValue: workout.title)
+        _planner = State(initialValue: RoutePlannerModel(workout))
     }
 
-    private var speed: Double { workout.route?.speed ?? model.usualSpeed(on: draft.terrain) }
+    private var speed: Double { workout.route?.speed ?? training.usualSpeed(on: draft.terrain) }
 
     var body: some View {
         NavigationStack {
@@ -58,17 +46,14 @@ struct RoutePlanner: View {
                 #endif
         }
         .task { await showStart() }
-        .task(id: draft.next?.id) {
-            guard let next = draft.next else { return }
-            let way = try? await model.workouts.finder.way(from: next.start, to: next.end, on: draft.terrain)
-            // Asked for something else by now.
-            if !Task.isCancelled { draft.fill(next.id, with: way) }
+        .task(id: draft.next?.id) { await planner.findNext(with: finder) }
+        .task(id: draft.legs.filter { $0.state == .found }.map(\.id)) { await planner.measure(with: finder) }
+        .task(id: planner.loops?.turn) {
+            await planner.lookForLoops(with: finder, middle: region.map { Route.Point($0.center) }, onFound: show)
         }
-        .task(id: draft.legs.filter { $0.state == .found }.map(\.id)) { await measure() }
-        .task(id: loops?.turn) { await lookForLoops() }
         .interactiveDismissDisabled(draft.canUndo)
         .alert("Name of the route", isPresented: $asksForTitle) {
-            TextField("Name", text: $title).accessibilityIdentifier("route-name")
+            TextField("Name", text: $planner.title).accessibilityIdentifier("route-name")
             Button("Save", action: save)
             Button("Cancel", role: .cancel) {}
         }
@@ -76,7 +61,7 @@ struct RoutePlanner: View {
         .accessibilityIdentifier("screen-planner")
     }
 
-    private var isNew: Bool { model.workouts[workout.id] == nil }
+    private var isNew: Bool { personal.workouts[workout.id] == nil }
 
     // MARK: Map
 
@@ -85,7 +70,7 @@ struct RoutePlanner: View {
             GeometryReader { frame in
                 Map(position: $camera, interactionModes: [.pan, .zoom]) {
                     line
-                    if loops == nil { pins(proxy) }
+                    if planner.loops == nil { pins(proxy) }
                     #if os(iOS)
                         UserAnnotation()
                     #endif
@@ -101,7 +86,7 @@ struct RoutePlanner: View {
     }
 
     @MapContentBuilder private var line: some MapContent {
-        if let loops {
+        if let loops = planner.loops {
             ForEach(Array(loops.found.enumerated()), id: \.offset) { index, points in
                 if index != loops.active { MapPolyline(coordinates: points.map(\.coordinate)).stroke(Theme.secondary.opacity(0.7), lineWidth: 4) }
             }
@@ -150,7 +135,7 @@ struct RoutePlanner: View {
     }
 
     private func tap(_ spot: CGPoint, _ proxy: MapProxy, height: CGFloat) {
-        guard loops == nil, let coordinate = proxy.convert(spot, from: .local) else { return }
+        guard planner.loops == nil, let coordinate = proxy.convert(spot, from: .local) else { return }
         let place = Route.Point(coordinate)
         let scale = (region?.span.latitudeDelta ?? 0.02) * 111_195 / max(height, 1)
         if let near = draft.pins.min(by: { $0.point.distance(to: place) < $1.point.distance(to: place) }), near.point.distance(to: place) < 20 * scale {
@@ -165,9 +150,9 @@ struct RoutePlanner: View {
     }
 
     private func showStart() async {
-        if original.count > 1 {
-            show(original)
-        } else if let place = await model.usualPlace(), draft.pins.isEmpty {
+        if planner.original.count > 1 {
+            show(planner.original)
+        } else if let place = await training.usualPlace(), draft.pins.isEmpty {
             camera = .region(MKCoordinateRegion(center: place, latitudinalMeters: 4000, longitudinalMeters: 4000))
         }
     }
@@ -211,7 +196,7 @@ struct RoutePlanner: View {
 
     private var panel: some View {
         VStack(alignment: .leading, spacing: 14) {
-            if loops != nil { loopPanel } else { drawPanel }
+            if planner.loops != nil { LoopPanel(planner: planner, speed: speed) } else { drawPanel }
         }
         .padding(16)
         .frame(maxWidth: 620)
@@ -236,11 +221,11 @@ struct RoutePlanner: View {
             .buttonStyle(.bordered)
         } else {
             HStack(alignment: .center, spacing: 14) {
-                numbers(draft.points.length, profile)
+                numbers(draft.points.length, planner.profile)
                 if draft.isLooking { ProgressView().controlSize(.small) }
             }
             .accessibilityRegion("planner-numbers")
-            if let profile, !profile.samples.isEmpty { HeightStrip(profile: profile).frame(height: 34) }
+            if let profile = planner.profile, !profile.samples.isEmpty { HeightStrip(profile: profile).frame(height: 34) }
         }
         if let selected { pinFields(selected) } else { tools }
     }
@@ -259,7 +244,7 @@ struct RoutePlanner: View {
             MenuPill(label: "Kind of route", selection: Binding { draft.terrain } set: { draft.setTerrain($0) }, options: Route.Terrain.allCases, identifier: "terrain") {
                 String(localized: $0.title)
             }
-            Button { loops = LoopSearch(kilometres: draft.terrain.usualLengths[1]) } label: { Label("Loop", systemImage: "point.topleft.down.to.point.bottomright.curvepath").labelStyle(.titleAndIcon) }
+            Button { planner.openLoops() } label: { Label("Loop", systemImage: "point.topleft.down.to.point.bottomright.curvepath").labelStyle(.titleAndIcon) }
                 .buttonStyle(.bordered).buttonBorderShape(.capsule).accessibilityIdentifier("loops")
             Spacer(minLength: 0)
             Button("Undo", systemImage: "arrow.uturn.backward") { draft.undo() }.disabled(!draft.canUndo).accessibilityIdentifier("undo")
@@ -271,7 +256,7 @@ struct RoutePlanner: View {
                     Button("Turn around", systemImage: "arrow.up.arrow.down") { draft.reverse() }.disabled(draft.route == nil)
                 }
                 .disabled(draft.pins.count < 2)
-                Toggle("Follow roads and paths", isOn: $draft.followsRoads)
+                Toggle("Follow roads and paths", isOn: $planner.draft.followsRoads)
                 Button("Clear the map", systemImage: "trash", role: .destructive) { draft.clear() }.disabled(draft.pins.isEmpty)
             }
             .accessibilityIdentifier("route-more")
@@ -291,128 +276,13 @@ struct RoutePlanner: View {
         }
     }
 
-    // MARK: Loops
-
-    @ViewBuilder private var loopPanel: some View {
-        if let loops {
-            HStack {
-                Text("Loop of").font(.headline)
-                Spacer()
-                Button("Close", systemImage: "xmark") { self.loops = nil }.labelStyle(.iconOnly).foregroundStyle(Theme.secondary)
-            }
-            HStack(spacing: 8) {
-                Stepper(value: Binding { loops.kilometres } set: { self.loops?.kilometres = $0 }, in: 1...200) {
-                    FigureText("\(Format.whole(loops.kilometres)) km", size: 26)
-                }
-            }
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(draft.terrain.usualLengths, id: \.self) { length in
-                        FilterChip(title: "\(Format.whole(length)) km", isSelected: loops.kilometres == length) { self.loops?.kilometres = length }
-                    }
-                }
-            }
-            if loops.found.isEmpty {
-                Text(
-                    loops.isLooking ? "Looking for quiet ways…" : loops.turn > 0 ? "No loop was found here. Try another length or place."
-                        : draft.pins.isEmpty ? "It starts in the middle of the map." : "It starts at your first point."
-                )
-                .font(.subheadline).foregroundStyle(Theme.secondary)
-            } else {
-                HStack(spacing: 8) {
-                    ForEach(Array(loops.profiles.enumerated()), id: \.offset) { index, profile in
-                        Button { self.loops?.active = index } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(Format.kilometres(profile.length)).fontWeight(.semibold)
-                                Text("↑ \(Format.metres(profile.gain))").font(.subheadline).foregroundStyle(Theme.secondary)
-                                Text(Format.hours(profile.duration(speed: speed, terrain: draft.terrain))).font(.subheadline).foregroundStyle(Theme.secondary)
-                            }
-                            .lineLimit(1).minimumScaleFactor(0.7)
-                            .padding(10).frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Theme.raised.opacity(0.6), in: .rect(cornerRadius: 12))
-                            .overlay { if index == loops.active { RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.accent, lineWidth: 2) } }
-                            .contentShape(.rect)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(index == loops.active ? .isSelected : [])
-                        .accessibilityIdentifier("loop")
-                    }
-                }
-            }
-            HStack(spacing: 10) {
-                Button {
-                    self.loops?.found = []
-                    self.loops?.profiles = []
-                    self.loops?.active = 0
-                    self.loops?.isLooking = true
-                    self.loops?.turn += 1
-                } label: {
-                    HStack {
-                        if loops.isLooking { ProgressView().controlSize(.small) }
-                        Text(loops.turn == 0 ? "Find loops" : "Others")
-                    }
-                    .frame(maxWidth: .infinity, minHeight: 30)
-                }
-                .buttonStyle(.bordered).disabled(loops.isLooking).accessibilityIdentifier("find-loops")
-                if !loops.found.isEmpty {
-                    Button {
-                        draft.replace(with: loops.found[loops.active])
-                        self.loops = nil
-                    } label: {
-                        Text("Use this loop").fontWeight(.semibold).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 30)
-                    }
-                    .buttonStyle(.borderedProminent).accessibilityIdentifier("use-loop")
-                }
-            }
-        }
-    }
-
-    private func lookForLoops() async {
-        guard let search = loops, search.turn > 0 else { return }
-        guard let start = draft.pins.first?.point ?? region.map({ Route.Point($0.center) }) else {
-            loops?.isLooking = false
-            return
-        }
-        // Each search turns the compass, so that asking again gives other roads.
-        let stream = model.workouts.finder.loops(from: start, metres: search.kilometres * 1000, on: draft.terrain, turned: 20 + Double(search.turn - 1) * 47)
-        for await loop in stream {
-            guard !Task.isCancelled else { return }
-            loops?.found.append(loop)
-            loops?.profiles.append(RouteProfile(Route(points: loop)))
-            show(loops?.found.flatMap { $0 } ?? [])
-        }
-        if !Task.isCancelled { loops?.isLooking = false }
-    }
-
     // MARK: Saving
 
-    private func measure() async {
-        let points = draft.points
-        guard points.count > 1 else {
-            (measured, profile) = (nil, nil)
-            return
-        }
-        let route = Route(points: await model.workouts.finder.withHeights(points))
-        let profile = await Task.detached { RouteProfile(route) }.value
-        guard !Task.isCancelled else { return }
-        (measured, self.profile) = (route, profile)
-    }
-
     private func save() {
-        guard var route = draft.route else { return }
-        // The same line, but with the heights of its straight parts.
-        if let measured, measured.points.count == route.points.count { route.points = measured.points }
-        route.speed = workout.route?.speed
-        var workout = workout
-        workout.route = route
-        workout.sport = route.terrain?.sport ?? .run
-        title = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        workout.title = title.isEmpty ? defaultTitle : title
-        model.workouts.save(workout)
+        guard let workout = planner.finished() else { return }
+        personal.workouts.save(workout)
         dismiss()
     }
-
-    private var defaultTitle: String { String(localized: "\(Format.kilometres(draft.points.length)) route") }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
@@ -424,83 +294,11 @@ struct RoutePlanner: View {
         }
         ToolbarItem(placement: .confirmationAction) {
             Button("Save") {
-                if title.isEmpty { title = defaultTitle }
+                if planner.title.isEmpty { planner.title = planner.defaultTitle }
                 asksForTitle = true
             }
-            .disabled(draft.route == nil || loops != nil)
+            .disabled(!planner.canSave)
             .accessibilityIdentifier("save-route")
         }
     }
 }
-
-/// Written at the end, so that typing does not fill the history.
-private struct PinNote: View {
-    @State var text: String
-    var isPlaced: Bool
-    var save: (String) -> Void
-    @FocusState private var isFocused: Bool
-
-    var body: some View {
-        TextField("Note, such as water or a gel", text: $text)
-            .textFieldStyle(.roundedBorder)
-            .focused($isFocused)
-            .disabled(!isPlaced)
-            .onSubmit { save(text) }
-            .onChange(of: isFocused) { if !isFocused { save(text) } }
-            .accessibilityIdentifier("pin-note")
-    }
-}
-
-/// Titles where there is room for them, only symbols on a phone.
-private struct AdaptiveLabels: LabelStyle {
-    @Environment(\.isWideLayout) private var isWide
-
-    func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: 6) {
-            configuration.icon
-            if isWide { configuration.title }
-        }
-        .frame(minHeight: 26)
-        .contentShape(.rect)
-    }
-}
-
-extension LabelStyle where Self == AdaptiveLabels {
-    fileprivate static var adaptive: AdaptiveLabels { AdaptiveLabels() }
-}
-
-#if os(iOS)
-    import CoreLocation
-
-    /// Goes to where someone is. They are asked the first time, and nothing is kept.
-    private struct LocationButton: View {
-        var go: (CLLocationCoordinate2D) -> Void
-        @State private var isLooking = false
-        @State private var isRefused = false
-
-        var body: some View {
-            Button { isLooking = true } label: {
-                Group { if isLooking { ProgressView() } else { Image(systemName: "location") } }
-                    .frame(width: 44, height: 44).background(.regularMaterial, in: .circle)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Where I am")
-            .task(id: isLooking) {
-                guard isLooking else { return }
-                defer { isLooking = false }
-                let session = CLServiceSession(authorization: .whenInUse)
-                defer { session.invalidate() }
-                do {
-                    for try await update in CLLocationUpdate.liveUpdates() {
-                        if update.authorizationDenied || update.authorizationDeniedGlobally || update.authorizationRestricted { return isRefused = true }
-                        if let location = update.location { return go(location.coordinate) }
-                    }
-                } catch {}
-            }
-            .alert("Kulvar may not see where you are", isPresented: $isRefused) {
-            } message: {
-                Text("You can allow it in the Settings app, or search for a place.")
-            }
-        }
-    }
-#endif

@@ -5,7 +5,7 @@ import SwiftUI
 
 /// Any two weeks, months or years against each other.
 struct CompareView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
     @State private var granularity = Granularity.year
     @State private var metric = Metric.distance
     @State private var sport: Sport?
@@ -14,13 +14,13 @@ struct CompareView: View {
 
     var body: some View {
         let now = Calendar.trainingNow()
-        let filtered = sport.map { sport in model.activities.filter { $0.sport == sport } } ?? model.activities
+        let filtered = sport.map { sport in training.activities.filter { $0.sport == sport } } ?? training.activities
 
         Page(title: "Compare") {
-            if model.activities.isEmpty {
+            if training.activities.isEmpty {
                 NoActivitiesView()
             } else {
-                SportFilter(selection: $sport, sports: Sport.present(in: model.activities)) {
+                SportFilter(selection: $sport, sports: Sport.present(in: training.activities)) {
                     GranularityPill(selection: $granularity)
                 }
                 HStack(spacing: 10) {
@@ -51,7 +51,7 @@ struct CompareView: View {
 
     /// Every period since the first activity, newest first.
     private var periods: [Period] {
-        let first = model.activities.last?.localStart ?? .now
+        let first = training.activities.last?.localStart ?? .now
         var periods = [Period(granularity, containing: Calendar.trainingNow())]
         while let last = periods.last, last.start > first { periods.append(last.shifted(by: -1)) }
         if !periods.contains(previous) { periods.append(previous) }

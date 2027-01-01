@@ -4,12 +4,13 @@ import SwiftUI
 
 /// The thresholds that turn shares into watts and paces.
 struct AthleteView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.dismiss) private var dismiss
     @State private var suggestion: Double?
 
     var body: some View {
-        @Bindable var workouts = model.workouts
+        @Bindable var workouts = personal.workouts
         NavigationStack {
             Form {
                 Section {
@@ -44,7 +45,7 @@ struct AthleteView: View {
             #endif
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.accessibilityIdentifier("athlete-done") } }
         }
-        .task { suggestion = await model.suggestedFTP() }
+        .task { suggestion = await training.suggestedFTP() }
         #if os(macOS)
             .frame(width: 480, height: 440)
         #endif

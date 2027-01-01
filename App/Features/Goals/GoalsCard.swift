@@ -6,7 +6,7 @@ import SwiftUI
 struct GoalsCard: View {
     var activities: [Activity]
     var now: Date
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
     @State private var edited: Goal?
 
     var body: some View {
@@ -17,12 +17,12 @@ struct GoalsCard: View {
                 }
                 .accessibilityIdentifier("add-goal")
             }
-            if model.goals.all.isEmpty {
+            if personal.goals.all.isEmpty {
                 Text("Set an amount for the week, month or year, and see whether you are on pace.")
                     .foregroundStyle(Theme.secondary)
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 28)], alignment: .leading, spacing: 22) {
-                ForEach(model.goals.all) { goal in
+                ForEach(personal.goals.all) { goal in
                     Button { edited = goal } label: {
                         GoalLane(goal: goal, progress: GoalProgress(goal, activities: activities, now: now))
                     }
@@ -88,7 +88,8 @@ struct GoalBar: View {
 struct GoalEditor: View {
     @State var goal: Goal
     @State private var amount: Double?
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.dismiss) private var dismiss
     @FocusState private var isTyping: Bool
 
@@ -97,7 +98,7 @@ struct GoalEditor: View {
         _amount = State(initialValue: goal.target > 0 ? goal.target / goal.metric.axisDivisor : nil)
     }
 
-    private var isNew: Bool { !model.goals.all.contains { $0.id == goal.id } }
+    private var isNew: Bool { !personal.goals.all.contains { $0.id == goal.id } }
 
     var body: some View {
         NavigationStack {
@@ -107,7 +108,7 @@ struct GoalEditor: View {
                 }
                 Picker("Sport", selection: $goal.sport) {
                     Text("All sports").tag(Sport?.none)
-                    ForEach(Sport.present(in: model.activities)) { Text($0.title).tag(Sport?.some($0)) }
+                    ForEach(Sport.present(in: training.activities)) { Text($0.title).tag(Sport?.some($0)) }
                 }
                 Picker("Measure", selection: $goal.metric) {
                     ForEach(Metric.allCases) { Text($0.title).tag($0) }
@@ -127,7 +128,7 @@ struct GoalEditor: View {
                 }
                 if !isNew {
                     Button("Delete goal", role: .destructive) {
-                        model.goals.remove(goal)
+                        personal.goals.remove(goal)
                         dismiss()
                     }
                     .accessibilityIdentifier("delete-goal")
@@ -143,7 +144,7 @@ struct GoalEditor: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         goal.target = (amount ?? 0) * goal.metric.axisDivisor
-                        model.goals.save(goal)
+                        personal.goals.save(goal)
                         dismiss()
                     }
                     .disabled((amount ?? 0) <= 0)

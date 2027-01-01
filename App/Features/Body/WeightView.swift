@@ -5,7 +5,9 @@ import SwiftUI
 
 /// Weight as the average of a week, the way to the goal, and every single entry.
 struct WeightView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @State private var range = Range.threeMonths
     @State private var edited: WeightEntry?
     @State private var editsGoal = false
@@ -27,18 +29,18 @@ struct WeightView: View {
 
     var body: some View {
         let now = Calendar.trainingNow()
-        let trend = model.body.trend
+        let trend = personal.body.trend
         Page(title: .bodyWeight) {
             BodyProblem()
             if let current = trend.current {
                 Card {
                     WeightHeadline(now: now)
-                    if let goal = model.body.goal, let progress = trend.progress(goal, now: now) { WeightBar(progress: progress) }
+                    if let goal = personal.body.goal, let progress = trend.progress(goal, now: now) { WeightBar(progress: progress) }
                     tiles(trend, current, now: now)
                 }
                 .accessibilityRegion("weight-summary")
                 ControlRow { Segments(selection: $range, options: Range.allCases, identifier: "weight-range") { $0.title } }
-                Card { WeightChart(trend: trend, goal: model.body.goal, count: range.rawValue) }
+                Card { WeightChart(trend: trend, goal: personal.body.goal, count: range.rawValue) }
                 entries(trend)
             } else {
                 ContentUnavailableView {
@@ -63,14 +65,14 @@ struct WeightView: View {
             AddButton(title: "Add weight", identifier: "add-weight") { edited = .new(trend: trend, now: now) }
         }
         .sheet(item: $edited) { WeightEditor(entry: $0) }
-        .sheet(isPresented: $editsGoal) { WeightGoalEditor(goal: model.body.goal, current: trend.current) }
-        .task { thresholdPower = if let ftp = model.workouts.athlete.ftp { ftp } else { await model.suggestedFTP() } }
+        .sheet(isPresented: $editsGoal) { WeightGoalEditor(goal: personal.body.goal, current: trend.current) }
+        .task { thresholdPower = if let ftp = personal.workouts.athlete.ftp { ftp } else { await training.suggestedFTP() } }
         .modifier(InlineTitle())
         .accessibilityIdentifier("screen-weight")
     }
 
     private var emptyText: LocalizedStringResource {
-        switch model.source {
+        switch sessions.source {
         case .garmin: "Enter what you weigh, or let your scale send it to Garmin Connect. Kulvar reads it from there."
         case .polar: "Enter what you weigh here or in Polar Flow. Kulvar reads it from there."
         case .health: "Enter what you weigh, or turn Apple Health on for weight in the settings."
@@ -87,7 +89,7 @@ struct WeightView: View {
     }
 
     private func entries(_ trend: WeightTrend) -> some View {
-        let own = Set(model.body.ownWeights.map(\.day))
+        let own = Set(personal.body.ownWeights.map(\.day))
         let newestFirst = Array(trend.weights.reversed())
         let shown = showsAll ? newestFirst : Array(newestFirst.prefix(7))
         return Card("Entries") {
@@ -137,16 +139,16 @@ extension Format {
 private struct WeightHeadline: View {
     var now: Date
     var size: CGFloat = 44
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
 
     var body: some View {
-        if let current = model.body.trend.current {
+        if let current = personal.body.trend.current {
             Headline(figure: Format.bodyWeight(current), sentence: sentence, size: size)
         }
     }
 
     private var sentence: String {
-        guard let goal = model.body.goal, let progress = model.body.trend.progress(goal, now: now) else {
+        guard let goal = personal.body.goal, let progress = personal.body.trend.progress(goal, now: now) else {
             return String(localized: "Average of the last 7 days with an entry")
         }
         let target = Format.bodyWeight(goal.target)
@@ -183,18 +185,18 @@ private struct WeightBar: View {
 /// Weight in the plan: one glance, one tap to all of it, and one to enter today's.
 struct WeightLane: View {
     var now: Date
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
     @State private var edited: WeightEntry?
 
     var body: some View {
-        let trend = model.body.trend
+        let trend = personal.body.trend
         HStack(alignment: .top, spacing: 12) {
             NavigationLink(value: PlanPage.weight) {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(.bodyWeight).font(.subheadline).foregroundStyle(Theme.secondary)
                     if trend.current != nil {
                         WeightHeadline(now: now, size: 26)
-                        if let goal = model.body.goal, let progress = trend.progress(goal, now: now) { WeightBar(progress: progress) }
+                        if let goal = personal.body.goal, let progress = trend.progress(goal, now: now) { WeightBar(progress: progress) }
                     } else {
                         Text("No weight yet").fontWeight(.medium)
                     }

@@ -17,7 +17,7 @@ struct RaceEditor: View {
     @State private var note: String
     @State private var place: String
     @State private var goals: [GoalLine]
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.dismiss) private var dismiss
     @FocusState private var isNaming: Bool
     @FocusState private var focusedGoal: UUID?
@@ -33,7 +33,7 @@ struct RaceEditor: View {
         _goals = State(initialValue: race.goals.map { GoalLine(text: $0) })
     }
 
-    private var isNew: Bool { !model.races.all.contains { $0.id == race.id } }
+    private var isNew: Bool { !personal.races.all.contains { $0.id == race.id } }
     private var name: String { title.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     var body: some View {
@@ -81,7 +81,7 @@ struct RaceEditor: View {
                 }
                 if !isNew {
                     Button("Delete race", role: .destructive) {
-                        model.races.remove(race)
+                        personal.races.remove(race)
                         dismiss()
                     }
                     .accessibilityIdentifier("delete-race")
@@ -107,7 +107,7 @@ struct RaceEditor: View {
 
     private func save() {
         let goals = goals.map { $0.text.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
-        model.races.save(
+        personal.races.save(
             Race(
                 id: race.id, title: name, on: day, kind: kind,
                 note: note.trimmingCharacters(in: .whitespacesAndNewlines), goals: goals,

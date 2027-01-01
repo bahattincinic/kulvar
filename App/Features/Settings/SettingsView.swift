@@ -5,7 +5,9 @@ import SwiftUI
     struct SettingsView: View {
         static let windowID = "settings"
 
-        @Environment(AppModel.self) private var model
+        @Environment(CloudSync.self) private var cloud
+        @Environment(Backup.self) private var backup
+        @Environment(AIAccess.self) private var aiAccess
         @State private var pane: Pane? = .general
 
         private enum Pane: String, CaseIterable, Identifiable {
@@ -69,18 +71,18 @@ import SwiftUI
                 SwitchSourceSection()
                 SyncSection()
                 BodySection()
-            case .ai: AISection(access: model.aiAccess)
+            case .ai: AISection(access: aiAccess)
             case .backup:
-                CloudSection(cloud: model.cloud)
+                CloudSection(cloud: cloud)
                 TransferSection()
-                BackupSection(backup: model.backup)
+                BackupSection(backup: backup)
             case .updates: UpdateSection()
             }
         }
     }
 #else
     struct SettingsView: View {
-        @Environment(AppModel.self) private var model
+        @Environment(CloudSync.self) private var cloud
 
         var body: some View {
             Form {
@@ -90,7 +92,7 @@ import SwiftUI
                 SourceSection()
                 SwitchSourceSection()
                 BodySection()
-                CloudSection(cloud: model.cloud)
+                CloudSection(cloud: cloud)
                 TransferSection()
                 AboutSection()
             }

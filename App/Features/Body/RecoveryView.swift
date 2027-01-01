@@ -7,7 +7,9 @@ import SwiftUI
 
 /// Sleep, heart rate variability, resting heart rate and steps next to the training, against the person's own usual.
 struct RecoveryView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.isWideLayout) private var isWide
     @State private var range = Range.month
     @State private var load: [Fitness.Day] = []
@@ -27,12 +29,12 @@ struct RecoveryView: View {
 
     var body: some View {
         let now = Calendar.trainingNow()
-        let recovery = Recovery(model.body.days, now: now)
+        let recovery = Recovery(personal.body.days, now: now)
         let measures = recovery.measures
         Page(title: .recovery) {
             BodyProblem()
             if measures.isEmpty {
-                NoRecovery(isReading: model.body.isReading)
+                NoRecovery(isReading: personal.body.isReading)
             } else {
                 if let finding = recovery.finding(load: load) {
                     Card {
@@ -54,9 +56,10 @@ struct RecoveryView: View {
                 explanation(measures)
             }
         }
-        .task(id: model.activities) {
-            let activities = model.activities
-            load = await Task.detached { Fitness.days(activities, load: TrainingLoad(activities), now: Calendar.trainingNow()) }.value
+        .task(id: training.activities) {
+            let activities = training.activities
+            let load = await inBackground { Fitness.days(activities, load: TrainingLoad(activities), now: Calendar.trainingNow()) }
+            if !Task.isCancelled { self.load = load }
         }
         .accessibilityIdentifier("screen-recovery")
     }
@@ -69,7 +72,7 @@ struct RecoveryView: View {
                     Text("There is no sleep in the last four weeks. A watch only measures it when it is worn at night.")
                         .accessibilityIdentifier("no-sleep")
                 }
-                if model.source == .polar { Text("Polar does not say what your resting heart rate was on a day.") }
+                if sessions.source == .polar { Text("Polar does not say what your resting heart rate was on a day.") }
                 Text("This is no medical advice.")
             }
             .font(.subheadline)
@@ -101,18 +104,20 @@ private struct NoRecovery: View {
 
 /// Says why recovery or weight could not be read, and offers what helps.
 struct BodyProblem: View {
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
+    @Environment(PersonalDataStore.self) private var personal
+    @Environment(BodyCoordinator.self) private var measures
 
     var body: some View {
-        if let problem = model.body.problem {
+        if let problem = personal.body.problem {
             Card {
                 switch problem {
                 case .needsPermission:
                     Text("Polar has not allowed this yet. Kulvar asked only for your training when you connected it.")
                     PolarPermissionButton()
                 case .failed(let failure):
-                    Text(failure.message(for: model.source)).foregroundStyle(Theme.secondary)
-                    Button("Try again") { model.refreshBody() }.buttonStyle(.bordered)
+                    Text(failure.message(for: sessions.source)).foregroundStyle(Theme.secondary)
+                    Button("Try again") { measures.refresh() }.buttonStyle(.bordered)
                 }
             }
             .accessibilityRegion("body-problem")
@@ -121,7 +126,7 @@ struct BodyProblem: View {
 }
 
 struct PolarPermissionButton: View {
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
     @Environment(\.webAuthenticationSession) private var webAuthentication
     @State private var isAsking = false
     @State private var hasFailed = false
@@ -131,7 +136,7 @@ struct PolarPermissionButton: View {
             isAsking = true
             Task {
                 do {
-                    try await model.allowMoreOfPolar { page in
+                    try await sessions.allowMoreOfPolar { page in
                         try await webAuthentication.authenticate(using: page, callbackURLScheme: PolarSignIn.callbackScheme)
                     }
                 } catch { hasFailed = true }
@@ -289,18 +294,19 @@ struct DayAxes: ViewModifier {
 
 /// The overview's short version: what was measured last, and how it compares.
 struct RecoveryCard: View {
-    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
+    @Environment(PersonalDataStore.self) private var personal
 
     var body: some View {
-        let recovery = Recovery(model.body.days, now: Calendar.trainingNow())
+        let recovery = Recovery(personal.body.days, now: Calendar.trainingNow())
         let readings = recovery.measures.compactMap { measure in recovery.latest(measure).map { (measure: measure, reading: $0) } }
-        Button { model.requestedScreen = .recovery } label: {
+        Button { router.screen = .recovery } label: {
             Card(.recovery) {
                 if readings.isEmpty {
-                    if model.body.isReading {
+                    if personal.body.isReading {
                         ProgressView().frame(maxWidth: .infinity, minHeight: 120)
                     } else {
-                        Text(model.body.problem == nil ? "Nothing measured in the last days." : "Could not be read. Open it to see why.")
+                        Text(personal.body.problem == nil ? "Nothing measured in the last days." : "Could not be read. Open it to see why.")
                             .foregroundStyle(Theme.secondary)
                     }
                 }

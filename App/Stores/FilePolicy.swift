@@ -15,7 +15,7 @@ enum FilePolicy: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    static var current: FilePolicy {
-        UserDefaults.standard.string(forKey: storageKey).flatMap(FilePolicy.init) ?? platformDefault
+    static func current(in settings: UserDefaults) -> FilePolicy {
+        settings.string(forKey: storageKey).flatMap(FilePolicy.init) ?? platformDefault
     }
 }

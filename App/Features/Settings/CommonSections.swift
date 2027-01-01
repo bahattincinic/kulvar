@@ -28,29 +28,30 @@ struct AppearanceSection: View {
 }
 
 struct SyncSection: View {
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
+    @Environment(SyncCoordinator.self) private var sync
     @AppStorage(FilePolicy.storageKey) private var filePolicy = FilePolicy.platformDefault
     @AppStorage(AutoSync.storageKey) private var syncsAutomatically = true
 
     var body: some View {
         Section("Sync") {
-            if model.source == .health {
+            if sessions.source == .health {
                 Toggle("Look for new workouts while Kulvar is open", isOn: $syncsAutomatically)
-                Button("Read all workouts again") { model.sync(full: true) }
-                    .disabled(!model.canSync)
+                Button("Read all workouts again") { sync.start(full: true) }
+                    .disabled(!sync.canStart)
                 Text("Works out zones, records and climbs once more for every workout. Needed only when something looks wrong.")
                     .settingsNote()
             } else {
                 Toggle("Sync every hour while Kulvar is open", isOn: $syncsAutomatically)
                 // Polar's reports need every file, so there is nothing to choose.
-                if model.source == .garmin {
+                if sessions.source == .garmin {
                     Picker("Maps and charts", selection: $filePolicy) {
                         Text("Download all").tag(FilePolicy.all)
                         Text("When an activity is opened").tag(FilePolicy.whenOpened)
                     }
                 }
-                Button("Sync all history again") { model.sync(full: true) }
-                    .disabled(!model.canSync)
+                Button("Sync all history again") { sync.start(full: true) }
+                    .disabled(!sync.canStart)
                 Text("A normal sync notices edits and deletions from the last 30 days. This one checks everything.")
                     .settingsNote()
             }
@@ -60,15 +61,15 @@ struct SyncSection: View {
 
 /// Where the training comes from, and the way out.
 struct SourceSection: View {
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
     @State private var asksToDisconnect = false
     @State private var disconnectFailed = false
 
     var body: some View {
         Section("Training source") {
-            if model.phase == .ready {
-                LabeledContent(model.source.name) {
-                    Text(model.isDemo ? "Demo data" : "Connected").accessibilityIdentifier("connection-status")
+            if sessions.phase == .ready {
+                LabeledContent(sessions.source.name) {
+                    Text(sessions.isDemo ? "Demo data" : "Connected").accessibilityIdentifier("connection-status")
                 }
                 Button("Disconnect", role: .destructive) { asksToDisconnect = true }
                     .accessibilityIdentifier("disconnect")
@@ -79,7 +80,7 @@ struct SourceSection: View {
                     ) {
                         Button("Disconnect and delete", role: .destructive) {
                             Task {
-                                do { try await model.disconnect() } catch { disconnectFailed = true }
+                                do { try await sessions.disconnect() } catch { disconnectFailed = true }
                             }
                         }
                     } message: {
@@ -88,7 +89,7 @@ struct SourceSection: View {
             } else {
                 Text("Not connected")
             }
-            switch model.source {
+            switch sessions.source {
             case .health:
                 Text("Kulvar reads your training from Apple Health and changes nothing there. Zones are counted from your maximum heart rate, estimated from your date of birth. To change what Kulvar may read, open the Health app, tap your picture, then Apps, Kulvar.")
                     .settingsNote()
@@ -102,7 +103,7 @@ struct SourceSection: View {
     }
 
     private var disconnectTitle: LocalizedStringResource {
-        switch model.source {
+        switch sessions.source {
         case .garmin: "Disconnect from Garmin?"
         case .health: "Disconnect from Apple Health?"
         case .polar: "Disconnect from Polar?"
@@ -110,7 +111,7 @@ struct SourceSection: View {
     }
 
     private var disconnectMessage: LocalizedStringResource {
-        switch model.source {
+        switch sessions.source {
         case .garmin: "The key and all activities on this device are deleted. Your Garmin account and backup folder are not touched."
         case .health: "All activities in Kulvar are deleted. Nothing changes in Apple Health."
         case .polar: "The client and all activities on this device are deleted. Your Polar account and backup folder are not touched."
@@ -120,12 +121,12 @@ struct SourceSection: View {
 
 /// The way from one source to another. Goals and races stay, which disconnecting by hand does not say.
 struct SwitchSourceSection: View {
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
 
     var body: some View {
-        if model.phase == .ready {
+        if sessions.phase == .ready {
             Section("Change the source") {
-                ForEach(model.otherSources) { SwitchSourceButton(source: $0) }
+                ForEach(sessions.otherSources) { SwitchSourceButton(source: $0) }
                 Text("Kulvar uses one source at a time. The activities on this device are replaced by those of the new source. Goals, races and the workouts you made stay.")
                     .settingsNote()
                 #if os(macOS)
@@ -139,7 +140,7 @@ struct SwitchSourceSection: View {
 /// Has its sheet and question on itself: a section hands them to each of its rows, and then none opens.
 private struct SwitchSourceButton: View {
     var source: Source
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
     @State private var isAsked = false
     @State private var hasFailed = false
 
@@ -155,11 +156,11 @@ private struct SwitchSourceButton: View {
                     .confirmationDialog("Switch to Apple Health?", isPresented: $isAsked, titleVisibility: .visible) {
                         Button("Switch and delete activities", role: .destructive) {
                             Task {
-                                do { try await model.connectHealth() } catch { hasFailed = true }
+                                do { try await sessions.connectHealth() } catch { hasFailed = true }
                             }
                         }
                     } message: {
-                        Text("All activities on this device are deleted, then your workouts are read from Apple Health. Goals, races and the workouts you made stay. Nothing is deleted at \(model.source.name).")
+                        Text("All activities on this device are deleted, then your workouts are read from Apple Health. Goals, races and the workouts you made stay. Nothing is deleted at \(sessions.source.name).")
                     }
                     .alert("Apple Health could not be opened", isPresented: $hasFailed) {}
             #endif
@@ -170,10 +171,10 @@ private struct SwitchSourceButton: View {
 /// Says what a new source costs, where it is about to be connected.
 struct ReplacementNote: View {
     var source: Source
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
 
     var body: some View {
-        if model.phase == .ready {
+        if sessions.phase == .ready {
             Label {
                 Text("Once \(source.name) is connected, the activities on this device are deleted and read again from there. Goals, races and the workouts you made stay.")
             } icon: {

@@ -1,6 +1,6 @@
 import Foundation
-import KulvarDemo
 import KulvarConnect
+import KulvarDemo
 import KulvarGarmin
 import KulvarHealth
 import KulvarPolar
@@ -9,7 +9,7 @@ import KulvarSync
 
 /// Where the training comes from. One at a time: Garmin Connect also writes to Apple Health, so with both every
 /// session would be there twice.
-enum Source: String, CaseIterable, Identifiable {
+enum Source: String, CaseIterable, Identifiable, Codable, Sendable {
     case garmin, health, polar
 
     var id: String { rawValue }
@@ -31,104 +31,64 @@ enum Source: String, CaseIterable, Identifiable {
         case .polar: "Polar"
         }
     }
-
-    private static let storageKey = "source"
-
-    /// Which source other than Garmin was chosen earlier. A Garmin key in the Keychain speaks for itself.
-    static var remembered: Source? { UserDefaults.standard.string(forKey: storageKey).flatMap(Source.init) }
-    static func remember(_ source: Source?) { UserDefaults.standard.set(source?.rawValue, forKey: storageKey) }
 }
 
 /// Everything tied to one connected account. Demo sessions keep nothing after the app closes.
 struct Session: Sendable {
+    /// The way to a source, once it has answered.
+    enum Access: Sendable {
+        case garmin(GarminClient)
+        case polar(PolarClient)
+        case health(any HealthReader)
+
+        var source: Source {
+            switch self {
+            case .garmin: .garmin
+            case .polar: .polar
+            case .health: .health
+            }
+        }
+    }
+
     let isDemo: Bool
     let source: Source
     let store: ActivityStore
     let files: FileArchive
     let engine: any TrainingSync & DailySource
 
-    private static let folder = URL.applicationSupportDirectory.appending(path: "Kulvar")
-    static let databaseFile = folder.appending(path: "kulvar.sqlite")
-    static let filesFolder = folder.appending(path: "FIT")
-
-    static func live(_ client: GarminClient) throws -> Session {
-        try keepOutOfBackups(folder)
-        return try Session(
-            isDemo: false, client: client, store: ActivityStore(at: databaseFile), files: FileArchive(folder: filesFolder))
+    private init(_ access: Access, isDemo: Bool, store: ActivityStore, files: FileArchive) {
+        self.isDemo = isDemo
+        source = access.source
+        self.store = store
+        self.files = files
+        engine =
+            switch access {
+            case .garmin(let client): SyncEngine(client: client, store: store, files: files)
+            case .polar(let client): PolarSync(client: client, store: store, files: files) { WorkoutName.of($0) }
+            case .health(let reader): HealthSync(reader: reader, store: store) { WorkoutName.of($0.typeKey) }
+            }
     }
 
-    #if os(iOS)
-        static func health() throws -> Session {
-            try keepOutOfBackups(folder)
-            return try Session(
-                isDemo: false, reader: HealthKitReader(), store: ActivityStore(at: databaseFile),
-                files: FileArchive(folder: filesFolder))
-        }
-    #endif
-
-    static func polar(_ client: PolarClient) throws -> Session {
-        try keepOutOfBackups(folder)
-        return try Session(
-            isDemo: false, client: client, store: ActivityStore(at: databaseFile), files: FileArchive(folder: filesFolder))
+    /// An account with its files on this device.
+    init(_ access: Access, of account: Account, in folders: AccountFolders) throws {
+        try folders.keepOutOfBackups()
+        self.init(
+            access, isDemo: false, store: try ActivityStore(at: folders.database(of: account), source: account.source.rawValue),
+            files: try FileArchive(folder: folders.files(of: account)))
     }
 
-    /// The same store and files with other access to Polar.
-    func with(_ client: PolarClient) -> Session { Session(isDemo: isDemo, client: client, store: store, files: files) }
-
-    static func demoPolar(_ client: PolarClient) throws -> Session {
-        try Session(isDemo: true, client: client, store: ActivityStore(), files: demoFiles())
+    /// Invented training, kept in memory.
+    init(demo access: Access = .garmin(demoClient(key: "demo"))) throws {
+        self.init(
+            access, isDemo: true, store: try ActivityStore(),
+            files: try FileArchive(folder: .temporaryDirectory.appending(path: "KulvarDemo-\(UUID().uuidString)")))
     }
 
-    static func demo(_ client: GarminClient = demoClient(key: "demo")) throws -> Session {
-        try Session(isDemo: true, client: client, store: ActivityStore(), files: demoFiles())
-    }
-
-    static func demoHealth() throws -> Session {
-        try Session(isDemo: true, reader: DemoHealth(), store: ActivityStore(), files: demoFiles())
-    }
+    /// The same store and files with other access to the source.
+    func with(_ access: Access) -> Session { Session(access, isDemo: isDemo, store: store, files: files) }
 
     static func demoClient(key: String) -> GarminClient {
         GarminClient(apiKey: key, transport: DemoGarmin(delay: .milliseconds(60)), pacing: .immediate)
-    }
-
-    private static func demoFiles() throws -> FileArchive {
-        try FileArchive(folder: .temporaryDirectory.appending(path: "KulvarDemo-\(UUID().uuidString)"))
-    }
-
-    private init(isDemo: Bool, client: GarminClient, store: ActivityStore, files: FileArchive) throws {
-        self.isDemo = isDemo
-        source = .garmin
-        self.store = store
-        self.files = files
-        engine = SyncEngine(client: client, store: store, files: files)
-    }
-
-    private init(isDemo: Bool, client: PolarClient, store: ActivityStore, files: FileArchive) {
-        self.isDemo = isDemo
-        source = .polar
-        self.store = store
-        self.files = files
-        engine = PolarSync(client: client, store: store, files: files) { WorkoutName.of($0) }
-    }
-
-    private init(isDemo: Bool, reader: any HealthReader, store: ActivityStore, files: FileArchive) throws {
-        self.isDemo = isDemo
-        source = .health
-        self.store = store
-        self.files = files
-        engine = HealthSync(reader: reader, store: store) { WorkoutName.of($0.typeKey) }
-    }
-
-    /// An iPhone's own backup goes to iCloud, where health data has no business. On a Mac the same mark would keep the
-    /// folder out of Time Machine.
-    private static func keepOutOfBackups(_ folder: URL) throws {
-        #if os(iOS)
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            var folder = folder
-            var values = URLResourceValues()
-            values.isExcludedFromBackup = true
-            try folder.setResourceValues(values)
-        #endif
     }
 
     func erase() async throws {

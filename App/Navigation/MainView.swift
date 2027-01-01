@@ -61,30 +61,31 @@ enum MainTab: String, CaseIterable, Identifiable {
 
 /// The five sections: tabs in the top bar on a Mac, at the bottom on a phone.
 struct MainView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
+    @Environment(PersonalDataStore.self) private var personal
     @State private var tab = MainTab.overview
     @State private var report = Destination.volume
     @State private var paths: [MainTab: NavigationPath] = [:]
 
     var body: some View {
         sections
-            .onChange(of: model.requestedScreen, initial: true) {
-                guard let screen = model.requestedScreen else { return }
+            .onChange(of: router.screen, initial: true) {
+                guard let screen = router.screen else { return }
                 if Destination.reports.contains(screen) { report = screen }
                 open(MainTab(screen))
-                if screen == .plan, let race = model.requestedRace {
+                if screen == .plan, let race = router.race {
                     var path = NavigationPath([PlanPage.races])
                     path.append(RaceLink(id: race))
                     paths[.plan] = path
-                    model.requestedRace = nil
+                    router.race = nil
                 }
-                if screen == .plan, let workout = model.requestedWorkout {
+                if screen == .plan, let workout = router.workout {
                     var path = NavigationPath([PlanPage.workouts])
                     path.append(WorkoutLink(id: workout))
                     paths[.plan] = path
-                    model.requestedWorkout = nil
+                    router.workout = nil
                 }
-                model.requestedScreen = nil
+                router.screen = nil
             }
             .modifier(FileReceiver())
     }
@@ -108,14 +109,14 @@ struct MainView: View {
                 switch report {
                 case .compare: CompareView()
                 case .form: FormView()
-                case .recovery where model.body.showsRecovery: RecoveryView()
+                case .recovery where personal.body.showsRecovery: RecoveryView()
                 default: VolumeView()
                 }
             }
             .environment(\.report, $report)
-            .environment(\.reports, Destination.reports.filter { $0 != .recovery || model.body.showsRecovery })
+            .environment(\.reports, Destination.reports.filter { $0 != .recovery || personal.body.showsRecovery })
             // Turned off in the settings while it was open.
-            .onChange(of: model.body.showsRecovery) { if !model.body.showsRecovery, report == .recovery { report = .volume } }
+            .onChange(of: personal.body.showsRecovery) { if !personal.body.showsRecovery, report == .recovery { report = .volume } }
         case .records: RecordsView()
         case .plan: PlanView()
         }

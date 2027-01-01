@@ -126,7 +126,7 @@ struct VolumeTable: View {
     var volume: Volume
     var sport: Sport?
     var now: Date
-    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
 
     var body: some View {
         Card("By period") {
@@ -147,7 +147,7 @@ struct VolumeTable: View {
                     if totals[.count] > 0 {
                         Divider().overlay(Theme.line)
                         Button {
-                            model.showActivities(ActivityFilter(sport: sport, dates: period.interval))
+                            router.showActivities(ActivityFilter(sport: sport, dates: period.interval))
                         } label: {
                             line {
                                 Text(period.shortTitle).foregroundStyle(period.contains(now) ? Theme.accent : Theme.text)

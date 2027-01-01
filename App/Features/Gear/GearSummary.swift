@@ -4,11 +4,12 @@ import SwiftUI
 
 /// The gear used last, on the plan.
 struct GearSummary: View {
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @State private var edited: Gear?
 
     var body: some View {
-        let used = model.journal.journal.use(model.activities).filter { !$0.gear.isRetired }.latestFirst
+        let used = personal.journal.journal.use(training.activities).filter { !$0.gear.isRetired }.latestFirst
         Card {
             PlanHeader(title: "Gear", symbol: "shoe.2.fill", color: Theme.good, page: .gear, identifier: "plan-gear")
             if used.isEmpty {
@@ -28,11 +29,11 @@ struct GearSummary: View {
 /// Says what an activity was done with, and changes it.
 struct GearMenu: View {
     var activity: Activity
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
     @State private var added: Gear?
 
     var body: some View {
-        let journal = model.journal.journal
+        let journal = personal.journal.journal
         let gear = journal.gear(for: activity)
         let choice = journal.entry(activity).gear
         // What suits the sport comes first. Retired gear can still be right for an old activity.
@@ -69,7 +70,7 @@ struct GearMenu: View {
 
     private func suits(_ gear: Gear) -> Bool { gear.kind.sports.contains(activity.sport) }
 
-    private func choose(_ choice: Journal.GearChoice) { model.journal.change(activity) { $0.gear = choice } }
+    private func choose(_ choice: Journal.GearChoice) { personal.journal.change(activity) { $0.gear = choice } }
 
     @ViewBuilder private func button(_ title: String, isChosen: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {

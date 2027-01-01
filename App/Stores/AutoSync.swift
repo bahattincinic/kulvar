@@ -17,5 +17,5 @@ enum AutoSync {
         }
     }
 
-    static var isOn: Bool { UserDefaults.standard.object(forKey: storageKey) as? Bool ?? true }
+    static func isOn(in settings: UserDefaults = .standard) -> Bool { settings.object(forKey: storageKey) as? Bool ?? true }
 }

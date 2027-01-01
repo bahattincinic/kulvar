@@ -14,21 +14,46 @@ protocol SavedItem: Identifiable, Codable, Sendable {
 @MainActor @Observable
 final class SavedList<Item: SavedItem> {
     private(set) var all: [Item] = []
+    /// Set when the last change could not be kept, until the next one can.
+    private(set) var failedToSave = false
     private var isDemo = false
-    /// What was saved could not be read, so an item that is missing was not deleted.
-    @ObservationIgnored var wasBroken = false
+    private let settings: UserDefaults
+    /// Items this version cannot read, as a newer one wrote them. They are kept as they are.
+    @ObservationIgnored private var unread: [Any] = []
+    /// Whether a list was there and could be read as a whole. Without that an item that is missing was not deleted.
+    @ObservationIgnored private var isIntact = false
     @ObservationIgnored var onChange: () -> Void = {}
 
-    nonisolated static var saved: [Item] {
-        UserDefaults.standard.data(forKey: Item.storageKey).flatMap { try? JSONDecoder().decode([Item].self, from: $0) }
-            ?? []
+    init(_ place: PersonalPlace) { settings = place.settings }
+
+    /// What is saved, without a store. One item that cannot be read does not take the others with it.
+    nonisolated static func saved(in settings: UserDefaults) -> [Item] { read(settings).items }
+
+    private nonisolated static func read(_ settings: UserDefaults) -> (items: [Item], unread: [Any], isIntact: Bool) {
+        guard let data = settings.data(forKey: Item.storageKey) else { return ([], [], false) }
+        guard let list = try? JSONSerialization.jsonObject(with: data) as? [Any] else {
+            // Kept aside, so that the next change does not overwrite it.
+            settings.set(data, forKey: Item.storageKey + ".unreadable")
+            return ([], [], false)
+        }
+        var (items, unread): ([Item], [Any]) = ([], [])
+        for element in list {
+            if let data = try? JSONSerialization.data(withJSONObject: element, options: .fragmentsAllowed),
+                let item = try? JSONDecoder().decode(Item.self, from: data)
+            { items.append(item) } else { unread.append(element) }
+        }
+        return (items, unread, true)
     }
 
     func load(demo: Bool) {
         isDemo = demo
-        all = demo ? Item.demo : Self.saved
-        wasBroken = !demo && all.isEmpty && (UserDefaults.standard.data(forKey: Item.storageKey)?.count ?? 0) > 2
+        (all, unread, isIntact) = demo ? (Item.demo, [], false) : Self.read(settings)
     }
+
+    private static func id(_ element: Any) -> String? { (element as? [String: Any])?["id"] as? String }
+
+    /// Whether an item that is not among the others was really deleted.
+    func mayBeDeleted(_ id: String) -> Bool { isIntact && !unread.contains { Self.id($0) == id } }
 
     /// Takes over many changes at once.
     func update(saving items: [Item], removing ids: Set<Item.ID>) {
@@ -53,7 +78,13 @@ final class SavedList<Item: SavedItem> {
     private func store() {
         defer { onChange() }
         guard !isDemo else { return }
-        UserDefaults.standard.set(try? JSONEncoder().encode(all), forKey: Item.storageKey)
+        do {
+            let items = try all.map { try JSONSerialization.jsonObject(with: try JSONEncoder().encode($0)) }
+            unread.removeAll { element in all.contains { "\($0.id)" == Self.id(element) } }
+            settings.set(try JSONSerialization.data(withJSONObject: items + unread), forKey: Item.storageKey)
+            failedToSave = false
+            isIntact = true
+        } catch { failedToSave = true }
     }
 }
 

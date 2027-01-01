@@ -5,9 +5,9 @@
 
     /// Opens the recap from the analysis.
     struct RecapButton: View {
-        @Environment(AppModel.self) private var model
+        @Environment(TrainingStore.self) private var training
         var body: some View {
-            if !model.activities.isEmpty {
+            if !training.activities.isEmpty {
                 PictureButton(title: "Share a recap", identifier: "share-recap") { RecapSheet() }
             }
         }
@@ -15,7 +15,7 @@
 
     /// Makes a picture of a week, a month or a year. The choices are kept for the next one.
     struct RecapSheet: View {
-        @Environment(AppModel.self) private var model
+        @Environment(TrainingStore.self) private var training
         @AppStorage("recapBlocks") private var chosenBlocks = "change,chart,sports,longest"
         @AppStorage("recapLook") private var look = PictureLook.night
         @AppStorage("recapMetric") private var metric = Metric.duration
@@ -29,7 +29,7 @@
 
         var body: some View {
             let now = Calendar.trainingNow()
-            let activities = sport.map { sport in model.activities.filter { $0.sport == sport } } ?? model.activities
+            let activities = sport.map { sport in training.activities.filter { $0.sport == sport } } ?? training.activities
             let recap = Recap(activities, in: period, records: records, now: now)
             PictureEditor(title: "Share a recap", name: period.title, format: format) {
                 RecapPicture(
@@ -49,12 +49,12 @@
                 ChipRow { ForEach(RecapBlock.allCases) { chip($0) } }
                 LookChoice(format: $format, look: $look, photo: $photo)
             }
-            .task(id: model.activities) { records = await model.records() }
+            .task(id: training.activities) { records = await training.records() }
         }
 
         private func stepper(now: Date) -> some View {
             HStack(spacing: 0) {
-                arrow("Previous", "chevron.left", by: -1).disabled(period.start <= (model.activities.last?.localStart ?? now))
+                arrow("Previous", "chevron.left", by: -1).disabled(period.start <= (training.activities.last?.localStart ?? now))
                 Text(period.compactTitle(now: now)).font(.subheadline.weight(.medium)).monospacedDigit().lineLimit(1)
                     .minimumScaleFactor(0.75)
                     .accessibilityIdentifier("recap-period")
@@ -76,7 +76,7 @@
         private var sportMenu: some View {
             Picker(selection: $sport) {
                 Text("All sports").tag(Sport?.none)
-                ForEach(Sport.present(in: model.activities)) { Text($0.title).tag(Sport?.some($0)) }
+                ForEach(Sport.present(in: training.activities)) { Text($0.title).tag(Sport?.some($0)) }
             } label: {
                 Text("Sport")
             }

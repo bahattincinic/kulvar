@@ -25,27 +25,28 @@ struct EditorCover: ViewModifier {
 
 /// Reads a file that was chosen or sent, and says so when there is nothing in it.
 struct FileReceiver: ViewModifier {
-    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
+    @Environment(TransferService.self) private var transfer
     @State private var failure: LocalizedStringResource?
     @State private var backup: URL?
 
     func body(content: Content) -> some View {
         content
             .modifier(ImportQuestion(file: $backup))
-            .task(id: model.receivedFile) {
-                guard let url = model.receivedFile else { return }
+            .task(id: router.file) {
+                guard let url = router.file else { return }
                 if url.pathExtension == TransferFile.fileExtension {
-                    (backup, model.receivedFile) = (url, nil)
+                    (backup, router.file) = (url, nil)
                     return
                 }
                 do {
-                    try await model.receive(url)
+                    try await transfer.receive(url)
                 } catch WorkoutFiles.Failure.empty {
                     failure = "It has no route and no steps."
                 } catch {
                     failure = "Kulvar opens its own workouts and GPX, FIT and ZWO files."
                 }
-                model.receivedFile = nil
+                router.file = nil
             }
             .alert("This file could not be opened", isPresented: Binding { failure != nil } set: { if !$0 { failure = nil } }) {
             } message: {
@@ -58,7 +59,8 @@ struct FileReceiver: ViewModifier {
 struct RouteSections: View {
     var workout: Workout
     var route: Route
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.isWideLayout) private var isWide
     @State private var cursor = TrackCursor()
     @State private var isLarge = false
@@ -71,7 +73,7 @@ struct RouteSections: View {
     }
 
     private var terrain: Route.Terrain { route.terrain ?? (workout.sport == .ride ? .road : .run) }
-    private var speed: Double { route.speed ?? model.usualSpeed(on: terrain) }
+    private var speed: Double { route.speed ?? training.usualSpeed(on: terrain) }
 
     var body: some View {
         Group {
@@ -79,10 +81,11 @@ struct RouteSections: View {
         }
         .task(id: route) {
             let (route, speed, isRide) = (route, speed, terrain.isRide)
-            loaded = await Task.detached {
+            let loaded = await inBackground {
                 let profile = RouteProfile(route)
                 return Loaded(track: TrackProfile(route.track(speed: speed)), profile: profile, climbs: profile.climbs(isRide: isRide))
-            }.value
+            }
+            if !Task.isCancelled { self.loaded = loaded }
         }
     }
 
@@ -152,7 +155,7 @@ struct RouteSections: View {
         // Up is faster: a higher speed, but fewer seconds for a kilometre.
         workout.route?.speed = terrain.isRide
             ? max(5, (speed * 3.6).rounded() + step) / 3.6 : 1000 / min(900, max(150, (1000 / speed / 5).rounded() * 5 - step * 5))
-        model.workouts.save(workout)
+        personal.workouts.save(workout)
     }
 }
 

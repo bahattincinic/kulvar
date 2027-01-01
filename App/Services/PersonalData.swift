@@ -19,7 +19,9 @@ struct PersonalData {
         func key(_ id: some CustomStringConvertible) -> String { "\(rawValue)/\(id)" }
     }
 
-    let model: AppModel
+    let personal: PersonalDataStore
+    let body: BodyCoordinator
+    let activities: [Activity]
 
     // MARK: - Reading
 
@@ -30,14 +32,14 @@ struct PersonalData {
         func add(_ kind: Kind, _ id: some CustomStringConvertible, _ value: some Encodable) {
             if kinds.contains(kind) { items[kind.key(id)] = Self.encode(value) }
         }
-        for goal in model.goals.all { add(.goal, goal.id, goal) }
-        for race in model.races.all {
+        for goal in personal.goals.all { add(.goal, goal.id, goal) }
+        for race in personal.races.all {
             let elsewhere = known[Kind.race.key(race.id)].flatMap { Self.decode(Race.self, $0) }
             add(.race, race.id, elsewhere.map(race.numbered) ?? race)
         }
-        for workout in model.workouts.all { add(.workout, workout.id, workout) }
-        for (exercise, used) in model.workouts.allUsed { add(.weight, exercise, used) }
-        let journal = model.journal.journal
+        for workout in personal.workouts.all { add(.workout, workout.id, workout) }
+        for (exercise, used) in personal.workouts.allUsed { add(.weight, exercise, used) }
+        let journal = personal.journal.journal
         for gear in journal.gear { add(.gear, gear.id, gear) }
         for item in journal.defaults { add(.gearDefault, "\(item.sport.rawValue)/\(Int(item.from.timeIntervalSince1970))", item) }
         if kinds.contains(.note) {
@@ -54,11 +56,11 @@ struct PersonalData {
                 items[match.key] = Self.encode(entry)
             }
         }
-        for weight in model.body.ownWeights { add(.bodyWeight, Calendar.trainingDay(weight.day), weight) }
-        if let goal = model.body.goal { add(.weightGoal, "", goal) }
-        add(.athlete, "", model.workouts.athlete)
-        add(.overview, "", model.overview.cards.map(\.rawValue))
-        add(.plan, "", model.plan.cards.map(\.rawValue))
+        for weight in personal.body.ownWeights { add(.bodyWeight, Calendar.trainingDay(weight.day), weight) }
+        if let goal = personal.body.goal { add(.weightGoal, "", goal) }
+        add(.athlete, "", personal.workouts.athlete)
+        add(.overview, "", personal.overview.cards.map(\.rawValue))
+        add(.plan, "", personal.plan.cards.map(\.rawValue))
         return items
     }
 
@@ -81,22 +83,16 @@ struct PersonalData {
         }
     }
 
-    /// Whether everything of a kind could be read when the app opened.
-    func isIntact(_ key: String) -> Bool {
-        switch Kind(key: key) {
-        case .goal: !model.goals.wasBroken
-        case .race: !model.races.wasBroken
-        case .workout, .weight, .athlete: !model.workouts.wasBroken
-        case .gear, .gearDefault, .note: !model.journal.wasBroken
+    /// Whether an item that is not here was deleted, and not just lost with a file that could not be read.
+    func mayBeDeleted(_ key: String) -> Bool {
+        let id = String(key.drop { $0 != "/" }.dropFirst())
+        return switch Kind(key: key) {
+        case .goal: personal.goals.mayBeDeleted(id)
+        case .race: personal.races.mayBeDeleted(id)
+        case .workout, .weight, .athlete: personal.workouts.file.isIntact
+        case .gear, .gearDefault, .note: personal.journal.file.isIntact
         case .overview, .plan, .bodyWeight, .weightGoal, nil: true
         }
-    }
-
-    func markIntact() {
-        model.goals.wasBroken = false
-        model.races.wasBroken = false
-        model.workouts.wasBroken = false
-        model.journal.wasBroken = false
     }
 
     // MARK: - Writing
@@ -124,23 +120,22 @@ struct PersonalData {
         func isTouched(_ kinds: Kind...) -> Bool { kinds.contains { savedItems[$0] != nil || removedItems[$0] != nil } }
 
         if isTouched(.goal) {
-            model.goals.update(saving: saved(.goal, Goal.self), removing: Set(removed(.goal, Goal.self).map(\.id)))
+            personal.goals.update(saving: saved(.goal, Goal.self), removing: Set(removed(.goal, Goal.self).map(\.id)))
         }
         if isTouched(.race) {
-            model.races.update(saving: saved(.race, Race.self), removing: Set(removed(.race, Race.self).map(\.id)))
+            personal.races.update(saving: saved(.race, Race.self), removing: Set(removed(.race, Race.self).map(\.id)))
         }
         if isTouched(.workout, .weight) {
             func exercise(_ key: String) -> String { String(key.dropFirst(Kind.weight.rawValue.count + 1)) }
             let used = (savedItems[.weight] ?? []).compactMap { item in
                 Self.decode(WorkoutStore.Used.self, item.value).map { (exercise(item.key), $0) }
             }
-            model.workouts.update(
+            personal.workouts.update(
                 saving: saved(.workout, Workout.self), removing: Set(removed(.workout, Workout.self).map(\.id)),
                 used: Dictionary(used) { $1 }, forgetting: Set((removedItems[.weight] ?? []).map { exercise($0.key) }))
         }
         if isTouched(.gear, .gearDefault, .note) {
-            let activities = model.activities
-            model.journal.change { journal in
+            personal.journal.change { journal in
                 for gear in removed(.gear, Gear.self) { journal.remove(gear.id) }
                 for item in removed(.gearDefault, GearDefault.self) { journal.removeDefault(item.sport, from: item.from) }
                 for gear in saved(.gear, Gear.self) { journal.save(gear) }
@@ -159,13 +154,13 @@ struct PersonalData {
                 _ = journal.follow(activities)
             }
         }
-        if let athlete = saved(.athlete, Athlete.self).first { model.workouts.athlete = athlete }
+        if let athlete = saved(.athlete, Athlete.self).first { personal.workouts.athlete = athlete }
         let weights = saved(.bodyWeight, BodyWeight.self)
-        if !weights.isEmpty { model.body.save(weights) }
-        if let goal = saved(.weightGoal, WeightGoal.self).first { model.saveWeightGoal(goal) }
-        if !weights.isEmpty, !model.body.showsWeight { model.setWeight(true) }
-        if let cards = saved(.overview, [String].self).first { model.overview.restore(cards) }
-        if let cards = saved(.plan, [String].self).first { model.plan.restore(cards) }
+        if !weights.isEmpty { personal.body.save(weights) }
+        if let goal = saved(.weightGoal, WeightGoal.self).first { body.saveWeightGoal(goal) }
+        if !weights.isEmpty, !personal.body.showsWeight { body.setWeight(true) }
+        if let cards = saved(.overview, [String].self).first { personal.overview.restore(cards) }
+        if let cards = saved(.plan, [String].self).first { personal.plan.restore(cards) }
     }
 
     /// Goals and races entered on both devices before they were connected. Those from elsewhere take their place.
@@ -186,10 +181,10 @@ struct PersonalData {
             elsewhere.filter { Kind(key: $0.key) == kind }.compactMap { Self.decode(type, $0.value) }
         }
         let (goals, races) = (others(.goal, Goal.self), others(.race, Race.self))
-        let sameGoals = model.goals.all.filter { mine in goals.contains { $0.id != mine.id && plain($0) == plain(mine) } }
-        let sameRaces = model.races.all.filter { mine in races.contains { $0.id != mine.id && plain($0) == plain(mine) } }
-        if !sameGoals.isEmpty { model.goals.update(saving: [], removing: Set(sameGoals.map(\.id))) }
-        if !sameRaces.isEmpty { model.races.update(saving: [], removing: Set(sameRaces.map(\.id))) }
+        let sameGoals = personal.goals.all.filter { mine in goals.contains { $0.id != mine.id && plain($0) == plain(mine) } }
+        let sameRaces = personal.races.all.filter { mine in races.contains { $0.id != mine.id && plain($0) == plain(mine) } }
+        if !sameGoals.isEmpty { personal.goals.update(saving: [], removing: Set(sameGoals.map(\.id))) }
+        if !sameRaces.isEmpty { personal.races.update(saving: [], removing: Set(sameRaces.map(\.id))) }
     }
 
     /// Always the same text for the same item, so that texts can be compared.

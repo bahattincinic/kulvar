@@ -221,6 +221,24 @@ targets:
       SDKROOT: watchos
       TARGETED_DEVICE_FAMILY: "4"
       SKIP_INSTALL: true
+  # The parts of the app behind the screens. Everything outside is replaced, so no test reaches a person's own data.
+  KulvarTests:
+    type: bundle.unit-test
+    supportedDestinations: [macOS, iOS]
+    sources: [AppTests]
+    dependencies:
+      - target: Kulvar
+      - package: KulvarCore
+        product: KulvarCore
+        link: false
+    settings:
+      GENERATE_INFOPLIST_FILE: true
+      PRODUCT_NAME: KulvarTests
+      BUNDLE_LOADER: $(TEST_HOST)
+      TEST_HOST[sdk=macosx*]: $(BUILT_PRODUCTS_DIR)/Kulvar.app/Contents/MacOS/Kulvar
+      TEST_HOST[sdk=iphone*]: $(BUILT_PRODUCTS_DIR)/Kulvar.app/Kulvar
+      TARGETED_DEVICE_FAMILY: "1,2"
+      PRODUCT_BUNDLE_IDENTIFIER: $(KULVAR_BUNDLE_ID).Tests
   KulvarUITests:
     type: bundle.ui-testing
     supportedDestinations: [macOS, iOS]
@@ -241,6 +259,10 @@ schemes:
         - name: KulvarUITests
           parallelizable: true
           skippedTests: [Screenshots]
+  # Apart from the end-to-end tests, which take an hour.
+  AppTests:
+    build: { targets: { Kulvar: all, KulvarTests: [test] } }
+    test: { targets: [KulvarTests] }
   Watch:
     build: { targets: { KulvarWatch: all } }
     run: { executable: KulvarWatch }

@@ -10,14 +10,14 @@ final class JournalStore {
     /// Set when the file could not be written, until the next time it can.
     private(set) var failedToSave = false
     private var isDemo = false
-    /// The file could not be read, so what is missing was not deleted.
-    @ObservationIgnored var wasBroken = false
     @ObservationIgnored var onChange: () -> Void = {}
-    private static let file = SavedFile(name: "Journal.json")
+    @ObservationIgnored let file: SavedFile<Journal>
+
+    init(_ place: PersonalPlace) { file = SavedFile(name: "Journal.json", in: place.folder) }
 
     func load(demo: Bool) {
         isDemo = demo
-        journal = demo ? .demo : Self.file.read(Journal.self, isBroken: &wasBroken) ?? Journal()
+        journal = demo ? .demo : file.read() ?? Journal()
     }
 
     func change(_ edit: (inout Journal) -> Void) {
@@ -41,7 +41,7 @@ final class JournalStore {
 
     private func store() {
         defer { onChange() }
-        if !isDemo { failedToSave = !Self.file.write(journal) }
+        if !isDemo { failedToSave = !file.write(journal) }
     }
 }
 

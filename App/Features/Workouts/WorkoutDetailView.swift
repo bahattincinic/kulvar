@@ -6,7 +6,7 @@ import SwiftUI
 /// One workout: what it adds up to, what it is made of, and the way to do it.
 struct WorkoutDetailView: View {
     var id: Workout.ID
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.isWideLayout) private var isWide
     @Environment(\.dismiss) private var dismiss
     @State private var edited: Workout?
@@ -16,18 +16,18 @@ struct WorkoutDetailView: View {
     @State private var asksToDelete = false
 
     var body: some View {
-        let workout = model.workouts[id]
+        let workout = personal.workouts[id]
         ScrollView {
             if let workout {
                 VStack(alignment: .leading, spacing: Theme.spacing) {
                     heading(workout)
-                    if model.workouts.failedToSave {
+                    if personal.workouts.failedToSave {
                         Label("Your last change could not be saved. Is the disk full?", systemImage: "exclamationmark.triangle").foregroundStyle(Theme.heart)
                     }
                     if let route = workout.route { RouteSections(workout: workout, route: route) }
                     if !workout.blocks.isEmpty {
-                        Card { WorkoutChart(workout: workout, athlete: model.workouts.athlete).frame(height: isWide ? 170 : 120) }
-                        ForEach(workout.blocks) { BlockCard(block: $0, sport: workout.sport, athlete: model.workouts.athlete) }
+                        Card { WorkoutChart(workout: workout, athlete: personal.workouts.athlete).frame(height: isWide ? 170 : 120) }
+                        ForEach(workout.blocks) { BlockCard(block: $0, sport: workout.sport, athlete: personal.workouts.athlete) }
                         numbers(workout)
                     }
                     if !workout.exercises.isEmpty { exercises(workout) }
@@ -51,7 +51,7 @@ struct WorkoutDetailView: View {
             ToolbarItem(placement: .primaryAction) {
                 Menu("More", systemImage: "ellipsis") {
                     Button("Duplicate", systemImage: "plus.square.on.square") {
-                        if let workout { model.workouts.save(workout.duplicate(title: String(localized: "\(workout.title) copy"))) }
+                        if let workout { personal.workouts.save(workout.duplicate(title: String(localized: "\(workout.title) copy"))) }
                         dismiss()
                     }
                     .accessibilityIdentifier("duplicate-workout")
@@ -65,7 +65,7 @@ struct WorkoutDetailView: View {
             }
         }
         .confirmationDialog("Delete this workout?", isPresented: $asksToDelete, titleVisibility: .visible) {
-            Button("Delete workout", role: .destructive) { model.workouts.remove(id) }.accessibilityIdentifier("confirm-delete")
+            Button("Delete workout", role: .destructive) { personal.workouts.remove(id) }.accessibilityIdentifier("confirm-delete")
         }
         .modifier(EditorCover(workout: $edited))
         .sheet(item: $sent) { SendView(workout: $0) }
@@ -84,7 +84,7 @@ struct WorkoutDetailView: View {
                 .font(.subheadline.weight(.semibold))
                 Text(workout.title).font(.system(isWide ? .largeTitle : .title, weight: .bold)).tracking(-0.8)
                     .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
-                Text(workout.summary(for: model.workouts.athlete)).foregroundStyle(Theme.secondary)
+                Text(workout.summary(for: personal.workouts.athlete)).foregroundStyle(Theme.secondary)
             }
             if workout.canPlay {
                 Button { played = workout } label: {
@@ -98,7 +98,7 @@ struct WorkoutDetailView: View {
 
     /// The thresholds the steps are worked out from.
     private func numbers(_ workout: Workout) -> some View {
-        let athlete = model.workouts.athlete
+        let athlete = personal.workouts.athlete
         let text =
             switch workout.sport {
             case .ride: athlete.ftp.map { "FTP \(Format.whole($0)) W" } ?? String(localized: "Set your FTP")
@@ -130,7 +130,7 @@ struct WorkoutDetailView: View {
                             .background(Theme.raised.opacity(0.6), in: .rect(cornerRadius: 10))
                         VStack(alignment: .leading, spacing: 3) {
                             Text(exercise?.name ?? "–").fontWeight(.semibold).lineLimit(2)
-                            Text(planned.sentence(used: model.workouts.used(planned.exercise)?.weight)).font(.subheadline)
+                            Text(planned.sentence(used: personal.workouts.used(planned.exercise)?.weight)).font(.subheadline)
                                 .foregroundStyle(Theme.secondary)
                         }
                         Spacer(minLength: 0)

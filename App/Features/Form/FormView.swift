@@ -5,7 +5,8 @@ import SwiftUI
 
 /// Fitness, fatigue and form over time, and what they mean today.
 struct FormView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
+    @Environment(TrainingStore.self) private var training
     @State private var range = Range.sixMonths
     @State private var result: Result?
 
@@ -30,7 +31,7 @@ struct FormView: View {
 
     var body: some View {
         Page(title: "Form") {
-            if model.activities.isEmpty {
+            if training.activities.isEmpty {
                 NoActivitiesView()
             } else if let result, let today = result.days.last {
                 ControlRow {
@@ -48,13 +49,14 @@ struct FormView: View {
                 ProgressView().frame(maxWidth: .infinity, minHeight: 320)
             }
         }
-        .task(id: model.activities) {
-            let activities = model.activities
-            result = await Task.detached {
+        .task(id: training.activities) {
+            let activities = training.activities
+            let result = await inBackground {
                 let load = TrainingLoad(activities)
                 return Result(
                     days: Fitness.days(activities, load: load, now: Calendar.trainingNow()), estimated: load.estimated.count)
-            }.value
+            }
+            if !Task.isCancelled { self.result = result }
         }
         .accessibilityIdentifier("screen-form")
     }
@@ -72,12 +74,12 @@ struct FormView: View {
         Card("How to read this") {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Fitness is your training load averaged over six weeks, fatigue over one week. Form is the gap between them at the start of the day.")
-                if model.source == .health {
+                if sessions.source == .health {
                     Text("Apple Health has no training load, so it is estimated from heart rate zones, or from time when there is no heart rate.")
-                } else if model.source == .polar {
+                } else if sessions.source == .polar {
                     Text("The training load is Polar's Cardio Load. Where there is none, it is estimated from heart rate zones, or from time.")
                 } else if result.estimated > 0 {
-                    Text("Garmin sent no training load for \(result.estimated) of \(model.activities.count) activities. Theirs is estimated from heart rate zones, or from time when there is no heart rate.")
+                    Text("Garmin sent no training load for \(result.estimated) of \(training.activities.count) activities. Theirs is estimated from heart rate zones, or from time when there is no heart rate.")
                         .accessibilityIdentifier("estimated-load")
                 }
                 Text("It counts training only, not sleep, stress or illness.")
