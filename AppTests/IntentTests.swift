@@ -85,4 +85,22 @@ import Testing
         try await again.sessions.disconnect()
         #expect(await device.search.activities.isEmpty)
     }
+
+    /// The App Store refuses a build whose actions name Apple in what they say about themselves.
+    @Test func noActionNamesApple() throws {
+        let url = try #require(Bundle.main.url(forResource: "extract", withExtension: "actionsdata", subdirectory: "Metadata.appintents"))
+        let metadata = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        let texts = Self.texts(in: try #require(metadata["actions"]))
+        #expect(texts.contains { $0.contains("activities") })
+        #expect(texts.filter { $0.localizedCaseInsensitiveContains("apple") } == [])
+    }
+
+    /// Every text under "key", which is where titles and descriptions are.
+    private static func texts(in value: Any) -> [String] {
+        switch value {
+        case let list as [Any]: list.flatMap(texts)
+        case let parts as [String: Any]: parts.flatMap { name, part in (name == "key" ? [part as? String].compactMap(\.self) : []) + texts(in: part) }
+        default: []
+        }
+    }
 }

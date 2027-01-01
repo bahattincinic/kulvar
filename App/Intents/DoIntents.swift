@@ -26,7 +26,7 @@ struct AddWeightIntent: AppIntent {
 
 struct SyncIntent: AppIntent {
     static let title: LocalizedStringResource = "Sync Training"
-    static let description = IntentDescription("Gets new activities from Garmin, Polar or Apple Health.")
+    static let description = IntentDescription("Gets new activities from where your training comes from.")
 
     @Dependency private var app: AppContainer
 
