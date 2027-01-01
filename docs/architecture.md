@@ -17,7 +17,16 @@ A SwiftUI app over a package with no interface code. Inside the package, depende
 | `KulvarMCP`     | tools and chat views for AI assistants, Mac only             | Stats, Storage, MCP SDK     |
 | `KulvarDemo`    | an invented athlete behind a stand-in Garmin, Polar and Apple Health | Model, FIT, Garmin, Health, Polar |
 
-In `App/`, `Model/AppModel.swift` holds the shared state, `Design/` the look, and `Features/` one folder per screen. `isWideLayout` decides between one column and two: always two on a Mac, and on an iPad unless its window is narrow. `Watch/` is an app of its own that shares `App/Shared`, the look and the widget views.
+`App/` is laid out by what its parts do:
+
+- `Composition/` makes every part once and ties them together (`AppContainer`). What the app touches outside itself, such as the Keychain, settings, folders, servers and Apple Health, comes in through `Dependencies`, so tests put their own in its place.
+- `Stores/` hold what screens show, each one thing: the connected account (`SessionStore`), the training, and what a person made by hand.
+- `Services/` do the work: syncing, widgets, reminders, iCloud, export.
+- `Navigation/` is the way between screens, `Features/` has one folder per screen, with a model beside the larger ones, and `Design/` the building blocks they share.
+
+A new account is complete in a folder of its own before the former one is given up. Work that belongs to an account ends before the next one opens, and a late result is dropped.
+
+`Shared/` is compiled into the app, the widgets and the watch. `isWideLayout` decides between one column and two: always two on a Mac, and on an iPad unless its window is narrow. `Watch/` is an app of its own that shares `Shared/` and the widget views in `Widgets/Shared/`.
 
 ## Decisions worth knowing
 

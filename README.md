@@ -284,8 +284,10 @@ publishes it with the update feed. `Scripts/release.sh 0.2.0` does the same buil
 ```
 Packages/KulvarCore/   everything without an interface, one module per job
 App/                   SwiftUI for Mac, iPhone and iPad
+Shared/                the look and what the app, widgets and watch have in common
 Widgets/               for the Home Screen, Lock Screen and Mac desktop
 Watch/                 the watch app and its complications
+AppTests/              tests of the app's stores and services, without its screens
 UITests/               end-to-end tests and README screenshots
 Config/                signing and build settings
 Scripts/               icon, screenshots, website, release, translation check

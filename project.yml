@@ -13,7 +13,7 @@ targets:
   Kulvar:
     type: application
     supportedDestinations: [macOS, iOS]
-    sources: [App]
+    sources: [App, Shared]
     dependencies:
       - package: KulvarCore
         product: KulvarCore
@@ -112,10 +112,7 @@ targets:
     supportedDestinations: [macOS, iOS]
     sources:
       - Widgets
-      - App/Shared
-      - App/Design/Theme.swift
-      - App/Design/Format.swift
-      - App/Design/Labels.swift
+      - Shared
       - App/Localizable.xcstrings
     dependencies:
       - package: KulvarCore
@@ -150,16 +147,8 @@ targets:
       - App/AppIcon.icon
       - Watch/App
       - Watch/Assets.xcassets
-      - App/Shared
-      - App/Design/Theme.swift
-      - App/Design/Brand.swift
-      - App/Design/Format.swift
-      - App/Design/Labels.swift
-      - App/Features/Body/RecoveryLabels.swift
-      - Widgets/WidgetViews.swift
-      - Widgets/WeekColumns.swift
-      - Widgets/DigestProvider.swift
-      - Widgets/Sample.swift
+      - Shared
+      - Widgets/Shared
       - App/Localizable.xcstrings
     dependencies:
       - package: KulvarCore
@@ -191,15 +180,8 @@ targets:
     platform: watchOS
     sources:
       - Watch/Widgets
-      - App/Shared
-      - App/Design/Theme.swift
-      - App/Design/Format.swift
-      - App/Design/Labels.swift
-      - App/Features/Body/RecoveryLabels.swift
-      - Widgets/WidgetViews.swift
-      - Widgets/WeekColumns.swift
-      - Widgets/DigestProvider.swift
-      - Widgets/Sample.swift
+      - Shared
+      - Widgets/Shared
       - App/Localizable.xcstrings
     dependencies:
       - package: KulvarCore

@@ -52,3 +52,34 @@ extension View {
         }
     }
 #endif
+
+/// What a chart shows for the hovered or touched position. The value leads, its name follows.
+struct ChartReadout: View {
+    struct Row: Identifiable {
+        var id: String { name }
+        var name: String
+        var value: String
+        var color: Color?
+    }
+
+    var title: String
+    var rows: [Row]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.caption).foregroundStyle(Theme.secondary)
+            ForEach(rows) { row in
+                HStack(spacing: 6) {
+                    if let color = row.color { Capsule().fill(color).frame(width: 10, height: 3) }
+                    Text(row.value).font(.callout.weight(.semibold)).monospacedDigit()
+                    Text(row.name).font(.caption).foregroundStyle(Theme.secondary)
+                }
+            }
+        }
+        .padding(10)
+        .fixedSize()
+        .background(Theme.raised, in: .rect(cornerRadius: 10))
+        .shadow(color: .black.opacity(0.35), radius: 10, y: 4)
+        .allowsHitTesting(false)
+    }
+}
