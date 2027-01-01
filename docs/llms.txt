@@ -5,7 +5,7 @@
 - Platforms: macOS 15 or later (Apple silicon and Intel), iOS 18, iPadOS 18, watchOS 11 or later. The watch app shows the week, form, goals and next race and records nothing
 - Languages: English and Turkish
 - Price: free, MIT license, no account, no subscription
-- Current version: 0.9.1
+- Current version: 0.9.2
 - Sources: Garmin Connect and Polar Flow on Mac, iPhone and iPad; Apple Health (Apple Watch and other apps) on iPhone and iPad only; one at a time
 - Data: kept on the device in SQLite and FIT files; there is no Kulvar server
 - AI assistants: the Mac app is a read-only MCP server for Claude, Claude Code, Codex, GitHub Copilot and Cursor
@@ -15,12 +15,13 @@
 ## Pages
 
 - [Kulvar: Garmin, Polar and Apple Health training app](https://bahattincinic.github.io/kulvar/): Free, open source training app for Mac, iPhone, iPad and Apple Watch. Reads Garmin, Polar or Apple Health. Compare weeks and years, follow your form.
-- [Features: weekly summary, form, records and maps · Kulvar](https://bahattincinic.github.io/kulvar/features.html): Everything Kulvar does with your Garmin, Polar or Apple Health workouts: weekly summary, calendar, year comparison, form, records, races, maps and share pictures.
+- [Features: week, form, sleep, records, races and maps · Kulvar](https://bahattincinic.github.io/kulvar/features.html): Everything Kulvar does with your Garmin, Polar or Apple Health workouts: weekly summary, year comparison, form, sleep and recovery, weight, records, races, maps, widgets and Siri.
 - [Garmin, Polar and Apple Health: what Kulvar reads from each](https://bahattincinic.github.io/kulvar/sources.html): Connect Garmin, Polar or Apple Health to Kulvar. What each one needs, and which data comes from it: routes, heart rate, power, laps, pool lengths and training load.
 - [Ask Claude, Codex or Copilot about your training · Kulvar](https://bahattincinic.github.io/kulvar/ai.html): Ask your own AI assistant about your training. Kulvar gives it the data, read only, through the Model Context Protocol.
 - [Where your training data is kept · Kulvar](https://bahattincinic.github.io/kulvar/data.html): No account and no server: what Kulvar stores on your devices, where it stores it, and who else sees any of it.
 - [Download Kulvar for Mac, iPhone, iPad and Apple Watch](https://bahattincinic.github.io/kulvar/download.html): Install Kulvar free on macOS 15 or iOS 18, allow it to open, and connect it to Garmin or Polar, or to Apple Health on iPhone and iPad.
 - [Help and contact · Kulvar](https://bahattincinic.github.io/kulvar/support.html): Help with Kulvar: connecting Garmin, Polar or Apple Health, missing workouts, the Apple Watch app, and how to reach the developer.
+- [What's new in Kulvar: every version and what changed](https://bahattincinic.github.io/kulvar/changelog.html): Every released version of Kulvar for Mac, iPhone, iPad and Apple Watch, with what was added, changed and fixed.
 - [Privacy policy · Kulvar](https://bahattincinic.github.io/kulvar/privacy.html): Kulvar collects nothing. What the app reads from Garmin, Polar or Apple Health, where it stays on your device, and how you delete it.
 
 ## Source and documentation

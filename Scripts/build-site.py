@@ -5,6 +5,7 @@ Each page in Scripts/site/pages has its text once per language, side by side:
   [[English|Türkçe]]             a text in both languages
   {{image name WxH: alt}}        a picture, which exists once per language
   {{image name WxH zoom: alt}}   the same, opening larger when clicked
+  {{since 1.2.3}}                says which version brings something, until that version is out
 
 What search engines and AI assistants read comes from the same pages, so it cannot say anything else: the structured
 data in each page, sitemap.xml, llms.txt and llms-full.txt. The page of changes is made from CHANGELOG.md and
@@ -84,7 +85,7 @@ def pictures(text: str, lang: str, prefix: str) -> str:
         file = f"images/{name}-{lang}.webp"
         if not (root / "docs" / file).exists():
             raise SystemExit(f"docs/{file} is missing")
-        kind = "watch" if name.startswith("watch-") else "phone" if int(height) > int(width) else "mac"
+        kind = "watch" if name.startswith("watch-") else "pad" if "-ipad" in name and zoom else "phone" if int(height) > int(width) else "mac"
         # The first pictures are on screen at once; the rest can wait until they are near.
         loading = 'fetchpriority="high"' if zoom else 'loading="lazy"' if seen else ""
         seen += 1
@@ -129,6 +130,14 @@ def changelog(lang: str) -> str:
                 f'<time datetime="{date}">{int(day)} {months[int(month) - 1]} {year}</time></div><div>{body}</div></section>')
 
     return "\n".join(entry(name, *chosen[name]) for name in english)
+
+
+def news(text: str) -> str:
+    """What the next version brings is marked with its number, and with nothing once it is out."""
+    newest = re.search(r"^## (\S+) \(\d{4}-", (root / "CHANGELOG.md").read_text(), flags=re.M)[1]
+    number = lambda name: tuple(map(int, name.split(".")))
+    return re.sub(r" ?{{since (\S+)}}", lambda m: f' <span class="since">[[Starting with {m[1]}|{m[1]} ile geliyor]]</span>'
+                  if number(m[1]) > number(newest) else "", text)
 
 
 def plain(text: str) -> str:
@@ -208,7 +217,7 @@ def rows(table: re.Match) -> str:
 
 def markdown(body: str, page: str) -> str:
     """The text of a page, for assistants that read text better than HTML."""
-    text = re.sub(r"<(svg|button|div class=\"(?:display|chat|contents)\"|p class=\"contents\").*?</\1>", "", body, flags=re.S)
+    text = re.sub(r"<(svg|button|nav|div class=\"(?:display|chat|contents)\"|p class=\"contents\").*?</\1>", "", body, flags=re.S)
     text = re.sub(r'<div class="(?:display|chat)".*?(?=</section>|<div><div class="eyebrow">)', "", text, flags=re.S)
     text = re.sub(r'<div class="eyebrow">.*?</div>|<p class="(?:contents|actions)">.*?</p>|<img[^>]*>', "", text, flags=re.S)
     text = re.sub(r"<pre><code>(.*?)</code></pre>", lambda m: "\n```\n" + m[1].replace("\n", "\x00") + "\n```\n", text, flags=re.S)
@@ -232,7 +241,7 @@ summaries, texts = [], []
 for lang, words in LANGUAGES.items():
     for page in PAGES:
         title, description, hero, main = (
-            translate(part, lang) for part in (source / f"pages/{page}.html").read_text().split("\n---\n"))
+            translate(part, lang) for part in news((source / f"pages/{page}.html").read_text()).split("\n---\n"))
         title, description = title.strip(), description.strip()
         main = label_cells(main.replace("{{changelog}}", changelog(lang)))
         nav = "".join(
