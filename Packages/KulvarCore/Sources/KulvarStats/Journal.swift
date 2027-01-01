@@ -27,7 +27,7 @@ public struct Journal: Equatable, Sendable {
         }
 
         /// Watches and services round the start differently.
-        public func isNear(_ start: Date) -> Bool { abs(self.start.timeIntervalSince(start)) < 90 }
+        public func isNear(_ start: Date) -> Bool { Journal.isSameStart(self.start, start) }
 
         fileprivate var isEmpty: Bool { note.isEmpty && gear == .automatic && isRace == nil }
     }
@@ -40,6 +40,9 @@ public struct Journal: Equatable, Sendable {
     public init() {}
 
     // MARK: - Entries
+
+    /// Watches and services round differently, so a little apart is still the same workout.
+    static func isSameStart(_ one: Date, _ other: Date) -> Bool { abs(one.timeIntervalSince(other)) < 90 }
 
     public func entry(_ activity: Activity) -> Entry { entries[activity.id] ?? Entry(activity) }
     public func note(_ activity: Activity) -> String { entries[activity.id]?.note ?? "" }

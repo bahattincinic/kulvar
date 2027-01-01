@@ -111,7 +111,8 @@ struct RaceEditor: View {
             Race(
                 id: race.id, title: name, on: day, kind: kind,
                 note: note.trimmingCharacters(in: .whitespacesAndNewlines), goals: goals,
-                place: place.trimmingCharacters(in: .whitespacesAndNewlines), tasks: race.tasks, isAnnounced: race.isAnnounced, recording: race.recording))
+                place: place.trimmingCharacters(in: .whitespacesAndNewlines), tasks: race.tasks, isAnnounced: race.isAnnounced, recording: race.recording,
+                recordingStart: race.recordingStart))
         onSave()
         dismiss()
     }

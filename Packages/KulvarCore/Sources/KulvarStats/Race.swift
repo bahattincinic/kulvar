@@ -63,11 +63,13 @@ public struct Race: Identifiable, Hashable, Codable, Sendable {
     /// Whether to say so a week and a day before.
     public var isAnnounced: Bool
     public var recording: Recording
+    /// When the chosen recording began. Its number changes with the source, its start does not.
+    public var recordingStart: Date?
 
     public init(
         id: UUID = UUID(), title: String, on date: Date, kind: Kind, note: String = "", goals: [String] = [],
         place: String = "", tasks: [Task] = [], isAnnounced: Bool = false,
-        recording: Recording = .automatic
+        recording: Recording = .automatic, recordingStart: Date? = nil
     ) {
         self.id = id
         self.title = title
@@ -78,6 +80,7 @@ public struct Race: Identifiable, Hashable, Codable, Sendable {
         self.tasks = tasks
         self.isAnnounced = isAnnounced
         self.recording = recording
+        self.recordingStart = recordingStart
         day = Calendar.training.startOfDay(for: date)
     }
 
@@ -94,9 +97,21 @@ public struct Race: Identifiable, Hashable, Codable, Sendable {
         tasks = try values.decodeIfPresent([Task].self, forKey: .tasks) ?? []
         isAnnounced = try values.decodeIfPresent(Bool.self, forKey: .isAnnounced) ?? false
         recording = try values.decodeIfPresent(Recording.self, forKey: .recording) ?? .automatic
+        recordingStart = try values.decodeIfPresent(Date.self, forKey: .recordingStart)
     }
 
     public var sport: Sport { kind.sport }
+
+    /// The race with its recording under the number it has elsewhere, when both mean the same one. Two devices with
+    /// different sources would otherwise take turns in renumbering it.
+    public func numbered(like other: Race) -> Race {
+        guard case .activity = recording, case .activity = other.recording, let start = recordingStart,
+            let otherStart = other.recordingStart, Journal.isSameStart(start, otherStart)
+        else { return self }
+        var race = self
+        (race.recording, race.recordingStart) = (other.recording, otherStart)
+        return race
+    }
 
     /// Zero on the day itself, negative afterwards.
     public func daysLeft(now: Date) -> Int {
@@ -150,6 +165,28 @@ extension Race {
 }
 
 extension [Race] {
+    /// Gives a chosen recording that is gone to the activity that began at the same time, and notes the start of those
+    /// chosen before it was kept. Returns the races that changed.
+    public mutating func follow(_ activities: [Activity]) -> Set<Race.ID> {
+        var changed: Set<Race.ID> = []
+        for index in indices {
+            guard case .activity(let id) = self[index].recording else { continue }
+            let found: Activity?
+            if let same = activities.first(where: { $0.id == id }) { found = same } else {
+                found = self[index].recordingStart.flatMap { start in
+                    activities.filter { Journal.isSameStart($0.start, start) }.min {
+                        abs($0.start.timeIntervalSince(start)) < abs($1.start.timeIntervalSince(start))
+                    }
+                }
+            }
+            guard let found, found.id != id || found.start != self[index].recordingStart else { continue }
+            self[index].recording = .activity(found.id)
+            self[index].recordingStart = found.start
+            changed.insert(self[index].id)
+        }
+        return changed
+    }
+
     /// Today's and later, the nearest first.
     public func upcoming(now: Date) -> [Race] { filter { $0.daysLeft(now: now) >= 0 }.sorted { $0.day < $1.day } }
 

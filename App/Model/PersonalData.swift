@@ -23,15 +23,18 @@ struct PersonalData {
 
     // MARK: - Reading
 
-    /// - Parameter known: Items as they are elsewhere. A note is found there by the start of its activity, which has
-    ///   another number on a device with another source.
+    /// - Parameter known: Items as they are elsewhere. Notes and the recordings of races are found there by
+    ///   the start of the activity, which has another number on a device with another source.
     func items(_ kinds: Set<Kind> = Kind.synced, known: [String: String] = [:]) -> [String: String] {
         var items: [String: String] = [:]
         func add(_ kind: Kind, _ id: some CustomStringConvertible, _ value: some Encodable) {
             if kinds.contains(kind) { items[kind.key(id)] = Self.encode(value) }
         }
         for goal in model.goals.all { add(.goal, goal.id, goal) }
-        for race in model.races.all { add(.race, race.id, race) }
+        for race in model.races.all {
+            let elsewhere = known[Kind.race.key(race.id)].flatMap { Self.decode(Race.self, $0) }
+            add(.race, race.id, elsewhere.map(race.numbered) ?? race)
+        }
         for workout in model.workouts.all { add(.workout, workout.id, workout) }
         for (exercise, used) in model.workouts.allUsed { add(.weight, exercise, used) }
         let journal = model.journal.journal

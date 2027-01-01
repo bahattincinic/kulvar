@@ -19,6 +19,31 @@ import Testing
         #expect(race(-1).daysLeft(now: now) == -1)
     }
 
+    @Test func aChosenRecordingIsFoundAgainAfterTheSourceChanged() {
+        func activity(_ id: Int64, at seconds: Double) -> Activity {
+            let date = now.addingTimeInterval(seconds)
+            return Activity(id: id, name: "", typeKey: "running", start: date, localStart: date, duration: 100)
+        }
+        var races = [race(-3), race(-9), race(-12)]
+        races[0].recording = .activity(1)
+        races[1].recording = .activity(99)
+        // Chosen before the start was kept: it is noted while the activity is still there.
+        #expect(races.follow([activity(1, at: 0)]) == [races[0].id])
+        #expect(races[0].recordingStart == now)
+        let before = races[0]
+        #expect(races.follow([activity(1, at: 0)]).isEmpty)
+
+        #expect(races.follow([]).isEmpty, "nothing to move to while the new source is read")
+        #expect(races.follow([activity(70, at: 3600), activity(71, at: 20)]) == [races[0].id])
+        #expect(races[0].recording == .activity(71))
+        #expect(races[1].recording == .activity(99) && races[2].recording == .automatic)
+        // The device with the former source has the same one under its own number.
+        #expect(races[0].numbered(like: before) == before)
+        var other = before
+        other.recordingStart = now.addingTimeInterval(3600)
+        #expect(races[0].numbered(like: other) == races[0])
+    }
+
     @Test func aChosenRecordingWins() throws {
         func activity(_ id: Int64, day: Double, km: Double = 42.4) -> Activity {
             let date = now.addingTimeInterval(day * 86_400)

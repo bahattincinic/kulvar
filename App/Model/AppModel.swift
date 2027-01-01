@@ -285,6 +285,7 @@ final class AppModel {
                 for try await activities in session.store.activityUpdates() {
                     self?.activities = activities
                     self?.journal.follow(activities)
+                    self?.followRaces(activities)
                     self?.phase = .ready
                     // A sync changes the list many times, and updates the widgets once at its end.
                     if self?.isSyncing == false { await self?.updateWidgets() }
@@ -482,15 +483,24 @@ final class AppModel {
         journal.change(activity) { $0.isRace = isRace }
     }
 
+    /// The recordings that were chosen keep to their races when another source numbers them anew.
+    private func followRaces(_ activities: [Activity]) {
+        var all = races.all
+        let moved = all.follow(activities)
+        if !moved.isEmpty { races.update(saving: all.filter { moved.contains($0.id) }, removing: []) }
+    }
+
     /// Makes an activity the recording of a race, or of none.
     func link(_ activity: Activity, to race: Race?) {
         if var former = self.race(of: activity), former.id != race?.id {
             former.recording = .none
+            former.recordingStart = nil
             races.save(former)
             journal.change(activity) { $0.isRace = true }
         }
         guard var race else { return }
         race.recording = .activity(activity.id)
+        race.recordingStart = activity.start
         races.save(race)
         journal.change(activity) { $0.isRace = true }
     }
