@@ -264,7 +264,7 @@ final class FilterTests: XCTestCase {
         for card in ["intensity", "rhythm", "weight", "play"] { kulvar.addCard(card) }
         for region in ["intensity-card", "rhythm-card", "overview-weight", "play-card"] {
             // The last ones are short, so the page may end before they are any higher.
-            kulvar.scrollTo(region, above: 0.7)
+            kulvar.scrollTo(region, above: 0.85)
             kulvar.attachScreenshot(region, to: self)
         }
         kulvar.tap("play-summary")
