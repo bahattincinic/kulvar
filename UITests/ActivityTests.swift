@@ -130,7 +130,7 @@ final class ActivityTests: XCTestCase {
     func testARunShowsHowItWasRun() {
         let kulvar = openFirst(sport: "run", named: "Long run")
         kulvar.waitFor("route-map")
-        kulvar.scrollTo("running-form", above: 0.3)
+        kulvar.scrollTo("form-contact", above: 0.5)
         XCTAssertTrue(kulvar.waitFor("form-cadence").isSelected)
         kulvar.waitFor("chart-cadence")
         kulvar.attachScreenshot("running-form", to: self)
