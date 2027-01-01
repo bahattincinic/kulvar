@@ -4,7 +4,8 @@ A SwiftUI app over a package with no interface code. Inside the package, depende
 
 | Module          | Job                                                          | Depends on                  |
 | --------------- | ------------------------------------------------------------ | --------------------------- |
-| `KulvarModel`   | `Activity`, `Sport`, `Track`                                 | nothing                     |
+| `KulvarModel`   | `Activity`, `Sport`, `Track`, what is measured by the day     | nothing                     |
+| `KulvarRecording` | a recording as readings: zones, climbs, best times and power | Model                      |
 | `KulvarFIT`     | reads and writes FIT files, opens Garmin's ZIPs, writes GPX  | Model                       |
 | `KulvarConnect` | the door to the network, pacing and retries, Keychain        | nothing                     |
 | `KulvarGarmin`  | API client and token                                         | Model, Connect, FIT         |
@@ -34,9 +35,11 @@ A new account is complete in a folder of its own before the former one is given 
 
 **iCloud carries what was made by hand, item by item.** `PersonalData` turns goals, races, notes, gear and workouts into named JSON texts. A `Ledger` holds them with the time each last changed, which it finds out by comparing, so the models know nothing of syncing. Every device writes one file with its ledger to the iCloud container and reads those of the others; no file has two writers, so there are no conflicts to solve. The later change of an item wins, and deletions are kept as changes. An item written by a newer version is passed on untouched. An export carries the same items.
 
-**One source at a time.** `TrainingSync` has three implementations, `SyncEngine` for Garmin, `HealthSync` for Apple Health and `PolarSync` for Polar. Garmin Connect also writes its workouts to Apple Health, with less in them, so both at once would need every session matched. Disconnecting empties the database before the other source can fill it.
+**One source at a time.** `TrainingSync` has three implementations, `SyncEngine` for Garmin, `HealthSync` for Apple Health and `PolarSync` for Polar. Garmin Connect also writes its workouts to Apple Health, with less in them, so both at once would need every session matched. Each account has a database of its own, which carries the name of its source and is opened for no other.
 
-**Apple Health says less than Garmin, so Kulvar works out the rest.** After the list, the readings of each workout are read once for zones, fastest splits and best power, and stored under Garmin's field names, where records and the power curve look. A workout from the last day is read again at each sync, since a watch can deliver readings late. Tracks are never copied: they are read from Health when shown.
+**Single measures can come from elsewhere.** Sleep, heart rate variability, resting heart rate and steps are read through `DailySource`, and on an iPhone or iPad each can be taken from Apple Health instead (`HealthDays`). `dailyHealth` keeps both origins apart, and a measure is only ever shown from one: the same steps may be in both, and heart rate variability is not worked out the same way everywhere.
+
+**Apple Health says less than Garmin, so Kulvar works out the rest.** After the list, the readings of each workout are read once for zones, fastest splits and best power, and stored in the same terms as those of Garmin, so records and the power curve look in one place (`activityBest`). A workout from the last day is read again at each sync, since a watch can deliver readings late. Tracks are never copied: they are read from Health when shown.
 
 **An empty Apple Health deletes nothing.** iOS does not tell an app that permission was refused or taken back; the list is just empty. A locked iPhone cannot be read at all, which counts as "later" and not as an error.
 
@@ -98,3 +101,4 @@ A new account is complete in a folder of its own before the former one is given 
 
 - `Packages/KulvarCore/Tests`: every module, and the whole pipeline once from key to drawn profile.
 - `UITests`: connecting, reports and activities on the real app. `-demo-server` and `-demo` replace only the network and Apple Health, so the client, ZIP, FIT, database and sync code are the real ones. No test touches a real account or the Keychain.
+- `AppTests`: changing accounts, broken files, late results, and the models of the larger screens, in the app on a Mac but without its windows.

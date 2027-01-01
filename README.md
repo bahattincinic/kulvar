@@ -260,6 +260,8 @@ Apple account works, but its apps stop opening after 7 days until you run them f
 
 ```bash
 (cd Packages/KulvarCore && swift test)      # client, files, database, sync, statistics
+xcodebuild test -project Kulvar.xcodeproj -scheme AppTests -destination 'platform=macOS'   # accounts, files, screens' models
+Scripts/lint.sh                             # formatting; --fix applies it
 xcodebuild test -project Kulvar.xcodeproj -scheme Kulvar \
   -destination 'platform=iOS Simulator,name=iPhone 16 Pro'   # end to end, against a demo Garmin
 ```

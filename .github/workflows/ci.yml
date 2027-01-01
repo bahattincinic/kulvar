@@ -1,7 +1,8 @@
 name: CI
 on:
   push:
-    branches: [main]
+    # Versions are put together on a branch of their own.
+    branches: [main, "[0-9]+.[0-9]+.[0-9]+"]
   pull_request:
 # Mac runners are scarce, so only the newest commit of a branch is tested.
 concurrency:
@@ -9,36 +10,64 @@ concurrency:
   cancel-in-progress: true
 permissions:
   contents: read
+env:
+  # Named, so that a new image does not change the compiler under us.
+  DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
 jobs:
-  mac:
-    name: Core tests and Mac build
-    runs-on: macos-latest
+  core:
+    name: Core tests
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
-      - run: swift test
-        working-directory: Packages/KulvarCore
+      - run: Scripts/lint.sh
       - run: Scripts/check-translations.py
       - run: Scripts/check-store.py
+      - run: swift test --enable-code-coverage
+        working-directory: Packages/KulvarCore
+      - name: Coverage
+        working-directory: Packages/KulvarCore
+        run: ../../Scripts/coverage.py "$(swift test --show-codecov-path)" >> "$GITHUB_STEP_SUMMARY"
+  app:
+    name: App tests and builds
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
       - run: brew install xcodegen && xcodegen generate
-      - run: xcodebuild build -project Kulvar.xcodeproj -scheme Kulvar -destination 'platform=macOS' -quiet
+      - run: xcodebuild test -project Kulvar.xcodeproj -scheme AppTests -destination 'platform=macOS' -quiet
+      - run: xcodebuild build -project Kulvar.xcodeproj -scheme Watch -destination 'generic/platform=watchOS Simulator' -quiet
   iphone:
-    name: iPhone end-to-end tests
-    runs-on: macos-latest
+    name: iPhone end-to-end tests (${{ matrix.part.name }})
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each about as long as the others.
+        part:
+          - { name: activities, tests: ActivityTests }
+          - { name: progress, tests: ProgressTests BodyTests WidgetTests }
+          - { name: workouts, tests: WorkoutTests ConnectionTests ReportTests }
     steps:
       - uses: actions/checkout@v7
       - run: brew install xcodegen && xcodegen generate
       # One simulator at a time: several on a runner this small make each other too slow for the tests.
-      - name: Test on the first iPhone simulator available
+      - name: Test on the newest iPhone simulator
         run: |
           id=$(xcrun simctl list devices available -j | python3 -c '
           import json, sys
           devices = json.load(sys.stdin)["devices"]
           print(next(d["udid"] for r, group in sorted(devices.items(), reverse=True) if "iOS" in r
                      for d in group if d["name"].startswith("iPhone")))')
-          xcodebuild test -project Kulvar.xcodeproj -scheme Kulvar -destination "id=$id" \
+          only=(); for name in ${{ matrix.part.tests }}; do only+=("-only-testing:KulvarUITests/$name"); done
+          xcodebuild test -project Kulvar.xcodeproj -scheme Kulvar -destination "id=$id" "${only[@]}" \
             -parallel-testing-enabled NO -resultBundlePath TestResults/iphone.xcresult -quiet
+      - name: What failed
+        if: failure()
+        run: |
+          xcrun xcresulttool get test-results summary --path TestResults/iphone.xcresult | python3 -c '
+          import json, sys
+          for f in json.load(sys.stdin).get("testFailures", []): print(f["testName"], "|", f["failureText"])'
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: iphone-test-results
+          name: iphone-test-results-${{ matrix.part.name }}
           path: TestResults/iphone.xcresult
