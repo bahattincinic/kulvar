@@ -185,8 +185,11 @@ struct KulvarApp {
                 app.scrollViews.firstMatch.scroll(byDeltaX: 0, deltaY: -350)
             #else
                 // Short and without momentum. It starts in the middle, so it also proves that charts let the page scroll.
-                let start = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: hasKeyboard ? 0.55 : 0.65))
-                let end = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: hasKeyboard ? 0.25 : 0.35))
+                let low = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: hasKeyboard ? 0.55 : 0.65))
+                let high = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: hasKeyboard ? 0.25 : 0.35))
+                // Closing a sheet or the keyboard can leave it above the screen.
+                let isAbove = target.exists && !target.frame.isEmpty && target.frame.maxY <= app.windows.firstMatch.frame.minY + 110
+                let (start, end) = isAbove ? (high, low) : (low, high)
                 start.press(forDuration: 0.02, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0.1)
             #endif
         }

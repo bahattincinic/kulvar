@@ -98,7 +98,7 @@ final class ConnectionTests: XCTestCase {
         kulvar.tap("connect-polar")
         kulvar.waitFor("week-card", timeout: 30)
         openTrainingSettings(kulvar)
-        kulvar.scrollTo("shows-recovery", above: 0.8)
+        kulvar.scrollTo("shows-recovery", above: 0.5)
         kulvar.flip("shows-recovery")
         // Polar is asked first, so the button takes a moment. Scrolling before that would go past it.
         kulvar.waitFor("allow-polar", timeout: 30)
