@@ -14,16 +14,18 @@ final class BodyStore {
         var goal: WeightGoal?
     }
 
-    enum Problem: Equatable {
+    enum Problem: Hashable {
         /// Polar was connected before this was turned on, and has to be asked again.
         case needsPermission
-        case failed(SyncFailure)
+        case failed(SyncFailure, at: Source)
     }
 
     private(set) var showsRecovery = false
     private(set) var showsWeight = false
     /// Whether weights are read from Apple Health and added there, whichever the training source is.
     private(set) var usesAppleHealth = false
+    /// What is taken from Apple Health although the training comes from elsewhere. It outlives a change of that source.
+    private(set) var measuresFromHealth: Set<RecoveryMeasure> = []
 
     /// Oldest first.
     private(set) var days: [DailyHealth] = []
@@ -32,7 +34,8 @@ final class BodyStore {
     private var sourceWeights: [BodyWeight] = []
     private var healthWeights: [BodyWeight] = []
     var isReading = false
-    var problem: Problem?
+    /// One for each place at most, so that a failure of one does not hide the other's.
+    var problems: [Problem] = []
     private var isDemo = false
     /// Set when the file could not be written, until the next time it can.
     private(set) var failedToSave = false
@@ -53,6 +56,7 @@ final class BodyStore {
         static let recovery = "showsRecovery"
         static let weight = "showsWeight"
         static let appleHealth = "weightInAppleHealth"
+        static let measures = "measuresFromAppleHealth"
     }
 
     /// - Parameter isOn: Whether the demo starts with both turned on.
@@ -61,6 +65,7 @@ final class BodyStore {
         showsRecovery = demo ? isOn : settings.bool(forKey: Key.recovery)
         showsWeight = demo ? isOn : settings.bool(forKey: Key.weight)
         usesAppleHealth = demo ? false : settings.bool(forKey: Key.appleHealth)
+        measuresFromHealth = demo ? [] : Set((settings.stringArray(forKey: Key.measures) ?? []).compactMap(RecoveryMeasure.init))
         contents = demo ? (isOn ? .demo : Contents()) : file.read() ?? Contents()
         show(days: [], source: [], health: [])
     }
@@ -87,6 +92,11 @@ final class BodyStore {
     func setAppleHealth(_ isOn: Bool) {
         usesAppleHealth = isOn
         if !isDemo { settings.set(isOn, forKey: Key.appleHealth) }
+    }
+
+    func take(_ measure: RecoveryMeasure, fromHealth: Bool) {
+        if fromHealth { measuresFromHealth.insert(measure) } else { measuresFromHealth.remove(measure) }
+        if !isDemo { settings.set(measuresFromHealth.map(\.rawValue).sorted(), forKey: Key.measures) }
     }
 
     func save(_ weights: [BodyWeight]) {

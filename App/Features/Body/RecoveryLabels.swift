@@ -1,3 +1,4 @@
+import KulvarModel
 import KulvarStats
 import SwiftUI
 

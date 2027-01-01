@@ -88,7 +88,8 @@ the scale of your own data, and the page says how many.
 
 Both are off until you turn them on in **Settings**, and nothing about them is read before that. **Recovery** shows sleep, heart rate
 variability, resting heart rate and steps beside your training, each against your own four weeks before. There is no score. Polar tells
-no resting heart rate, and sleep needs a watch worn at night.
+no resting heart rate, and sleep needs a watch worn at night. On iPhone and iPad, each of the four can come from Apple Health instead,
+while your training keeps its one source. They are never added up.
 
 **Weight** adds a goal under **Plan → Goals**. It is read from Garmin, Polar or Apple Health, or typed in, and judged by the average of
 seven days. Garmin and Polar take no weight from other apps; on iPhone and iPad, what you enter can be added to Apple Health.

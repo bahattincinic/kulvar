@@ -35,6 +35,25 @@ final class BodyTests: XCTestCase {
         XCTAssertEqual(kulvar.waitFor("report").buttons.count, 3)
     }
 
+    #if os(iOS)
+        /// The training stays with Garmin while the steps come from Apple Health.
+        func testStepsAreTakenFromAppleHealth() {
+            let kulvar = KulvarApp(.demo, more: ["-demo-body", "YES"])
+            kulvar.waitFor("week-card")
+            kulvar.open(.settings)
+            kulvar.scrollTo("place-steps", above: 0.8)
+            kulvar.tap("place-steps")
+            kulvar.app.buttons["Apple Health"].firstMatch.tap()
+            XCTAssertTrue(kulvar.element("place-steps").label.contains("Apple Health") || "\(kulvar.element("place-steps").value ?? "")".contains("Apple Health"))
+            kulvar.attachScreenshot("places", to: self)
+            XCTAssertFalse(kulvar.element("nothing-in-health").waitForExistence(timeout: 3))
+            kulvar.closeSettings()
+            kulvar.open(.recovery)
+            kulvar.waitFor("recovery-sleep")
+            kulvar.scrollTo("recovery-steps")
+        }
+    #endif
+
     func testAGoalAndAWeightAreEntered() {
         let kulvar = KulvarApp(.demo)
         kulvar.waitFor("week-card")

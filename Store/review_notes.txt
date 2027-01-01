@@ -4,7 +4,7 @@ To go back to the first screen: Settings (gear, top right), Disconnect.
 
 APPLE HEALTH
 On the first screen, "Connect Apple Health" asks to read workouts, routes, heart rate, distance, power, energy, swimming strokes and the date of birth (for heart rate zones). What it reads stays on the device, excluded from iCloud and its backups.
-Two more things are off until the person turns them on in Settings, "Recovery and weight", and only then is permission asked for: Recovery reads sleep, heart rate variability, resting heart rate and steps, and shows them beside the training; Weight reads body weight and, with one more switch, adds the weights typed into the app to Health. Body weight is the only thing the app ever writes there. It gives no diagnosis, no score and no medical advice.
+Two more things are off until the person turns them on in Settings, "Recovery and weight", and only then is permission asked for: Recovery reads sleep, heart rate variability, resting heart rate and steps, and shows them beside the training (with Garmin or Polar as the training source, each of the four can be taken from Apple Health instead, and permission is asked only for those chosen); Weight reads body weight and, with one more switch, adds the weights typed into the app to Health. Body weight is the only thing the app ever writes there. It gives no diagnosis, no score and no medical advice.
 
 GARMIN
 Garmin is optional. People use a personal key that they create in their own Garmin Connect account (Garmin Connect Personal API). The app contains no key of ours. Requests go straight from the device to Garmin; we run no server and never see the key or the data. The key is stored in the Keychain.

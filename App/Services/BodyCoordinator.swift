@@ -1,7 +1,9 @@
 import Foundation
+import KulvarDemo
 import KulvarHealth
 import KulvarModel
 import KulvarStats
+import KulvarSync
 import Observation
 
 /// Turns recovery and weight on and off, and reads them from where they are measured.
@@ -11,8 +13,11 @@ final class BodyCoordinator {
     private let personal: PersonalDataStore
     private let line = WorkLine()
     private var body: BodyStore { personal.body }
+    private let health: (@Sendable () -> any HealthReader)?
 
-    init(sessions: SessionStore, personal: PersonalDataStore) {
+    /// - Parameter health: Nil where there is no Apple Health for apps to read.
+    init(sessions: SessionStore, personal: PersonalDataStore, health: (@Sendable () -> any HealthReader)?) {
+        self.health = health
         self.sessions = sessions
         self.personal = personal
     }
@@ -23,7 +28,7 @@ final class BodyCoordinator {
 
     func close() {
         body.show(days: [], source: [], health: [])
-        body.problem = nil
+        body.problems = []
     }
 
     /// Puts recovery on the overview and among the reports, or takes it from there with all that was read.
@@ -31,6 +36,25 @@ final class BodyCoordinator {
         body.setRecovery(isOn)
         personal.hideUnusedCards()
         if isOn { personal.overview.add(.recovery) } else { personal.overview.remove(.recovery) }
+        refresh()
+    }
+
+    /// Whether single measures can come from Apple Health: only where there is one, and where not everything does.
+    var canChooseHealth: Bool { health != nil && sessions.source != .health }
+
+    /// The same for a source that is only about to be connected.
+    func measuresFromHealth(beside source: Source) -> Set<RecoveryMeasure> {
+        health != nil && source != .health ? body.measuresFromHealth : []
+    }
+
+    /// What is taken from Apple Health now. A choice waits while the training comes from there too, or on a Mac.
+    var measuresFromHealth: Set<RecoveryMeasure> { measuresFromHealth(beside: sessions.source) }
+
+    /// What is left for the training source to tell.
+    var measuresFromSource: Set<RecoveryMeasure> { sessions.source.measures.subtracting(measuresFromHealth) }
+
+    func take(_ measure: RecoveryMeasure, fromHealth: Bool) {
+        body.take(measure, fromHealth: fromHealth)
         refresh()
     }
 
@@ -80,31 +104,38 @@ final class BodyCoordinator {
         let store = session.store
         // What is known already shows at once.
         await showBody(session)
-        var problem: BodyStore.Problem?
-        func attempt(_ read: () async throws -> Void) async {
+        var problems: [BodyStore.Problem] = []
+        func attempt(_ place: Source, _ read: () async throws -> Void) async {
             do { try await read() } catch is HealthLocked {
                 // Worth another try once the iPhone is opened.
             } catch where SyncFailure.isCancellation(error) {
             } catch {
                 let failure = SyncFailure(error)
-                problem = session.source == .polar && failure == .invalidKey ? .needsPermission : .failed(failure)
+                let problem = place == .polar && failure == .invalidKey ? BodyStore.Problem.needsPermission : .failed(failure, at: place)
+                if !problems.contains(problem) { problems.append(problem) }
             }
         }
         body.isReading = body.showsRecovery || body.showsWeight
         defer { body.isReading = false }
-        if body.showsRecovery {
-            await attempt { try await session.engine.syncDays(now: .now) }
+        let (fromHealth, fromSource) = body.showsRecovery ? (measuresFromHealth, measuresFromSource) : ([], [])
+        if fromSource.isEmpty {
+            try? await store.deleteDays(of: .source)
         } else {
-            try? await store.deleteDays()
+            await attempt(session.source) { try await session.engine.syncDays(now: .now) }
+        }
+        if fromHealth.isEmpty {
+            try? await store.deleteDays(of: .appleHealth)
+        } else if let health {
+            await attempt(.health) { try await HealthDays(reader: session.isDemo ? DemoHealth() : health(), store: store).sync(fromHealth, now: .now) }
         }
         if body.showsWeight {
-            await attempt { try await session.engine.syncWeights(now: .now) }
+            await attempt(session.source) { try await session.engine.syncWeights(now: .now) }
         } else {
             try? await store.deleteWeights(of: .source)
         }
         #if os(iOS)
             if body.showsWeight, body.usesAppleHealth {
-                await attempt {
+                await attempt(.health) {
                     let first = Calendar.training.startOfDay(for: Calendar.trainingNow()).addingTimeInterval(-2 * 365 * 86_400)
                     try await store.replaceWeights(from: first, of: .appleHealth, with: try await HealthScale().weights(since: first))
                 }
@@ -113,16 +144,20 @@ final class BodyCoordinator {
             }
         #endif
         guard !Task.isCancelled else { return }
-        body.problem = problem
+        body.problems = problems
         await showBody(session)
         body.onChange()
     }
 
     private func showBody(_ session: Session) async {
-        let days = body.showsRecovery ? try? await session.store.days() : nil
+        var days: [DailyHealth] = []
+        if body.showsRecovery {
+            let (source, health) = (try? await session.store.days(from: .source), try? await session.store.days(from: .appleHealth))
+            days = DailyHealth.combined(source ?? [], health ?? [], taking: measuresFromHealth)
+        }
         let source = body.showsWeight ? try? await session.store.weights(from: .source) : nil
         let health = body.showsWeight ? try? await session.store.weights(from: .appleHealth) : nil
         guard !Task.isCancelled else { return }
-        body.show(days: days ?? [], source: source ?? [], health: health ?? [])
+        body.show(days: days, source: source ?? [], health: health ?? [])
     }
 }

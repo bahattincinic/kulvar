@@ -2,6 +2,7 @@ import Foundation
 import KulvarConnect
 import KulvarDemo
 import KulvarGarmin
+import KulvarHealth
 import KulvarModel
 import KulvarPolar
 import KulvarStats
@@ -53,6 +54,8 @@ final class TestDevice {
     let garminKeys = TestKeys()
     let polarKeys = TestKeys()
     let widgets: TestWidgets
+    /// As on an iPhone.
+    var hasHealth = false
     var place: PersonalPlace { PersonalPlace(settings: UserDefaults(suiteName: suite)!, folder: folder) }
     var accounts: AccountFolders { AccountFolders(place) }
 
@@ -65,13 +68,15 @@ final class TestDevice {
     }
 
     func makeApp(delay: Duration = .zero) -> AppContainer {
-        AppContainer(
+        var health: (@Sendable () -> any HealthReader)?
+        if hasHealth { health = { DemoHealth() } }
+        return AppContainer(
             Dependencies(
                 launch: LaunchOptions(usesDemoServer: false, startsInDemo: false, usesDemoCloud: false, showsDemoBody: false),
                 place: place, accounts: accounts, garminKeys: garminKeys, polarKeys: PolarKeys(polarKeys),
                 garmin: { GarminClient(apiKey: $0, transport: DemoGarmin(delay: delay), pacing: .immediate) },
                 polar: { PolarClient($0, keys: $1, transport: DemoPolar(delay: delay), pacing: .immediate) },
-                health: nil, widgets: widgets, reminders: nil,
+                health: health, widgets: widgets, reminders: nil,
                 cloud: .folder(folder.appending(path: "Cloud"))))
     }
 

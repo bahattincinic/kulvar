@@ -8,7 +8,8 @@ What changed for the people who use Kulvar, newest first. Each version is on the
 ### Added
 
 - **Recovery**: sleep, heart rate variability, resting heart rate and steps beside your training, from Garmin, Polar or Apple
-  Health, each against your own last four weeks. Off until you turn it on in Settings.
+  Health, each against your own last four weeks. Off until you turn it on in Settings. On iPhone and iPad each of the four can come
+  from Apple Health while your training stays with Garmin or Polar.
 - **Weight**: a goal under Plan, read from your source or typed in, judged by the average of a week. On iPhone and iPad what you
   enter can be added to Apple Health. Off until you turn it on.
 - Four more cards for the overview: easy and hard, consistency, quick start and weight.
@@ -21,6 +22,11 @@ What changed for the people who use Kulvar, newest first. Each version is on the
 
 - Cards can be dragged into another order again when you customize the plan or the overview.
 - Connecting Polar no longer makes iOS ask whether to save a password.
+- Switching to another source keeps the former one until the new one is ready. A start without access to the Keychain or a full disk
+  no longer looks like being signed out.
+- Goals, races and notes that cannot be read are kept aside instead of being lost, here and in iCloud.
+- One activity that Garmin sends in an unexpected shape no longer stops the sync, and an empty answer from Polar deletes nothing.
+- A change you enter that could not be saved is now reported.
 - The privacy page said that notes, gear, workouts and routes are part of an iPhone's normal backup. They are not.
 
 ## 0.9.1 (2026-12-31)

@@ -28,6 +28,8 @@ enum SyncFailure: Error, Equatable {
         case .rateLimited where source == .polar:
             "Polar asked for a break. Try again in a while; Kulvar continues where it stopped."
         case .offline where source == .polar: "Polar could not be reached. Check your connection and sync again."
+        case .invalidKey where source == .health, .rateLimited where source == .health, .offline where source == .health:
+            "Apple Health could not be read. Try again in a while."
         case .invalidKey: "Garmin did not accept the key. It may have expired; create a new one and reconnect."
         case .rateLimited: "Garmin asked for a break. Try again in a while; Kulvar continues where it stopped."
         case .offline: "Garmin could not be reached. Check your connection and sync again."

@@ -3,6 +3,7 @@ import KulvarConnect
 import KulvarDemo
 import KulvarGarmin
 import KulvarHealth
+import KulvarModel
 import KulvarPolar
 import KulvarStorage
 import KulvarSync
@@ -21,6 +22,12 @@ enum Source: String, CaseIterable, Identifiable, Codable, Sendable {
         #else
             [.garmin, .polar]
         #endif
+    }
+
+    /// What it tells about each day.
+    var measures: Set<RecoveryMeasure> {
+        let all = Set(RecoveryMeasure.allCases)
+        return self == .polar ? all.subtracting([.restingHeartRate]) : all
     }
 
     /// Brand names, the same in every language.

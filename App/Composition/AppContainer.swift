@@ -30,7 +30,7 @@ final class AppContainer {
         let (sessions, personal, training) = (SessionStore(outside), PersonalDataStore(outside.place), training)
         self.sessions = sessions
         self.personal = personal
-        let body = BodyCoordinator(sessions: sessions, personal: personal)
+        let body = BodyCoordinator(sessions: sessions, personal: personal, health: outside.health)
         self.body = body
         #if os(iOS)
             let showsDemo = launch.startsInDemo
@@ -92,7 +92,8 @@ final class AppContainer {
         let (widgets, cloud, sync, personal, training, body, transfer) = (widgets, cloud, sync, personal, training, body, transfer)
         sessions.hooks.polarExtras = {
             var extras: PolarSignIn.Extras = []
-            if personal.body.showsRecovery { extras.insert(.days) }
+            // Only what is read from there.
+            if personal.body.showsRecovery, !Source.polar.measures.subtracting(body.measuresFromHealth(beside: .polar)).isEmpty { extras.insert(.days) }
             if personal.body.showsWeight { extras.insert(.weight) }
             return extras
         }

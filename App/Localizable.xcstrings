@@ -1543,12 +1543,32 @@
         }
       }
     },
+    "Apple Health could not be read. Try again in a while.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık okunamadı. Bir süre sonra yeniden dene."
+          }
+        }
+      }
+    },
     "Apple Health has no training load, so it is estimated from heart rate zones, or from time when there is no heart rate.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Apple Sağlık'ta antrenman yükü yok; bu yüzden nabız bölgelerinden, nabız yoksa süreden tahmin edilir."
+          }
+        }
+      }
+    },
+    "Apple Health shows Kulvar nothing for: %@. If there should be something, open the Health app, tap your picture, then Apps, Kulvar.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Sağlık şunlar için Kulvar'a bir şey göstermiyor: %@. Veri olması gerekiyorsa Sağlık uygulamasını aç, resmine dokun, sonra Uygulamalar, Kulvar."
           }
         }
       }
@@ -3191,6 +3211,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Süre"
+          }
+        }
+      }
+    },
+    "Each comes from one place and is never added up. Your training still comes from %@ alone.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her biri tek yerden gelir, asla toplanmaz. Antrenmanların yine yalnızca %@ kaynağından gelir."
           }
         }
       }
@@ -5923,6 +5953,16 @@
         }
       }
     },
+    "Not measured": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçülmüyor"
+          }
+        }
+      }
+    },
     "Not synced yet": {
       "localizations": {
         "tr": {
@@ -7045,6 +7085,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uykuyu, nabız değişkenliğini, dinlenme nabzını ve adımları Garmin'den okur; özette ve analizde gösterir. Kapatırsan bu cihazdan silinirler."
+          }
+        }
+      }
+    },
+    "Reads what you choose below, and shows it on the overview and in the analysis. Turning it off deletes it from Kulvar.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aşağıda seçtiklerini okur, genel bakışta ve analizde gösterir. Kapatınca Kulvar'dan silinir."
           }
         }
       }

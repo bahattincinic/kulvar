@@ -10,6 +10,7 @@ struct RecoveryView: View {
     @Environment(SessionStore.self) private var sessions
     @Environment(TrainingStore.self) private var training
     @Environment(PersonalDataStore.self) private var personal
+    @Environment(BodyCoordinator.self) private var coordinator
     @Environment(\.isWideLayout) private var isWide
     @State private var range = Range.month
     @State private var load: [Fitness.Day] = []
@@ -72,7 +73,7 @@ struct RecoveryView: View {
                     Text("There is no sleep in the last four weeks. A watch only measures it when it is worn at night.")
                         .accessibilityIdentifier("no-sleep")
                 }
-                if sessions.source == .polar { Text("Polar does not say what your resting heart rate was on a day.") }
+                if sessions.source == .polar, !coordinator.measuresFromHealth.contains(.restingHeartRate) { Text("Polar does not say what your resting heart rate was on a day.") }
                 Text("This is no medical advice.")
             }
             .font(.subheadline)
@@ -104,19 +105,18 @@ private struct NoRecovery: View {
 
 /// Says why recovery or weight could not be read, and offers what helps.
 struct BodyProblem: View {
-    @Environment(SessionStore.self) private var sessions
     @Environment(PersonalDataStore.self) private var personal
     @Environment(BodyCoordinator.self) private var measures
 
     var body: some View {
-        if let problem = personal.body.problem {
+        ForEach(personal.body.problems, id: \.self) { problem in
             Card {
                 switch problem {
                 case .needsPermission:
                     Text("Polar has not allowed this yet. Kulvar asked only for your training when you connected it.")
                     PolarPermissionButton()
-                case .failed(let failure):
-                    Text(failure.message(for: sessions.source)).foregroundStyle(Theme.secondary)
+                case .failed(let failure, let place):
+                    Text(failure.message(for: place)).foregroundStyle(Theme.secondary)
                     Button("Try again") { measures.refresh() }.buttonStyle(.bordered)
                 }
             }
@@ -306,7 +306,7 @@ struct RecoveryCard: View {
                     if personal.body.isReading {
                         ProgressView().frame(maxWidth: .infinity, minHeight: 120)
                     } else {
-                        Text(personal.body.problem == nil ? "Nothing measured in the last days." : "Could not be read. Open it to see why.")
+                        Text(personal.body.problems.isEmpty ? "Nothing measured in the last days." : "Could not be read. Open it to see why.")
                             .foregroundStyle(Theme.secondary)
                     }
                 }
