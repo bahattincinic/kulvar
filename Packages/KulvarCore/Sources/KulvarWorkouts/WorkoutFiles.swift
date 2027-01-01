@@ -100,7 +100,11 @@ private final class XMLWorkoutReader: NSObject, XMLParserDelegate {
                 abs(latitude) <= 90, abs(longitude) <= 180
             else { return }
             let point = Route.Point(latitude: latitude, longitude: longitude)
-            if name == "trkpt" { track.append(point) } else if name == "rtept" { planned.append(point) } else {
+            if name == "trkpt" {
+                track.append(point)
+            } else if name == "rtept" {
+                planned.append(point)
+            } else {
                 waypoints.append((point, ""))
             }
         case (.zwo, "textevent"):

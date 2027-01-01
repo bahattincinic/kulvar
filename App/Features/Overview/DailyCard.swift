@@ -8,7 +8,8 @@ struct DailyCard: View {
     var week: Period
     var now: Date
     @State private var chosen: Date?
-    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
+    @Environment(PersonalDataStore.self) private var personal
 
     var body: some View {
         let days = CalendarWeek.weeks(activities.filter { week.contains($0.localStart) }, last: 1, now: week.start)[0].days
@@ -18,7 +19,9 @@ struct DailyCard: View {
         let day = days.first { $0.date == chosen } ?? usual
         Card {
             CardHeader("Daily") {
-                Button { model.showActivities(ActivityFilter()) } label: {
+                Button {
+                    router.showActivities(ActivityFilter())
+                } label: {
                     HStack(spacing: 5) {
                         Text("All activities")
                         Image(systemName: "chevron.right").font(.caption.weight(.semibold))
@@ -32,14 +35,18 @@ struct DailyCard: View {
             }
             HStack(spacing: 4) {
                 ForEach(days) { item in
-                    Button { chosen = item.date } label: { DayTab(day: item, isChosen: item.id == day.id, isAhead: item.date > today) }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(item.id == day.id ? .isSelected : [])
-                        .accessibilityIdentifier("day")
+                    Button {
+                        chosen = item.date
+                    } label: {
+                        DayTab(day: item, isChosen: item.id == day.id, isAhead: item.date > today)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(item.id == day.id ? .isSelected : [])
+                    .accessibilityIdentifier("day")
                 }
             }
             VStack(spacing: 0) {
-                ForEach(model.races.all.filter { $0.day == day.date }) { race in
+                ForEach(personal.races.all.filter { $0.day == day.date }) { race in
                     Divider().overlay(Theme.line)
                     Label(race.title, systemImage: "flag.checkered")
                         .fontWeight(.semibold)

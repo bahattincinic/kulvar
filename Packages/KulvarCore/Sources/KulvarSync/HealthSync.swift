@@ -1,14 +1,15 @@
 import Foundation
 import KulvarHealth
+import KulvarRecording
 import KulvarModel
 import KulvarStats
 import KulvarStorage
 
 /// Keeps the local copy up to date with Apple Health.
 ///
-/// Health lists workouts at once, but has to be asked for the readings of each. Those give what Garmin would have
-/// worked out: zones, best times and best power. Tracks are read again whenever they are shown, and never copied.
-public struct HealthSync: TrainingSync {
+/// Health lists workouts at once, but has to be asked for the readings of each. Those give what is
+/// not in the list: zones, best times and best power. Tracks are read again whenever they are shown, and never copied.
+public struct HealthSync: TrainingSync, DailySource {
     /// A watch can still be sending readings a while after the workout itself has arrived.
     static let settlingTime: TimeInterval = 24 * 3600
     /// Every save redraws the screens, so there is one for many activities.
@@ -36,7 +37,7 @@ public struct HealthSync: TrainingSync {
         let known = Set(try await store.activities().map(\.id))
         // Workouts never change in Health: an edit is a new one in place of the old.
         let new = workouts.filter { !known.contains($0.activityID) }
-        try await store.save(try new.map { ($0.activity(name: name($0)), try Self.json([:])) })
+        try await store.save(new.map { ActivityRecord($0.activity(name: name($0))) })
         // Without permission Health looks empty. That must not empty Kulvar too.
         if !workouts.isEmpty { try await store.delete(ids: known.subtracting(workouts.map(\.activityID))) }
         if full { try await store.markFilesPending() }
@@ -54,13 +55,13 @@ public struct HealthSync: TrainingSync {
         let birth = try await reader.dateOfBirth()
         for lower in stride(from: 0, to: workouts.count, by: Self.batchSize) {
             let batch = workouts[lower..<min(lower + Self.batchSize, workouts.count)]
-            var entries: [(activity: Activity, json: Data)] = []
+            var records: [ActivityRecord] = []
             for (index, workout) in batch.enumerated() {
                 try Task.checkCancellation()
                 await progress(lower + index, workouts.count)
-                entries.append(try details(of: workout, try await reader.recording(of: workout), birth: birth))
+                records.append(details(of: workout, try await reader.recording(of: workout), birth: birth))
             }
-            try await store.save(entries)
+            try await store.save(records)
             for workout in batch where now.timeIntervalSince(workout.end) > Self.settlingTime {
                 try await store.setFileState(.downloaded, for: workout.activityID)
             }
@@ -75,9 +76,10 @@ public struct HealthSync: TrainingSync {
     }
 
     public func syncDays(now: Date) async throws {
-        try await reader.requestDays()
+        let all = Set(RecoveryMeasure.allCases)
+        try await reader.requestDays(all)
         let range = DaySpan.range(since: try await store.date(for: .lastDays), reach: 363, now: now)
-        let days = try await reader.days(in: range)
+        let days = try await reader.days(in: range, all)
         try await store.replaceDays(from: range.lowerBound, with: days)
         // Health looks empty until permission is given, and then all of it is wanted.
         if !days.isEmpty { try await store.set(now, for: .lastDays) }
@@ -86,9 +88,7 @@ public struct HealthSync: TrainingSync {
     /// Weights of Apple Health are read apart from the training, because they can be wanted with any source.
     public func syncWeights(now: Date) async throws {}
 
-    private func details(
-        of workout: HealthWorkout, _ recording: HealthRecording, birth: Date?
-    ) throws -> (activity: Activity, json: Data) {
+    private func details(of workout: HealthWorkout, _ recording: Recording, birth: Date?) -> ActivityRecord {
         var activity = workout.activity(name: name(workout))
         let rates = recording.heartRate.map(\.value)
         if activity.averageHeartRate == nil, !rates.isEmpty {
@@ -96,14 +96,10 @@ public struct HealthSync: TrainingSync {
             activity.maxHeartRate = rates.max()
         }
         activity.heartRateZoneSeconds = recording.zoneSeconds(
-            maximumHeartRate: HealthRecording.maximumHeartRate(bornOn: birth, at: workout.start))
+            maximumHeartRate: Recording.maximumHeartRate(bornOn: birth, at: workout.start))
         if workout.climb == nil { activity.elevationGain = recording.climb ?? 0 }
 
         let track = recording.power.isEmpty ? nil : recording.track(sport: activity.sport)
-        return (activity, try Self.json(recording.garminBests(sport: activity.sport, track: track)))
-    }
-
-    private static func json(_ values: [String: Double]) throws -> Data {
-        try JSONSerialization.data(withJSONObject: values, options: .sortedKeys)
+        return ActivityRecord(activity, bests: recording.bests(sport: activity.sport, track: track))
     }
 }

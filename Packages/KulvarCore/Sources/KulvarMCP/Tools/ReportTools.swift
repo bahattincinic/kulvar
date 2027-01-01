@@ -26,7 +26,8 @@ extension Toolbox {
         let races = toolbox.source.races.upcoming(now: toolbox.now)
 
         let facts = Facts.object([
-            "today": Facts.day(toolbox.now), "is_demo_data": toolbox.source.isDemo ? true : nil,
+            "today": Facts.day(toolbox.now), "source": .string(toolbox.source.name),
+            "is_demo_data": toolbox.source.isDemo ? true : nil,
             "last_sync": try await toolbox.source.store.date(for: .lastSync).map { Facts.time(Calendar.trainingNow($0)) },
             "activities_in_total": .int(activities.count),
             "this_week": Facts.totals(weeks.current), "last_week_same_days": Facts.totals(weeks.previous),
@@ -293,9 +294,10 @@ extension Facts {
             "place": race.place.isEmpty ? nil : .string(race.place),
             "checklist": race.tasks.isEmpty
                 ? nil
-                : .array(race.tasks.map {
-                    object(["task": .string($0.title), "done": .bool($0.isDone), "reminder": $0.reminder.map { day($0) }])
-                }),
+                : .array(
+                    race.tasks.map {
+                        object(["task": .string($0.title), "done": .bool($0.isDone), "reminder": $0.reminder.map { day($0) }])
+                    }),
         ])
     }
 
@@ -303,12 +305,13 @@ extension Facts {
         func amount(_ value: Double) -> Value? {
             goal.metric == .distance ? number(value / 1000, digits: 1) : number(value)
         }
-        let unit = switch goal.metric {
-        case .distance: "km"
-        case .duration: "seconds"
-        case .elevation: "m"
-        case .count: "sessions"
-        }
+        let unit =
+            switch goal.metric {
+            case .distance: "km"
+            case .duration: "seconds"
+            case .elevation: "m"
+            case .count: "sessions"
+            }
         return object([
             "every": .string(goal.granularity.rawValue), "sport": .string(goal.sport?.rawValue ?? "all"),
             "metric": .string(goal.metric.rawValue), "unit": .string(unit), "target": amount(goal.target),

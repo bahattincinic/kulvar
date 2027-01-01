@@ -1,5 +1,5 @@
 import Foundation
-import KulvarHealth
+import KulvarRecording
 import KulvarModel
 
 /// A training session as Polar lists it. Only what Kulvar shows is read. Polar leaves out whatever is zero, so
@@ -166,8 +166,8 @@ public struct PolarSession: Decodable, Sendable {
     }
 
     /// Everything measured, on real time. The parts of a triathlon follow each other.
-    public var recording: HealthRecording {
-        var all = HealthRecording()
+    public var recording: Recording {
+        var all = Recording()
         for exercise in exercises ?? [] {
             guard let start = time(exercise.startTime) ?? time(startTime) else { continue }
             all.heartRate += readings("HEART_RATE", in: exercise, from: start).filter { $0.value > 0 }
@@ -221,7 +221,7 @@ public struct PolarSession: Decodable, Sendable {
         (exercise.samples?.samples ?? []).filter { $0.type == type }
     }
 
-    private func readings(_ type: String, in exercise: Exercise, from start: Date) -> [HealthRecording.Reading] {
+    private func readings(_ type: String, in exercise: Exercise, from start: Date) -> [Recording.Reading] {
         guard let series = series(type, in: exercise).first else { return [] }
         let step = (series.intervalMillis ?? 1000) / 1000
         return (series.values ?? []).enumerated().compactMap { index, value in
@@ -230,7 +230,7 @@ public struct PolarSession: Decodable, Sendable {
     }
 
     /// Polar gives each pedal its own readings. Together they are the rider's power.
-    private func power(of exercise: Exercise, from start: Date) -> [HealthRecording.Reading] {
+    private func power(of exercise: Exercise, from start: Date) -> [Recording.Reading] {
         var total: [Date: Double] = [:]
         for side in ["LEFT", "RIGHT"] {
             for reading in readings("\(side)_CRANK_CURRENT_POWER", in: exercise, from: start) where reading.value >= 0 {

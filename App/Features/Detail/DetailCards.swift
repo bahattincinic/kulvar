@@ -83,10 +83,14 @@ struct LapsCard: View {
                 .font(.caption)
                 .foregroundStyle(Theme.secondary)
                 ForEach(laps.indices, id: \.self) { index in
-                    Button { choose(index) } label: { lapRow(index, fastest: fastest) }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(cursor.lap == index ? .isSelected : [])
-                        .accessibilityIdentifier("lap-\(index + 1)")
+                    Button {
+                        choose(index)
+                    } label: {
+                        lapRow(index, fastest: fastest)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(cursor.lap == index ? .isSelected : [])
+                    .accessibilityIdentifier("lap-\(index + 1)")
                 }
             }
         }
@@ -175,10 +179,14 @@ struct LapBar: View {
 
     private func button(_ title: LocalizedStringResource, _ symbol: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Label { Text(title) } icon: { Image(systemName: symbol) }
-                .labelStyle(.iconOnly)
-                .frame(width: 40, height: 40)
-                .contentShape(.rect)
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: symbol)
+            }
+            .labelStyle(.iconOnly)
+            .frame(width: 40, height: 40)
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
     }

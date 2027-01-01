@@ -27,7 +27,7 @@ public struct Journal: Equatable, Sendable {
         }
 
         /// Watches and services round the start differently.
-        public func isNear(_ start: Date) -> Bool { abs(self.start.timeIntervalSince(start)) < 90 }
+        public func isNear(_ start: Date) -> Bool { Journal.isSameStart(self.start, start) }
 
         fileprivate var isEmpty: Bool { note.isEmpty && gear == .automatic && isRace == nil }
     }
@@ -41,6 +41,9 @@ public struct Journal: Equatable, Sendable {
 
     // MARK: - Entries
 
+    /// Watches and services round differently, so a little apart is still the same workout.
+    static func isSameStart(_ one: Date, _ other: Date) -> Bool { abs(one.timeIntervalSince(other)) < 90 }
+
     public func entry(_ activity: Activity) -> Entry { entries[activity.id] ?? Entry(activity) }
     public func note(_ activity: Activity) -> String { entries[activity.id]?.note ?? "" }
 
@@ -50,9 +53,10 @@ public struct Journal: Equatable, Sendable {
 
     /// The entry of the activity that began at a time, whatever number it has here.
     public func entry(activity: Int64, start: Date) -> Entry? {
-        entries[activity] ?? entries.values.filter { $0.isNear(start) }.min {
-            abs($0.start.timeIntervalSince(start)) < abs($1.start.timeIntervalSince(start))
-        }
+        entries[activity]
+            ?? entries.values.filter { $0.isNear(start) }.min {
+                abs($0.start.timeIntervalSince(start)) < abs($1.start.timeIntervalSince(start))
+            }
     }
 
     /// Gives entries whose activity is gone to the one that began at the same time. Says whether any moved.
@@ -64,9 +68,11 @@ public struct Journal: Equatable, Sendable {
         var hasMoved = false
         for var entry in lost {
             let near = activities.filter { entry.isNear($0.start) && entries[$0.id] == nil }
-            guard let match = near.min(by: {
-                abs($0.start.timeIntervalSince(entry.start)) < abs($1.start.timeIntervalSince(entry.start))
-            }) else { continue }
+            guard
+                let match = near.min(by: {
+                    abs($0.start.timeIntervalSince(entry.start)) < abs($1.start.timeIntervalSince(entry.start))
+                })
+            else { continue }
             entries[entry.activity] = nil
             entry.activity = match.id
             entry.start = match.start

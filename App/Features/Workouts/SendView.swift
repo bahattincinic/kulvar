@@ -5,7 +5,6 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 #if os(iOS)
-    import HealthKit
     import WorkoutKit
 #endif
 
@@ -42,7 +41,7 @@ private enum Place: String, CaseIterable, Identifiable {
         }
     }
 
-    func takes(_ workout: Workout) -> Bool {
+    @MainActor func takes(_ workout: Workout) -> Bool {
         switch self {
         case .watch:
             #if os(iOS)
@@ -105,7 +104,6 @@ private enum Place: String, CaseIterable, Identifiable {
 
 struct SendView: View {
     var workout: Workout
-    @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -113,7 +111,11 @@ struct SendView: View {
             List {
                 ForEach(Place.allCases.filter { $0.takes(workout) }) { place in
                     NavigationLink(value: place) {
-                        Label { Text(place.title) } icon: { Image(systemName: place.symbol).foregroundStyle(Theme.accent) }.padding(.vertical, 4)
+                        Label {
+                            Text(place.title)
+                        } icon: {
+                            Image(systemName: place.symbol).foregroundStyle(Theme.accent)
+                        }.padding(.vertical, 4)
                     }
                     .accessibilityIdentifier("send-\(place.rawValue)")
                 }
@@ -136,7 +138,7 @@ struct SendView: View {
 private struct PlaceView: View {
     var place: Place
     var workout: Workout
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
     @State private var isExporting = false
     @State private var hasFailed = false
     @State private var isCopied = false
@@ -160,7 +162,9 @@ private struct PlaceView: View {
                     }
                 default:
                     action("Save file…", "square.and.arrow.down") { if file == nil { hasFailed = true } else { isExporting = true } }
-                    if let shared { ShareLink(item: shared) { Label("Share…", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity, minHeight: 30) }.buttonStyle(.bordered) }
+                    if let shared {
+                        ShareLink(item: shared) { Label("Share…", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity, minHeight: 30) }.buttonStyle(.bordered)
+                    }
                 }
             }
             .padding(20)
@@ -169,7 +173,7 @@ private struct PlaceView: View {
         .navigationTitle(Text(place.title))
         #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
-            .modifier(WatchPreview(workout: workout, athlete: model.workouts.athlete, isPresented: $showsPreview))
+            .modifier(WatchPreview(workout: workout, athlete: personal.workouts.athlete, isPresented: $showsPreview))
         #endif
         .fileExporter(isPresented: $isExporting, document: file.map { ExportedFile(data: $0, type: place.type) }, contentType: place.type, defaultFilename: name) {
             if case .failure = $0 { hasFailed = true }
@@ -180,7 +184,11 @@ private struct PlaceView: View {
 
     private func action(_ title: LocalizedStringResource, _ symbol: String, _ act: @escaping () -> Void) -> some View {
         Button(action: act) {
-            Label { Text(title) } icon: { Image(systemName: symbol) }.fontWeight(.semibold).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 34)
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: symbol)
+            }.fontWeight(.semibold).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 34)
         }
         .buttonStyle(.borderedProminent)
         .accessibilityIdentifier("send-action")
@@ -198,7 +206,7 @@ private struct PlaceView: View {
         case .polar: workout.route?.gpx(name: workout.title, sport: workout.sport, most: 500)
         case .garmin, .gpx: workout.route?.gpx(name: workout.title, sport: workout.sport)
         case .garminCable: WorkoutFIT.data(for: workout)
-        case .trainingPeaks, .zwift: ZWO.data(for: workout, athlete: model.workouts.athlete)
+        case .trainingPeaks, .zwift: ZWO.data(for: workout, athlete: personal.workouts.athlete)
         case .kulvar: try? WorkoutFiles.data(for: workout)
         case .watch, .text: nil
         }
@@ -213,7 +221,7 @@ private struct PlaceView: View {
     }
 
     private var text: String {
-        let athlete = model.workouts.athlete
+        let athlete = personal.workouts.athlete
         var lines = [workout.title]
         for block in workout.blocks {
             let steps = block.steps.map { step in
@@ -247,71 +255,5 @@ private struct PlaceView: View {
         @Binding var isPresented: Bool
 
         func body(content: Content) -> some View { content.workoutPreview(workout.plan(for: athlete), isPresented: $isPresented) }
-    }
-
-    extension Workout {
-        func plan(for athlete: Athlete) -> WorkoutPlan {
-            let location: HKWorkoutSessionLocationType = sport == .swim ? (poolLength == nil ? .outdoor : .indoor) : sport == .strength ? .indoor : .outdoor
-            let activity: HKWorkoutActivityType =
-                switch sport {
-                case .swim: .swimming
-                case .ride: .cycling
-                case .strength: .traditionalStrengthTraining
-                default: .running
-                }
-            func goal(_ length: Length) -> WorkoutGoal {
-                let goal: WorkoutGoal =
-                    switch length {
-                    case .time(let seconds): .time(seconds, .seconds)
-                    case .distance(let metres): .distance(metres, .meters)
-                    case .open: .open
-                    }
-                return CustomWorkout.supportsGoal(goal, activity: activity, location: location) ? goal : .open
-            }
-            func alert(_ target: Target) -> (any WorkoutAlert)? {
-                let alert: (any WorkoutAlert)? =
-                    switch target {
-                    case .none: nil
-                    case .power(let low, let high):
-                        athlete.ftp.map { PowerRangeAlert(target: Measurement(value: low * $0, unit: .watts)...Measurement(value: high * $0, unit: .watts)) }
-                    case .heartRate(let low, let high):
-                        HeartRateRangeAlert(target: Measurement(value: low / 60, unit: .hertz)...Measurement(value: high / 60, unit: .hertz))
-                    case .speed(let low, let high):
-                        SpeedRangeAlert(
-                            target: Measurement(value: low, unit: .metersPerSecond)...Measurement(value: high, unit: .metersPerSecond), metric: .current)
-                    }
-                return alert.flatMap { CustomWorkout.supportsAlert($0, activity: activity, location: location) ? $0 : nil }
-            }
-            func step(_ step: Step) -> WorkoutStep {
-                let name = step.drill.flatMap { DrillLibrary[$0]?.name.local } ?? (step.note.isEmpty ? nil : step.note)
-                return WorkoutStep(goal: goal(step.length), alert: alert(step.target), displayName: name)
-            }
-            func only(_ kind: Kind, _ block: Block?) -> Step? {
-                guard let block, block.repeats == 1, block.steps.count == 1, block.steps[0].kind == kind else { return nil }
-                return block.steps[0]
-            }
-            var middle = blocks
-            let first = only(.warmUp, middle.first)
-            if first != nil { middle.removeFirst() }
-            let last = only(.coolDown, middle.last)
-            if last != nil { middle.removeLast() }
-            var intervals = middle.map { block in
-                IntervalBlock(steps: block.steps.map { IntervalStep($0.kind == .rest || $0.kind == .recovery ? .recovery : .work, step: step($0)) }, iterations: block.repeats)
-            }
-            intervals += exercises.map { planned in
-                let name = "\(ExerciseLibrary[planned.exercise]?.name ?? "") · \([planned.amount.text, planned.weight.map(Format.weight)].compactMap { $0 }.joined(separator: " · "))"
-                let length: Length = if case .seconds(let seconds) = planned.amount { .time(seconds) } else { .open }
-                return IntervalBlock(
-                    steps: [
-                        IntervalStep(.work, step: WorkoutStep(goal: goal(length), displayName: name)),
-                        IntervalStep(.recovery, step: WorkoutStep(goal: goal(.time(max(planned.rest, 1))))),
-                    ], iterations: planned.sets)
-            }
-            return WorkoutPlan(
-                .custom(
-                    CustomWorkout(
-                        activity: activity, location: location, displayName: title, warmup: first.map(step), blocks: intervals, cooldown: last.map(step))),
-                id: id)
-        }
     }
 #endif

@@ -10,7 +10,7 @@ struct WorkoutLink: Hashable {
 
 /// Everything someone can take along to a session: their workouts, and the libraries these are made from.
 struct WorkoutsView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.isWideLayout) private var isWide
     @State private var sport: Sport?
     @State private var search = ""
@@ -18,7 +18,7 @@ struct WorkoutsView: View {
     @State private var played: Workout?
 
     var body: some View {
-        let all = model.workouts.all
+        let all = personal.workouts.all
         let shown = all.filter { workout in
             (sport == nil || workout.sport == sport)
                 && (search.isEmpty || workout.title.localizedStandardContains(search) || workout.note.localizedStandardContains(search))
@@ -64,14 +64,22 @@ struct WorkoutsView: View {
 
 struct NewWorkoutMenu: View {
     var create: (Workout) -> Void
-    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
     @State private var isImporting = false
 
     var body: some View {
         Menu {
             ForEach(Workout.sports) { sport in
-                Button { create(.starting(sport)) } label: { Label { Text(sport.title) } icon: { Image(systemName: sport.symbol) } }
-                    .accessibilityIdentifier("new-\(sport.rawValue)")
+                Button {
+                    create(.starting(sport))
+                } label: {
+                    Label {
+                        Text(sport.title)
+                    } icon: {
+                        Image(systemName: sport.symbol)
+                    }
+                }
+                .accessibilityIdentifier("new-\(sport.rawValue)")
             }
             Divider()
             Button("Route", systemImage: "map") { create(Workout(title: "", sport: .run, route: Route(points: []))) }.accessibilityIdentifier("new-route")
@@ -85,7 +93,7 @@ struct NewWorkoutMenu: View {
         .accessibilityIdentifier("add-workout")
         // Files from a chat often arrive without a known type. What is inside decides.
         .fileImporter(isPresented: $isImporting, allowedContentTypes: [.kulvarWorkout, .gpx, .fit, .zwo, .xml, .data]) { result in
-            if case .success(let url) = result { model.receivedFile = url }
+            if case .success(let url) = result { router.file = url }
         }
     }
 }
@@ -158,7 +166,7 @@ private struct LibraryTile: View {
 private struct WorkoutRow: View {
     var workout: Workout
     var play: () -> Void
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
 
     var body: some View {
         NavigationLink(value: WorkoutLink(id: workout.id)) {
@@ -167,14 +175,14 @@ private struct WorkoutRow: View {
                     IconCircle(symbol: workout.symbol, color: Theme.color(workout.sport))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(workout.title).font(.headline).lineLimit(1)
-                        Text(workout.summary(for: model.workouts.athlete)).font(.subheadline).foregroundStyle(Theme.secondary).lineLimit(1)
+                        Text(workout.summary(for: personal.workouts.athlete)).font(.subheadline).foregroundStyle(Theme.secondary).lineLimit(1)
                     }
                     Spacer(minLength: workout.canPlay ? 48 : 0)
                 }
                 if let route = workout.route {
                     RouteThumbnail(route: route)
                 } else if !workout.blocks.isEmpty {
-                    WorkoutChart(workout: workout, athlete: model.workouts.athlete).frame(height: 44)
+                    WorkoutChart(workout: workout, athlete: personal.workouts.athlete).frame(height: 44)
                 } else if workout.sport == .strength {
                     ExerciseStrip(exercises: workout.exercises)
                 }

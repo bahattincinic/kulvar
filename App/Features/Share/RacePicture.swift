@@ -44,7 +44,9 @@
         private func content(_ u: CGFloat) -> some View {
             VStack(alignment: .leading, spacing: 18 * u) {
                 VStack(alignment: .leading, spacing: 5 * u) {
-                    Label { Text(race.kind.title) } icon: {
+                    Label {
+                        Text(race.kind.title)
+                    } icon: {
                         Image(systemName: race.sport.symbol).foregroundStyle(look.color(Theme.color(race.sport)))
                     }
                     .font(.system(size: 15 * u, weight: .semibold))
@@ -187,7 +189,8 @@
         }
 
         @State var subject: Subject
-        @Environment(AppModel.self) private var model
+        @Environment(TrainingStore.self) private var training
+        @Environment(PersonalDataStore.self) private var personal
         @AppStorage("raceBlocks") private var chosenBlocks = "place,goals,training"
         @AppStorage("recapLook") private var look = PictureLook.night
         @AppStorage("recapFormat") private var format = PictureFormat.story
@@ -197,16 +200,16 @@
 
         var body: some View {
             let now = Calendar.trainingNow()
-            let (ahead, past) = (model.races.all.upcoming(now: now), model.races.all.past(now: now))
+            let (ahead, past) = (personal.races.all.upcoming(now: now), personal.races.all.past(now: now))
             let race = race(subject)
             let look = photo == nil ? look : .photo
             PictureEditor(title: "Share picture", name: title(subject), format: format) {
                 if let race {
                     RacePicture(
-                        race: race, activities: model.activities, now: now, blocks: blocks, look: look, format: format, photo: photo)
+                        race: race, activities: training.activities, now: now, blocks: blocks, look: look, format: format, photo: photo)
                 } else {
                     RaceListPicture(
-                        races: subject == .past ? past : ahead, isPast: subject == .past, activities: model.activities, now: now,
+                        races: subject == .past ? past : ahead, isPast: subject == .past, activities: training.activities, now: now,
                         look: look, format: format, photo: photo)
                 }
             } controls: {
@@ -223,7 +226,7 @@
 
         private func race(_ subject: Subject) -> Race? {
             guard case .race(let id) = subject else { return nil }
-            return model.races.all.first { $0.id == id }
+            return personal.races.all.first { $0.id == id }
         }
 
         private func title(_ subject: Subject) -> String {

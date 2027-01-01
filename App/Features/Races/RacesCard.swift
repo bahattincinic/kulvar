@@ -6,12 +6,12 @@ import SwiftUI
 struct RacesCard: View {
     var activities: [Activity]
     var now: Date
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
     @State private var edited: Race?
 
     var body: some View {
-        let upcoming = model.races.all.upcoming(now: now)
-        let past = model.races.all.past(now: now)
+        let upcoming = personal.races.all.upcoming(now: now)
+        let past = personal.races.all.past(now: now)
         Card {
             CardHeader("Races", symbol: "flag.checkered", color: Theme.speed) {
                 Button("Add race", systemImage: "plus") {

@@ -17,13 +17,13 @@ public struct Records: Sendable {
 
     public private(set) var records: [Record] = []
 
-    /// `entries` holds what Garmin worked out. Distance, time and climb are read from the activities.
+    /// `entries` holds the bests within activities. Distance, time and climb are read from the activities.
     public init(_ activities: [Activity], entries: [RecordEntry]) {
         let byID = Dictionary(uniqueKeysWithValues: activities.map { ($0.id, $0) })
         let measured = Dictionary(grouping: entries, by: \.kind)
         for kind in RecordKind.all {
             let candidates: [Best]
-            if kind.garminField != nil {
+            if kind.best != nil {
                 candidates = (measured[kind] ?? []).compactMap { entry in
                     byID[entry.activityID].map { Best(value: entry.value, activity: $0) }
                 }

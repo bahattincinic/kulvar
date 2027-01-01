@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "lineLength": 180,
+  "indentation": {
+    "spaces": 4
+  },
+  "maximumBlankLines": 1,
+  "respectsExistingLineBreaks": true,
+  "lineBreakBeforeEachArgument": false,
+  "indentConditionalCompilationBlocks": true,
+  "rules": {
+    "NoAssignmentInExpressions": false,
+    "OneCasePerLine": false,
+    "OneVariableDeclarationPerLine": false,
+    "OnlyOneTrailingClosureArgument": false,
+    "AlwaysUseLowerCamelCase": false
+  }
+}

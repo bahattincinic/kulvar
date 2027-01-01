@@ -9,6 +9,9 @@ public struct FileArchive: Sendable {
         self.folder = folder
     }
 
+    /// For reading only. A folder that is not there stays away, and looks empty.
+    public init(readingAt folder: URL) { self.folder = folder }
+
     private func url(_ id: Int64) -> URL { folder.appending(path: "\(id).fit") }
 
     public func contains(_ id: Int64) -> Bool { FileManager.default.fileExists(atPath: url(id).path) }

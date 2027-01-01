@@ -54,8 +54,9 @@
                         if blocks.contains(.change), let change = recap.comparison.change(metric) {
                             Label(
                                 Format.share(change),
-                                systemImage: change > 0.005 ? "arrow.up.right" : change < -0.005 ? "arrow.down.right" : "equal")
-                                .labelStyle(TightLabelStyle()).fontWeight(.semibold)
+                                systemImage: change > 0.005 ? "arrow.up.right" : change < -0.005 ? "arrow.down.right" : "equal"
+                            )
+                            .labelStyle(TightLabelStyle()).fontWeight(.semibold)
                             Text(recap.period.granularity.previousTitle).foregroundStyle(faint)
                         }
                     }

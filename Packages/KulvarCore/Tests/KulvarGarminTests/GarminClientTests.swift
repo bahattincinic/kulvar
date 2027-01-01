@@ -63,7 +63,7 @@ private func client(_ transport: StubTransport) -> GarminClient {
             """
         }
         let client = client(StubTransport { request, _ in (200, isTokenRequest(request) ? jwt : "[\(list.joined(separator: ","))]") })
-        #expect(try await client.activities(start: 0).map(\.activity.isRace) == [true, nil])
+        #expect(try await client.activities(start: 0).records.map(\.activity.isRace) == [true, nil])
     }
 
     @Test func reportsARefusedKey() async {
@@ -79,16 +79,50 @@ private func client(_ transport: StubTransport) -> GarminClient {
         #expect(await transport.requests.map(isTokenRequest) == [true, false, true, false])
     }
 
+    @Test func manyAtOnceShareOneToken() async throws {
+        let transport = StubTransport { request, _ in (200, isTokenRequest(request) ? jwt : "[]") }
+        let client = client(transport)
+        try await withThrowingTaskGroup(of: Void.self) { group in
+            for page in 0..<6 { group.addTask { _ = try await client.activities(start: page * 100) } }
+            try await group.waitForAll()
+        }
+        #expect(await transport.requests.filter(isTokenRequest).count == 1)
+    }
+
+    @Test func aTokenThatRanOutIsReplaced() async throws {
+        let old = "e30.eyJleHAiOjE2MDAwMDAwMDB9.x"  // expired in 2020
+        let transport = StubTransport { request, count in (200, isTokenRequest(request) ? (count == 1 ? old : jwt) : "[]") }
+        let client = client(transport)
+        try await client.checkKey()
+        _ = try await client.activities(start: 0)
+        #expect(await transport.requests.last?.value(forHTTPHeaderField: "Authorization") == "Bearer \(jwt)")
+    }
+
+    /// Both were sent with the revoked token. The second refusal says nothing about the token that replaced it.
+    @Test func aLateRefusalDoesNotThrowAwayTheNewToken() async throws {
+        let fresh = jwt + "2"
+        let transport = StubTransport { request, count in
+            if isTokenRequest(request) { return (200, count == 1 ? jwt : fresh) }
+            return (request.value(forHTTPHeaderField: "Authorization") == "Bearer \(jwt)" ? 401 : 200, "[]")
+        }
+        let client = client(transport)
+        try await client.checkKey()
+        async let one = client.activities(start: 0)
+        async let two = client.activities(start: 100)
+        _ = try await (one, two)
+        #expect(await transport.requests.filter(isTokenRequest).count == 2)
+    }
+
     @Test func waitsOutThrottling() async throws {
         let transport = StubTransport { request, count in
             isTokenRequest(request) ? (200, jwt) : (count == 2 ? 429 : 200, "[]")
         }
-        #expect(try await client(transport).activities(start: 0).isEmpty)
+        #expect(try await client(transport).activities(start: 0).records.isEmpty)
     }
 
     @Test func survivesADroppedConnectionButNotALostOne() async throws {
         let dropping = GarminClient(apiKey: "k", transport: DroppingTransport(drops: 2), pacing: .immediate)
-        #expect(try await dropping.activities(start: 0).isEmpty)
+        #expect(try await dropping.activities(start: 0).records.isEmpty)
         let lost = GarminClient(apiKey: "k", transport: DroppingTransport(drops: 9), pacing: .immediate)
         await #expect(throws: URLError.self) { try await lost.activities(start: 0) }
     }
@@ -112,13 +146,67 @@ private func client(_ transport: StubTransport) -> GarminClient {
               "ownerFullName": "Somebody", "ownerId": 5}]
             """
         let client = client(StubTransport { request, _ in (200, isTokenRequest(request) ? jwt : body) })
-        let item = try #require(try await client.activities(start: 0).first)
+        let item = try #require(try await client.activities(start: 0).records.first)
         #expect(item.activity.sport == .run)
         #expect(item.activity.localStart.timeIntervalSince(item.activity.start) == 3 * 3600)
         #expect(item.activity.heartRateZoneSeconds == [0, 60, 0, 0, 0])
         #expect(item.activity.elevationGain == 0)
-        #expect(!String(decoding: item.json, as: UTF8.self).contains("owner"))
+        #expect(!String(decoding: item.raw!, as: UTF8.self).contains("owner"))
     }
+}
+
+/// What Garmin says about one activity, in Kulvar's terms.
+@Suite struct GarminRecordTests {
+    private func item(_ id: Int, _ typeKey: String, _ fields: String) -> String {
+        """
+        {"activityId": \(id), "activityType": {"typeKey": "\(typeKey)"}, "startTimeGMT": "2026-12-29 08:12:13",
+         "startTimeLocal": "2026-12-29 11:12:13", \(fields)}
+        """
+    }
+
+    private func page(_ items: [String]) async throws -> GarminPage {
+        let body = "[\(items.joined(separator: ","))]"
+        return try await client(StubTransport { request, _ in (200, isTokenRequest(request) ? jwt : body) }).activities(start: 0)
+    }
+
+    private func record(_ typeKey: String, _ fields: String) async throws -> ActivityRecord {
+        try #require(try await page([item(1, typeKey, fields)]).records.first)
+    }
+
+    @Test func bestsComeWithoutAPowerMeterThatWasLeftOut() async throws {
+        let fields = #""fastestSplit_1000": 251.5, "maxAvgPower_60": 400, "maxAvgPower_5": 0"#
+        #expect(Set(try await record("running", fields).bests) == [Best(.time, 1000, 251.5), Best(.power, 60, 400)])
+        #expect(try await record("running", fields + #", "excludeFromPowerCurveReports": true"#).bests == [Best(.time, 1000, 251.5)])
+    }
+
+    /// The next page still has to begin after all that were sent.
+    @Test func oneThatCannotBeReadDoesNotKeepTheOthersAway() async throws {
+        let page = try await page([item(1, "running", #""distance": 5"#), #"{"activityId": 2}"#, item(3, "cycling", #""distance": 5"#)])
+        #expect(page.records.map(\.activity.id) == [1, 3])
+        #expect(page.received == 3)
+        await #expect(throws: GarminError.unexpectedResponse) { try await self.page([#"{"activityId": 2}"#]) }
+    }
+
+    @Test func readsARunInUsefulUnits() async throws {
+        let fields =
+            """
+            "averageRunningCadenceInStepsPerMinute": 166.4, "avgStrideLength": 110.8, "avgGroundContactTime": 260,
+             "avgGroundContactBalance": 48.9, "avgVerticalOscillation": 10.35, "avgVerticalRatio": 9.7, "maxPower": 0,
+             "minTemperature": 0, "maxTemperature": 4, "trainingEffectLabel": "TEMPO"
+            """
+        let readings = try await record("running", fields).readings
+        #expect(readings.cadence == 166.4)
+        #expect(abs(readings.strideLength! - 1.108) < 1e-9)
+        #expect(readings.groundContact == 260)
+        #expect(abs(readings.contactBalance! - 0.489) < 1e-9)
+        #expect(abs(readings.verticalRatio! - 0.097) < 1e-9)
+        #expect(readings.maxPower == nil, "zero is no reading")
+        #expect(readings.temperature == 0...4)
+        #expect(readings.benefit == "TEMPO")
+        #expect(!(try await record("cycling", fields).readings.hasRunningForm))
+        #expect(try await record("running", "\"avgStrokes\": 3").readings == Readings())
+    }
+
 }
 
 @Suite struct GarminDayTests {
@@ -131,7 +219,10 @@ private func client(_ transport: StubTransport) -> GarminClient {
             if isTokenRequest(request) { return (200, jwt) }
             let path = request.url!.path()
             if path.hasSuffix("dailysummaries") {
-                return (200, #"{"data":[{"calendarDate":"2026-09-01","movement":{"steps":8123},"heartRate":{"restingValue":48}},{"calendarDate":"2026-09-02","movement":{"steps":4000},"heartRate":{"restingValue":null}},{"calendarDate":"2026-09-03","movement":{"steps":0},"heartRate":null}]}"#)
+                return (
+                    200,
+                    #"{"data":[{"calendarDate":"2026-09-01","movement":{"steps":8123},"heartRate":{"restingValue":48}},{"calendarDate":"2026-09-02","movement":{"steps":4000},"heartRate":{"restingValue":null}},{"calendarDate":"2026-09-03","movement":{"steps":0},"heartRate":null}]}"#
+                )
             }
             if path.contains("/hrv/") { return (200, "null") }
             return (200, #"[{"calendarDate":null,"sleepTimeSeconds":null,"sleepNeed":{"calendarDate":"2026-09-01","actual":480}}]"#)
@@ -148,9 +239,15 @@ private func client(_ transport: StubTransport) -> GarminClient {
             let path = request.url!.path()
             if path.hasSuffix("dailysummaries") { return (200, #"{"data":[]}"#) }
             if path.contains("/hrv/") {
-                return (200, #"{"hrvSummaries":[{"calendarDate":"2026-09-02","weeklyAvg":60,"lastNightAvg":58,"baseline":null,"status":"NONE"},{"calendarDate":"2026-09-03","weeklyAvg":60,"lastNightAvg":null}],"userProfilePk":1}"#)
+                return (
+                    200,
+                    #"{"hrvSummaries":[{"calendarDate":"2026-09-02","weeklyAvg":60,"lastNightAvg":58,"baseline":null,"status":"NONE"},{"calendarDate":"2026-09-03","weeklyAvg":60,"lastNightAvg":null}],"userProfilePk":1}"#
+                )
             }
-            return (200, #"[{"id":1,"calendarDate":"2026-09-02","sleepTimeSeconds":25200,"deepSleepSeconds":4000,"lightSleepSeconds":15000,"remSleepSeconds":6200,"awakeSleepSeconds":300}]"#)
+            return (
+                200,
+                #"[{"id":1,"calendarDate":"2026-09-02","sleepTimeSeconds":25200,"deepSleepSeconds":4000,"lightSleepSeconds":15000,"remSleepSeconds":6200,"awakeSleepSeconds":300}]"#
+            )
         }
         let days = try await client(transport).days(from: first, to: first + 5 * 86_400)
         #expect(days == [DailyHealth(day: first + 86_400, sleep: 25_200, deepSleep: 4000, lightSleep: 15_000, remSleep: 6200, variability: 58)])
@@ -160,7 +257,10 @@ private func client(_ transport: StubTransport) -> GarminClient {
         let transport = StubTransport { request, _ in
             isTokenRequest(request)
                 ? (200, jwt)
-                : (200, #"{"dailyWeightSummaries":[{"summaryDate":"2026-09-04","numOfWeightEntries":2,"latestWeight":{"calendarDate":"2026-09-04","weight":74250.0}},{"summaryDate":"2026-09-05","latestWeight":{"weight":null}}],"totalAverage":{"weight":null}}"#)
+                : (
+                    200,
+                    #"{"dailyWeightSummaries":[{"summaryDate":"2026-09-04","numOfWeightEntries":2,"latestWeight":{"calendarDate":"2026-09-04","weight":74250.0}},{"summaryDate":"2026-09-05","latestWeight":{"weight":null}}],"totalAverage":{"weight":null}}"#
+                )
         }
         #expect(try await client(transport).weights(from: first, to: last) == [BodyWeight(day: first + 3 * 86_400, kilograms: 74.25)])
     }

@@ -8,20 +8,20 @@ enum PlanPage: Hashable { case races, goals, weight, gear, workouts, drills, exe
 
 /// What the training is for, in short: the next race with what it still needs, and how the goals stand.
 struct PlanView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.isWideLayout) private var isWide
 
     var body: some View {
         let now = Calendar.trainingNow()
         Page(title: "Plan") {
-            ForEach(model.plan.rows(paired: isWide), id: \.self) { row in
+            ForEach(personal.plan.rows(paired: isWide), id: \.self) { row in
                 if row.count == 2 {
                     Pair(ratio: 1) { ForEach(row) { card($0, now: now) } }.environment(\.fillsRow, true)
                 } else {
                     card(row[0], now: now)
                 }
             }
-            if !isWide || model.plan.cards.isEmpty { customize.frame(maxWidth: .infinity).padding(.vertical, 8) }
+            if !isWide || personal.plan.cards.isEmpty { customize.frame(maxWidth: .infinity).padding(.vertical, 8) }
         } controls: {
             if isWide { customize.labelStyle(.iconOnly).foregroundStyle(Theme.secondary) }
         }
@@ -29,7 +29,7 @@ struct PlanView: View {
     }
 
     private var customize: some View {
-        CustomizeButton(title: "Customize plan", layout: model.plan, identifier: "plan")
+        CustomizeButton(title: "Customize plan", layout: personal.plan, identifier: "plan")
     }
 
     @ViewBuilder private func card(_ card: PlanCard, now: Date) -> some View {
@@ -44,13 +44,13 @@ struct PlanView: View {
 
 /// The workouts changed last, ready to play.
 private struct WorkoutsSummary: View {
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.isWideLayout) private var isWide
     @State private var edited: Workout?
     @State private var played: Workout?
 
     var body: some View {
-        let shown = Array(model.workouts.all.prefix(isWide ? 4 : 3))
+        let shown = Array(personal.workouts.all.prefix(isWide ? 4 : 3))
         Card {
             PlanHeader(
                 title: "Workouts", symbol: "figure.strengthtraining.traditional", color: Theme.color(.strength), page: .workouts,
@@ -74,7 +74,7 @@ private struct WorkoutsSummary: View {
 struct WorkoutLine: View {
     var workout: Workout
     var play: () -> Void
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
 
     var body: some View {
         HStack(spacing: 12) {
@@ -83,7 +83,7 @@ struct WorkoutLine: View {
                     Image(systemName: workout.symbol).foregroundStyle(Theme.color(workout.sport)).frame(width: 26)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(workout.title).fontWeight(.medium).lineLimit(1)
-                        Text(workout.summary(for: model.workouts.athlete)).font(.subheadline).foregroundStyle(Theme.secondary).lineLimit(1)
+                        Text(workout.summary(for: personal.workouts.athlete)).font(.subheadline).foregroundStyle(Theme.secondary).lineLimit(1)
                     }
                     Spacer(minLength: 0)
                 }
@@ -108,12 +108,13 @@ struct WorkoutLine: View {
 
 private struct RacesSummary: View {
     var now: Date
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @State private var edited: Race?
 
     var body: some View {
-        let upcoming = model.races.all.upcoming(now: now)
-        let tasks = model.races.all.openTasks(now: now)
+        let upcoming = personal.races.all.upcoming(now: now)
+        let tasks = personal.races.all.openTasks(now: now)
         Card {
             PlanHeader(title: "Races", symbol: "flag.checkered", color: Theme.speed, page: .races, identifier: "plan-races")
             if let next = upcoming.first {
@@ -135,7 +136,7 @@ private struct RacesSummary: View {
                 }
             } else {
                 Text("Add the race you are training for and see the days count down.").foregroundStyle(Theme.secondary)
-                Button("Add race") { edited = .new(for: model.activities, now: now) }
+                Button("Add race") { edited = .new(for: training.activities, now: now) }
                     .buttonStyle(.bordered).accessibilityIdentifier("add-first-race")
             }
         }
@@ -173,11 +174,12 @@ private struct RaceGlance: View {
 
 private struct GoalsSummary: View {
     var now: Date
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @State private var edited: Goal?
 
     var body: some View {
-        let goals = model.goals.all.map { (goal: $0, progress: GoalProgress($0, activities: model.activities, now: now)) }
+        let goals = personal.goals.all.map { (goal: $0, progress: GoalProgress($0, activities: training.activities, now: now)) }
         Card {
             PlanHeader(title: "Goals", symbol: "target", color: Theme.accent, page: .goals, identifier: "plan-goals")
             if goals.isEmpty {
@@ -205,7 +207,7 @@ private struct GoalsSummary: View {
                 }
                 .buttonStyle(.plain)
             }
-            if model.body.showsWeight {
+            if personal.body.showsWeight {
                 Divider().overlay(Theme.line)
                 WeightLane(now: now)
             }
@@ -242,9 +244,15 @@ struct AddButton: View {
     var action: () -> Void
 
     var body: some View {
-        Button(action: action) { Label { Text(title) } icon: { Image(systemName: "plus") } }
-            .buttonStyle(.bordered)
-            .accessibilityIdentifier(identifier)
+        Button(action: action) {
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: "plus")
+            }
+        }
+        .buttonStyle(.bordered)
+        .accessibilityIdentifier(identifier)
     }
 }
 

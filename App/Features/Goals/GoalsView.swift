@@ -4,14 +4,15 @@ import SwiftUI
 
 /// All goals by how often they start over, each with where it is heading and how it went before.
 struct GoalsView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @State private var edited: Goal?
     @State private var setsWeightGoal = false
 
     var body: some View {
         let now = Calendar.trainingNow()
         Page(title: "Goals") {
-            if model.goals.all.isEmpty {
+            if personal.goals.all.isEmpty {
                 ContentUnavailableView {
                     Label("No goals yet", systemImage: "target")
                 } description: {
@@ -20,23 +21,29 @@ struct GoalsView: View {
                 .frame(minHeight: 320)
             }
             ForEach(Granularity.allCases) { granularity in
-                let goals = model.goals.all.filter { $0.granularity == granularity }
+                let goals = personal.goals.all.filter { $0.granularity == granularity }
                 if !goals.isEmpty {
                     Card(granularity.every, symbol: "target") {
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 28)], alignment: .leading, spacing: 26) {
                             ForEach(goals) { goal in
-                                Button { edited = goal } label: { GoalStory(goal: goal, activities: model.activities, now: now) }
-                                    .buttonStyle(.plain)
-                                    .accessibilityIdentifier("goal")
+                                Button {
+                                    edited = goal
+                                } label: {
+                                    GoalStory(goal: goal, activities: training.activities, now: now)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("goal")
                             }
                         }
                     }
                 }
             }
-            if model.body.showsWeight {
+            if personal.body.showsWeight {
                 Card(.bodyWeight, symbol: "scalemass.fill") { WeightLane(now: now) }.accessibilityRegion("weight-card")
             } else {
-                Button { setsWeightGoal = true } label: {
+                Button {
+                    setsWeightGoal = true
+                } label: {
                     Label("Set a weight goal", systemImage: "scalemass").frame(minHeight: 44)
                 }
                 .buttonStyle(.borderless)
@@ -45,7 +52,7 @@ struct GoalsView: View {
             }
         } controls: {
             #if os(iOS)
-                if !model.goals.all.isEmpty {
+                if !personal.goals.all.isEmpty {
                     PictureButton(title: "Share a picture of the goals", identifier: "share-goals") { GoalPictureSheet() }
                 }
             #endif

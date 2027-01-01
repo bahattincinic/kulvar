@@ -130,10 +130,12 @@ struct WeightPage: View {
             Spacer(minLength: 6)
             if let target = weight.target, let share = weight.share {
                 LaneBar(share: share, mark: nil, color: Theme.power)
-                Text(share >= 1
-                    ? "You reached your goal of \(Format.bodyWeight(target))."
-                    : "\(Format.bodyWeight(weight.left ?? 0)) to go to \(Format.bodyWeight(target))")
-                    .font(.footnote).lineLimit(2).minimumScaleFactor(0.8)
+                Text(
+                    share >= 1
+                        ? "You reached your goal of \(Format.bodyWeight(target))."
+                        : "\(Format.bodyWeight(weight.left ?? 0)) to go to \(Format.bodyWeight(target))"
+                )
+                .font(.footnote).lineLimit(2).minimumScaleFactor(0.8)
             }
             Spacer(minLength: 4)
             if let pace = weight.pace { Small("Per week", "\(Format.tenths(pace)) kg") }

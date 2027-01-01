@@ -5,25 +5,13 @@ import SwiftUI
 /// One activity: its numbers right away, then map and charts once the file is read.
 struct ActivityDetailView: View {
     var activity: Activity
-    @Environment(AppModel.self) private var model
-    @State private var content = Content.loading
+    @Environment(SessionStore.self) private var sessions
+    @Environment(TrainingStore.self) private var training
+    @State private var page = ActivityDetailModel()
     @State private var cursor = TrackCursor()
-    @State private var readings = Readings()
 
-    private enum Content {
-        case loading
-        case loaded(Loaded)
-        case noFile
-        case failed(SyncFailure)
-    }
-
-    private struct Loaded {
-        var track: Track
-        var profile: TrackProfile
-        var powerBests: [Int: Double]
-        var powerBestsBefore: [Int: Double] = [:]
-        var drift: Double?
-    }
+    private var readings: Readings { page.readings }
+    private var loaded: ActivityDetailModel.Loaded? { page.loaded }
 
     var body: some View {
         ScrollViewReader { scroller in
@@ -52,7 +40,7 @@ struct ActivityDetailView: View {
         .toolbar {
             #if os(iOS)
                 // A picture needs no recording, only a moment for the route if there is one.
-                if !isLoading { exportItem }
+                if !page.isLoading { exportItem }
             #else
                 if loaded != nil { exportItem }
             #endif
@@ -67,14 +55,8 @@ struct ActivityDetailView: View {
         }
     }
 
-    private var isLoading: Bool { if case .loading = content { true } else { false } }
-
-    private var loaded: Loaded? {
-        if case .loaded(let loaded) = content { loaded } else { nil }
-    }
-
     @ViewBuilder private func details(_ scroller: ScrollViewProxy) -> some View {
-        switch content {
+        switch page.content {
         case .loading:
             Columns {
                 Card { ProgressView("Loading map and charts").frame(maxWidth: .infinity, minHeight: 220) }
@@ -103,7 +85,7 @@ struct ActivityDetailView: View {
                     ZonesCard(kind: .heartRate, seconds: activity.heartRateZoneSeconds)
                     ZonesCard(kind: .power, seconds: activity.powerZoneSeconds)
                 }
-                if track.laps.count > 1 { 
+                if track.laps.count > 1 {
                     LapsCard(laps: track.laps, sport: activity.sport, cursor: cursor) { index in
                         choose(cursor.lap == index ? nil : index)
                         // The page runs under the toolbar, so stop short of its top edge.
@@ -122,7 +104,7 @@ struct ActivityDetailView: View {
         case .failed(let failure):
             SummaryTiles(activity: activity, readings: readings)
             Card {
-                Text(failure.message(for: model.source)).fixedSize(horizontal: false, vertical: true)
+                Text(failure.message(for: sessions.source)).fixedSize(horizontal: false, vertical: true)
                 Button("Try again") { Task { await load() } }
             }
         }
@@ -130,25 +112,7 @@ struct ActivityDetailView: View {
 
     private var isOnFoot: Bool { activity.sport == .run || activity.sport == .walk }
 
-    private func load() async {
-        content = .loading
-        readings = await model.readings(of: activity)
-        do {
-            guard let track = try await model.track(for: activity) else { return content = .noFile }
-            let sport = activity.sport
-            var loaded = await Task.detached {
-                Loaded(
-                    track: track, profile: TrackProfile(track), powerBests: PowerCurve.bests(of: track),
-                    drift: AerobicDrift.value(of: track, sport: sport))
-            }.value
-            readings.fill(from: loaded.track, sport: sport)
-            if !loaded.powerBests.isEmpty { loaded.powerBestsBefore = await model.powerBests(before: activity) }
-            content = .loaded(loaded)
-        } catch where SyncFailure.isCancellation(error) {
-        } catch {
-            content = .failed(SyncFailure(error))
-        }
-    }
+    private func load() async { await page.load(activity, from: .init(training)) }
 }
 
 /// The distance or time all views of a track point at. Kept apart so moving it redraws only the markers.
@@ -212,11 +176,13 @@ private struct SummaryTiles: View {
                 if let drift { StatTile(title: "Heart rate drift", value: Format.percent(drift)) }
             }
             if drift != nil {
-                Text(activity.sport == .ride
-                    ? "Drift is how much less power each heartbeat gave in the second half. Under 5% is a steady effort."
-                    : "Drift is how much less speed each heartbeat gave in the second half. Under 5% is a steady effort.")
-                    .font(.caption)
-                    .foregroundStyle(Theme.secondary)
+                Text(
+                    activity.sport == .ride
+                        ? "Drift is how much less power each heartbeat gave in the second half. Under 5% is a steady effort."
+                        : "Drift is how much less speed each heartbeat gave in the second half. Under 5% is a steady effort."
+                )
+                .font(.caption)
+                .foregroundStyle(Theme.secondary)
             }
         }
         .accessibilityRegion("summary")

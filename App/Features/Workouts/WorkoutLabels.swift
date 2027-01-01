@@ -146,8 +146,10 @@ extension Workout.Length {
     }
 
     static func time(_ seconds: Double) -> String {
-        seconds < 60 ? String(localized: "\(Int(seconds)) s") : seconds.truncatingRemainder(dividingBy: 60) == 0
-            ? String(localized: "\(Int(seconds / 60)) min") : Format.clock(seconds)
+        seconds < 60
+            ? String(localized: "\(Int(seconds)) s")
+            : seconds.truncatingRemainder(dividingBy: 60) == 0
+                ? String(localized: "\(Int(seconds / 60)) min") : Format.clock(seconds)
     }
 }
 

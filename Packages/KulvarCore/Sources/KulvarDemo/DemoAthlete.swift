@@ -57,7 +57,7 @@ struct DemoAthlete: Sendable {
         var speed: Double
 
         func activity(id: Int64, start: Date, scale: Double, using random: inout SplitMix64) -> Activity {
-            let sport = Sport(garminTypeKey: typeKey)
+            let sport = Sport(typeKey: typeKey)
             var distance = distance * scale
             if sport == .swim { distance = (distance / 25).rounded() * 25 }
             let speed = speed * Double.random(in: 0.96...1.05, using: &random)

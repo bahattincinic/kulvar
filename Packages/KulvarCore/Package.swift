@@ -9,8 +9,8 @@ let package = Package(
         .library(
             name: "KulvarCore",
             targets: [
-                "KulvarModel", "KulvarConnect", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarPolar",
-                "KulvarStorage", "KulvarSync", "KulvarStats", "KulvarWorkouts", "KulvarDemo",
+                "KulvarModel", "KulvarConnect", "KulvarFIT", "KulvarRecording", "KulvarGarmin", "KulvarHealth",
+                "KulvarPolar", "KulvarStorage", "KulvarSync", "KulvarStats", "KulvarWorkouts", "KulvarDemo",
             ]),
         // All a watch needs.
         .library(name: "KulvarStats", targets: ["KulvarModel", "KulvarStats"]),
@@ -26,17 +26,18 @@ let package = Package(
         .target(name: "KulvarFIT", dependencies: ["KulvarModel"]),
         .target(name: "KulvarConnect"),
         .target(name: "KulvarGarmin", dependencies: ["KulvarModel", "KulvarConnect", "KulvarFIT"]),
-        .target(name: "KulvarHealth", dependencies: ["KulvarModel", "KulvarStats"]),
-        // A recording is put together from separate readings, just like one from Apple Health.
-        .target(name: "KulvarPolar", dependencies: ["KulvarModel", "KulvarConnect", "KulvarHealth"]),
+        // Puts a recording together from separate readings, whoever took them.
+        .target(name: "KulvarRecording", dependencies: ["KulvarModel", "KulvarStats"]),
+        .target(name: "KulvarHealth", dependencies: ["KulvarModel", "KulvarRecording"]),
+        .target(name: "KulvarPolar", dependencies: ["KulvarModel", "KulvarConnect", "KulvarRecording"]),
         .target(
             name: "KulvarStorage",
             dependencies: ["KulvarModel", "KulvarFIT", .product(name: "GRDB", package: "GRDB.swift")]),
         .target(
             name: "KulvarSync",
             dependencies: [
-                "KulvarModel", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarPolar", "KulvarStats",
-                "KulvarStorage",
+                "KulvarModel", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarPolar", "KulvarRecording",
+                "KulvarStats", "KulvarStorage",
             ]),
         .target(name: "KulvarStats", dependencies: ["KulvarModel"]),
         // Planned sessions: what they are made of, and the files that carry them elsewhere.
@@ -45,7 +46,7 @@ let package = Package(
             resources: [.process("Resources")]),
         .target(
             name: "KulvarDemo",
-            dependencies: ["KulvarModel", "KulvarConnect", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarPolar"],
+            dependencies: ["KulvarModel", "KulvarConnect", "KulvarFIT", "KulvarGarmin", "KulvarHealth", "KulvarPolar", "KulvarRecording"],
             resources: [.process("Resources")]),
         .target(
             name: "KulvarMCP",
@@ -53,9 +54,11 @@ let package = Package(
                 "KulvarModel", "KulvarStats", "KulvarStorage", .product(name: "MCP", package: "swift-sdk"),
             ],
             resources: [.copy("Resources/view.html")]),
+        .testTarget(name: "KulvarConnectTests", dependencies: ["KulvarConnect"]),
         .testTarget(name: "KulvarFITTests", dependencies: ["KulvarFIT"]),
         .testTarget(name: "KulvarGarminTests", dependencies: ["KulvarGarmin"]),
         .testTarget(name: "KulvarPolarTests", dependencies: ["KulvarPolar"]),
+        .testTarget(name: "KulvarRecordingTests", dependencies: ["KulvarRecording"]),
         .testTarget(name: "KulvarHealthTests", dependencies: ["KulvarHealth"]),
         .testTarget(
             name: "KulvarStorageTests",

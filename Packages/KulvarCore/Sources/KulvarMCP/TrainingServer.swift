@@ -7,7 +7,7 @@ public enum TrainingServer {
     static let viewURI = "ui://kulvar/view.html"
 
     private static let instructions = """
-        Kulvar holds the user's own training history from Garmin: runs, rides, swims and more. All tools only read.
+        Kulvar holds the user's own training history: runs, rides, swims and more. get_training_overview names where it comes from. All tools only read.
         - Start with get_training_overview for general questions. Look at the data before giving advice.
         - Times are local wall-clock times and weeks start on Monday. Field names carry their unit: _s is seconds.
         - Where training_load_is_estimated is true, Kulvar worked the load out from heart rate zones or time.

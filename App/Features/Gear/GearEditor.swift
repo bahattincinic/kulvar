@@ -9,7 +9,8 @@ struct GearEditor: View {
     /// The sports it is the default of, and since when.
     @State private var defaults: [Sport: Date] = [:]
     @State private var asksToDelete = false
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.dismiss) private var dismiss
     /// Called with new gear once it is saved.
     var onAdd: (Gear) -> Void = { _ in }
@@ -21,7 +22,7 @@ struct GearEditor: View {
         self.onAdd = onAdd
     }
 
-    private var isNew: Bool { model.journal.journal[gear.id] == nil }
+    private var isNew: Bool { personal.journal.journal[gear.id] == nil }
 
     var body: some View {
         NavigationStack {
@@ -47,7 +48,7 @@ struct GearEditor: View {
                         .accessibilityIdentifier("delete-gear")
                         .confirmationDialog("Delete this gear?", isPresented: $asksToDelete, titleVisibility: .visible) {
                             Button("Delete", role: .destructive) {
-                                model.journal.change { $0.remove(gear.id) }
+                                personal.journal.change { $0.remove(gear.id) }
                                 dismiss()
                             }
                         } message: {
@@ -68,7 +69,7 @@ struct GearEditor: View {
             }
         }
         .onAppear {
-            let journal = model.journal.journal
+            let journal = personal.journal.journal
             for sport in journal.sports(of: gear.id) { defaults[sport] = journal.latest(sport)?.from }
         }
         #if os(macOS)
@@ -79,16 +80,27 @@ struct GearEditor: View {
     private var defaultSection: some View {
         Section {
             ForEach(sports) { sport in
-                let isOn = Binding { defaults[sport] != nil } set: {
+                let isOn = Binding {
+                    defaults[sport] != nil
+                } set: {
                     defaults[sport] = $0 ? Calendar.training.startOfDay(for: Calendar.trainingNow()) : nil
                 }
                 Toggle(isOn: isOn) {
-                    Label { Text(sport.title) } icon: { Image(systemName: sport.symbol).foregroundStyle(Theme.color(sport)) }
+                    Label {
+                        Text(sport.title)
+                    } icon: {
+                        Image(systemName: sport.symbol).foregroundStyle(Theme.color(sport))
+                    }
                 }
                 .accessibilityIdentifier("default-\(sport.rawValue)")
                 if let day = defaults[sport] {
                     DatePicker(
-                        "Since", selection: Binding { day } set: { defaults[sport] = $0 }, in: ...Calendar.trainingNow(),
+                        "Since",
+                        selection: Binding {
+                            day
+                        } set: {
+                            defaults[sport] = $0
+                        }, in: ...Calendar.trainingNow(),
                         displayedComponents: .date
                     )
                     // Like every local time in Kulvar, days are kept in UTC.
@@ -105,7 +117,7 @@ struct GearEditor: View {
 
     /// What this kind is for, and whatever it is already the default of.
     private var sports: [Sport] {
-        let present = Sport.present(in: model.activities)
+        let present = Sport.present(in: training.activities)
         let usual = gear.kind == .other ? present : gear.kind.sports.filter { $0 == gear.kind.sports.first || present.contains($0) }
         return Sport.allCases.filter { usual.contains($0) || defaults[$0] != nil }
     }
@@ -143,7 +155,7 @@ struct GearEditor: View {
 
     private func save() {
         let (gear, isNew) = (trimmed, isNew)
-        model.journal.change { journal in
+        personal.journal.change { journal in
             journal.save(gear)
             for sport in journal.sports(of: gear.id) where defaults[sport] == nil {
                 journal.setDefault(nil, for: sport, from: Calendar.trainingNow())

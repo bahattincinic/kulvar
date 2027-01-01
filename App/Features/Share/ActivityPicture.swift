@@ -106,11 +106,12 @@
             let (top, bottom) = (points.map(\.y).min()!, points.map(\.y).max()!)
             let scale = min(rect.width / max(right - left, 1e-6), rect.height / max(bottom - top, 1e-6))
             return Path { path in
-                path.addLines(points.map {
-                    CGPoint(
-                        x: rect.midX + ($0.x - (left + right) / 2) * scale,
-                        y: rect.midY + ($0.y - (top + bottom) / 2) * scale)
-                })
+                path.addLines(
+                    points.map {
+                        CGPoint(
+                            x: rect.midX + ($0.x - (left + right) / 2) * scale,
+                            y: rect.midY + ($0.y - (top + bottom) / 2) * scale)
+                    })
             }
         }
     }

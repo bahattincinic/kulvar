@@ -15,7 +15,8 @@
                     if Bundle.main.isInstalled {
                         setup
                     } else {
-                        Label("Move Kulvar to the Applications folder first, so AI apps can find it.",
+                        Label(
+                            "Move Kulvar to the Applications folder first, so AI apps can find it.",
                             systemImage: "exclamationmark.triangle.fill")
                     }
                     HStack {
@@ -23,8 +24,10 @@
                         Spacer()
                     }
                 }
-                Text("The app you connect sends what it reads to its own AI service: activities with their names and places, heart rate, power, goals and races. Map positions are never shared, and nothing can be changed.")
-                    .settingsNote()
+                Text(
+                    "The app you connect sends what it reads to its own AI service: activities with their names and places, heart rate, power, goals and races. Map positions are never shared, and nothing can be changed."
+                )
+                .settingsNote()
             }
             .confirmationDialog("Create a new key?", isPresented: $asksToRenew, titleVisibility: .visible) {
                 Button("Create a new key", role: .destructive) { access.renewKey() }
@@ -49,7 +52,8 @@
                 snippet(AIAccess.address, shown: AIAccess.address, id: "address")
                 snippet("Authorization: Bearer \(access.key)", shown: "Authorization: Bearer \(hiddenKey)", id: "header")
                 if access.status == .portTaken {
-                    Label("Another program is using this address. Quit it and open Kulvar again.",
+                    Label(
+                        "Another program is using this address. Quit it and open Kulvar again.",
                         systemImage: "exclamationmark.triangle.fill")
                 }
             } else {

@@ -5,7 +5,9 @@ import SwiftUI
     struct SettingsView: View {
         static let windowID = "settings"
 
-        @Environment(AppModel.self) private var model
+        @Environment(CloudSync.self) private var cloud
+        @Environment(Backup.self) private var backup
+        @Environment(AIAccess.self) private var aiAccess
         @State private var pane: Pane? = .general
 
         private enum Pane: String, CaseIterable, Identifiable {
@@ -38,9 +40,13 @@ import SwiftUI
         var body: some View {
             NavigationSplitView {
                 List(Pane.allCases, selection: $pane) { pane in
-                    Label { Text(pane.title) } icon: { Image(systemName: pane.symbol) }
-                        .padding(.vertical, 3)
-                        .accessibilityIdentifier("settings-\(pane.rawValue)")
+                    Label {
+                        Text(pane.title)
+                    } icon: {
+                        Image(systemName: pane.symbol)
+                    }
+                    .padding(.vertical, 3)
+                    .accessibilityIdentifier("settings-\(pane.rawValue)")
                 }
                 .toolbar(removing: .sidebarToggle)
                 .frame(minWidth: 210)
@@ -69,18 +75,18 @@ import SwiftUI
                 SwitchSourceSection()
                 SyncSection()
                 BodySection()
-            case .ai: AISection(access: model.aiAccess)
+            case .ai: AISection(access: aiAccess)
             case .backup:
-                CloudSection(cloud: model.cloud)
+                CloudSection(cloud: cloud)
                 TransferSection()
-                BackupSection(backup: model.backup)
+                BackupSection(backup: backup)
             case .updates: UpdateSection()
             }
         }
     }
 #else
     struct SettingsView: View {
-        @Environment(AppModel.self) private var model
+        @Environment(CloudSync.self) private var cloud
 
         var body: some View {
             Form {
@@ -90,7 +96,7 @@ import SwiftUI
                 SourceSection()
                 SwitchSourceSection()
                 BodySection()
-                CloudSection(cloud: model.cloud)
+                CloudSection(cloud: cloud)
                 TransferSection()
                 AboutSection()
             }

@@ -33,7 +33,7 @@ struct CalendarWeekRow: View {
 private struct DayColumn: View {
     var day: CalendarWeek.Day
     var today: Date
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.isWideLayout) private var isWide
 
     var body: some View {
@@ -49,7 +49,7 @@ private struct DayColumn: View {
             }
             .font(.caption)
             .monospacedDigit()
-            ForEach(model.races.all.filter { $0.day == day.date }) { race in
+            ForEach(personal.races.all.filter { $0.day == day.date }) { race in
                 HStack(spacing: 5) {
                     Image(systemName: "flag.checkered")
                     if isWide {

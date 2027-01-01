@@ -194,13 +194,17 @@ struct MoveSheet<Content: View>: View {
                 .cardSurface()
                 .overlay(alignment: .bottomTrailing) {
                     HStack(spacing: 8) {
-                        Button { isSlow.toggle() } label: {
+                        Button {
+                            isSlow.toggle()
+                        } label: {
                             Label("Slow motion", systemImage: "tortoise.fill").labelStyle(.iconOnly)
                                 .foregroundStyle(isSlow ? Theme.accent : Theme.text).frame(width: 44, height: 44).floatingCircle()
                         }
                         .accessibilityAddTraits(isSlow ? .isSelected : [])
                         .accessibilityIdentifier("slow-motion")
-                        Button { isPlaying.toggle() } label: {
+                        Button {
+                            isPlaying.toggle()
+                        } label: {
                             Label(isPlaying ? "Pause" : "Play", systemImage: isPlaying ? "pause.fill" : "play.fill").labelStyle(.iconOnly)
                                 .frame(width: 44, height: 44).floatingCircle()
                         }

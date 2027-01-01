@@ -11,7 +11,8 @@ struct ExportMenu: View {
     /// Nil while the recording loads, and when there is none.
     var track: Track?
     var profile: TrackProfile?
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
+    @Environment(TrainingStore.self) private var training
     @State private var document: ExportedFile?
     @State private var isExporting = false
     @State private var hasFailed = false
@@ -29,8 +30,8 @@ struct ExportMenu: View {
                     export(GPXWriter.data(for: track, name: activity.name, sport: activity.sport), .gpx)
                 }
             }
-            if track != nil, model.source == .garmin {
-                Button("Original FIT file") { export(model.file(for: activity), .fit) }
+            if track != nil, sessions.source == .garmin {
+                Button("Original FIT file") { export(training.file(for: activity), .fit) }
             }
         }
         .accessibilityIdentifier("export")

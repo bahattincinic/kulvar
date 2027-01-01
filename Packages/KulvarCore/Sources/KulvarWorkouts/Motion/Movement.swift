@@ -20,20 +20,22 @@ public struct Movement: Hashable, Sendable {
         else { return nil }
         pattern = rule.1
 
-        load = switch equipment {
-        case "barbell", "olympic barbell", "ez barbell", "smith machine", "trap bar": .bar
-        case "dumbbell": .dumbbells
-        case "kettlebell": pattern == .kettlebellSwing || has("goblet") ? .kettlebell : .dumbbells
-        case "cable", "band", "resistance band": .cable
-        default: .none
-        }
+        load =
+            switch equipment {
+            case "barbell", "olympic barbell", "ez barbell", "smith machine", "trap bar": .bar
+            case "dumbbell": .dumbbells
+            case "kettlebell": pattern == .kettlebellSwing || has("goblet") ? .kettlebell : .dumbbells
+            case "cable", "band", "resistance band": .cable
+            default: .none
+            }
         isSeated = has("seated", "sitted", "on exercise ball", "stability ball", "bosu ball", "concentration", "scott", "preacher") && !has("standing")
         arms = has("alternat", "seesaw") ? .alternating : has("one arm", "single arm", "one hand", "unilateral", "concentration") ? .single : .both
 
         switch pattern {
         // The upper body does something else than the weight would need.
         case .pushUp, .plank, .sidePlank, .dip, .barDip, .pullUp, .invertedRow, .crunch, .bicycleCrunch, .legRaise, .hangingLegRaise,
-            .legPress, .legExtension, .legCurl, .backExtension, .run, .mountainClimber, .jumpingJack, .hipAbduction, .hipExtension, .twist: load = .none
+            .legPress, .legExtension, .legCurl, .backExtension, .run, .mountainClimber, .jumpingJack, .hipAbduction, .hipExtension, .twist:
+            load = .none
         case .squat where has("goblet", "front", "zercher", "clean"), .squat where load == .cable: pattern = .frontSquat
         case .squat, .lunge, .calfRaise, .stepUp, .bridge: if load == .cable { load = .none }
         case .rollout: load = load == .bar ? .bar : .none
@@ -121,7 +123,10 @@ public struct Movement: Hashable, Sendable {
         ("fly|crossover|cross-over|breeding", .fly),
         ("incline.*press|press.*incline", .inclinePress),
         ("seated chest press|standing chest press|twisting chest press", .chestPress),
-        ("bench press|chest press|floor press|lying.*press|decline.*press|close.grip press|press on (exercise ball|floor)|pin presses|hammer press|bench press|reverse.grip press", .benchPress),
+        (
+            "bench press|chest press|floor press|lying.*press|decline.*press|close.grip press|press on (exercise ball|floor)|pin presses|hammer press|bench press|reverse.grip press",
+            .benchPress
+        ),
         ("press", .overheadPress),
         ("^run|run$|run [(]|sprint|walk|treadmill|high knee|short stride|jump rope|quick feet", .run),
     ]
@@ -139,17 +144,30 @@ extension Exercise {
 extension Muscle {
     init?(describing text: String) {
         func has(_ words: String...) -> Bool { words.contains { text.contains($0) } }
-        if has("ab", "oblique", "core", "waist"), !has("abduct") { self = .abs }
-        else if has("quad", "hip flexor", "adductor", "groin", "thigh") { self = .quads }
-        else if has("hamstring") { self = .hamstrings }
-        else if has("glute", "abductor") { self = .glutes }
-        else if has("calves", "soleus", "ankle", "shin") { self = .calves }
-        else if has("pectoral", "chest", "serratus") { self = .chest }
-        else if has("delt", "shoulder", "rotator") { self = .shoulders }
-        else if has("tricep") { self = .triceps }
-        else if has("bicep", "brachialis") { self = .biceps }
-        else if has("forearm", "wrist", "grip", "hand") { self = .forearms }
-        else if has("back", "lat", "trap", "spine", "rhomboid") { self = .back }
-        else { return nil }
+        if has("ab", "oblique", "core", "waist"), !has("abduct") {
+            self = .abs
+        } else if has("quad", "hip flexor", "adductor", "groin", "thigh") {
+            self = .quads
+        } else if has("hamstring") {
+            self = .hamstrings
+        } else if has("glute", "abductor") {
+            self = .glutes
+        } else if has("calves", "soleus", "ankle", "shin") {
+            self = .calves
+        } else if has("pectoral", "chest", "serratus") {
+            self = .chest
+        } else if has("delt", "shoulder", "rotator") {
+            self = .shoulders
+        } else if has("tricep") {
+            self = .triceps
+        } else if has("bicep", "brachialis") {
+            self = .biceps
+        } else if has("forearm", "wrist", "grip", "hand") {
+            self = .forearms
+        } else if has("back", "lat", "trap", "spine", "rhomboid") {
+            self = .back
+        } else {
+            return nil
+        }
     }
 }

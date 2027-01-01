@@ -65,8 +65,9 @@ private func activity(_ date: String, km: Double, _ typeKey: String = "running")
     @Test func findsASteadyGradient() throws {
         let track = Track(
             samples: (0..<600).map {
-                .init(time: start + Double($0), latitude: 41, longitude: 29, altitude: Double($0) * 0.15,
-                      distance: Double($0) * 3)
+                .init(
+                    time: start + Double($0), latitude: 41, longitude: 29, altitude: Double($0) * 0.15,
+                    distance: Double($0) * 3)
             })
         let profile = TrackProfile(track)
         #expect(profile.hasRoute && profile.hasAltitude)

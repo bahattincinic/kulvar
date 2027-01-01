@@ -88,7 +88,8 @@ the scale of your own data, and the page says how many.
 
 Both are off until you turn them on in **Settings**, and nothing about them is read before that. **Recovery** shows sleep, heart rate
 variability, resting heart rate and steps beside your training, each against your own four weeks before. There is no score. Polar tells
-no resting heart rate, and sleep needs a watch worn at night.
+no resting heart rate, and sleep needs a watch worn at night. On iPhone and iPad, each of the four can come from Apple Health instead,
+while your training keeps its one source. They are never added up.
 
 **Weight** adds a goal under **Plan → Goals**. It is read from Garmin, Polar or Apple Health, or typed in, and judged by the average of
 seven days. Garmin and Polar take no weight from other apps; on iPhone and iPad, what you enter can be added to Apple Health.
@@ -259,6 +260,8 @@ Apple account works, but its apps stop opening after 7 days until you run them f
 
 ```bash
 (cd Packages/KulvarCore && swift test)      # client, files, database, sync, statistics
+xcodebuild test -project Kulvar.xcodeproj -scheme AppTests -destination 'platform=macOS'   # accounts, files, screens' models
+Scripts/lint.sh                             # formatting; --fix applies it
 xcodebuild test -project Kulvar.xcodeproj -scheme Kulvar \
   -destination 'platform=iOS Simulator,name=iPhone 16 Pro'   # end to end, against a demo Garmin
 ```
@@ -283,8 +286,10 @@ publishes it with the update feed. `Scripts/release.sh 0.2.0` does the same buil
 ```
 Packages/KulvarCore/   everything without an interface, one module per job
 App/                   SwiftUI for Mac, iPhone and iPad
+Shared/                the look and what the app, widgets and watch have in common
 Widgets/               for the Home Screen, Lock Screen and Mac desktop
 Watch/                 the watch app and its complications
+AppTests/              tests of the app's stores and services, without its screens
 UITests/               end-to-end tests and README screenshots
 Config/                signing and build settings
 Scripts/               icon, screenshots, website, release, translation check

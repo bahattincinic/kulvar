@@ -33,7 +33,8 @@ final class ProgressTests: XCTestCase {
         kulvar.open(.records)
         kulvar.waitFor("records-run")
         XCTAssertFalse(kulvar.element("records-summary").exists)
-        let year = Calendar(identifier: .gregorian).component(.year, from: .now)
+        // The last whole year: this one has no records yet in its first days.
+        let year = Calendar(identifier: .gregorian).component(.year, from: .now) - 1
         kulvar.pick("\(year)", from: "records-year")
         kulvar.waitFor("records-summary")
         XCTAssertTrue(kulvar.text(containing: "\(year - 1)").exists, "the year before is not compared with")

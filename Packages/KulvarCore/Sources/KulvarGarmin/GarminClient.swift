@@ -12,6 +12,7 @@ public actor GarminClient {
     private let apiKey: String
     private let transport: PacedTransport
     private var token: AccessToken?
+    private var refresh: Task<AccessToken, any Error>?
 
     public typealias Pacing = PacedTransport.Pacing
 
@@ -24,11 +25,11 @@ public actor GarminClient {
     public func checkKey() async throws { _ = try await accessToken() }
 
     /// A page of activities, newest first.
-    public func activities(start: Int, limit: Int = maximumPageSize) async throws -> [GarminActivity] {
+    public func activities(start: Int, limit: Int = maximumPageSize) async throws -> GarminPage {
         let data = try await get(
             "activitylist-service/activities/search/activities",
             query: [.init(name: "start", value: "\(start)"), .init(name: "limit", value: "\(limit)")])
-        return try GarminActivity.list(from: data)
+        return try GarminActivity.page(from: data)
     }
 
     public func activityExists(_ id: Int64) async throws -> Bool {
@@ -109,12 +110,14 @@ public actor GarminClient {
         var request = URLRequest(url: url)
         request.setValue(accept, forHTTPHeaderField: "Accept")
 
-        request.setValue("Bearer \(try await accessToken())", forHTTPHeaderField: "Authorization")
+        let value = try await accessToken()
+        request.setValue("Bearer \(value)", forHTTPHeaderField: "Authorization")
         do {
             return try await send(request)
         } catch GarminError.http(status: 401) {
             // A token can be revoked before it expires. One fresh token settles whether the key still works.
-            token = nil
+            // Another request may have fetched it already.
+            if token?.value == value { token = nil }
             request.setValue("Bearer \(try await accessToken())", forHTTPHeaderField: "Authorization")
             return try await send(request)
         }
@@ -122,6 +125,18 @@ public actor GarminClient {
 
     private func accessToken() async throws -> String {
         if let token, token.isUsable(at: .now) { return token.value }
+        // Whoever comes while one is on its way waits for that one. It is not tied to the first caller, whose end must
+        // not fail the others.
+        if let refresh { return try await refresh.value.value }
+        let task = Task { try await requestToken() }
+        refresh = task
+        defer { refresh = nil }
+        let fresh = try await task.value
+        token = fresh
+        return fresh.value
+    }
+
+    private func requestToken() async throws -> AccessToken {
         var request = URLRequest(
             url: baseURL.appending(path: "personalapitoken-service/personal-api/personal-api-key/token"))
         request.httpMethod = "POST"
@@ -130,8 +145,7 @@ public actor GarminClient {
             guard let token = AccessToken(response: try await send(request)) else {
                 throw GarminError.unexpectedResponse
             }
-            self.token = token
-            return token.value
+            return token
         } catch GarminError.http(status: 400), GarminError.http(status: 401), GarminError.http(status: 403) {
             throw GarminError.invalidKey
         }

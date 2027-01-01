@@ -9,7 +9,7 @@ struct CalendarCard: View {
     private let totals: Totals
     private let today: Date
     @State private var selected: Date?
-    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
 
     private static let gap: CGFloat = 3
 
@@ -96,7 +96,7 @@ struct CalendarCard: View {
     }
 
     private func open(_ day: Date) {
-        model.showActivities(ActivityFilter(dates: ActivityFilter.days(from: day, through: day)))
+        router.showActivities(ActivityFilter(dates: ActivityFilter.days(from: day, through: day)))
     }
 
     private func level(_ seconds: Double) -> Int {
@@ -119,7 +119,9 @@ struct CalendarCard: View {
                     if durations[selected] == nil {
                         sentence.foregroundStyle(Theme.text)
                     } else {
-                        Button { open(selected) } label: {
+                        Button {
+                            open(selected)
+                        } label: {
                             HStack(spacing: 4) {
                                 sentence.fontWeight(.semibold)
                                 Image(systemName: "chevron.right").imageScale(.small)

@@ -49,7 +49,9 @@ struct MetricTabs: View {
         HStack(alignment: .top, spacing: 4) {
             ForEach(Metric.allCases) { metric in
                 let isSelected = metric == selection
-                Button { selection = metric } label: {
+                Button {
+                    selection = metric
+                } label: {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(metric.title).font(.caption.weight(.medium))
                             .foregroundStyle(isSelected ? Theme.accent : Theme.secondary)

@@ -12,10 +12,14 @@ struct PolarChoice: View {
             Text("Reads your training from Polar Flow with a free client of your own. Setting it up takes about five minutes, once.")
                 .foregroundStyle(Theme.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Button { isSettingUp = true } label: { Text("Set up Polar").frame(minWidth: 120) }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
-                .accessibilityIdentifier("set-up-polar")
+            Button {
+                isSettingUp = true
+            } label: {
+                Text("Set up Polar").frame(minWidth: 120)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            .accessibilityIdentifier("set-up-polar")
         }
         .sheet(isPresented: $isSettingUp) { PolarSetup() }
     }
@@ -23,7 +27,7 @@ struct PolarChoice: View {
 
 /// Everything Polar asks for, step by step, and the permission page at the end.
 struct PolarSetup: View {
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
     @Environment(\.dismiss) private var dismiss
     @Environment(\.webAuthenticationSession) private var webAuthentication
     @State private var clientID = ""
@@ -149,7 +153,7 @@ struct PolarSetup: View {
         problem = nil
         Task {
             do {
-                try await model.connectPolar(clientID: clientID, secret: secret) { page in
+                try await sessions.connectPolar(clientID: clientID, secret: secret) { page in
                     try await webAuthentication.authenticate(using: page, callbackURLScheme: PolarSignIn.callbackScheme)
                 }
                 // The settings of a Mac stay open, with this on top of them.

@@ -42,13 +42,18 @@
             PictureEditor(title: "Share picture", name: name, format: format, isReady: request == nil || currentMap?.image != nil) {
                 ActivityPicture(
                     activity: activity, route: showsRoute && request == nil ? line : [], format: format, photo: photo,
-                    map: request == nil ? nil : currentMap?.image)
+                    map: request == nil ? nil : currentMap?.image
+                )
                 .overlay { if request != nil, currentMap == nil { ProgressView().tint(.white) } }
             } controls: {
                 Segments(selection: $format, options: PictureFormat.allCases, identifier: "share-format") { $0.title }
                 if hasRoute {
                     Segments(
-                        selection: Binding { photo == nil ? backdrop : .photo } set: { (backdrop, photo) = ($0, nil) },
+                        selection: Binding {
+                            photo == nil ? backdrop : .photo
+                        } set: {
+                            (backdrop, photo) = ($0, nil)
+                        },
                         options: [.track, .map, .satellite] + (photo == nil ? [] : [.photo]), identifier: "share-backdrop"
                     ) { $0.title }
                 }

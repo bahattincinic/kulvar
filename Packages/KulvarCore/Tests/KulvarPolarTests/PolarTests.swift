@@ -166,7 +166,7 @@ private func makeClient(_ transport: StubTransport, refreshToken: String? = "old
         ("NORDIC_WALKING", .walk), ("YOGA", .yoga), ("PILATES", .pilates), ("LATIN_DANCING", .dance), ("STRENGTH_TRAINING", .strength), ("LES_MILLS_GRIT_STRENGTH", .other),
     ])
     func polarSportsFindTheirFamily(name: String, sport: Sport) {
-        #expect(Sport(garminTypeKey: PolarSport.typeKey(name)) == sport)
+        #expect(Sport(typeKey: PolarSport.typeKey(name)) == sport)
     }
 
     @Test func theSportListComesInTwoShapes() throws {
@@ -186,12 +186,18 @@ private func makeClient(_ transport: StubTransport, refreshToken: String? = "old
             let isDetailed = query.contains("features")
             if path.hasSuffix("/activity/list") {
                 return isDetailed
-                    ? (200, #"{"activities":{"activityDays":[{"date":"2026-09-02","activitiesPerDevice":[{"activitySamples":[{"stepSamples":{"startTime":"00:00:00","interval":60000,"steps":[10,20]}},{"stepSamples":{"startTime":"12:00:00","interval":60000,"steps":[5]}}]},{"activitySamples":[{"stepSamples":{"startTime":"00:00:00","interval":60000,"steps":[12]}}]}]},{"date":"2026-09-03","activitiesPerDevice":[{"activitySamples":[{"stepSamples":{"startTime":"00:00:00","interval":60000,"steps":[999]}}]}]}]}}"#)
+                    ? (
+                        200,
+                        #"{"activities":{"activityDays":[{"date":"2026-09-02","activitiesPerDevice":[{"activitySamples":[{"stepSamples":{"startTime":"00:00:00","interval":60000,"steps":[10,20]}},{"stepSamples":{"startTime":"12:00:00","interval":60000,"steps":[5]}}]},{"activitySamples":[{"stepSamples":{"startTime":"00:00:00","interval":60000,"steps":[12]}}]}]},{"date":"2026-09-03","activitiesPerDevice":[{"activitySamples":[{"stepSamples":{"startTime":"00:00:00","interval":60000,"steps":[999]}}]}]}]}}"#
+                    )
                     : (200, #"{"activities":{"activityDays":[{"date":"2026-09-02"}]}}"#)
             }
             if path.hasSuffix("/sleeps") {
                 return isDetailed
-                    ? (200, #"{"nightSleeps":[{"sleepDate":"2026-09-02","sleepEvaluation":{"asleepDuration":"27000.5s","phaseDurations":{"wake":"60s","rem":"6000s","light":"15000s","deep":"6000s"}}}]}"#)
+                    ? (
+                        200,
+                        #"{"nightSleeps":[{"sleepDate":"2026-09-02","sleepEvaluation":{"asleepDuration":"27000.5s","phaseDurations":{"wake":"60s","rem":"6000s","light":"15000s","deep":"6000s"}}}]}"#
+                    )
                     : (200, #"{"nightSleeps":[{"sleepDate":"2026-09-02"}]}"#)
             }
             return (200, #"{"nightlyRechargeResults":{"nightlyRechargeResults":[{"sleepResultDate":"2026-09-02","ansStatus":-3.9,"meanNightlyRecoveryRmssd":41}]}}"#)
@@ -207,7 +213,10 @@ private func makeClient(_ transport: StubTransport, refreshToken: String? = "old
         let transport = StubTransport { request, _ in
             isToken(request)
                 ? (200, #"{"access_token":"a","refresh_token":"b","expires_in":3600}"#)
-                : (200, #"{"data":{"entries":[{"weight":{"dateTime":"2026-09-02T19:00:00","value":74.5}},{"weight":{"dateTime":"2026-09-02T07:00:00","value":75.5}},{"note":{"value":"x"}}]}}"#)
+                : (
+                    200,
+                    #"{"data":{"entries":[{"weight":{"dateTime":"2026-09-02T19:00:00","value":74.5}},{"weight":{"dateTime":"2026-09-02T07:00:00","value":75.5}},{"note":{"value":"x"}}]}}"#
+                )
         }
         #expect(try await makeClient(transport).0.weights(from: first, to: first + 86_400) == [BodyWeight(day: first + 86_400, kilograms: 74.5)])
         #expect(await transport.requests.last?.url?.query() == "from=2026-09-01T00:00:00&to=2026-09-03T00:00:00&features=weight")

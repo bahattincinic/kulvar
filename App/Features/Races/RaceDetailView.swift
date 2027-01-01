@@ -10,14 +10,15 @@ struct RaceLink: Hashable {
 /// Everything about one race: how long until then, what is left to arrange, and how the training for it goes.
 struct RaceDetailView: View {
     var id: Race.ID
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.isWideLayout) private var isWide
     @Environment(\.dismiss) private var dismiss
     @State private var isEditing = false
 
     var body: some View {
         let now = Calendar.trainingNow()
-        let race = model.races.all.first { $0.id == id }
+        let race = personal.races.all.first { $0.id == id }
         ScrollView {
             if let race {
                 let isOver = race.daysLeft(now: now) < 0
@@ -61,13 +62,13 @@ struct RaceDetailView: View {
     }
 
     @ViewBuilder private func side(_ race: Race, isOver: Bool, now: Date) -> some View {
-        if let result = race.result(in: model.activities) { ResultCard(result: result) }
+        if let result = race.result(in: training.activities) { ResultCard(result: result) }
         if !race.goals.isEmpty {
             Card("Goals", symbol: "target") {
                 ForEach(race.goals, id: \.self) { Text($0).frame(maxWidth: .infinity, alignment: .leading) }
             }
         }
-        if !isOver { BuildUpCard(race: race, activities: model.activities, now: now) }
+        if !isOver { BuildUpCard(race: race, activities: training.activities, now: now) }
         if !race.note.isEmpty {
             Card("Description", symbol: "text.alignleft") { Text(race.note).foregroundStyle(Theme.secondary).textSelection(.enabled) }
         }
@@ -82,8 +83,12 @@ private struct RaceHero: View {
     var body: some View {
         let days = race.daysLeft(now: now)
         VStack(alignment: .leading, spacing: 6) {
-            Label { Text(race.kind.title) } icon: { Image(systemName: race.sport.symbol).foregroundStyle(Theme.color(race.sport)) }
-                .font(.subheadline.weight(.semibold))
+            Label {
+                Text(race.kind.title)
+            } icon: {
+                Image(systemName: race.sport.symbol).foregroundStyle(Theme.color(race.sport))
+            }
+            .font(.subheadline.weight(.semibold))
             Text(race.title).font(.system(isWide ? .largeTitle : .title, weight: .bold)).tracking(-0.8)
                 .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
             Group {

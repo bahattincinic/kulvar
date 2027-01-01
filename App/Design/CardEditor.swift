@@ -80,7 +80,11 @@ struct CardEditor<Card: ScreenCard>: View {
     private func row(_ card: Card, @ViewBuilder action: () -> some View) -> some View {
         HStack(spacing: 12) {
             action().labelStyle(.iconOnly).buttonStyle(.borderless).imageScale(.large)
-            Label { Text(card.title) } icon: { Image(systemName: card.symbol).foregroundStyle(Theme.secondary) }
+            Label {
+                Text(card.title)
+            } icon: {
+                Image(systemName: card.symbol).foregroundStyle(Theme.secondary)
+            }
             Spacer(minLength: 0)
             #if os(macOS)
                 if layout.cards.contains(card) {
@@ -168,10 +172,18 @@ struct CustomizeButton<Card: ScreenCard>: View {
     @State private var isEditing = false
 
     var body: some View {
-        Button { isEditing = true } label: { Label { Text(title) } icon: { Image(systemName: "slider.horizontal.3") } }
-            .buttonStyle(.borderless)
-            .help("Choose what is shown, and in what order")
-            .accessibilityIdentifier(identifier == "overview" ? "customize" : "customize-\(identifier)")
-            .sheet(isPresented: $isEditing) { CardEditor(title: title, layout: layout, identifier: identifier) }
+        Button {
+            isEditing = true
+        } label: {
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: "slider.horizontal.3")
+            }
+        }
+        .buttonStyle(.borderless)
+        .help("Choose what is shown, and in what order")
+        .accessibilityIdentifier(identifier == "overview" ? "customize" : "customize-\(identifier)")
+        .sheet(isPresented: $isEditing) { CardEditor(title: title, layout: layout, identifier: identifier) }
     }
 }

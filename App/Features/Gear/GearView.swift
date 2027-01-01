@@ -9,11 +9,12 @@ struct GearLink: Hashable {
 
 /// All gear: what is in use, then what is retired.
 struct GearView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @State private var edited: Gear?
 
     var body: some View {
-        let all = model.journal.journal.use(model.activities).latestFirst
+        let all = personal.journal.journal.use(training.activities).latestFirst
         let (inUse, retired) = (all.filter { !$0.gear.isRetired }, all.filter(\.gear.isRetired))
         Page(title: "Gear") {
             if all.isEmpty {
@@ -48,10 +49,10 @@ struct GearView: View {
 
 struct GearRow: View {
     var use: GearUse
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
 
     var body: some View {
-        let sports = model.journal.journal.sports(of: use.gear.id)
+        let sports = personal.journal.journal.sports(of: use.gear.id)
         NavigationLink(value: GearLink(id: use.gear.id)) {
             VStack(spacing: 8) {
                 HStack(spacing: 13) {
@@ -107,14 +108,15 @@ struct WearBar: View {
 /// One piece of gear: how far it went, what it is for, and what was done with it.
 struct GearDetailView: View {
     var id: Gear.ID
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.dismiss) private var dismiss
     @Environment(\.isWideLayout) private var isWide
     @State private var edited: Gear?
     @State private var asksToRetire = false
 
     var body: some View {
-        let use = model.journal.journal.use(model.activities).first { $0.gear.id == id }
+        let use = personal.journal.journal.use(training.activities).first { $0.gear.id == id }
         ScrollView {
             if let use {
                 VStack(spacing: Theme.spacing) {
@@ -191,7 +193,7 @@ struct GearDetailView: View {
     }
 
     private func defaults(_ gear: Gear) -> some View {
-        let journal = model.journal.journal
+        let journal = personal.journal.journal
         let sports = journal.sports(of: gear.id)
         return Card("Default", symbol: "checkmark.circle") {
             ForEach(sports) { sport in
@@ -199,7 +201,11 @@ struct GearDetailView: View {
                     LabeledContent {
                         Text("since \(Format.shortDay(since))").foregroundStyle(Theme.secondary)
                     } label: {
-                        Label { Text(sport.title) } icon: { Image(systemName: sport.symbol).foregroundStyle(Theme.color(sport)) }
+                        Label {
+                            Text(sport.title)
+                        } icon: {
+                            Image(systemName: sport.symbol).foregroundStyle(Theme.color(sport))
+                        }
                     }
                 }
             }
@@ -208,7 +214,7 @@ struct GearDetailView: View {
                 Button("Use again") {
                     var gear = gear
                     gear.isRetired = false
-                    model.journal.change { $0.save(gear) }
+                    personal.journal.change { $0.save(gear) }
                 }
                 .buttonStyle(.bordered).accessibilityIdentifier("unretire-gear")
             } else {
@@ -223,7 +229,7 @@ struct GearDetailView: View {
                     Button("Retire") { asksToRetire = true }
                         .accessibilityIdentifier("retire-gear")
                         .confirmationDialog("Retire this gear?", isPresented: $asksToRetire, titleVisibility: .visible) {
-                            Button("Retire") { model.journal.change { $0.retire(gear.id, now: Calendar.trainingNow()) } }
+                            Button("Retire") { personal.journal.change { $0.retire(gear.id, now: Calendar.trainingNow()) } }
                         } message: {
                             Text("It keeps its activities, and new ones no longer get it. You can use it again at any time.")
                         }

@@ -9,7 +9,7 @@ public enum HTTPFailure: Error, Equatable {
 }
 
 /// Sends one request at a time with a pause between them, and retries throttling, server trouble and dropped
-/// connections with growing pauses.
+/// connections with growing pauses. Between its attempts a request lets others go ahead.
 public actor PacedTransport {
     public struct Pacing: Sendable {
         public var interval: Duration
@@ -29,6 +29,8 @@ public actor PacedTransport {
     private let transport: any HTTPTransport
     private let pacing: Pacing
     private var nextRequest = ContinuousClock.now
+    private var isSending = false
+    private var line: [(id: UUID, turn: CheckedContinuation<Void, any Error>)] = []
 
     public init(_ transport: any HTTPTransport, pacing: Pacing) {
         self.transport = transport
@@ -40,10 +42,9 @@ public actor PacedTransport {
         let last = retries ? pacing.retries : 0
         var wait = pacing.firstRetry
         for attempt in 0...last {
-            try await takeTurn()
             let (data, response): (Data, HTTPURLResponse)
             do {
-                (data, response) = try await transport.send(request)
+                (data, response) = try await sendInTurn(request)
             } catch let error as URLError where error.code == .networkConnectionLost && attempt < last {
                 // What a computer that slept in the middle of a request wakes up to.
                 try await Task.sleep(for: wait)
@@ -58,7 +59,10 @@ public actor PacedTransport {
                     throw response.statusCode == 429 ? HTTPFailure.rateLimited : .status(response.statusCode)
                 }
                 let asked = response.value(forHTTPHeaderField: "Retry-After").flatMap(Double.init)
-                try await Task.sleep(for: asked.map { .seconds(min($0, 600)) } ?? wait)
+                let pause = asked.map { .seconds(min($0, 600)) } ?? wait
+                // Asked for a break, nobody sends anything. Trouble with one request is its own.
+                if response.statusCode == 429 { nextRequest = max(nextRequest, .now + pause) }
+                try await Task.sleep(for: pause)
                 wait *= 2
             default: throw HTTPFailure.status(response.statusCode)
             }
@@ -66,10 +70,48 @@ public actor PacedTransport {
         throw HTTPFailure.rateLimited
     }
 
-    /// Reserves the next slot before sleeping, so overlapping callers line up behind each other.
+    /// One attempt, with the line to itself until the answer is there.
+    private func sendInTurn(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        try await takeTurn()
+        defer { passTurn() }
+        // Again when the break became longer in the meantime.
+        while nextRequest > .now { try await Task.sleep(until: nextRequest, clock: .continuous) }
+        try Task.checkCancellation()
+        nextRequest = .now + pacing.interval
+        return try await transport.send(request)
+    }
+
+    // MARK: - The line
+
+    // An actor lets others in at every `await`, so being one is not enough to send one request at a time.
+
     private func takeTurn() async throws {
-        let slot = max(nextRequest, .now)
-        nextRequest = slot + pacing.interval
-        try await Task.sleep(until: slot, clock: .continuous)
+        try Task.checkCancellation()
+        guard isSending else {
+            isSending = true
+            return
+        }
+        let id = UUID()
+        try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
+                if Task.isCancelled {
+                    continuation.resume(throwing: CancellationError())
+                } else {
+                    line.append((id, continuation))
+                }
+            }
+        } onCancel: {
+            Task { await self.leave(id) }
+        }
+    }
+
+    private func passTurn() {
+        if line.isEmpty { isSending = false } else { line.removeFirst().turn.resume() }
+    }
+
+    /// Finds nobody when the turn came just before. That request then ends by itself.
+    private func leave(_ id: UUID) {
+        guard let index = line.firstIndex(where: { $0.id == id }) else { return }
+        line.remove(at: index).turn.resume(throwing: CancellationError())
     }
 }

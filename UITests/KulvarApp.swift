@@ -73,7 +73,8 @@ struct KulvarApp {
         #else
             let tab = report != nil ? 2 : [.overview: 0, .activities: 1, .records: 3, .plan: 4][section]!
             // An iPad has its tabs at the top, outside of any tab bar.
-            let button = UIDevice.current.userInterfaceIdiom == .pad
+            let button =
+                UIDevice.current.userInterfaceIdiom == .pad
                 ? app.buttons[["Overview", "Activities", "Analysis", "Records", "Plan"][tab]].firstMatch
                 : app.tabBars.buttons.element(boundBy: tab)
             XCTAssertTrue(button.waitForExistence(timeout: 15), "no \(section) tab", file: file, line: line)
@@ -184,8 +185,11 @@ struct KulvarApp {
                 app.scrollViews.firstMatch.scroll(byDeltaX: 0, deltaY: -350)
             #else
                 // Short and without momentum. It starts in the middle, so it also proves that charts let the page scroll.
-                let start = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: hasKeyboard ? 0.55 : 0.65))
-                let end = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: hasKeyboard ? 0.25 : 0.35))
+                let low = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: hasKeyboard ? 0.55 : 0.65))
+                let high = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: hasKeyboard ? 0.25 : 0.35))
+                // Closing a sheet or the keyboard can leave it above the screen.
+                let isAbove = target.exists && !target.frame.isEmpty && target.frame.maxY <= app.windows.firstMatch.frame.minY + 110
+                let (start, end) = isAbove ? (high, low) : (low, high)
                 start.press(forDuration: 0.02, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0.1)
             #endif
         }

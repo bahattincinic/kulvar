@@ -5,19 +5,19 @@ import SwiftUI
 
 /// How much training there was per week, month or year.
 struct VolumeView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
     @State private var granularity = Granularity.week
     @State private var metric = Metric.duration
     @State private var sport: Sport?
 
     var body: some View {
         let now = Calendar.trainingNow()
-        let sports = Sport.present(in: model.activities)
-        let filtered = sport.map { sport in model.activities.filter { $0.sport == sport } } ?? model.activities
+        let sports = Sport.present(in: training.activities)
+        let filtered = sport.map { sport in training.activities.filter { $0.sport == sport } } ?? training.activities
         let volume = TrainingStats.volume(filtered, by: granularity, last: periodCount, now: now)
 
         Page(title: "Volume") {
-            if model.activities.isEmpty {
+            if training.activities.isEmpty {
                 NoActivitiesView()
             } else {
                 SportFilter(selection: $sport, sports: sports) { GranularityPill(selection: $granularity) }
@@ -52,7 +52,7 @@ struct VolumeView: View {
         case .month: 24
         case .year:
             // As far back as the data goes, two at least so there is something to compare.
-            max(2, (model.activities.last.map { yearsBack(to: $0.localStart) } ?? 1) + 1)
+            max(2, (training.activities.last.map { yearsBack(to: $0.localStart) } ?? 1) + 1)
         }
     }
 

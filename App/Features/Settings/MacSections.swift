@@ -2,7 +2,8 @@
     import SwiftUI
 
     struct BackupSection: View {
-        @Environment(AppModel.self) private var model
+        @Environment(SessionStore.self) private var sessions
+        @Environment(SyncCoordinator.self) private var sync
         var backup: Backup
         @State private var isChoosing = false
         @State private var hasFailed = false
@@ -29,7 +30,7 @@
                         Button("Turn off") { backup.turnOff() }
                     }
                 } else {
-                    Button("Choose a backup folder…") { isChoosing = true }.disabled(model.isDemo)
+                    Button("Choose a backup folder…") { isChoosing = true }.disabled(sessions.isDemo)
                 }
                 Text("Every original file is copied there under its date and name. Kulvar never deletes from this folder.")
                     .settingsNote()
@@ -37,7 +38,7 @@
             .fileImporter(isPresented: $isChoosing, allowedContentTypes: [.folder]) { result in
                 do {
                     try backup.choose(try result.get())
-                    Task { await model.backUp() }
+                    Task { await sync.backUp() }
                 } catch {
                     hasFailed = true
                 }

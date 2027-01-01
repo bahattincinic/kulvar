@@ -9,17 +9,20 @@ public struct TrainingSource: Sendable {
     var goals: [Goal]
     var races: [Race]
     var isDemo: Bool
+    /// Where the training comes from, such as "Garmin".
+    var name: String
     var track: @Sendable (Activity) async throws -> Track?
 
     /// `track` returns nil when an activity has no recording, or none on this Mac yet.
     public init(
-        store: ActivityStore, goals: [Goal], races: [Race] = [], isDemo: Bool,
+        store: ActivityStore, goals: [Goal], races: [Race] = [], isDemo: Bool, name: String,
         track: @escaping @Sendable (Activity) async throws -> Track?
     ) {
         self.store = store
         self.goals = goals
         self.races = races
         self.isDemo = isDemo
+        self.name = name
         self.track = track
     }
 }
@@ -35,6 +38,6 @@ public struct Refusal: LocalizedError, Equatable {
     public static let wrongKey = Refusal(
         "Kulvar did not accept the key. Ask the user to copy the setup again from Kulvar's settings, under AI apps.")
     public static let notConnected = Refusal(
-        "There is no training data yet. Ask the user to open Kulvar and connect it to Garmin.")
+        "There is no training data yet. Ask the user to open Kulvar and connect a source of training.")
     public static let outdated = Refusal("Kulvar was updated. Ask the user to open it once, then try again.")
 }

@@ -4,16 +4,23 @@ import SwiftUI
 
 /// The thresholds that turn shares into watts and paces.
 struct AthleteView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @Environment(\.dismiss) private var dismiss
     @State private var suggestion: Double?
 
     var body: some View {
-        @Bindable var workouts = model.workouts
+        @Bindable var workouts = personal.workouts
         NavigationStack {
             Form {
                 Section {
-                    Stepper(value: Binding { workouts.athlete.ftp ?? 200 } set: { workouts.athlete.ftp = $0 }, in: 60...600, step: 5) {
+                    Stepper(
+                        value: Binding {
+                            workouts.athlete.ftp ?? 200
+                        } set: {
+                            workouts.athlete.ftp = $0
+                        }, in: 60...600, step: 5
+                    ) {
                         row("FTP", workouts.athlete.ftp.map { "\(Format.whole($0)) W" } ?? "–")
                     }
                     .accessibilityIdentifier("ftp")
@@ -44,7 +51,7 @@ struct AthleteView: View {
             #endif
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.accessibilityIdentifier("athlete-done") } }
         }
-        .task { suggestion = await model.suggestedFTP() }
+        .task { suggestion = await training.suggestedFTP() }
         #if os(macOS)
             .frame(width: 480, height: 440)
         #endif
@@ -64,6 +71,10 @@ struct AthleteView: View {
         func change(_ seconds: Double) { speed.wrappedValue = metres / min(900, max(40, (metres / speed.wrappedValue).rounded() + seconds)) }
         return Stepper {
             row(title, Format.effort(speed.wrappedValue, sport: sport) ?? "–")
-        } onIncrement: { change(-step) } onDecrement: { change(step) }
+        } onIncrement: {
+            change(-step)
+        } onDecrement: {
+            change(step)
+        }
     }
 }

@@ -166,7 +166,8 @@ public actor LocalServer {
         headers["Connection"] = "close"
         if case .data(let data) = response.body { headers["Content-Length"] = "\(data.count)" }
         if case .empty = response.body { headers["Content-Length"] = "0" }
-        let head = "HTTP/1.1 \(response.statusCode) \(HTTPURLResponse.localizedString(forStatusCode: response.statusCode))\r\n"
+        let head =
+            "HTTP/1.1 \(response.statusCode) \(HTTPURLResponse.localizedString(forStatusCode: response.statusCode))\r\n"
             + headers.map { "\($0.key): \($0.value)\r\n" }.joined() + "\r\n"
         do {
             try await send(Data(head.utf8), to: connection)

@@ -1,5 +1,6 @@
 import Foundation
 import KulvarHealth
+import KulvarRecording
 import KulvarModel
 
 /// A stand-in for Apple Health with the workouts of the demo athlete.
@@ -11,8 +12,10 @@ public struct DemoHealth: HealthReader {
     public func requestAccess() {}
     public func dateOfBirth() -> Date? { Date(timeIntervalSince1970: 500_000_000) }
 
-    public func requestDays() {}
-    public func days(in range: ClosedRange<Date>) -> [DailyHealth] { DemoBody(athlete).days.filter { range.contains($0.day) } }
+    public func requestDays(_ measures: Set<RecoveryMeasure>) {}
+    public func days(in range: ClosedRange<Date>, _ measures: Set<RecoveryMeasure>) -> [DailyHealth] {
+        DailyHealth.combined([], DemoBody(athlete).days.filter { range.contains($0.day) }, taking: measures)
+    }
 
     public func workouts(startingIn range: ClosedRange<Date>?) -> [HealthWorkout] {
         athlete.activities.filter { range?.contains($0.start) ?? true }.map { activity in
@@ -24,13 +27,13 @@ public struct DemoHealth: HealthReader {
         }
     }
 
-    public func recording(of workout: HealthWorkout) -> HealthRecording {
+    public func recording(of workout: HealthWorkout) -> Recording {
         guard let activity = athlete.activities.first(where: { Self.uuid($0.id) == workout.id }) else { return .init() }
         let track = athlete.track(for: activity)
-        func readings(_ value: KeyPath<Track.Sample, Double?>) -> [HealthRecording.Reading] {
+        func readings(_ value: KeyPath<Track.Sample, Double?>) -> [Recording.Reading] {
             track.samples.compactMap { sample in sample[keyPath: value].map { .init(time: sample.time, value: $0) } }
         }
-        return HealthRecording(
+        return Recording(
             places: track.samples.compactMap { sample in
                 guard let latitude = sample.latitude, let longitude = sample.longitude else { return nil }
                 return .init(

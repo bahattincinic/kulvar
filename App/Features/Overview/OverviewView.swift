@@ -3,19 +3,20 @@ import KulvarStats
 import SwiftUI
 
 struct OverviewView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(TrainingStore.self) private var training
+    @Environment(PersonalDataStore.self) private var personal
     @State private var comparedMetric = Metric.duration
     @Environment(\.isWideLayout) private var isWide
     @State private var week = Period(.week, containing: Calendar.trainingNow())
 
     var body: some View {
         let now = Calendar.trainingNow()
-        let summary = WeekSummary(activities: model.activities, week: week, now: now)
+        let summary = WeekSummary(activities: training.activities, week: week, now: now)
         Page(title: title(now: now)) {
-            if model.activities.isEmpty {
+            if training.activities.isEmpty {
                 NoActivitiesView()
             } else {
-                ForEach(model.overview.rows(paired: isWide), id: \.self) { row in
+                ForEach(personal.overview.rows(paired: isWide), id: \.self) { row in
                     if row.count == 2 {
                         Pair(ratio: row[0].width == .narrow ? 1 / 1.44 : 1.44) {
                             ForEach(row) { card($0, summary, now: now) }
@@ -25,21 +26,21 @@ struct OverviewView: View {
                         card(row[0], summary, now: now)
                     }
                 }
-                if !isWide || model.overview.cards.isEmpty {
+                if !isWide || personal.overview.cards.isEmpty {
                     customize.frame(maxWidth: .infinity).padding(.vertical, 8)
                 }
             }
         } controls: {
-            if !model.activities.isEmpty {
+            if !training.activities.isEmpty {
                 if isWide { customize.labelStyle(.iconOnly).foregroundStyle(Theme.secondary) }
-                WeekPicker(week: $week, first: model.activities.last?.localStart ?? now, now: now)
+                WeekPicker(week: $week, first: training.activities.last?.localStart ?? now, now: now)
             }
         }
         .accessibilityIdentifier("screen-overview")
     }
 
     private var customize: some View {
-        CustomizeButton(title: "Customize overview", layout: model.overview, identifier: "overview")
+        CustomizeButton(title: "Customize overview", layout: personal.overview, identifier: "overview")
     }
 
     private func title(now: Date) -> LocalizedStringResource {
@@ -50,7 +51,7 @@ struct OverviewView: View {
     }
 
     @ViewBuilder private func card(_ card: OverviewCard, _ summary: WeekSummary, now: Date) -> some View {
-        let activities = model.activities
+        let activities = training.activities
         switch card {
         case .week: WeekCard(summary: summary)
         case .sports: SportsCard(summary: summary)
@@ -92,18 +93,19 @@ private struct LatestCard: View {
 }
 
 struct NoActivitiesView: View {
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
+    @Environment(SyncCoordinator.self) private var sync
 
     var body: some View {
         ContentUnavailableView {
-            Label(model.isSyncing ? "Reading your activities" : "No activities yet", systemImage: "figure.run")
+            Label(sync.isRunning ? "Reading your activities" : "No activities yet", systemImage: "figure.run")
         } description: {
-            if model.isSyncing {
+            if sync.isRunning {
                 Text("They appear here page by page.")
-            } else if model.source == .health {
+            } else if sessions.source == .health {
                 // iOS never tells an app that it was refused.
                 Text("If there are workouts in Apple Health, open the Health app, tap your picture, then Apps, Kulvar, and turn everything on.")
-            } else if model.source == .polar {
+            } else if sessions.source == .polar {
                 Text("Sync to fetch your history from Polar Flow.")
             } else {
                 Text("Sync to fetch your history from Garmin.")

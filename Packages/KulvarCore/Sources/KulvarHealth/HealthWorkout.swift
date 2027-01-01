@@ -1,5 +1,6 @@
 import Foundation
 import KulvarModel
+import KulvarRecording
 
 /// A workout as Apple Health lists it, free of HealthKit's own types so that it can be tested on a Mac.
 public struct HealthWorkout: Equatable, Sendable {
@@ -62,13 +63,13 @@ public protocol HealthReader: Sendable {
     func requestAccess() async throws
     /// Workouts that start in the range, or all of them.
     func workouts(startingIn range: ClosedRange<Date>?) async throws -> [HealthWorkout]
-    func recording(of workout: HealthWorkout) async throws -> HealthRecording
+    func recording(of workout: HealthWorkout) async throws -> Recording
     func dateOfBirth() async throws -> Date?
 
     /// Asks for sleep, steps and the like, which nobody needs who does not want to see them.
-    func requestDays() async throws
-    /// The days that begin in the range.
-    func days(in range: ClosedRange<Date>) async throws -> [DailyHealth]
+    func requestDays(_ measures: Set<RecoveryMeasure>) async throws
+    /// The days that begin in the range, with these measures only.
+    func days(in range: ClosedRange<Date>, _ measures: Set<RecoveryMeasure>) async throws -> [DailyHealth]
 }
 
 /// Apple Health can only be read while the iPhone is unlocked.

@@ -41,7 +41,7 @@ public struct Activity: Identifiable, Hashable, Codable, Sendable {
         self.id = id
         self.name = name
         self.typeKey = typeKey
-        self.sport = Sport(garminTypeKey: typeKey)
+        self.sport = Sport(typeKey: typeKey)
         self.start = start
         self.localStart = localStart
         self.duration = duration

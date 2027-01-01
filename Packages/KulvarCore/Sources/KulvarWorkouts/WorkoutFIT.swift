@@ -38,8 +38,10 @@ public enum WorkoutFIT {
 
         body.define(
             2, Message.step,
-            [(254, 2, 0x84), (1, 1, 0x00), (2, 4, 0x86), (3, 1, 0x00), (4, 4, 0x86), (5, 4, 0x86), (6, 4, 0x86), (7, 1, 0x00),
-             (8, 48, 0x07)])
+            [
+                (254, 2, 0x84), (1, 1, 0x00), (2, 4, 0x86), (3, 1, 0x00), (4, 4, 0x86), (5, 4, 0x86), (6, 4, 0x86), (7, 1, 0x00),
+                (8, 48, 0x07),
+            ])
         for (index, step) in steps.enumerated() {
             body.append(2)
             body.put(UInt16(index), nil)

@@ -72,11 +72,15 @@ struct WeekCard: View {
 
     private func figure(_ metric: Metric, _ symbol: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Label { Text(metric.title) } icon: { Image(systemName: symbol) }
-                .labelStyle(TightLabelStyle())
-                .font(isWide ? .subheadline : .caption)
-                .minimumScaleFactor(0.7)
-                .foregroundStyle(.white.opacity(0.8))
+            Label {
+                Text(metric.title)
+            } icon: {
+                Image(systemName: symbol)
+            }
+            .labelStyle(TightLabelStyle())
+            .font(isWide ? .subheadline : .caption)
+            .minimumScaleFactor(0.7)
+            .foregroundStyle(.white.opacity(0.8))
             FigureText(metric.format(summary.comparison.current[metric]), size: isWide ? 25 : 20).minimumScaleFactor(0.7)
         }
         .lineLimit(1)
@@ -87,7 +91,7 @@ struct WeekCard: View {
 /// Every sport in its own lane, with a mark where it was a week earlier. A lane opens its activities.
 struct SportsCard: View {
     var summary: WeekSummary
-    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
 
     var body: some View {
         let lanes = summary.lanes.sorted { $0.comparison.current.duration > $1.comparison.current.duration }
@@ -107,7 +111,7 @@ struct SportsCard: View {
             VStack(spacing: 0) {
                 ForEach(lanes) { lane in
                     Button {
-                        model.showActivities(ActivityFilter(sport: lane.sport, dates: summary.week.interval))
+                        router.showActivities(ActivityFilter(sport: lane.sport, dates: summary.week.interval))
                     } label: {
                         LaneRow(lane: lane, scale: max(longest * 1.12, 1))
                     }

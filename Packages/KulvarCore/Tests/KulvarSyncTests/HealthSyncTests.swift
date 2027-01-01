@@ -1,5 +1,6 @@
 import Foundation
 import KulvarHealth
+import KulvarRecording
 import KulvarModel
 import KulvarStorage
 import Testing
@@ -24,16 +25,16 @@ private actor FakeHealth: HealthReader {
     func hideAll() { workouts = [] }
     func requestAccess() {}
     func dateOfBirth() -> Date? { nil }
-    func requestDays() {}
-    func days(in range: ClosedRange<Date>) -> [DailyHealth] { days.filter { range.contains($0.day) } }
+    func requestDays(_ measures: Set<RecoveryMeasure>) {}
+    func days(in range: ClosedRange<Date>, _ measures: Set<RecoveryMeasure>) -> [DailyHealth] { days.filter { range.contains($0.day) } }
     var days: [DailyHealth] = []
     func set(_ days: [DailyHealth]) { self.days = days }
     func workouts(startingIn range: ClosedRange<Date>?) -> [HealthWorkout] {
         workouts.filter { range?.contains($0.start) ?? true }
     }
-    func recording(of workout: HealthWorkout) -> HealthRecording {
+    func recording(of workout: HealthWorkout) -> Recording {
         recordingsRead += 1
-        return HealthRecording(
+        return Recording(
             heartRate: (0...60).map { .init(time: workout.start + Double($0) * 10, value: 150) },
             stretches: (0..<200).map {
                 .init(start: workout.start + Double($0) * 3, end: workout.start + Double($0 + 1) * 3, distance: 10)

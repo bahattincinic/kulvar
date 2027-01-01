@@ -36,9 +36,14 @@ public struct KeychainKeyStore: KeyStore {
     }
 
     public func save(_ key: String) throws {
-        try delete()
+        let value = Data(key.utf8)
+        // In place, so that the old key is still there when this fails.
+        let updated = SecItemUpdate(query as CFDictionary, [kSecValueData: value] as CFDictionary)
+        if updated == errSecSuccess { return }
+        // A Mac may refuse to change what an earlier build of the app made, but let it be replaced.
+        if updated != errSecItemNotFound { try delete() }
         var item = query
-        item[kSecValueData] = Data(key.utf8)
+        item[kSecValueData] = value
         // Readable for background sync after the first unlock, and never copied to another device's backup.
         item[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
         let status = SecItemAdd(item as CFDictionary, nil)

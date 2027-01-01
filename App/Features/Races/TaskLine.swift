@@ -7,13 +7,13 @@ struct TaskLine: View {
     var now: Date
     /// Called with the task before it is ticked or opened again.
     var onChange: (OpenTask) -> Void = { _ in }
-    @Environment(AppModel.self) private var model
+    @Environment(PersonalDataStore.self) private var personal
 
     var body: some View {
         let isDone = item.task.isDone
         Button {
             onChange(item)
-            withAnimation { model.races.toggle(item.task, of: item.race) }
+            withAnimation { personal.races.toggle(item.task, of: item.race) }
         } label: {
             HStack(spacing: 12) {
                 Image(systemName: isDone ? "checkmark.circle.fill" : "circle")

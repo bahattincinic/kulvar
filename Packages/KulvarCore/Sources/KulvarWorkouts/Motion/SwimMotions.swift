@@ -614,7 +614,8 @@ public enum SwimMotions {
             let stretch = progress(moment, 0.42, 0.56)
             if stretch > 0 {
                 for (side, sign) in Swim.sides {
-                    pose[keyPath: side].hand = pose[keyPath: side].hand.mixed(with: Vector(-0.52, 0, -0.15 * sign), stretch)
+                    pose[keyPath: side].hand =
+                        pose[keyPath: side].hand.mixed(with: Vector(-0.52, 0, -0.15 * sign), stretch)
                         + Vector(0, 0.4 * bump(stretch, 0, 1), 0)
                 }
             }

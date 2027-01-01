@@ -20,8 +20,13 @@ struct TransferTests {
     @Test func everythingArrivesOnAnotherDevice() async throws {
         defer { try? FileManager.default.removeItem(at: root) }
         let (old, new) = (try device("old"), try device("new"))
-        let json = Data(#"{"maxAvgPower_60":300}"#.utf8)
-        try await old.store.save([(activity(1, "Dawn"), json), (activity(2, "Dusk"), json)])
+        let raw = Data(#"{"anything":300}"#.utf8)
+        func record(_ activity: Activity) -> ActivityRecord {
+            var readings = Readings()
+            readings.cadence = 171
+            return ActivityRecord(activity, raw: raw, bests: [Best(.time, 1000, 251.5)], readings: readings, revision: "3")
+        }
+        try await old.store.save([record(activity(1, "Dawn")), record(activity(2, "Dusk"))])
         let recording = Data((0..<5000).map { UInt8(truncatingIfNeeded: $0 &* 31) })
         try old.files.write(recording, for: 1)
         try await old.store.setFileState(.downloaded, for: 1)
@@ -33,10 +38,10 @@ struct TransferTests {
         #expect(read.source == "garmin" && read.activityCount == 2)
 
         // The new device already has one of them, with a newer name.
-        try await new.store.save([(activity(2, "Renamed"), json)])
+        try await new.store.save([record(activity(2, "Renamed"))])
         #expect(try await TransferFile.addActivities(from: file, to: new.store, new.files) == 1)
         #expect(try await new.store.activities().map(\.name) == ["Renamed", "Dawn"])
-        #expect(try await new.store.source(of: 1) == json)
+        #expect(try await new.store.records().first { $0.activity.id == 1 } == record(activity(1, "Dawn")))
         #expect(new.files.read(1) == recording)
         #expect(try await new.store.pendingFiles() == [2])
         #expect(try await TransferFile.addActivities(from: file, to: new.store, new.files) == 0)
@@ -63,7 +68,7 @@ struct TransferTests {
         #if os(macOS)
             defer { try? FileManager.default.removeItem(at: root) }
             let device = try device("a")
-            try await device.store.save([(activity(1, "Dawn"), Data("{}".utf8))])
+            try await device.store.save([ActivityRecord(activity(1, "Dawn"))])
             try device.files.write(Data(repeating: 7, count: 300), for: 1)
             try await TransferFile.write(.init(made: .now, items: ["a": String(repeating: "b", count: 500)]), activities: device, to: file)
             let unzip = Process()

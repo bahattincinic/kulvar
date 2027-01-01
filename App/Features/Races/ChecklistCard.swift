@@ -5,7 +5,9 @@ import SwiftUI
 struct ChecklistCard: View {
     var race: Race
     var now: Date
-    @Environment(AppModel.self) private var model
+    @Environment(SessionStore.self) private var sessions
+    @Environment(PersonalDataStore.self) private var personal
+    @Environment(ReminderPlanner.self) private var reminders
     @State private var edited: Race.Task?
     @State private var isRefused = false
 
@@ -45,7 +47,7 @@ struct ChecklistCard: View {
                 Divider().overlay(Theme.line)
                 Toggle("Remind me a week and a day before", isOn: announcement).accessibilityIdentifier("announce-race")
             }
-            if model.isDemo { Text("The demo sends no reminders.").font(.footnote).foregroundStyle(Theme.secondary) }
+            if sessions.isDemo { Text("The demo sends no reminders.").font(.footnote).foregroundStyle(Theme.secondary) }
         }
         .sheet(item: $edited) { task in
             TaskEditor(task: task, race: race, now: now, save: save, delete: delete)
@@ -96,22 +98,28 @@ struct ChecklistCard: View {
         _ title: LocalizedStringResource, _ symbol: String, _ identifier: String, action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            Label { Text(title) } icon: { Image(systemName: symbol) }
-                .labelStyle(TightLabelStyle())
-                .font(.subheadline.weight(.medium))
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(Theme.raised, in: .capsule)
-                .contentShape(.capsule)
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: symbol)
+            }
+            .labelStyle(TightLabelStyle())
+            .font(.subheadline.weight(.medium))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(Theme.raised, in: .capsule)
+            .contentShape(.capsule)
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(identifier)
     }
 
     private var announcement: Binding<Bool> {
-        Binding { race.isAnnounced } set: { isOn in
+        Binding {
+            race.isAnnounced
+        } set: { isOn in
             change { $0.isAnnounced = isOn }
-            if isOn, !model.isDemo { Task { isRefused = await !model.allowReminders() } }
+            if isOn, !sessions.isDemo { Task { isRefused = await !reminders.allow() } }
         }
     }
 
@@ -119,7 +127,7 @@ struct ChecklistCard: View {
         change { race in
             if let index = race.tasks.firstIndex(where: { $0.id == task.id }) { race.tasks[index] = task } else { race.tasks.append(task) }
         }
-        if task.reminder != nil, !task.isDone, !model.isDemo { Task { isRefused = await !model.allowReminders() } }
+        if task.reminder != nil, !task.isDone, !sessions.isDemo { Task { isRefused = await !reminders.allow() } }
     }
 
     private func delete(_ task: Race.Task) { change { $0.tasks.removeAll { $0.id == task.id } } }
@@ -127,7 +135,7 @@ struct ChecklistCard: View {
     private func change(_ body: (inout Race) -> Void) {
         var changed = race
         body(&changed)
-        model.races.save(changed)
+        personal.races.save(changed)
     }
 }
 
