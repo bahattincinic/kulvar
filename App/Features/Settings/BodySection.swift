@@ -20,6 +20,15 @@ struct BodySection: View {
                 ) { Text(.recovery) }
                 .accessibilityIdentifier("shows-recovery")
                 Text(recoveryNote).settingsNote()
+                // Next to the switch, where someone who just used it looks.
+                ForEach(personal.body.problems, id: \.self) { problem in
+                    switch problem {
+                    case .needsPermission:
+                        Text("Polar has not allowed this yet. Kulvar asked only for your training when you connected it.")
+                        PolarPermissionButton()
+                    case .failed(let failure, let place): Text(failure.message(for: place)).settingsNote()
+                    }
+                }
                 if personal.body.showsRecovery, measures.canChooseHealth { places }
                 Toggle(
                     isOn: Binding {
@@ -46,14 +55,6 @@ struct BodySection: View {
                 #endif
                 Text("Shows your weight and a goal for it in the plan, and offers a card for the overview. What you enter stays on this device; turning this off only hides it.")
                     .settingsNote()
-                ForEach(personal.body.problems, id: \.self) { problem in
-                    switch problem {
-                    case .needsPermission:
-                        Text("Polar has not allowed this yet. Kulvar asked only for your training when you connected it.")
-                        PolarPermissionButton()
-                    case .failed(let failure, let place): Text(failure.message(for: place)).settingsNote()
-                    }
-                }
             }
         }
     }
