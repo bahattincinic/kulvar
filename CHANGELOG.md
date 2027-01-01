@@ -19,6 +19,7 @@ What changed for the people who use Kulvar, newest first. Each version is on the
 - Export everything to one file and import it on another device.
 - Siri, Shortcuts and Spotlight: ask how your week, your goals or your last run went and when your next race is, add your weight or
   start a sync, and find an activity or a race from the system's search.
+- The Mac app is signed and checked by Apple, so it opens without a warning.
 
 ### Fixed
 
